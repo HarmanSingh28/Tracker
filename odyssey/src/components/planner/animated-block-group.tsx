@@ -162,7 +162,7 @@ export function AnimatedBlockGroup({
       )}
 
       {/* Time range badge: start → end of the merged span */}
-      <div className="flex flex-col items-center justify-center shrink-0 w-14 text-center">
+      <div className="flex flex-col items-center justify-center shrink-0 w-12 text-center">
         <span
           className={`text-xs font-mono font-bold leading-tight ${
             isCurrent ? "text-primary font-extrabold" : "text-on-surface"
@@ -181,7 +181,7 @@ export function AnimatedBlockGroup({
           <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
         )}
         <div
-          className={`relative w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
+          className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
         >
           <CatIcon className="w-4 h-4" />
         </div>

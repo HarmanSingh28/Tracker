@@ -424,7 +424,7 @@ export function TimelineHourSlot({
           setIsDragging(false);
           setDragTarget(null);
         }}
-        className={`group relative flex items-center gap-3 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${isDragging ? "opacity-50 scale-95" : ""} ${cat.cardBg} my-1 shadow-sm ${
+        className={`group relative flex items-center gap-2 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${isDragging ? "opacity-50 scale-95" : ""} ${cat.cardBg} my-1 shadow-sm ${
           isRecentlySaved
             ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)] scale-[1.01] bg-surface-container-low relative z-20"
             : isCurrent
@@ -438,7 +438,7 @@ export function TimelineHourSlot({
         }
       >
         {/* Structured Left Spine Time Stamp */}
-        <div className="flex flex-col items-center justify-center shrink-0 w-14 text-center">
+        <div className="flex flex-col items-center justify-center shrink-0 w-12 text-center">
           <span
             className={`text-xs font-mono font-bold leading-tight ${
               isCurrent ? "text-primary font-extrabold" : "text-on-surface"
@@ -457,7 +457,7 @@ export function TimelineHourSlot({
             <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
           )}
           <div
-            className={`relative w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
+            className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
           >
             <CatIcon className="w-4 h-4" />
           </div>
@@ -545,7 +545,7 @@ export function TimelineHourSlot({
       data-hour={slot.hour}
       onClick={handleSlotClick}
       onContextMenu={(e) => e.preventDefault()}
-      className={`group relative flex items-center gap-3 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border ${cat.cardBorder} ${cat.cardBg} my-0.5 ${
+      className={`group relative flex items-center gap-2 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border ${cat.cardBorder} ${cat.cardBg} my-0.5 ${
         isRecentlySaved
           ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)] scale-[1.01] bg-surface-container-low relative z-20"
           : isCurrent
@@ -553,7 +553,7 @@ export function TimelineHourSlot({
           : ""
       }`}
     >
-      <div className="flex flex-col items-center justify-center shrink-0 w-14 text-center">
+      <div className="flex flex-col items-center justify-center shrink-0 w-12 text-center">
         <span
           className={`text-xs font-mono font-bold leading-tight ${
             isCurrent ? "text-primary font-bold" : "text-on-surface-variant/50"
@@ -564,7 +564,7 @@ export function TimelineHourSlot({
       </div>
 
       <div
-        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg}`}
+        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg}`}
       >
         <CatIcon className="w-4 h-4" />
       </div>
