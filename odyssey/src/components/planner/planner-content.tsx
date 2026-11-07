@@ -148,6 +148,13 @@ export function PlannerContent() {
     flight: CornerFlight;
   } | null>(null);
 
+  // Evening reflection flow (20:00 shutdown). Reflection is stored on the day's
+  // ScheduleBlock rows, keyed by date: a user edits the text box below and the
+  // last row of the day is updated with the saved string; loading reads the most
+  // recent row for the selected date. Optional — never required to close a day.
+  const [reflection, setReflection] = useState<string>("");
+  const [reflectionSaved, setReflectionSaved] = useState<boolean>(false);
+
   const longPressTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isLongPressTriggeredRef = useRef(false);
   const removedTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -163,6 +170,53 @@ export function PlannerContent() {
       setHintToast((curr) => (curr === msg ? null : curr));
     }, 2000);
   };
+
+  /** Whether today has any hour slot still unreviewed (status = "pending"). */
+  const unreviewedHoursToday = useMemo(() => {
+    if (selectedDate !== todayStr) return 0;
+    return blocks.filter((b) => b.status === "pending").length;
+  }, [blocks, selectedDate, todayStr]);
+
+  /** Save the reflection for the selected date — written to every block of the
+   * day so it survives even if a single row is later deleted; the reader takes
+   * the newest block's value. */
+  const handleSaveReflection = useCallback(async () => {
+    if (!blocks.length) return;
+    try {
+      await Promise.all(
+        blocks.map((b) =>
+          db.scheduleBlocks.update(b.id, { reflection: reflection.trim() || undefined })
+        )
+      );
+      setReflectionSaved(true);
+      setTimeout(() => setReflectionSaved(false), 2000);
+    } catch (e) {
+      logWarn("planner", "could not save reflection", e);
+    }
+  }, [blocks, reflection]);
+
+  // Load reflection for the selected date. Runs whenever the date changes.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const dayRows = await db.scheduleBlocks.where("date").equals(selectedDate).toArray();
+        if (cancelled) return;
+        if (dayRows.length === 0) {
+          setReflection("");
+          return;
+        }
+        const latest = [...dayRows].sort(
+          (a, b) => (new Date(b.createdAt).getTime() ?? 0) - (new Date(a.createdAt).getTime() ?? 0)
+        )[0];
+        setReflection(latest.reflection ?? "");
+      } catch (e) {
+        logWarn("planner", "could not load reflection", e);
+        if (!cancelled) setReflection("");
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [selectedDate]);
 
   const handleToggleBlockStatus = async (
     e: React.MouseEvent,
@@ -1045,6 +1099,70 @@ export function PlannerContent() {
         })}
         </div>
       )}
+
+      {/* Evening reflection — optional write-up at the bottom of the day,
+           plus a nudge to review today's hours if any are still unreviewed. */}
+      <div className="mt-2 space-y-3">
+        {isSelectedToday && unreviewedHoursToday > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              const firstUnreviewed = full24Hours.findIndex(
+                (h) => h.status === "pending"
+              );
+              if (firstUnreviewed >= 0) {
+                const el = document.querySelector(`[data-hour="${firstUnreviewed}"]`);
+                el?.scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+            }}
+            className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-surface-container-low border border-primary/30 hover:bg-primary/5 text-on-surface transition-all"
+          >
+            <CheckCircle2 className="w-4 h-4 text-primary" />
+            <span className="text-sm font-semibold">Review Today</span>
+            <span className="text-xs text-on-surface-variant">
+              {unreviewedHoursToday} hour{unreviewedHoursToday > 1 ? "s" : ""} left
+            </span>
+          </button>
+        )}
+
+        <div className="space-y-1.5">
+          <label className="block text-xs font-semibold text-on-surface-variant">
+            Reflection
+          </label>
+          <textarea
+            value={reflection}
+            onChange={(e) => setReflection(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleSaveReflection();
+              }
+            }}
+            placeholder="How would you make tomorrow better?"
+            rows={3}
+            className="w-full resize-none rounded-2xl border border-outline/30 bg-surface-container-low p-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={handleSaveReflection}
+              className="rounded-xl bg-primary px-4 py-1.5 text-xs font-semibold text-on-primary transition-colors hover:bg-primary/90"
+            >
+              Save reflection
+            </button>
+            {reflectionSaved && (
+              <span className="text-xs text-emerald-400">Saved</span>
+            )}
+          </div>
+          {reflection && (
+            <div className="pt-2">
+              <span className="text-xs text-on-surface-variant">
+                Today&apos;s note
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
 
       {/* Edit Hour Modal Sheet */}
       <EditHourModal

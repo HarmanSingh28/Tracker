@@ -1293,10 +1293,16 @@ Recorded as **contradiction C13 (OPEN)** in `main_plan.md`. **The owner then ask
 Held: `app/page.tsx` (landing screen) — overlaps possible S-series morning energy check-in; not verified as buggy, only flagged.
 New shared utility `lib/utils/local-date.ts` (pure JS, no React, safe for Server Components); `shared-clock.ts` re-exports for client consumers. Gates: tsc 0, lint 0 errors, 491 tests, build clean.
 
+**SESSION 2026-11-07 — HD12 evening reflection + frog removal:**
+- `db.ts`: `ScheduleBlock.reflection?: string` added (additive, no migration needed).
+- `completion-fraction-header.tsx`: removed `nextHabit` display from habits slide. Header now shows `Habits X/Y · All done ✓` or `Habits X/Y · Next: —`. `selectNextUnloggedHabit`/`habit-priority.ts` kept — wallpaper still uses it. `isHabitCompletedOnDate` import removed (was unused after change).
+- `planner-content.tsx`: added reflection box at bottom of day-blocks listing (`textarea "How would you make tomorrow better?"`), "Review Today" button appears when today has pending hours, tapping it scrolls to first unreviewed hour. Reflection loads from newest block's `reflection` field; saves to all blocks of the day. Optional — never blocks closing. No tomorrow carryover.
+- `main_plan.md`: HD12 updated to reflect built scope; HD11 marked on hold.
+- NOT done (left for owner decision): evening 20:00 reminder should navigate to planner or stay as modal; HD8 (evening defence alert) unchanged.
 
-## §10 Git + task state (as of 2026-11-05)
+## §10 Git + task state (as of 2026-11-07)
 
-- **HEAD after this commit:** Planner hour blocks layout tightened: time box `w-14` → `w-12`, icon badge `w-9 h-9` → `w-8 h-8`, card gap `gap-3` → `gap-2` — gives more room for text. Affects `timeline-hour-slot.tsx` (filled and empty blocks) and `animated-block-group.tsx` (merged groups). All prior C2 work intact.
+- **HEAD after this commit:** Evening reflection flow (HD12) built; frog display removed from planner header. Full diff: `db.ts` (+`reflection` field on ScheduleBlock), `completion-fraction-header.tsx` (- nextHabit display), `planner-content.tsx` (+ reflection box + Review Today button + load/save). HD11 (morning flow) remains on hold. HD12 status: PARTIAL (reflection + Review Today done; evening-reminder modal still opens separate modal rather than navigating to planner — owner to decide if 20:00 reminder should close and navigate or stay as is).
 
 - **HEAD before this commit:** C2 one-settle load — the quick schedule's loading state and its `Suspense` fallback (which is the route's prerendered HTML) are now the SAME frame: `DayScheduleSkeleton` / `DayScheduleRailSkeleton` in `src/components/schedule/day-schedule-skeleton.tsx` paint the header bar, the allocation card and the rail **including its `before:` line**, with 24 placeholder rows at `calculateBlockHeight(60)`. Blocks fill that frame in place instead of the page growing from a centred spinner to a short "Loading" block to the rail. The two scroll-to-top effects collapse into one `useIsomorphicLayoutEffect` on `[dateStr]` (pre-paint, also sets `scrollRestoration = "manual"`). Verified in the build output: `day-schedule.html` contains the rail line and hour labels, and no spinner. No new tests (UI-only); all prior C2 work intact.
 

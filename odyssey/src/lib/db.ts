@@ -309,6 +309,9 @@ export interface ScheduleBlock {
   completedAt?: string;
   isCommitted: boolean;
   createdAt: string;
+  /** Evening reflection for the day. Written by the 20:00 shutdown flow,
+   * viewable per day on the planner; optional, never required to close the day. */
+  reflection?: string;
 }
 
 /**

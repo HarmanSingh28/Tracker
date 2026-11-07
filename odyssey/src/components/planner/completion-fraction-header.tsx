@@ -6,11 +6,8 @@ import { CheckCircle2, Clock } from "lucide-react";
 
 import {
   getDayHabitProgress,
-  isHabitCompletedOnDate,
   type DayHabitProgress,
 } from "@/lib/utils/habit-progress";
-import { isHabitScheduledOnDate } from "@/lib/utils/habit-colors";
-import { selectNextUnloggedHabit } from "@/lib/utils/habit-priority";
 import { type Habit, type HabitLog } from "@/lib/db";
 
 interface CompletionFractionHeaderProps {
@@ -28,7 +25,7 @@ interface CompletionFractionHeaderProps {
  * Compact animated planner header.
  *
  * A full-width two-slide carousel (auto-loops, manually scrollable):
- *   - Habits: "Habits  X/Y done  ·  Next: name" (single line)
+ *   - Habits: "Habits  X/Y done  ·  All done ✓" or "Habits X/Y done · Next: —" (single line)
  *   - Now:    "Now: block title" (single line)
  */
 export function CompletionFractionHeader({
@@ -52,19 +49,6 @@ export function CompletionFractionHeader({
     todayLogs,
     historyLogs
   );
-
-  // S22 — name the most important unfinished habit, not the first one stored.
-  const nextHabit = selectNextUnloggedHabit(habits, (h) => {
-    const scheduled = isHabitScheduledOnDate(h, selectedDate);
-    const done = isHabitCompletedOnDate(
-      h,
-      selectedDate,
-      todayStr,
-      todayLogs,
-      historyLogs
-    );
-    return scheduled && !done;
-  });
 
   useEffect(() => {
     const el = scrollerRef.current;
@@ -107,12 +91,7 @@ export function CompletionFractionHeader({
             <span className="font-mono font-bold text-primary">
               {hasHabits ? `${completedCount}/${denominator} done` : "none"}
             </span>
-            {nextHabit ? (
-              <>
-                <span className="text-on-surface-variant"> · Next: </span>
-                <span className="text-on-surface-variant">{nextHabit.name}</span>
-              </>
-            ) : hasHabits && completedCount >= denominator ? (
+            {hasHabits && completedCount >= denominator ? (
               <span className="text-emerald-400"> · All done ✓</span>
             ) : (
               <span className="text-on-surface-variant"> · Next: —</span>

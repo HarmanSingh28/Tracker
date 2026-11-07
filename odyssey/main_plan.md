@@ -508,8 +508,17 @@ src: `MASTER_TODO_REVISED.md §19 L1008–1042`
 - [ ] **HD8** - Evening defence alert 20:00 - nudge while a habit with a long days-done history is still uncompleted late in its window. `NOT BUILT` · reworded from `streak defence` 2026-10-26 per owner note (the system has no streak; wording is on days done, `B25`)
 - [ ] **HD9** — "Never miss twice" alert. `NOT BUILT`
 - [ ] **HD10** — Sunday weekly digest. `NOT BUILT`
-- [ ] **HD11** — Guided morning planning flow. `NOT BUILT` · also: `C8`
+- [ ] **HD11** — Guided morning planning flow. `ON HOLD — 2026-11-04, do not build` · also: `C8`
 - [ ] **HD12** — Evening shutdown & reflection modal. `PARTIAL` — nudge exists, not a ritual · also: `C8`
+
+**UPDATE 2026-11-07 — built this session:**
+
+The evening shutdown flow was built as described to the owner:
+- **Reflection box** added at the bottom of the planner page (inside the day-blocks listing area), same spot as the day's blocks: one textarea "How would you make tomorrow better?", optional, saves to `ScheduleBlock.reflection`. Past days' reflections are readable by navigating to those days via the date strip.
+- **"Review Today" button** appears on today when any hour slot is still `pending` (unreviewed); tapping it scrolls to the first unreviewed hour.
+- **Reflection data** stored on `ScheduleBlock.reflection` (additive field, schema updated). Writing a reflection never blocks closing the day — it is fully optional.
+- **The frog display removed:** the `nextHabit` (highest-priority unfinished habit) display in the planner header's habits slide is deleted. The header now shows only `Habits X/Y done · All done ✓` or `Habits X/Y done · Next: —`. The underlying `selectNextUnloggedHabit` / `habit-priority.ts` module is retained as it is still used by the wallpaper (S22 hero unlogged position). `HD11` (morning flow) remains on hold by owner decision.
+
 - [ ] **HD13** — Contextual Pomodoro engine. `NOT BUILT` — see **D2**
 - [ ] **HD14** — Focus audio soundscapes. `NOT BUILT` · also: `D5`
 - [ ] **HD15** — Breathing pacer widget (4-7-8 / Box). `NOT BUILT` · also: `D5`
