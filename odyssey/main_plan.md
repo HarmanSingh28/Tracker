@@ -539,6 +539,13 @@ The evening shutdown flow was built as described to the owner:
 - [ ] **HD26** — Modular feature pricing. `NOT BUILT` · → **Phase 6**
 - [ ] **HD27** — 7-day trial conversion hook. `NOT BUILT` · → **Phase 6**
 
+### 4.7 BrainPal-inspired features — Phase 2
+
+src: `MASTER_TODO_REVISED.md §15.12`
+
+- [ ] **BP-1** — Short-form reels & Shorts counter, live across other apps. `GATED` — this is the mechanic BrainPal actually ships: an Android **Accessibility Service** observes scroll events inside named apps (Instagram, YouTube, Facebook, Snapchat) and a floating overlay (`SYSTEM_ALERT_WINDOW`) ticks the count **live while the user is still in the other app**; the tally is stored on the device. **Deciding constraints:** the web layer cannot see other apps, so this is native-Android only; it needs the Accessibility Service plus overlay permission; and it falls under Google Play's Accessibility API policy, so code cannot start until an explicit policy decision + ADR (odyssey previously declined Accessibility for app blocking, `XL5` — this is a narrower, opt-in, count-only use). Local and content-free: no titles, captions, screenshots or interests are read, and nothing is uploaded. Honest fallback if Accessibility is refused: `UsageStatsManager` per-app foreground **time** (coarser, permission-lighter, not a literal reel count). · also: `XL5`, `XL14`
+- [ ] **BP-2** — Landing-page particle motion. `NOT BUILT` — the strongest part of BrainPal's landing page: a live particle field (floating embers/orbs with depth and parallax, gentle drift, touch repulsion) that makes the first screen feel alive. One reusable component, not per-screen copies: landing/onboarding, the wallpaper live preview, and rank-up celebrations (`FD4`). Paused while `document.hidden`, fully off under `prefers-reduced-motion`, one requestAnimationFrame loop capped at ~60 visible particles, colours from `globals.css` CSS-var tokens only. Visual only — carries no data and never blocks saving. · also: `A1`, `XL14`, `FD4`, `PERF-5`
+
 **Phase 2 exit gate:** onboarding route live; habit types beyond binary; focus timer working; capacity warnings non-blocking.
 
 ---
@@ -559,6 +566,7 @@ Progression, identity, cosmetics and the economy around them.
 - [ ] **F9** — Marketplace for user-made items. `NOT BUILT` · → **Phase 6** · also: `SC7`
 - [ ] **F10** — Cash out virtual currency. `NOT APPROVED` — *explicitly not a product commitment*; needs funding, fraud, payment, legal review · src: `§5 F L322`
 - [ ] **F11** — Developer coffee support tile. `NOT BUILT` · also: `M18`
+- [ ] **BP-3** — Character degradation animation ("brain rot", avatar health). `NOT BUILT` · A BrainPal-style brain-rotting animation turned into a character state: the avatar degrades through *Lively → Slowing → Worn* as habits go unlogged and regenerates within 24–48h of consistent completion; rest-day/pause/archived-aware, cosmetic-only (no core-action hiding, no shame), and phase thresholds must match the native wallpaper decay (G6/FD17) so web and lock screen agree · also: `F6`, `FD17`, `G6`, `FD15`
 
 ### 5.2 Avatar world & flagship items — `§19 Tier 5 L1067–1083`
 

@@ -322,9 +322,9 @@ This catalogue deduplicates TODO.md, AI_TODO.md, both habit/schedule feature lis
 
 **F4. Chapters and seasonal items:** Optional 30-day arcs with lifetime history preserved; themed item/packs for New Year, summer, exam season; small, organized inventory.
 
-**F5. Avatar/pet/skills:** Accessories, pet, skills, XP/level unlocks, eggs that hatch or may be sold. Keep inventory grouped and explain whether each item is cosmetic or useful.
+**F5. Avatar/pet/skills:** Accessories, pet, skills, XP/level unlocks, eggs that hatch or may be sold. Keep inventory grouped and explain whether each item is cosmetic or useful. **Pet/character visual states (BP-3 neglect degradation) are handled separately from the inventory.**
 
-**F6. Avatar house/world:** Original differentiator: avatar's home changes with real follow-through. Potential bookshelf/books, posters, clean clothes/room, food, pet interaction, room/background, garden/ground/pool. Show a small set of visible upgrades, before/after preview, unlock condition and linked habit; no sprawling inventory.
+**F6. Avatar house/world:** Original differentiator: avatar's home changes with real follow-through. Potential bookshelf/books, posters, clean clothes/room, food, pet interaction, room/background, garden/ground/pool. Show a small set of visible upgrades, before/after preview, unlock condition and linked habit; no sprawling inventory. **The room's visual life comes from two companion systems (BP-2 landing particle motion, BP-3 neglect degradation) — see §15.12.**
 
 **F7. User-defined real-world reward shop:** User defines a reward and coin cost (movie night/book), then marks redeemed. Separate virtual cosmetics from real-life rewards.
 
@@ -867,6 +867,19 @@ The explicit Master Todo ranges were checked against Sections 1–9 and 12–15:
 | TB1–TB10 template bundles | Sections 6 and 15.10 |
 
 The master roadmap's effort totals and feature counts are source estimates, not re-estimated in this guide. Its 144-entry total should not be added to the other backlog totals because many entries are the same underlying features.
+
+### 15.12 BrainPal-inspired features (two in Phase 2, one in Phase 3)
+
+Researched from **BrainPal (com.brainrot.android)** — the 1M+ download reels counter. Its three strongest mechanics are: (1) a **live count of the Reels/Shorts you scroll inside other apps**, (2) a **particle-motion landing page**, and (3) a **brain illustration that visibly rots** as you scroll and recovers when you stop. Only the first two belong to Phase 2; the third is a character/avatar mechanic and belongs to Phase 3. Everything stays local — no account, no cloud, no upload, no Accessibility Service unless explicitly approved for BP-1 below.
+
+**Phase 2**
+
+- **BP-1 — Short-form reels & Shorts counter, live across other apps.** How BrainPal actually does it: an Android **Accessibility Service** observes scroll events inside named apps (Instagram, YouTube, Facebook, Snapchat) and a floating overlay (`SYSTEM_ALERT_WINDOW`) ticks the count **live while the user is still in the other app**; the tally is stored on the device. Odyssey constraints that decide the build: the web layer **cannot** see other apps, so this is native-Android only; it needs the Accessibility Service plus overlay permission; and it falls under Google Play's Accessibility API policy, so it is **`GATED`** pending an explicit policy decision and an ADR (odyssey previously declined Accessibility for app blocking, `XL5`; this is a narrower, opt-in, count-only use). Counts are local and content-free — no titles, captions, screenshots or interests are read. Honest fallback if the Accessibility route is refused: `UsageStatsManager` per-app foreground **time** (coarser, permission-lighter, not a literal reel count). *Acceptance:* on a test device the counter increments while scrolling Reels/Shorts, does not increment in non-listed apps, survives an app restart, and makes no network call.
+- **BP-2 — Landing-page particle motion.** The best part of BrainPal's landing page: a live particle field (floating embers/orbs with depth and parallax, gentle drift, touch repulsion) that makes the first screen feel alive. One reusable component, not per-screen copies: landing/onboarding, the wallpaper live preview, and rank-up celebrations (`FD4`). Paused while `document.hidden`, fully off under `prefers-reduced-motion`, one `requestAnimationFrame` loop capped at ~60 visible particles, colours from `globals.css` CSS-var tokens only (no raw hex). Carries no data and never blocks saving; cost measured against the `PERF-5` bundle budget.
+
+**Phase 3**
+
+- **BP-3 — Character degradation ("brain rot", avatar health).** The brain-rotting mechanic turned into a character state: the avatar degrades through three labelled phases — *Lively* (completed today) → *Slowing* (1–2 missed scheduled days) → *Worn* (3+ missed) — and **regenerates within 24–48 hours** of consistent completion. Derived purely from habit logs plus pause/archive flags, never stored; rest days, pause windows (`pausedUntil`) and archived habits (`archivedAt`) never decay, and today never counts against the user. Cosmetic only: never hides a habit, never blocks an action, no shame copy ("Your room's gone a little quiet… get back to it?"). Applied to the avatar-room scene (`F6`) and the wallpaper preview/engine (`G6`/`FD17`), with the phase thresholds exposed as shared constants so the in-app state and the lock-screen state cannot disagree. Battery-safe: computed on render, no animation loop while the app is closed.
 
 ---
 
