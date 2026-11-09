@@ -153,7 +153,6 @@ export function PlannerContent() {
   // last row of the day is updated with the saved string; loading reads the most
   // recent row for the selected date. Optional — never required to close a day.
   const [reflection, setReflection] = useState<string>("");
-  const [reflectionSaved, setReflectionSaved] = useState<boolean>(false);
 
   const longPressTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isLongPressTriggeredRef = useRef(false);
@@ -179,7 +178,7 @@ export function PlannerContent() {
 
   /** Save the reflection for the selected date — written to every block of the
    * day so it survives even if a single row is later deleted; the reader takes
-   * the newest block's value. */
+   * the newest block's value. Auto-saved on blur — no button needed. */
   const handleSaveReflection = useCallback(async () => {
     if (!blocks.length) return;
     try {
@@ -188,14 +187,14 @@ export function PlannerContent() {
           db.scheduleBlocks.update(b.id, { reflection: reflection.trim() || undefined })
         )
       );
-      setReflectionSaved(true);
-      setTimeout(() => setReflectionSaved(false), 2000);
     } catch (e) {
       logWarn("planner", "could not save reflection", e);
     }
   }, [blocks, reflection]);
 
   // Load reflection for the selected date. Runs whenever the date changes.
+  // Reflection is stored on every block of the day; the reader takes the newest
+  // block's value. Auto-saved on every blur — no button needed.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -1125,43 +1124,16 @@ export function PlannerContent() {
           </button>
         )}
 
-        <div className="space-y-1.5">
-          <label className="block text-xs font-semibold text-on-surface-variant">
-            Reflection
-          </label>
-          <textarea
+        <textarea
             value={reflection}
             onChange={(e) => setReflection(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                handleSaveReflection();
-              }
+            onBlur={() => {
+              void handleSaveReflection();
             }}
             placeholder="How would you make tomorrow better?"
             rows={3}
             className="w-full resize-none rounded-2xl border border-outline/30 bg-surface-container-low p-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
-          <div className="flex items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={handleSaveReflection}
-              className="rounded-xl bg-primary px-4 py-1.5 text-xs font-semibold text-on-primary transition-colors hover:bg-primary/90"
-            >
-              Save reflection
-            </button>
-            {reflectionSaved && (
-              <span className="text-xs text-emerald-400">Saved</span>
-            )}
-          </div>
-          {reflection && (
-            <div className="pt-2">
-              <span className="text-xs text-on-surface-variant">
-                Today&apos;s note
-              </span>
-            </div>
-          )}
-        </div>
       </div>
 
       {/* Edit Hour Modal Sheet */}

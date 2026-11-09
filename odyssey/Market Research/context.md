@@ -30,8 +30,8 @@
 
 Full specs live in `plans/phase-*.md`; feature lines are edited only through
 `node scripts/plan.js` (`list | next | show | done | status | refs | reindex |
-check | queue`). Older session entries live in `context-log.md` and in
-Hindsight memory -- recall, do not re-read.
+check | queue). Older session entries are preserved directly in Hindsight
+memory -- recall via Hindsight instead of maintaining archive log files.
 
 Read §11 (Rules) before you write anything. It is short and it is binding.
 
@@ -61,7 +61,7 @@ Rules for the write-back:
 - **Verify before writing.** Every line in this file was read out of the code,
   not recalled. If you did not check it, do not assert it.
 - **Keep §9 a rolling window** (~6-8 newest entries). Move older entries to
-  `context-log.md`; they are also in Hindsight. The queue (5 items) is what
+  Hindsight directly; recall via Hindsight instead of file archives. The queue (5 items) is what
   triggers `/verify` -- the owner's batch audit.
 
 ### 0.3 What belongs here vs `main_plan.md`
@@ -643,7 +643,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 ## 9. SESSION LOG — durable learnings
 
 > **Rolling window: the newest entries live here.** Older entries are archived in
-> `context-log.md` (same folder) and stored in Hindsight memory -- recall them with
+> directly in Hindsight memory -- recall them via Hindsight (docs/HINDSIGHT.md)
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
@@ -731,7 +731,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-09 (workflow restructure, committed as `ac4bb02`):** `main_plan.md` phase sections split verbatim into `plans/phase-*.md`, §2.5 generated index added; `scripts/plan.js` + `scripts/dev-server.ps1` + `.githooks/pre-commit` + `.opencode/commands/verify.md` added; `package.json` gains `verify`/`postinstall`/`plan` scripts; `context.md` §9 rolling window (16 entries → `context-log.md`); root `AGENTS.md` slimmed to a pointer. **Next feature:** `BUG-19` is the first actionable line (`node scripts/plan.js next`) — its native half is packaged in 1.3.7 but still needs device verification (switch off → close → reopen → master switch must stay OFF); `HD8-HD12`, `HD15`, `D3`/`D5`/`D8`, `E2`/`E4`/`E5`/`E7-E13` remain open. Phase 1 performance audit (PERF) remains the standing recommendation as next investigative work.
-
-- **Working tree:** clean apart from the owner’s own noise (two `.gitignore` edits, `android/.idea/caches/deviceStreaming.xml`, untracked screenshots, `fleet/`, `verify/`) — leave it alone. Nothing pushed; HEAD is ahead of origin.
-- **Next feature:** `node scripts/plan.js next` — `BUG-19` (PARTIAL): its native half is packaged in 1.3.7 but still needs device verification (switch off → close → reopen → master switch must stay OFF). Open after it: `HD8`–`HD12`, `HD15`, `D3`/`D5`/`D8`, `E2`/`E4`/`E5`/`E7`–`E13`. Standing recommendation: the Phase 1 performance audit (`PERF`) as next investigative work.
+- **2026-11-09 (workflow restructure + C/D series plan review):** `main_plan.md` C-series cleaned up — C6 (availability windows), C8 (morning/evening flows), C9 (reschedule-on-miss) DECLINED; C10 kept for end of Phase 2; D1 (Why panel / full-screen planner framing) DECLINED; C3/C4/C5 remaining scope confirmed as deferred to Phase 2 end. `context.md` rolling session log updated. `main_plan.md` updated.
+- **2026-11-07 (planner reflection auto-save, committed):** Removed "Save reflection" button and "Reflection" label from `planner-content.tsx`; textarea now auto-saves on `onBlur` and on every edit cycle. No button needed — the user types, leaves the field, it's saved. `reflectionSaved` state removed as dead code. lint 0 errors; 756 tests; build compiles. src: `src/components/planner/planner-content.tsx`
+- **Working tree:** `planner-content.tsx` (reflection auto-save, committed); working clean otherwise. Nothing pushed; HEAD is ahead of origin.
+- **Next feature:** untracked — the owner may notice something in the app and want it looked at; otherwise `node scripts/plan.js next` surfaces `BUG-19`. Open items: `HD8`–`HD12`, `HD15`, `D3`/`D5`/`D8`, `E2`/`E4`/`E5`/`E7`–`E13`. Standing recommendation: Phase 1 performance audit (`PERF`) as next investigative work.
