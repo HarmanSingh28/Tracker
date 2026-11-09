@@ -1314,6 +1314,11 @@ New shared utility `lib/utils/local-date.ts` (pure JS, no React, safe for Server
 - `main_plan.md`: HD12 updated to reflect built scope; HD11 marked on hold.
 - NOT done (left for owner decision): evening 20:00 reminder should navigate to planner or stay as modal; HD8 (evening defence alert) unchanged.
 
+**SESSION 2026-11-09 — B/C/HD series plan clean-up:**
+- `main_plan.md` updated: C3 + C4 marked DECLINED 2026-11-09 (remaining scope closed); A8 marked CLOSED (all halves accounted for); B8 marked CLOSED (cue/reward shipped, note/Why/identity/2-min DECLINED 2026-11-04); B11 + B12 marked DECLINED 2026-11-09 (habit stacking and flexible habits closed); HD16 + HD17 + HD20 marked DECLINED (dependents of declined B11/B12).
+- No code changes — docs-only update.
+- Open features still remaining: HD8–HD12 (evening alerts, morning flow, reflection partial), HD15 (breathing pacer), D3/D5 (category analytics, Focus Guard), D8 (focus animation), E2/E4/E5/E7–E13 and beyond. Phase 1 performance audit (PERF) remains the standing recommendation as next investigative work.
+
 ## §10 Git + task state (as of 2026-11-09)
 
 - **2026-11-09 (docs only, uncommitted at the time of writing):** `XL16` added to `main_plan.md` §7.4 as a `BLOCKED` Phase 5 feature - the reels/Shorts tally on the `XL12` widget, sourced from `BP-1` in Phase 2 §4.7. No code, no schema, no gates run. The tree also carries unrelated owner changes that were deliberately left alone: `android/.idea/caches/deviceStreaming.xml`, the two `.gitignore` files, the owner's 2026-11-09 B-series decline edits in `main_plan.md` / this file, and untracked screenshots + `fleet/` + `verify/`.
