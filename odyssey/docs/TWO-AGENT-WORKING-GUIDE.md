@@ -133,8 +133,8 @@ implement  ->  verify (tsc, lint, test, build, visual)  ->  update main_plan.md
 
 - **`main_plan.md` is the only status record.** Update the feature's checkbox **and** its
   status word in the same commit as the code. Never maintain status anywhere else.
-- **`context.md`** needs a §9 session-log entry, a §10 working-tree/HEAD/next-feature
-  update, and an §11 rule if you learned something durable.
+- **`context.md`** needs a §9 session-log entry, a §10 overwrite (one live entry,
+  never history), and a §11 rule if you learned something durable.
 - **A commit that ships code without its docs is uncommitted work**, just harder to see.
 - **One feature per commit.** Do not bundle two.
 

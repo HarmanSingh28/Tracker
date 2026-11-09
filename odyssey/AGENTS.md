@@ -29,7 +29,8 @@ something is missing, add it.
 **At the end of every session, write back to `context.md` in the same commit as
 your code:** a §9 session-log entry for anything shipped (then
 `node scripts/plan.js queue add <ID> "<brief>"`), a fix in place for any fact
-you found wrong, and a §10 update for the working tree / HEAD / next feature.
+you found wrong, and a §10 overwrite (working tree / HEAD / next feature — §10 holds
+ONE live entry, never history).
 Protocol in `context.md` §0.2. `context.md` never holds feature status.
 
 **Session log is a rolling window** — the newest ~6 entries live in `context.md`

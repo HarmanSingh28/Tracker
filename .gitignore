@@ -33,3 +33,11 @@ UI_GUIDE.md
 
 # OpenCode MCP server packages - installed in place, reproducible via reinstall.cmd
 .mcp-servers/node_modules/
+.kilo
+.playwright-mcp
+.fleet
+
+# stray artifacts from this workspace root
+*.png
+verify/
+fleet/

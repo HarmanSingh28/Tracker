@@ -211,7 +211,8 @@ same commit lands:
   re-reading the log.
 - **Found a wrong fact in `context.md`** → fix it in place. Never leave a
   known-wrong line, and never accumulate a changelog of corrections.
-- **Moved the working tree, HEAD, or the next feature** → update `§10`.
+- **Moved the working tree, HEAD, or the next feature** → overwrite the ONE live
+  entry in `§10` (never append — commit history lives in `git log`).
 - **§9 is a rolling window** — the newest ~6 entries only. Older entries move
   to `Market Research/context-log.md` (and live in Hindsight). Trim the window
   whenever it passes ~8 entries.
@@ -334,7 +335,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 80 lines, 2 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 93 lines, 49 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 93 lines, 46 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 21 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 25 lines, 25 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
@@ -471,9 +472,9 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **C3** -- Today at a Glance header (day, done/total, days-done counter, capacity, Start). `DECLINED 2026-11-09 by owner decision:** the remaining scope (days-done counter, capacity, date, progress bar, full glance header) is closed; do not re-open without a fresh owner instruction. What shipped stays shipped: the compact single-button header ("X/Y done" + Start affordance, 2026-10-18). · also:` · spec: `plans/phase-2.md L57`
 - [x] **C4** -- Up Next line + done/total in header and wallpaper. `DECLINED 2026-11-09 by owner decision:** the open remainder (the header done/total work and the wallpaper completion gauge,` · spec: `plans/phase-2.md L58`
 - [ ] **C5** -- Capacity and buffer warnings (never block saving). `PARTIAL` · spec: `plans/phase-2.md L59`
-- [ ] **C6** -- Availability windows, conflict suggestions, ideal week. `NOT BUILT` · spec: `plans/phase-2.md L60`
-- [ ] **C8** -- Morning planning and evening shutdown flows. `PARTIAL` · spec: `plans/phase-2.md L61`
-- [ ] **C9** -- Reschedule-on-miss + one-tap schedule image share. `NOT BUILT` · spec: `plans/phase-2.md L62`
+- [ ] **C6** -- Availability windows, conflict suggestions, ideal week. `DECLINED` · spec: `plans/phase-2.md L60`
+- [ ] **C8** -- Morning planning and evening shutdown flows. `DECLINED` · spec: `plans/phase-2.md L61`
+- [ ] **C9** -- Reschedule-on-miss + one-tap schedule image share. `DECLINED` · spec: `plans/phase-2.md L62`
 - [ ] **C7** -- Calendar sync. `NOT BUILT` · spec: `plans/phase-2.md L63`
 - [ ] **C10** -- Desktop keyboard shortcuts. `NOT BUILT` · spec: `plans/phase-2.md L64`
 **4.4 Focus & digital wellbeing — `§5 D L256–272`**

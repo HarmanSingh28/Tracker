@@ -300,6 +300,25 @@ function cmdCheck() {
     console.warn(`WARN: ${unknown.length} line(s) with no recognizable status token (not fatal):`);
     unknown.slice(0, 10).forEach((f) => console.warn(`  ${f.file} L${f.line} ${f.id}`));
   }
+
+  // Mojibake guard: check phase files + context.md for the double-encoding signature.
+  // context.md and context-log.md are mandatory reads; corrupted text costs attention tokens.
+  const DOC_FILES = [
+    PLAN_MD,
+    path.join(ROOT, 'Market Research', 'context.md'),
+    path.join(ROOT, 'Market Research', 'context-log.md'),
+    ...PHASE_ORDER.map((f) => path.join(PLANS_DIR, f)),
+  ];
+  for (const doc of DOC_FILES) {
+    if (!fs.existsSync(doc)) continue;
+    const text = read(doc);
+    // Match Windows-1252 double-encoding of UTF-8: any Ã followed by a char < \u0080
+    const m = text.match(/Ã[^\s\u00A0-\uFFFF]/);
+    if (m) {
+      console.warn(`WARN: mojibake detected in ${path.relative(ROOT, doc)}: "${m[0]}" (run: node scripts/fix-mojibake.js)`);
+    }
+  }
+
   // Index freshness: build the index in memory and compare with the on-disk
   // block WITHOUT writing -- a check must never mutate a staged file.
   const plan = read(PLAN_MD);

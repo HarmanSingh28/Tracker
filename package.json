@@ -9,6 +9,8 @@
     "lint": "npm --prefix odyssey run lint",
     "typecheck": "npm --prefix odyssey run typecheck",
     "test": "npm --prefix odyssey run test",
-    "test:watch": "npm --prefix odyssey run test:watch"
+    "test:watch": "npm --prefix odyssey run test:watch",
+    "verify": "npm --prefix odyssey run verify",
+    "plan": "node odyssey/scripts/plan.js"
   }
 }
