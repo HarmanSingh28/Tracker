@@ -83,15 +83,16 @@ Then **stop**. Wait for the user to decide what happens next.
 Binding. The report is not the last step; **updating the two documents is**.
 
 ```
-implement → verify → main_plan.md → context.md → commit → report → STOP
+implement → verify (npm run verify) → plan.js done → plan.js queue add
+          → context.md → commit → report → STOP
 ```
 
 | # | Step | What it means | Skipping it costs |
 |---|---|---|---|
-| 1 | `main_plan.md` | Flip the checkbox **and** correct the status wording for every line this commit touched — including lines that turned out `PARTIAL`, `BLOCKED`, or deferred | The plan says a shipped feature is unbuilt, and the next session re-does it or skips it |
-| 1b | `main_plan.md` cross-references | **Grep the file for your id** and for every id the commit also touched; fix each hit your change made false, even on another feature's line | A stale neighbour reads as authoritative and nothing prompts anyone to re-check it |
-| 2 | `context.md` | §9 session log entry · §10 HEAD + next feature + tree state · §7 if an environment surprise · §11 if a permanent rule was learned | The next session re-derives what was already learned, at full cost |
-| 3 | Commit | Code **and** both documents together, one commit | Two half-truths in history; the docs drift from the code permanently |
+| 1 | `node scripts/plan.js done <ID> "<note>"` | Sets the line to `SHIPPED` + ticks the checkbox + regenerates the `main_plan.md` §2.5 index. Use `plan.js status <ID> <ST>` for any other transition — including lines that turned out `PARTIAL`, `BLOCKED`, or deferred | The plan says a shipped feature is unbuilt, and the next session re-does it or skips it |
+| 1b | `node scripts/plan.js refs <ID>` | The cross-reference sweep, mechanical: greps every tracked doc for the id; repeat for every id the commit also touched; fix each hit your change made false, even on another feature's line | A stale neighbour reads as authoritative and nothing prompts anyone to re-check it |
+| 2 | `node scripts/plan.js queue add <ID> "<brief>"` + `context.md` | Queue the feature for the owner's `/verify` batch audit (5 slots), §9 session log entry · §10 HEAD + next feature + tree state · §7 if an environment surprise · §11 if a permanent rule was learned (also store it in Hindsight) | The next session re-derives what was already learned, at full cost |
+| 3 | Commit | Code **and** both documents together, one commit (the pre-commit hook blocks code-only commits) | Two half-truths in history; the docs drift from the code permanently |
 
 **Write the status last, not first.** `BUILT` is a claim about shipped reality. A status
 written before the code lands describes what you *intended*, and it will not be revisited:
@@ -115,9 +116,10 @@ should be written knowing what the status now says.
 Recorded because each one cost real time this session.
 
 - **`Start-Process` never terminates.** It returns while the server keeps running
-  forever. Always chain start → assert `Ready` → use → **kill by the port's owning PID**
-  in one command. A stale server answers requests with the *previous* build, so a clean
-  page load is not proof you are testing your change. See `AGENTS.md` §Background servers.
+  forever. Use `powershell -File scripts\dev-server.ps1 up` (asserts `Ready`),
+  then `dev-server.ps1 down` — it kills every listener on 3000/3001/3100 by the
+  port's owning PID. A stale server answers requests with the *previous* build,
+  so a clean page load is not proof you are testing your change.
 - **Headless Chrome reports `prefers-color-scheme: dark`.** A "light mode" pass that only
   leaves the theme on `system` silently renders dark. Force both the emulation and
   `odyssey_theme_mode`, then assert the rendered background.
@@ -164,8 +166,9 @@ starts. See `DEVELOPMENT_PLAN.md` section 2 and the `docs/adr/` requirement in s
 
 ```
 BEFORE  ->  brief the feature  ->  user approves or adjusts  ->  STOP and wait
-DURING  ->  implement exactly one feature, verify everything
-AFTER   ->  main_plan.md  ->  context.md  ->  commit  ->  plain-language report  ->  STOP
+DURING  ->  implement exactly one feature, verify everything (`npm run verify`)
+AFTER   ->  plan.js done -> plan.js refs -> plan.js queue add -> context.md
+            ->  commit  ->  plain-language report  ->  STOP
 ```
 
 **The two documents are part of the feature, not follow-up work.** Status that is not
@@ -177,10 +180,10 @@ written down before the commit did not ship.
 
 *(None awaiting approval. The next feature to brief is recorded here once proposed.)*
 
-**To find the next feature:** read `Market Research/context.md` → §10 → "Where the work is
-right now" first (that table is refreshed every session), then confirm against
-`main_plan.md` → **Phase 1** → the first unchecked line in plan order. Do not dig through the
-code or the research corpus to decide.
+**To find the next feature:** run `node scripts/plan.js next` (first actionable
+item in phase order), then confirm it against `Market Research/context.md` §10
+("where the work is right now"). Do not dig through the code or the research
+corpus to decide.
 
 > `FEATURES.md` used to be named here as the status of record. That moved to `main_plan.md`
 > (contradiction C10). `FEATURES.md` remains useful for its NEXT UP table and the P8 cleanup

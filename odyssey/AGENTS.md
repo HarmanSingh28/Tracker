@@ -10,31 +10,39 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ---
 
-# ⚠️ MANDATORY: Read `Market Research/context.md` FIRST, then `main_plan.md`
+# ⚠️ MANDATORY: Read `Market Research/context.md` FIRST, then `main_plan.md` sections 0–2.5
 
-**`Market Research/context.md` is the entry point for every session.** It carries the product
-brief, stack, routes, data model, environment quirks, durable learnings and the live task
-state, so you never have to ask for context you could have read.
+**`Market Research/context.md` is the entry point for every session** (~800 lines).
+It carries the product brief, stack, routes, data model, environment quirks,
+durable learnings and the live task state, so you never have to ask for context
+you could have read.
 
-Read it before anything else, then `main_plan.md` for feature order and status, then the
-spec each feature cites. **Do not ask the owner to repeat context that is already written
-down** — if something is missing, add it.
+**Then read only `main_plan.md` §0–§2.5** — the rules, the workflow, and the
+generated feature index. **Stop there.** Full feature specs live in
+`plans/phase-*.md`; read only the phase file of the feature you are working on.
+Find your feature with `node scripts/plan.js next` or
+`node scripts/plan.js show <ID>` — never by paging through files.
 
-**At the end of every session, write back to `context.md` in the same commit as your code:**
-a §9 session-log entry for anything shipped, a fix in place for any fact you found wrong,
-and a §10 update for the working tree / HEAD / next feature. Protocol in `context.md` §0.2.
+**Do not ask the owner to repeat context that is already written down** — if
+something is missing, add it.
 
-`context.md` never holds feature status — `main_plan.md` is the only status record.
+**At the end of every session, write back to `context.md` in the same commit as
+your code:** a §9 session-log entry for anything shipped (then
+`node scripts/plan.js queue add <ID> "<brief>"`), a fix in place for any fact
+you found wrong, and a §10 update for the working tree / HEAD / next feature.
+Protocol in `context.md` §0.2. `context.md` never holds feature status.
 
----
+**Session log is a rolling window** — the newest ~6 entries live in `context.md`
+§9; older ones are archived in `Market Research/context-log.md` and in Hindsight
+memory. Store durable learnings in Hindsight (see the memory section below);
+recall from it instead of re-reading archives.
 
-**`main_plan.md` is the single source of truth for what gets built, in what order, and its
-status.** Read it before starting any task. It contains:
+`main_plan.md` is the single source of truth for what gets built, in what order,
+and its status. Read it before starting any task. It contains:
 
 - **The 7-phase plan and order of work** — never start feature work out of order
-- **Every feature with its status** — `SHIPPED` / `PARTIAL` / `NOT BUILT` / `GATED`
-- **A source reference per feature** — open the cited `doc §section Lnnn` and read the full
-  spec before coding; the one-line brief is not sufficient
+- **Every feature with its status** — one line per feature in the generated §2.5
+  index; full specs in `plans/phase-*.md`
 - **A contradictions log (§10)** — do not implement anything listed as OPEN
 - **A binding 10-step agent workflow (§1)** and **Definition of Done**
 
@@ -53,8 +61,10 @@ process rules (§6), the risk register (§7), and resolved conflicts (§2).
    Next.js API. Do not rely on training-data knowledge.
 5. **Never raw hex in components** — use the CSS-var Tailwind tokens from `globals.css`.
 6. **Every UI change must work in light AND dark mode.**
-7. **Status lives only in `main_plan.md`.** Update that feature's line (checkbox **and** status)
-   in the same commit as the code. Do not maintain status in any other document.
+7. **Status lives only in `main_plan.md`'s phase files** (`plans/phase-*.md`).
+   Update feature lines **only** via `node scripts/plan.js done|status` — it
+   edits the line and regenerates the §2.5 index so they cannot drift. Do not
+   maintain status in any other document.
 8. **Code beats documents.** If `main_plan.md` or `context.md` disagrees with the code, the code
    is right — fix the document in the same commit.
 8a. **Never re-request context that `context.md` already records.** Missing context is a defect
@@ -64,12 +74,13 @@ process rules (§6), the risk register (§7), and resolved conflicts (§2).
 10. **Ask the battery question before coding** anything that runs while the app is closed:
     what wakes the device, what is the default when state is unreadable, and what exactly
     happens when the user turns it off. A feature that cannot be stopped is unfinished.
-11. **Update `main_plan.md`, then `context.md`, then commit — in that order, always.**
+11. **Update the plan, then `context.md`, then commit — in that order, always.**
     The status record is not optional paperwork; a commit that ships code without it is
-    the same defect as uncommitted work, just harder to spot. See "The commit sequence"
-    below.
-12. **Never leave a background server running.** `Start-Process` returns immediately and
-    leaves the process alive forever, holding its port. See "Background servers" below.
+    the same defect as uncommitted work, just harder to spot. The pre-commit hook
+    enforces this (see "The commit sequence" below).
+12. **Never leave a background server running.** Start it, assert `Ready`, use it, and
+    kill it by the port's owning PID — `scripts/dev-server.ps1 up|down` does all of it
+    for you. Never issue raw `Start-Process`.
 13. **Max component file size: 200–250 lines.** Never write monolithic components. If a file
     approaches 250 lines, subcomponents (rows, cards, modals, toolbars) MUST be extracted
     into `src/components/<feature>/`.
@@ -146,67 +157,42 @@ No exceptions, no "I'll do the docs at the end". A commit is the boundary of a f
 and both documents describe that feature.
 
 ```
-1. implement  →  2. verify (tsc, lint, test, build, visual)  →  3. update main_plan.md
-                                                                 status + checkbox for
-                                                                 every line this commit
-                                                                 touched
-                                                              →  4. update context.md
-                                                                 §9 session log,
-                                                                 §10 HEAD/next feature,
-                                                                 §11 rules if learned
+1. implement  →  2. verify (`npm run verify` + visual)  →  3. node scripts/plan.js done <ID>
+                                                              (flips status + regenerates the index)
+                                                           →  4. node scripts/plan.js queue add <ID> "<brief>"
+                                                              + update context.md (§9, §10, Hindsight)
                                                               →  5. commit, all of it together
 ```
 
+The pre-commit hook (`.githooks/pre-commit`, wired by `npm run postinstall`) runs
+`node scripts/plan.js check` and **blocks** a commit that touches app code but
+updates neither the plan nor `context.md`, or whose generated index is stale.
+Bypass with `--no-verify` only for genuinely docs-exempt commits (comment-only
+fixes) and say so in the message.
+
 If step 3 or 4 is skipped the feature is **in progress**, not done — the same status an
-uncommitted diff has. `main_plan.md` is the only status record (rule 7); `context.md` is
-the only orientation record. A commit that updates neither leaves the next session
-guessing what happened, which is precisely the failure mode `context.md` §0.2 exists to
-prevent.
+uncommitted diff has. `context.md` is the only orientation record. A commit that updates
+neither leaves the next session guessing what happened, which is precisely the failure
+mode `context.md` §0.2 exists to prevent.
 
-### Background servers — do not get stuck here
+### Background servers — one script, no prose to remember
 
-`Start-Process npx.cmd next start …` **returns as soon as the process is spawned and then
-leaves it running forever.** The tool call looks finished. That is the trap: an agent that
-treats the call's return as "done" walks away holding a port and a Node process, and the
-next `Start-Process` fails with `EADDRINUSE` while silently serving **stale output**.
+`Start-Process` returns as soon as the process spawns and leaves the server
+running forever, holding its port — the tool call *looks* finished. That trap
+happened three times in one session before it was written down.
 
-**The rule: never issue `Start-Process` on its own line.** Chain it into a single command
-that starts, verifies, uses, and kills:
+**Use the script; never issue raw `Start-Process`:**
 
 ```powershell
-# start -> verify it is actually up -> (verification happens in later calls) -> kill
-Start-Process npx.cmd -ArgumentList "next","start","-p","3100" `
-  -WindowStyle Hidden -WorkingDirectory "C:\PROJECTS\odyssey" `
-  -RedirectStandardOutput "$env:TEMP\opencode\server.log" `
-  -RedirectStandardError  "$env:TEMP\opencode\server.err.log"
-Start-Sleep -Seconds 7
-if (Select-String -Path "$env:TEMP\opencode\server.log" -Pattern "Ready" -Quiet) {
-  "server ready"
-} else {
-  "NOT READY"; Get-Content "$env:TEMP\opencode\server.err.log" | Select-Object -Last 5
-}
+powershell -File scripts\dev-server.ps1 up      # next start on 3100 + asserts Ready (exit 1 if not)
+powershell -File scripts\dev-server.ps1 down    # kills every listener on 3000/3001/3100 by port PID
+powershell -File scripts\dev-server.ps1 status  # what is listening right now
 ```
 
-**Then kill it by the port's owning PID, in the same command as whatever used it** — never
-leaving the kill for a later call that might not come:
-
-```powershell
-node verify.js
-Get-NetTCPConnection -State Listen -LocalPort 3100 |
-  Select-Object -ExpandProperty OwningProcess -Unique |
-  ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }
-Start-Sleep -Seconds 1
-if (Get-NetTCPConnection -State Listen -LocalPort 3100 -ErrorAction SilentlyContinue) {
-  "PORT STILL OPEN"      # treat this as a hard failure, not a warning
-} else {
-  "server killed"
-}
-```
-
-Why the port's PID and not a remembered PID: `next start` spawns a child, so the process
-you started may already be gone and the one holding the port is not the one you know
-about. Why assert `Ready`: a server that failed to bind still answers requests, with the
-**previous** build — so "the page loaded" is not evidence you are testing your change.
+`up` asserts `Ready` because a server that failed to bind still answers
+requests — with the **previous** build. `down` kills by the port's owning PID
+because `next start` spawns a child: the process you started may already be
+gone, and the one holding the port is not the one you know about.
 
 Kill **every** listener on 3000 / 3001 / 3100 before finishing a task, and say so in the
 report. A server left running is the one mistake that silently corrupts the *next* task
@@ -215,11 +201,58 @@ rather than the current one.
 ### Before you finish
 
 ```bash
-npx tsc --noEmit && npm run lint && npm run build
+npm run verify        # typecheck → lint → tests → build (cheapest that can fail, first)
 ```
 
 …then satisfy the Definition of Done in `main_plan.md` §1 **and** `DEVELOPMENT_PLAN.md` §6.5 —
 including the commit sequence above.
+
+---
+
+# The plan CLI and the /verify queue
+
+`scripts/plan.js` is the only way to read or change feature status. It replaces
+what used to require reading the whole plan file (was ~88K tokens per session).
+
+```
+node scripts/plan.js list [phase]            every feature line + status
+node scripts/plan.js next                    first actionable feature, phase order
+node scripts/plan.js show <ID>               one feature: status + spec file + line
+node scripts/plan.js done <ID> "<note>"      -> SHIPPED, tick, regenerate index
+node scripts/plan.js status <ID> <ST> "<note>"   any transition (PARTIAL, DECLINED, ...)
+node scripts/plan.js refs <ID>               the cross-reference sweep, greps all docs
+node scripts/plan.js reindex                 regenerate main_plan.md §2.5
+node scripts/plan.js check                   parse + freshness + conflict audit (hook runs this)
+node scripts/plan.js queue add|list|clear    the /verify batch queue (max 5)
+```
+
+**Use it wisely:**
+
+- **Commands first, file reads second.** `next`/`show` answer "what and where"
+  in a few hundred tokens. Open a `plans/phase-*.md` file only for the feature
+  you are about to build, and read only its section.
+- **Never hand-edit a feature line or the generated §2.5 index.** Hand edits
+  drift; `done`/`status`/`reindex` cannot. If `check` fails in the hook, run
+  `reindex` and re-stage rather than "fixing" the index text.
+- **`refs` is the cross-reference sweep** — run it for every id your commit
+  touched before claiming the sweep is done (main_plan.md §1, Step 9).
+- **Queue one per shipped feature, with a brief the owner can read**:
+  `queue add <ID> "breathing pacer widget"` — not a file path or a jargon string.
+
+### The /verify batch audit
+
+`/verify` (an OpenCode command, `.opencode/commands/verify.md`) holds the last
+5 shipped features in `plans/verify-queue.json`. After the 5th `queue add`, the
+queue is full and the **owner** runs `/verify`:
+
+- fewer than 5 queued → it reports the count and stops;
+- 5 queued → it runs `npm run verify` once, then audits each feature (status
+  honest, cross-references swept, session log recorded) and reports anything
+  wrong in app terms, then clears the queue.
+
+This is deliberate: per-feature re-verification was redundant token spend.
+Features are verified individually by their own gates at ship time; `/verify`
+is the periodic batch audit that catches drift.
 
 ---
 

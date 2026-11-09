@@ -655,14 +655,23 @@ Types: `feat`, `fix`, `refactor`, `perf`, `style`, `docs`, `chore`, `test`.
 A feature is **done** only when all of these are true:
 
 - [ ] Acceptance criteria met and manually verified
-- [ ] `tsc`, `lint`, `build` and `test` all clean
+- [ ] `npm run verify` clean (typecheck, lint, tests, build -- one command, cheapest first)
 - [ ] Light **and** dark verified; three widths verified; keyboard and reduced-motion checked
 - [ ] Empty, loading, error and long-content states handled
 - [ ] Offline behaviour verified (local-first is a product promise)
 - [ ] No analytics or telemetry added -- this is a local-first, zero-tracking product
-- [ ] `main_plan.md` updated — checkbox **and** status, in the same commit (see 2.8)
+- [ ] Status updated via `node scripts/plan.js done|status` — the phase-file line and the
+      generated `main_plan.md` §2.5 index, in the same commit (see 2.8)
 - [ ] Any new schema field documented in `src/lib/db.ts` with a migration note
 - [ ] **Committed** -- an uncommitted feature is not done, it is in progress
+
+**Tooling that enforces this section (added 2026-11-09):** `npm run verify` runs
+the four web gates in order; the pre-commit hook (`.githooks/pre-commit`,
+configured via `git config core.hooksPath .githooks` — `npm run postinstall`
+sets it) runs `node scripts/plan.js check` and blocks commits that carry code
+but neither the plan nor `context.md`; `scripts/dev-server.ps1 up|down|status`
+is the only sanctioned way to run the production server. `/verify` (OpenCode
+command) batch-audits every 5th shipped feature against this DoD.
 ---
 
 ### 6.6 Efficiency-first agent workflow (binding, from P8 onward)

@@ -1,0 +1,36 @@
+#!/bin/sh
+# odyssey pre-commit gate (C:\PROJECTS\.githooks, wired via git config core.hooksPath).
+# Enforces two rules that used to live as prose the model had to remember:
+#   1. the main_plan.md phase index is fresh (scripts/plan.js check)
+#   2. a commit that touches app code also touches the status/orientation docs
+# Bypass (emergencies only): git commit --no-verify
+set -e
+
+STAGED=$(git diff --cached --name-only)
+
+# --- 1. plan index freshness + status conflicts ------------------------------
+if echo "$STAGED" | grep -qE '^odyssey/(main_plan\.md|plans/|scripts/plan\.js)'; then
+  if [ -f odyssey/scripts/plan.js ]; then
+    node odyssey/scripts/plan.js check --hook
+  fi
+fi
+
+# --- 2. code-without-docs guard ----------------------------------------------
+CODE=$(echo "$STAGED" | grep -E '^odyssey/(src/|android/|public/|next\.config\..*|package\.json)' || true)
+DOCS=$(echo "$STAGED" | grep -E '^odyssey/(main_plan\.md|Market Research/context\.md|plans/)' || true)
+
+if [ -n "$CODE" ] && [ -z "$DOCS" ]; then
+  echo "---------------------------------------------------------------"
+  echo "COMMIT BLOCKED: this commit touches app code but neither the"
+  echo "status record (main_plan.md / plans/) nor the orientation record"
+  echo "(Market Research/context.md)."
+  echo ""
+  echo "The commit sequence is: implement -> verify -> plan -> context ->"
+  echo "commit, all together. If the change is genuinely docs-exempt"
+  echo "(typo in code, comment-only), say so in the message and use:"
+  echo "  git commit --no-verify"
+  echo "---------------------------------------------------------------"
+  exit 1
+fi
+
+exit 0
