@@ -40,6 +40,12 @@ missing, that is a bug in this file Ã¢â‚¬â€ add it, do not request it
 | Shipped a feature | Ã‚Â§9 Session Log (new entry) + Ã‚Â§1 if user-visible |
 | Learned a non-obvious constraint / bug + real fix | Ã‚Â§9 Session Log, and Ã‚Â§11 if it is a permanent rule |
 | A fact below is wrong | Fix it in place, same commit. Never leave a known-wrong line |
+### 2026-11-09 - B series closed: B11 and B12 marked DECLINED by owner decision
+
+- B11 (habit stacking "After A, do B" + temptation bundles): changed from DEFERRED to DECLINED — by owner decision 2026-11-09, need not to work on. Do not re-open without a fresh owner instruction.
+- B12 (flexible habits, rollover, hardening window): changed from NOT BUILT to DECLINED — by owner decision 2026-11-09, need not to work on. Do not re-open without a fresh owner instruction.
+- All other B series items are already SHIPPED, DECLINED, or PARTIAL with prior owner decisions.
+
 ### 2026-11-01 - C2 (Duration sizing + drag/reschedule + edit modal) shipped
 
 - What: readable duration picker (start hour + length, 1-24h) in the Plan Time Slot modal, default 1 hour (fill it hour wise). Save now merges adjacent same-title (case-insensitive) + same-category plans into one block with merged time. Drag/move/drop occupancy now treats every hour a multi-hour plan covers as occupied, so drops displace instead of silently overlapping wrap/multi-hour blocks.
@@ -663,6 +669,14 @@ Newest first. One entry per shipped feature or hard-won lesson. Facts, not
 opinions. **Compacted 2026-10-19:** the full historical entries (2026-10-04 â†’
 2026-10-18) were distilled into the "Durable lessons from earlier sessions"
 section below; today's entries are kept in full.
+
+### 2026-11-09 - plan: XL16 reels/Shorts tally on the home-screen widget (plan only, no code)
+
+**What was added:** `XL16` in `main_plan.md` §7.4 (Phase 5, Wallpaper and widgets) - the BrainPal reels/Shorts count (`BP-1`, Phase 2 §4.7) displayed on the `XL12` Glance widget. Status is `BLOCKED`, not `NOT BUILT`: it waits on two named dependencies that do not exist yet (`XL12`'s widget surface, and `BP-1`'s counter, which is itself `GATED` on a Play Accessibility-policy decision + ADR).
+
+**Durable constraint for whoever builds it:** a Glance widget is native and cannot read IndexedDB, and the web layer is only a WebView of the deployed site - so the tally must be stored natively by the counter service and mirrored **read-only** through `android-bridge.ts`. The widget must not create a wake loop (Glance's own `updatePeriodMillis`; Android floors it at 30 min, and the midnight reset is derived, not alarmed), must default off with a defined frozen "counting off" state, and must say **minutes** rather than a count if `BP-1` ships the `UsageStatsManager` fallback.
+
+**No code, no schema, no gates run** - docs-only change.
 
 ### 2026-11-05 - C2 quick schedule: one-settle load (skeleton in the prerendered fallback) (SHIPPED)
 
@@ -1300,7 +1314,9 @@ New shared utility `lib/utils/local-date.ts` (pure JS, no React, safe for Server
 - `main_plan.md`: HD12 updated to reflect built scope; HD11 marked on hold.
 - NOT done (left for owner decision): evening 20:00 reminder should navigate to planner or stay as modal; HD8 (evening defence alert) unchanged.
 
-## §10 Git + task state (as of 2026-11-07)
+## §10 Git + task state (as of 2026-11-09)
+
+- **2026-11-09 (docs only, uncommitted at the time of writing):** `XL16` added to `main_plan.md` §7.4 as a `BLOCKED` Phase 5 feature - the reels/Shorts tally on the `XL12` widget, sourced from `BP-1` in Phase 2 §4.7. No code, no schema, no gates run. The tree also carries unrelated owner changes that were deliberately left alone: `android/.idea/caches/deviceStreaming.xml`, the two `.gitignore` files, the owner's 2026-11-09 B-series decline edits in `main_plan.md` / this file, and untracked screenshots + `fleet/` + `verify/`.
 
 - **HEAD after this commit:** Evening reflection flow (HD12) built; frog display removed from planner header. Full diff: `db.ts` (+`reflection` field on ScheduleBlock), `completion-fraction-header.tsx` (- nextHabit display), `planner-content.tsx` (+ reflection box + Review Today button + load/save). HD11 (morning flow) remains on hold. HD12 status: PARTIAL (reflection + Review Today done; evening-reminder modal still opens separate modal rather than navigating to planner — owner to decide if 20:00 reminder should close and navigate or stay as is).
 
