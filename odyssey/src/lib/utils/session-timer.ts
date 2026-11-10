@@ -61,3 +61,116 @@ export function formatStopwatch(ms: number): string {
   const two = (v: number) => String(v).padStart(2, "0");
   return h > 0 ? `${h}:${two(m)}:${two(s)}` : `${two(m)}:${two(s)}`;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Pomodoro timer (D2 Pomodoro layout, 2026-11-09).
+//
+// The session runs in cycles: focus → relax → focus → relax … Each transition
+// banks the focus minutes into the habit log, then starts the next phase.
+// The tick logic lives in the parent modal, identical to the simple timer (same
+// 500ms setInterval reading Date.now() for correct background-tab accounting).
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface PomodoroSettings {
+  focusMin: number;
+  relaxMin: number;
+}
+
+export const DEFAULT_POMODORO: PomodoroSettings = {
+  focusMin: 25,
+  relaxMin: 5,
+};
+
+/**
+ * Valid when focusMin > relaxMin > 0.
+ * Both zero is caught first so the inequality is meaningful.
+ */
+export function isValidPomodoro(s: PomodoroSettings): boolean {
+  return s.focusMin > s.relaxMin && s.focusMin > 0 && s.relaxMin > 0;
+}
+
+export type PomodoroPhase = "focus" | "relax";
+
+export interface PomodoroSnapshot {
+  /** Epoch ms the current phase started; null while paused. */
+  startedAt: number | null;
+  /** Focus minutes already banked this session. */
+  bankedMinutes: number;
+  /** How many focus→relax cycles have fully completed. */
+  completedCycles: number;
+  /** Which phase is currently running (focus or relax). */
+  phase: PomodoroPhase;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function freshPomodoro(_focusMin: number, _relaxMin: number): PomodoroSnapshot {
+  return {
+    startedAt: null,
+    bankedMinutes: 0,
+    completedCycles: 0,
+    phase: "focus" as PomodoroPhase,
+  };
+}
+
+export function isPomodoroRunning(s: PomodoroSnapshot): boolean {
+  return s.startedAt !== null;
+}
+
+/** Start (or resume) the current phase. Idempotent like the simple timer. */
+export function startPomodoro(s: PomodoroSnapshot, now: number): PomodoroSnapshot {
+  if (s.startedAt !== null) return s;
+  return { ...s, startedAt: now };
+}
+
+/**
+ * Pause, banking the running focus span if in focus phase.
+ * Relax minutes are never banked (they are breaks, not work).
+ */
+export function pausePomodoro(
+  s: PomodoroSnapshot,
+  settings: PomodoroSettings,
+  now: number,
+): PomodoroSnapshot {
+  if (s.startedAt === null) return s;
+  const elapsed = Math.max(0, now - s.startedAt);
+  const banked =
+    s.phase === "focus" ? s.bankedMinutes + Math.floor(elapsed / 60000) : s.bankedMinutes;
+  return { ...s, startedAt: null, bankedMinutes: banked };
+}
+
+/** Total elapsed ms in the current phase as of `now`. */
+export function pomodoroPhaseElapsedMs(s: PomodoroSnapshot, now: number): number {
+  if (s.startedAt === null) return 0;
+  return Math.max(0, now - s.startedAt);
+}
+
+/** Duration of the current phase in ms. */
+export function pomodoroPhaseDurationMs(phase: PomodoroPhase, settings: PomodoroSettings): number {
+  return (phase === "focus" ? settings.focusMin : settings.relaxMin) * 60000;
+}
+
+/**
+ * Advance to the next phase, banking focus minutes if leaving a focus phase.
+ * Called by the parent tick callback when the current phase's duration expires.
+ */
+export function advancePomodoro(
+  s: PomodoroSnapshot,
+  settings: PomodoroSettings,
+  now: number,
+): PomodoroSnapshot {
+  if (s.startedAt === null) return s; // paused — nothing to advance
+  const elapsed = Math.max(0, now - s.startedAt);
+  let banked = s.bankedMinutes;
+  let cycles = s.completedCycles;
+  let nextPhase: PomodoroPhase;
+  if (s.phase === "focus") {
+    // Bank this focus session and start relax
+    banked += Math.floor(elapsed / 60000);
+    nextPhase = "relax";
+  } else {
+    // Relax finished — one full cycle done, start next focus
+    cycles += 1;
+    nextPhase = "focus";
+  }
+  return { startedAt: now, bankedMinutes: banked, completedCycles: cycles, phase: nextPhase };
+}

@@ -5,6 +5,12 @@
       "brief": "Astryx compatibility spike passed: Astryx compiles, hydrates and renders under Next 16; subpath imports required (barrel doubles the bundle); pre-compiled CSS is offline-clean; dark mode needs the Theme component wired to our theme store - that's DS-2.",
       "status": "SHIPPED",
       "added": "2026-11-10"
+    },
+    {
+      "id": "D2",
+      "brief": "Pomodoro timer layout (25/5 cycling, click-to-edit duration, session persisted)",
+      "status": "PARTIAL",
+      "added": "2026-11-10"
     }
   ]
 }

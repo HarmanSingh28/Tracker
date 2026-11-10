@@ -619,6 +619,15 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
   graph before a broad filesystem scan. `graphify update .` refreshes it; the
   CLI is on PATH via the Python 3.11 Scripts folder (it warns that the installed
   skill is newer than the package — harmless).
+- **AI Toolkit:** `docs/AI-TOOLKIT.md` is the working reference for:
+  - `prompts-chat` MCP server — 10,000+ curated prompts as native tools
+    (`prompts-chat_search_prompts`, `prompts-chat_get_prompt`, etc.); rate-limited
+    ~28s; search before writing any Phase 7 AI prompt from scratch.
+  - `stop-slop` skill — removes AI writing patterns (active voice, no filler,
+    varied rhythm); loaded automatically; applies to all prose drafted here.
+  - Elephant Goldfish / UI UX Pro Max — Claude Code plugins; not in this env
+    but documented in `AI-TOOLKIT.md` for sessions that have access.
+  - MiroFish — product simulation at mirofish.my; separate deployment.
 
 ### Research corpus (`Market Research/`, tracked in git except `Apps Videos/`)
 
@@ -646,6 +655,14 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > directly in Hindsight memory -- recall them via Hindsight (docs/HINDSIGHT.md)
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
+
+### 2026-11-10 - D2 Pomodoro timer shipped (click-to-edit, persisted)
+
+**What shipped:** Pomodoro layout inside the habit focus session for time-unit habits — default 25 min focus / 5 min relax repeating, each focus phase banks minutes via the existing max-model log path. Duration edited by tapping the clock while stopped (inline number input, Enter/blur commits, Escape cancels); validation `focus > relax > 0` with toast on reject. Cycle counter, phase tag, and settings gear removed per owner instruction. Session persists across page/app close via `logger` `readJson`/`writeJson` (restored on mount in `useLayoutEffect`), cleared on restart/close.
+
+**Durable fix:** the ring SVG sat `absolute` above the clock button and swallowed clicks on desktop and mobile — `pointer-events-none` on the SVG (and `relative` on the button) made tap-to-edit work.
+
+**Verification:** `tsc --noEmit` clean for touched files, eslint 0 errors on touched files, `npm run test` 53 suites / 756 tests passed, `npm run verify` EXIT 0.
 
 ### 2026-11-10 - DS-1 Astryx compatibility spike SHIPPED (no app UI changed)
 

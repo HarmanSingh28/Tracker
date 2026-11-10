@@ -14,8 +14,8 @@
  * survives the detour and banking elapsed minutes on close needs no ref.
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { X, Pencil } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { X, Pencil, Timer, Focus } from "lucide-react";
 import { type Habit } from "@/lib/db";
 import {
   freshTimer,
@@ -24,10 +24,26 @@ import {
   startTimer,
   timerElapsedMs,
 } from "@/lib/utils/session-timer";
+import {
+  DEFAULT_POMODORO,
+  freshPomodoro,
+  isPomodoroRunning,
+  pausePomodoro,
+  startPomodoro,
+  pomodoroPhaseElapsedMs,
+  pomodoroPhaseDurationMs,
+  advancePomodoro,
+  PomodoroSettings,
+  PomodoroSnapshot,
+} from "@/lib/utils/session-timer";
 import { timeUnitMinuteFactor } from "@/lib/utils/habit-units";
 import { getHabitColor } from "@/lib/utils/habit-colors";
+import { readJson, remove, writeJson } from "@/lib/utils/logger";
 import { HabitSessionTimer } from "./habit-session-timer";
 import { HabitSessionCounter } from "./habit-session-counter";
+import { HabitSessionPomodoro } from "./habit-session-pomodoro";
+
+export type SessionMode = "simple" | "pomodoro";
 
 interface HabitSessionModalProps {
   habit: Habit;
@@ -41,6 +57,35 @@ interface HabitSessionModalProps {
 }
 
 const TICK_MS = 500;
+
+/** localStorage key for persisting the Pomodoro session across page reloads. */
+const POMODORO_STORAGE_KEY = "odyssey:pomodoro-session";
+
+interface StoredPomodoroSession {
+  startedAt: number | null;
+  bankedMinutes: number;
+  completedCycles: number;
+  phase: "focus" | "relax";
+  settings: PomodoroSettings;
+}
+
+function loadPomodoroSession(): StoredPomodoroSession | null {
+  return readJson<StoredPomodoroSession | null>(POMODORO_STORAGE_KEY, null);
+}
+
+function savePomodoroSession(pom: PomodoroSnapshot, settings: PomodoroSettings) {
+  writeJson(POMODORO_STORAGE_KEY, {
+    startedAt: pom.startedAt,
+    bankedMinutes: pom.bankedMinutes,
+    completedCycles: pom.completedCycles,
+    phase: pom.phase,
+    settings,
+  } satisfies StoredPomodoroSession);
+}
+
+function clearPomodoroSession() {
+  remove(POMODORO_STORAGE_KEY);
+}
 
 export function HabitSessionModal({
   habit,
@@ -61,33 +106,94 @@ export function HabitSessionModal({
   const celebratedRef = useRef(false);
   const running = isTimerRunning(timer);
 
+  // Pomodoro state (D2, 2026-11-09).
+  // A ref keeps the tick callback current without re-running the effect.
+  const pomodoroRef = useRef<PomodoroSnapshot>(
+    freshPomodoro(DEFAULT_POMODORO.focusMin, DEFAULT_POMODORO.relaxMin)
+  );
+  const [pomodoro, _setPomodoro] = useState<PomodoroSnapshot>(
+    freshPomodoro(DEFAULT_POMODORO.focusMin, DEFAULT_POMODORO.relaxMin)
+  );
+  const [pomodoroSettings, setPomodoroSettings] = useState<PomodoroSettings>(DEFAULT_POMODORO);
+  const pomRunning = isPomodoroRunning(pomodoro);
+  const targetMinutes = factor !== null && target > 0 ? target * factor : 0;
+
+  // Session mode (simple timer vs Pomodoro).
+  const [sessionMode, setSessionMode] = useState<SessionMode>("simple");
+
+  // Load persisted session on mount — survives page reloads and app closes.
+  // useLayoutEffect: the session must be restored before paint so the timer
+  // resumes at the correct time, not at 00:00 for one frame.
+  useLayoutEffect(() => {
+    const stored = loadPomodoroSession();
+    if (!stored) return;
+    const restored: PomodoroSnapshot = {
+      startedAt: stored.startedAt,
+      bankedMinutes: stored.bankedMinutes,
+      completedCycles: stored.completedCycles,
+      phase: stored.phase,
+    };
+    pomodoroRef.current = restored;
+    /* eslint-disable-next-line react-hooks/set-state-in-effect -- mount-only init, never re-runs */
+    _setPomodoro(restored);
+    setPomodoroSettings(stored.settings);
+  }, []); // run once on mount
+
+  // Keep the ref in sync with state, so the tick callback always reads fresh values.
+  const setPomodoro = (updater: PomodoroSnapshot | ((prev: PomodoroSnapshot) => PomodoroSnapshot)) => {
+    _setPomodoro((prev) => {
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      pomodoroRef.current = next;
+      return next;
+    });
+  };
+
   const elapsed = timerElapsedMs(timer, nowMs);
   const targetMs = factor !== null && target > 0 ? target * factor * 60000 : 0;
 
-  // Display tick — deliberately a local 500ms interval and NOT the shared
-  // minute clock: the session needs second resolution, and the elapsed VALUE
-  // is computed from Date.now() at render, so backgrounding the tab costs
-  // nothing but display updates. The milestone write happens inside this
-  // callback (not the effect body), re-created on every value change so the
-  // completion write always sees the log as it is NOW, not as it was on mount.
+  // Display tick — unified for simple timer and Pomodoro. Uses Date.now() at
+  // render time so backgrounding the tab has no cost beyond display updates.
+  // 500ms is coarse enough to be cheap and fine enough for a session view.
   useEffect(() => {
-    if (!running || targetMs <= 0) return;
+    if (!running && !pomRunning) return;
+
     const id = setInterval(() => {
       const now = Date.now();
       setNowMs(now);
-      if (celebratedRef.current || isFutureSelectedDate) return;
-      if (timerElapsedMs(timer, now) < targetMs) return;
-      celebratedRef.current = true;
-      const writeValue = Math.max(currentValue, target);
-      if (writeValue > currentValue) {
-        onSetValue(writeValue);
-        showToast(`Target reached — ${target} ${habit.unit ?? "units"} logged`);
-      } else {
-        showToast("Target reached — earlier logged time already covers today");
+
+      if (isFutureSelectedDate) return;
+
+      // ── Simple timer milestone ────────────────────────────────────────────
+      if (running && !celebratedRef.current && targetMs > 0) {
+        const simpleElapsed = timerElapsedMs(timer, now);
+        if (simpleElapsed >= targetMs) {
+          celebratedRef.current = true;
+          const writeValue = Math.max(currentValue, target);
+          if (writeValue > currentValue) {
+            onSetValue(writeValue);
+            showToast(`Target reached — ${target} ${habit.unit ?? "units"} logged`);
+          } else {
+            showToast("Target reached — earlier logged time already covers today");
+          }
+        }
+      }
+
+      // ── Pomodoro phase advance ──────────────────────────────────────────
+      const pom = pomodoroRef.current;
+      if (pom.startedAt !== null) {
+        setPomodoro((prev) => {
+          const phaseElapsed = pomodoroPhaseElapsedMs(prev, now);
+          const phaseDuration = pomodoroPhaseDurationMs(prev.phase, pomodoroSettings);
+          if (phaseElapsed < phaseDuration) return prev;
+          const next = advancePomodoro(prev, pomodoroSettings, now);
+          savePomodoroSession(next, pomodoroSettings);
+          return next;
+        });
       }
     }, TICK_MS);
+
     return () => clearInterval(id);
-  }, [running, targetMs, timer, currentValue, target, isFutureSelectedDate, habit.unit, onSetValue, showToast]);
+  }, [running, pomRunning, targetMs, timer, currentValue, target, isFutureSelectedDate, pomodoroSettings, onSetValue, showToast, habit.unit]);
 
   /**
    * Bank the elapsed focused minutes over whatever was already logged.
@@ -101,10 +207,15 @@ export function HabitSessionModal({
    * a per-day "banked this day" ledger on the log before it is safe.
    */
   const bankElapsed = useCallback(
-    (value: number) => {
+    (value?: number) => {
+      if (isFutureSelectedDate) return;
       if (factor === null || target <= 0) return; // counter writes land directly
-      const minutes = Math.floor(value / 60000);
-      if (minutes > 0 && minutes > currentValue && !isFutureSelectedDate) {
+
+      const minutes = value !== undefined
+        ? Math.floor(value / 60000)
+        : 0;
+
+      if (minutes > 0 && minutes > currentValue) {
         onSetValue(Math.max(currentValue, minutes));
       }
       return minutes;
@@ -117,14 +228,32 @@ export function HabitSessionModal({
       showToast("Cannot complete habits for future dates.");
       return;
     }
+    if (sessionMode === "pomodoro") {
+      if (pomRunning) {
+        const now = Date.now();
+        // Compute banked minutes BEFORE resetting the pomodoro state.
+        const paused = pausePomodoro(pomodoro, pomodoroSettings, now);
+        const bankedMs = paused.bankedMinutes * 60000;
+        // Save session to localStorage so progress survives app close.
+        savePomodoroSession(paused, pomodoroSettings);
+        setPomodoro(freshPomodoro(pomodoroSettings.focusMin, pomodoroSettings.relaxMin));
+        bankElapsed(bankedMs);
+      } else {
+        const next = startPomodoro(pomodoro, Date.now());
+        setPomodoro(next);
+        setNowMs(next.startedAt ?? Date.now());
+        // Immediately persist so the running session survives an app close.
+        savePomodoroSession(next, pomodoroSettings);
+      }
+      return;
+    }
+    // Simple timer
     if (running) {
       bankElapsed(elapsed);
       setTimer(pauseTimer(timer, Date.now()));
     } else {
       const next = startTimer(timer, Date.now());
       setTimer(next);
-      // Start the display clock from the truth of the snapshot, not an
-      // effect: the first seconds must not read as paused-then-corrected.
       setNowMs(next.startedAt ?? Date.now());
     }
   };
@@ -132,16 +261,68 @@ export function HabitSessionModal({
   const handleRestart = () => {
     // Restart resets the CLOCK, never the day: a target already banked stays
     // banked (un-completing a logged day would destroy data, not reset a run).
-    setTimer(freshTimer());
     celebratedRef.current = false;
+    if (sessionMode === "pomodoro") {
+      clearPomodoroSession();
+      setPomodoro(freshPomodoro(pomodoroSettings.focusMin, pomodoroSettings.relaxMin));
+    } else {
+      setTimer(freshTimer());
+    }
     setNowMs(Date.now());
   };
 
   const handleClose = () => {
     // Closing mid-run is not a discard: what ran this session gets logged.
-    bankElapsed(elapsed);
+    if (sessionMode === "pomodoro" && pomRunning) {
+      const now = Date.now();
+      const paused = pausePomodoro(pomodoro, pomodoroSettings, now);
+      const bankedMs = paused.bankedMinutes * 60000;
+      setPomodoro(freshPomodoro(pomodoroSettings.focusMin, pomodoroSettings.relaxMin));
+      bankElapsed(bankedMs);
+      clearPomodoroSession();
+    } else {
+      bankElapsed(elapsed);
+      if (sessionMode === "pomodoro") clearPomodoroSession();
+    }
     onClose();
   };
+
+  /**
+   * Edit the current phase's duration while the timer is stopped.
+   * Validates: focus > relax > 0. If editing focus duration while in relax phase,
+   * the new focus value is stored but only takes effect on the next focus cycle.
+   * Rejects silently-invalid values with a toast so an ignored tap is never
+   * mistaken for a broken editor.
+   */
+  const handleEditPhaseDuration = (phase: "focus" | "relax", newMin: number) => {
+    if (newMin <= 0) return;
+    // Decision reads the closure's settings — this handler is recreated on
+    // every render, so the read is always fresh. Side effects (toast) stay
+    // OUTSIDE the state updater, which React may call more than once.
+    if (phase === "focus") {
+      if (newMin <= pomodoroSettings.relaxMin) {
+        showToast(`Focus must stay longer than relax (${pomodoroSettings.relaxMin} min)`);
+        return;
+      }
+      setPomodoroSettings({ ...pomodoroSettings, focusMin: newMin });
+    } else {
+      if (newMin >= pomodoroSettings.focusMin) {
+        showToast(`Relax must stay shorter than focus (${pomodoroSettings.focusMin} min)`);
+        return;
+      }
+      setPomodoroSettings({ ...pomodoroSettings, relaxMin: newMin });
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      // Save on unmount if a Pomodoro session was running (so progress survives app close).
+      if (sessionMode === "pomodoro" && pomodoroRef.current.startedAt !== null) {
+        savePomodoroSession(pomodoroRef.current, pomodoroSettings);
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // intentionally empty: run cleanup on unmount only
 
   return (
     <div
@@ -188,6 +369,38 @@ export function HabitSessionModal({
           </div>
         </div>
 
+        {/* Mode toggle — only for time-unit habits with a target */}
+        {factor !== null && target > 0 && (
+          <div className="flex items-center justify-center">
+            <div className="inline-flex rounded-xl bg-surface-container-low border border-outline/10 p-1">
+              <button
+                type="button"
+                onClick={() => setSessionMode("simple")}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  sessionMode === "simple"
+                    ? "bg-primary/15 text-primary shadow-sm"
+                    : "text-on-surface-variant hover:text-on-surface"
+                }`}
+              >
+                <Timer className="w-3.5 h-3.5" />
+                Simple
+              </button>
+              <button
+                type="button"
+                onClick={() => setSessionMode("pomodoro")}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  sessionMode === "pomodoro"
+                    ? "bg-primary/15 text-primary shadow-sm"
+                    : "text-on-surface-variant hover:text-on-surface"
+                }`}
+              >
+                <Focus className="w-3.5 h-3.5" />
+                Pomodoro
+              </button>
+            </div>
+          </div>
+        )}
+
         {factor === null ? (
           <HabitSessionCounter
             habit={habit}
@@ -198,15 +411,30 @@ export function HabitSessionModal({
             onSetValue={onSetValue}
           />
         ) : target > 0 ? (
-          <HabitSessionTimer
-            habit={habit}
-            targetMs={targetMs}
-            elapsedMs={elapsed}
-            running={running}
-            loggedValue={currentValue}
-            onToggle={handleToggle}
-            onRestart={handleRestart}
-          />
+          sessionMode === "pomodoro" ? (
+            <HabitSessionPomodoro
+              habit={habit}
+              settings={pomodoroSettings}
+              phaseElapsedMs={pomRunning ? pomodoroPhaseElapsedMs(pomodoro, nowMs) : 0}
+              phase={pomodoro.phase}
+              running={pomRunning}
+              bankedMinutes={pomodoro.bankedMinutes}
+              targetMinutes={targetMinutes}
+              onToggle={handleToggle}
+              onRestart={handleRestart}
+              onEditPhaseDuration={handleEditPhaseDuration}
+            />
+          ) : (
+            <HabitSessionTimer
+              habit={habit}
+              targetMs={targetMs}
+              elapsedMs={elapsed}
+              running={running}
+              loggedValue={currentValue}
+              onToggle={handleToggle}
+              onRestart={handleRestart}
+            />
+          )
         ) : (
           <div className="py-8 flex flex-col items-center gap-3 text-center">
             <p className="text-sm text-on-surface font-semibold">
