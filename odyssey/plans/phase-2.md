@@ -142,6 +142,20 @@ src: `MASTER_TODO_REVISED.md §15.12`
 - [ ] **BP-1** — Short-form reels & Shorts counter, live across other apps. `GATED` — this is the mechanic BrainPal actually ships: an Android **Accessibility Service** observes scroll events inside named apps (Instagram, YouTube, Facebook, Snapchat) and a floating overlay (`SYSTEM_ALERT_WINDOW`) ticks the count **live while the user is still in the other app**; the tally is stored on the device. **Deciding constraints:** the web layer cannot see other apps, so this is native-Android only; it needs the Accessibility Service plus overlay permission; and it falls under Google Play's Accessibility API policy, so code cannot start until an explicit policy decision + ADR (odyssey previously declined Accessibility for app blocking, `XL5` — this is a narrower, opt-in, count-only use). Local and content-free: no titles, captions, screenshots or interests are read, and nothing is uploaded. Honest fallback if Accessibility is refused: `UsageStatsManager` per-app foreground **time** (coarser, permission-lighter, not a literal reel count). · also: `XL5`, `XL14`, `XL16`
 - [ ] **BP-2** — Landing-page particle motion. `NOT BUILT` — the strongest part of BrainPal's landing page: a live particle field (floating embers/orbs with depth and parallax, gentle drift, touch repulsion) that makes the first screen feel alive. One reusable component, not per-screen copies: landing/onboarding, the wallpaper live preview, and rank-up celebrations (`FD4`). Paused while `document.hidden`, fully off under `prefers-reduced-motion`, one requestAnimationFrame loop capped at ~60 visible particles, colours from `globals.css` CSS-var tokens only. Visual only — carries no data and never blocks saving. · also: `A1`, `XL14`, `FD4`, `PERF-5`
 
+### 4.8 UI platform — design-system adoption (owner decision 2026-11-10)
+
+src: `ADR 0008` — Meta Astryx (`@astryxdesign/core`, MIT, React 19, pre-compiled
+CSS) adopted **selectively** as a primitive/pattern source underneath Odyssey's
+existing token system; not a visual replacement. Spike-first, then a token
+bridge, then feature-by-feature adoption. "As much as we can" is scoped *within*
+the repo's constraints (no raw hex, light+dark, reduced motion/low-end, offline,
+bundle budget), not as a big-bang swap — wholesale adoption was evaluated and
+rejected in the ADR unless the owner explicitly reverses it.
+
+- [ ] **DS-1** — Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `globals.css`, dark/light rendering on Odyssey tokens, bundle impact (`measure-bundle`), reduced-motion/`data-lowend` parity, and offline behaviour on a scratch route; append findings to ADR 0008 and return a verdict for DS-2/DS-3. Ships no product UI. `NOT BUILT` · src: `ADR 0008`
+- [ ] **DS-2** — Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so adopted components render Odyssey's identity. No Astryx theme packages, no duplicate palette. `BLOCKED` — waits on DS-1's verdict. · src: `ADR 0008`
+- [ ] **DS-3** — Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks a hardened component (complex form controls, menus/select/combobox, dialogs/sheets, stats list/table views, settings/detail patterns); each adoption is its own feature with full DoD verification. Existing Base UI primitives migrate only on a concrete defect — not as cleanup. `BLOCKED` — waits on DS-2. · src: `ADR 0008`
+
 **Phase 2 exit gate:** onboarding route live; habit types beyond binary; focus timer working; capacity warnings non-blocking.
 
 ---

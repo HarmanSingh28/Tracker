@@ -111,7 +111,7 @@ there). Live on Vercel, APK at `/downloads/odyssey-latest.apk`.
 | Layer | Choice |
 |---|---|
 | Framework | Next.js **16.3.5** (NOT 14 — `PHASE_0_AUDIT_REPORT.md` says 14; that is a documented factual error), App Router, React 19.2.8 |
-| UI | Tailwind CSS v4 via `@tailwindcss/postcss`; `lucide-react`, `framer-motion` 13.2.0, `tw-animate-css`, `@base-ui/react`, `shadcn` 4.21 |
+| UI | Tailwind CSS v4 via `@tailwindcss/postcss`; `lucide-react`, `framer-motion` 13.2.0, `tw-animate-css`, `@base-ui/react`, `shadcn` 4.21; **`@astryxdesign/core` PLANNED behind ADR 0008** (owner decision 2026-11-10 — spike-first selective adoption, `DS-1..DS-3`, Phase 2 §4.8; not installed yet) |
 | State | Zustand 5 — **6** stores, see §5 |
 | Data | Dexie 4 (`dexie-react-hooks`) `OdysseyDB`, **7 tables** (Dexie `version(2)`), compound indexes, UTC timestamps; `fake-indexeddb` in tests |
 | Dates | `date-fns` 4; `react-day-picker` 10. Habit dates are `YYYY-MM-DD` **local** strings |
@@ -647,6 +647,14 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-10 - Astryx adopted as UI primitive source (ADR 0008, plan only, no code)
+
+**Owner decision:** after a project analysis + web research on Meta Astryx (Meta's open-source React design system — MIT, React 19+, pre-compiled CSS with `className` support, CSS-var theming, agent-facing CLI), the owner said "use it as much as we can" and update the docs. Registered as **ADR 0008** (`docs/adr/0008-astryx-design-system.md`) + three features in `plans/phase-2.md` §4.8: `DS-1` compatibility spike (NOT BUILT — SSR/hydration, Tailwind v4 cascade, dark/light on Odyssey tokens, bundle `measure-bundle`, reduced-motion/lowend, offline; appends findings to the ADR), `DS-2` token-alignment layer (BLOCKED on DS-1), `DS-3` progressive primitive adoption ladder (BLOCKED on DS-2). **Wholesale adoption was explicitly rejected in the ADR** (beta status, second token system, bundle/perf/identity risk) — "as much as we can" means maximising use *within* repo constraints once DS-1 clears.
+
+**Durable constraints for whoever builds it:** `globals.css` stays the only token source (Astryx styled through its vars, never instead of them; no Astryx theme packages); every adopted component satisfies the full DoD; per-adoption bundle comparison recorded; a runtime-fetching Astryx surface is a blocker, not debt; Base UI primitives (`button`/`dialog`/`switch`) migrate only on a concrete defect.
+
+**No code, no schema, no gates run** — docs-only change (`plan.js check` clean, index regenerated; 5 pre-existing no-status-token warnings unchanged).
+
 ### 2026-11-09 - B series closed: B11 and B12 marked DECLINED by owner decision
 - B11 (habit stacking "After A, do B" + temptation bundles): changed from DEFERRED to DECLINED — by owner decision 2026-11-09, need not to work on. Do not re-open without a fresh owner instruction.
 - B12 (flexible habits, rollover, hardening window): changed from NOT BUILT to DECLINED — by owner decision 2026-11-09, need not to work on. Do not re-open without a fresh owner instruction.
@@ -731,7 +739,5 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-09 (workflow restructure + C/D series plan review):** `main_plan.md` C-series cleaned up — C6 (availability windows), C8 (morning/evening flows), C9 (reschedule-on-miss) DECLINED; C10 kept for end of Phase 2; D1 (Why panel / full-screen planner framing) DECLINED; C3/C4/C5 remaining scope confirmed as deferred to Phase 2 end. `context.md` rolling session log updated. `main_plan.md` updated.
-- **2026-11-07 (planner reflection auto-save, committed):** Removed "Save reflection" button and "Reflection" label from `planner-content.tsx`; textarea now auto-saves on `onBlur` and on every edit cycle. No button needed — the user types, leaves the field, it's saved. `reflectionSaved` state removed as dead code. lint 0 errors; 756 tests; build compiles. src: `src/components/planner/planner-content.tsx`
-- **Working tree:** `planner-content.tsx` (reflection auto-save, committed); working clean otherwise. Nothing pushed; HEAD is ahead of origin.
-- **Next feature:** untracked — the owner may notice something in the app and want it looked at; otherwise `node scripts/plan.js next` surfaces `BUG-19`. Open items: `HD8`–`HD12`, `HD15`, `D3`/`D5`/`D8`, `E2`/`E4`/`E5`/`E7`–`E13`. Standing recommendation: Phase 1 performance audit (`PERF`) as next investigative work.
+- **2026-11-10 (Astryx adoption registered):** ADR 0008 written + `DS-1..DS-3` added to `plans/phase-2.md` §4.8 per owner decision to adopt Meta Astryx as a UI primitive source (spike-first). Docs-only; no code, no dependency installed yet. `plan.js check` clean.
+- **Next feature:** owner directed the Astryx work — `DS-1` (compatibility spike) is the approved next item and needs an implementation brief sign-off per `FEATURE_WORKFLOW.md`; otherwise `node scripts/plan.js next` still surfaces `BUG-19`. Open items: `HD8`–`HD12`, `HD15`, `D3`/`D5`/`D8`, `E2`/`E4`/`E5`/`E7`–`E13`, `DS-1..DS-3`. Standing recommendation: Phase 1 performance audit (`PERF`) as next investigative work.

@@ -535,6 +535,11 @@ Framer Motion 13 | Recharts 3
   strip, planner and wallpaper.
 - **Canvas exception:** `<canvas>` drawing cannot read CSS custom properties directly. Read tokens via
   `getComputedStyle()` at draw time and re-render on theme change.
+- **Astryx components** (adopted per **ADR 0008**, `DS-1..DS-3`): allowed as a primitive source only
+  *behind* these rules — they must be styled **through** the `globals.css` tokens (theme guard rails +
+  `className`), never carry Astryx's default palette or theme packages, and satisfy the same DoD
+  (light + dark, reduced motion, offline, bundle budget via `measure-bundle`). Base UI primitives
+  migrate only on a concrete defect, not as cleanup.
 ### 5.5 Data rules
 
 - Dates: `YYYY-MM-DD`. Times: 24-hour `HH:mm`. Timestamps: UTC ISO.
