@@ -13,10 +13,8 @@
  * through CSS `opacity 140ms`, so both the drag-in and the release-away are
  * continuous rather than a pop.
  *
- * Selecting an option does NOT close the panel by design (owner: "keep it
- * locked with options to select"): `+1` can be tapped repeatedly to tally, and
- * the card only returns to rest when swiped back left or tapped (handled by
- * the shell, not here).
+ * Selecting an option closes the panel after a small delay so the card
+ * returns to neutral once the tap registers (wired in the gesture shell).
  */
 
 import { Check, Pencil } from "lucide-react";
@@ -34,6 +32,7 @@ interface CountedSwipeOptionsProps {
   progress: number;
   /** Clickable only once the card is locked; during the drag they are a ghost. */
   interactive: boolean;
+  /** Tap an option: fire the action (the card closes itself after a delay). */
   onAction: (kind: CountedKind) => void;
 }
 

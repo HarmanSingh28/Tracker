@@ -69,7 +69,7 @@ export function HabitGestureCard({
   const habitColor = getHabitColor(habit);
   const isCounted = habitType === "counted";
 
-  const { locked, dragDx, dragging, handlers } = useHabitCardGestures(habit, {
+  const { locked, dragDx, dragging, handlers, resetLock } = useHabitCardGestures(habit, {
     habitType,
     onEdit,
     onComplete,
@@ -77,11 +77,14 @@ export function HabitGestureCard({
     onCardClick,
   });
 
-  // Apply WITHOUT closing: the card stays locked and the options stay
-  // selectable, so +1 can be tapped repeatedly to tally.
+  // Apply the action, then return the card to neutral after a small delay so
+  // the tap registers visually before the panel slides back.
   const applyOption = useCallback(
-    (kind: CountedKind) => onCountedAction(habit, kind),
-    [habit, onCountedAction]
+    (kind: CountedKind) => {
+      onCountedAction(habit, kind);
+      window.setTimeout(() => resetLock(), 220);
+    },
+    [habit, onCountedAction, resetLock]
   );
 
   // Every drag state is a translateX: simple habits drag with their full

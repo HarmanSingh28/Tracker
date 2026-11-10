@@ -92,6 +92,8 @@ export function useHabitCardGestures(
   /** A pointer is down: the surface must follow without transitions. */
   dragging: boolean;
   handlers: GestureSurfaceHandlers;
+  /** Called by the option overlay to close the locked panel after a delay. */
+  resetLock: () => void;
 } {
   const [dragDx, setDragDx] = useState<number | null>(null);
   const [locked, setLocked] = useState(false);
@@ -179,6 +181,10 @@ export function useHabitCardGestures(
         setLocked(false);
         return;
       }
+      // A counted card's leftward swipe from neutral is a cancel — spring
+      // back to centre instead of opening the edit sheet (owner 2026-11-10).
+      // Simple/avoid habits keep swipe-left-to-edit.
+      if (habitType === "counted") return;
       onEdit(habit);
     } else if (habitType === "simple") {
       onComplete(habit);
@@ -219,6 +225,10 @@ export function useHabitCardGestures(
     setDragDx(null);
   }, [clearHold]);
 
+  const resetLock = useCallback(() => {
+    setLocked(false);
+  }, []);
+
   const handlers: GestureSurfaceHandlers = {
     onTouchStart: startGesture,
     onTouchMove: moveGesture,
@@ -246,5 +256,5 @@ export function useHabitCardGestures(
     onClick: tapGesture,
   };
 
-  return { locked, dragDx, dragging, handlers };
+  return { locked, dragDx, dragging, handlers, resetLock };
 }
