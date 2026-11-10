@@ -335,7 +335,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 80 lines, 2 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 50 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 49 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 21 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 25 lines, 25 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
@@ -534,7 +534,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-2.md L142`
 - [ ] **BP-2** -- Landing-page particle motion. `NOT BUILT` · spec: `plans/phase-2.md L143`
 **4.8 UI platform — design-system adoption (owner decision 2026-11-10)**
-- [ ] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `NOT BUILT` · spec: `plans/phase-2.md L155`
+- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L155`
 - [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L156`
 - [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L157`
 

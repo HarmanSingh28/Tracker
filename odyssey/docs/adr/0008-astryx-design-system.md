@@ -119,7 +119,81 @@ unless the owner explicitly reverses this.
   Mitigation: `DS-3` adopts only into new/weak areas until a component earns a
   migration.
 
-## Findings (to be appended by DS-1)
+## Findings (appended by DS-1, 2026-11-10)
 
-> `DS-1` appends its measured findings here. Nothing below this line yet —
-> the spike has not run.
+**Verdict: GO** for `DS-2` (token alignment) and `DS-3` (adoption ladder), under
+the constraints below. `@astryxdesign/core@0.7.11` + `@stylexjs/stylex@0.19.1`
+(declared peer, required at runtime even on the pre-compiled path — the
+compiled components still `import * as stylex from '@stylexjs/stylex'`) are
+installed and verified. Production bundle impact of the installed-but-unused
+dependency: **zero** (502.6 KB client JS / 23.2 KB CSS vs 502.3/23.2 baseline —
+chunk hashes account for the ±0.3 KB).
+
+Measured facts, each from the run that produced it:
+
+1. **Build/SSR/hydration: clean.** `tsc --noEmit`, full `next build`
+   (Turbopack) and a served production page all passed: the scratch page was
+   statically prerendered, its client island (`Button`) hydrated, clicked
+   (`Hello` → `Count: 2`), and `isDisabled` rendered disabled — **zero console
+   errors** after a clean server start (the initial 404 on a JS chunk was a
+   **stale server serving a pre-rebuild build**, exactly the failure mode
+   `context.md` §7 warns about — restart through `scripts/dev-server.ps1`
+   fixed it; `next dev` SSR verified too on the other session's already-running
+   dev instance).
+2. **Bundle — subpaths are mandatory.** Importing from the package barrel
+   (`@astryxdesign/core`) pulled effectively the whole library: **+626 KB
+   gzip, one 406 KB-gzip chunk** (total client JS 502 → 1128 KB). Subpath
+   imports (`@astryxdesign/core/Button`, etc. — what the docs recommend) cost
+   **+51.4 KB gzip JS + 38.4 KB gzip CSS for Button+Card+Stack+Text on the
+   importing route only**, and the CSS chunk loads only for routes that import
+   the stylesheet. Deleting the importer returned everything to baseline.
+   **Rule for DS-3: subpath imports only, barrel forbidden.**
+3. **Offline: clean.** `dist/astryx.css` is 269 KB raw / **42 KB gzip** with
+   **zero** `@import`/`http(s)` references; the spike page's network log held
+   only localhost assets (self-hosted woff2 fonts untouched). No runtime
+   fetches — local-first is not compromised. grey headroom note: the full
+   stylesheet ships whether or not it is used per route — the per-route CSS
+   split only applies because the import sat in one route module.
+4. **Palette: Astryx defaults differ, as predicted.** On Odyssey's light
+   theme (`--background #f8f5fb`) the Astryx primary button rendered its own
+   blue `rgb(0,100,224)` — not Odyssey violet `#6C00FF` — while Odyssey's
+   chrome, font (Inter inherits onto Astryx components; no font override) and
+   tokens rendered undisturbed either side of it. Screenshots:
+   `astryx-spike-light.png`, `astryx-spike-dark-odyssey-class.png` at the
+   workspace root (untracked). **This is DS-2's job, unchanged: map Odyssey
+   vars onto Astryx token names, or every adopted component ships Meta's
+   palette.**
+5. **Dark mode: NOT wired by a bare `<html data-theme>` and NOT by the
+   Odyssey `.dark` class on its own.** Standalone mutations of `data-theme`,
+   `color-scheme`, and the `.dark` class produced **no computed-style change**
+   on the rendered component (its colours were static after hydration; marked
+   read pattern per `context.md` §7 — asserted via computed backgrounds, not
+   screenshots). Astryx's `Theme` component (or re-resolving its token vars
+   through our theme store — DS-2's mechanism) is what drives dark mode; the
+   spike page deliberately did not mount `Theme`, so this is a recorded gap,
+   not a blocker: `astryx.css` itself carries no dark selectors (0 hits for
+   `.dark`/`prefers-color-scheme`), so theming lives in the token layer DS-2
+   is building.
+6. **Reduced motion: handled at CSS level.** `astryx.css` contains **65**
+   `prefers-reduced-motion` rules, independent of the `Theme` component —
+   closer to the repo's keyframe gating convention than expected.
+7. **Agent tooling verified.** `npx @astryxdesign/cli component Button|Stack`
+   printed exact, current prop tables (it caught every fix my first spike
+   draft needed: required `label`, variant union `primary|secondary|ghost|
+   destructive`, `isDisabled` not `disabled`, numeric `gap={2}` spacing steps).
+   The typed API additionally rejected every wrong call at `tsc` time.
+8. **Supply-chain note.** `@astryxdesign/core` ships a `postinstall` script
+   (a console nudge suggesting `astryx init`; reads local files only, no
+   network, no writes). The repo's `allowScripts` policy has it blocked; it
+   was left blocked and nothing required it. 9 packages added total.
+9. **Post-hydration shade drift.** First paint rendered primary
+   `rgb(0,100,224)`; after hydration it settled at `rgb(1,113,227)` regardless
+   of attribute state. Recorded honestly as an observed (and easily
+   re-checkable) detail for DS-2's screenshots, not diagnosed further here.
+
+**Constraint sheet carried into DS-2/DS-3** (unchanged from the Decision
+section): `globals.css` stays the single token source; no Astryx theme
+packages; subpath imports only; dark mode must be driven through the
+theme-store → token mapping (a bare `data-theme` attribute is not a
+mechanism); every adopted component goes through the full DoD; per-adoption
+`measure-bundle` before/after in the session log.
