@@ -27,7 +27,7 @@
  * layout spring never fights the inline drag transform.
  */
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import { type Habit } from "@/lib/db";
 import { SWIPE_LOCK_PX, halfTargetFloor } from "@/lib/utils/swipe-gesture";
@@ -79,10 +79,17 @@ export function HabitGestureCard({
 
   // Apply the action, then return the card to neutral after a small delay so
   // the tap registers visually before the panel slides back.
+  const closeTimerRef = useRef<number | null>(null);
   const applyOption = useCallback(
     (kind: CountedKind) => {
       onCountedAction(habit, kind);
-      window.setTimeout(() => resetLock(), 220);
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+      closeTimerRef.current = window.setTimeout(() => {
+        closeTimerRef.current = null;
+        resetLock();
+      }, 220);
     },
     [habit, onCountedAction, resetLock]
   );
@@ -93,8 +100,8 @@ export function HabitGestureCard({
   const positivePreview = dragDx != null && dragDx > 0 ? dragDx : 0;
   const previewSlide = isCounted
     ? locked
-      ? SWIPE_LOCK_PX + (dragDx ?? 0)
-      : Math.max(0, dragDx ?? 0)
+      ? Math.max(0, Math.min(SWIPE_LOCK_PX, SWIPE_LOCK_PX + (dragDx ?? 0)))
+      : Math.max(0, Math.min(SWIPE_LOCK_PX, dragDx ?? 0))
     : Math.max(-96, Math.min(96, dragDx ?? 0));
   const progress = locked ? 1 : Math.max(0, Math.min(1, positivePreview / SWIPE_LOCK_PX));
 

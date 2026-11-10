@@ -25,6 +25,7 @@ import { useCallback, useRef, useState } from "react";
 import { type Habit } from "@/lib/db";
 import {
   GESTURE_START_PX,
+  SWIPE_LOCK_PX,
   type GestureAxis,
   decideGestureAxis,
   swipeDirection,
@@ -155,8 +156,14 @@ export function useHabitCardGestures(
       if (Math.hypot(dx, dy) > GESTURE_START_PX) clearHold();
       if (axisRef.current === null) axisRef.current = decideGestureAxis(dx, dy);
       // Only a horizontally-locked drag gets the visual; a vertically-locked
-      // one is a list scroll and must not move the card.
-      setDragDx(axisRef.current === "x" ? Math.max(-96, Math.min(96, dx)) : null);
+      // one is a list scroll and must not move the card. Counted cards need
+      // the full lock range so the preview follows the finger to neutral/open.
+      if (axisRef.current !== "x") {
+        setDragDx(null);
+        return;
+      }
+      const limit = habitType === "counted" ? SWIPE_LOCK_PX : 96;
+      setDragDx(Math.max(-limit, Math.min(limit, dx)));
     },
     [clearHold]
   );
@@ -226,6 +233,11 @@ export function useHabitCardGestures(
   }, [clearHold]);
 
   const resetLock = useCallback(() => {
+    setDragging(false);
+    setDragDx(null);
+    startPosRef.current = null;
+    moveRef.current = null;
+    axisRef.current = null;
     setLocked(false);
   }, []);
 
