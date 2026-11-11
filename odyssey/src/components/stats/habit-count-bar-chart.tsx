@@ -22,7 +22,7 @@
  * pointer leaves the chart.
  */
 
-import { useCallback, useMemo, useState, type CSSProperties } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Habit } from "@/lib/db";
 import { getHabitColor } from "@/lib/utils/habit-colors";
@@ -111,8 +111,25 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
 
   const clear = useCallback(() => setActiveIdx(null), []);
 
-  const tooltipStyle: CSSProperties | undefined =
-    activeIdx == null ? undefined : { left: `${((activeIdx + 0.5) / points.length) * 100}%` };
+  const chartRef = useRef<HTMLDivElement>(null);
+  const tipRef = useRef<HTMLDivElement>(null);
+  const [tipLeft, setTipLeft] = useState<number | null>(null);
+
+  // Centering on the column puts the card half its width past the chart edge at
+  // the first and last bars, which clipped it off-screen on a 390px phone. Measure
+  // both widths and clamp, rather than translate a percentage and hope.
+  useLayoutEffect(() => {
+    const chart = chartRef.current;
+    const tip = tipRef.current;
+    if (activeIdx == null || !chart || !tip) {
+      setTipLeft(null);
+      return;
+    }
+    const chartWidth = chart.clientWidth;
+    const tipWidth = tip.offsetWidth;
+    const center = ((activeIdx + 0.5) / points.length) * chartWidth;
+    setTipLeft(Math.max(0, Math.min(chartWidth - tipWidth, center - tipWidth / 2)));
+  }, [activeIdx, points.length]);
 
   const arrowBase =
     "w-6 h-6 shrink-0 rounded-full flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -129,6 +146,7 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
         <ChevronLeft className="w-4 h-4" />
       </button>
       <div
+        ref={chartRef}
         className="relative flex-1 min-w-0 h-28 rounded-xl bg-surface-container-high/40 border border-outline/[0.06] px-2 pt-2 pb-5 select-none touch-none"
         onPointerDown={onPointerDown}
         onPointerMove={(e) => pickFromClientX(e.currentTarget, e.clientX)}
@@ -184,9 +202,13 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
           ))}
         </div>
 
-        {active && tooltipStyle && (
-          <div className="pointer-events-none absolute bottom-[calc(100%-0.25rem)] z-20 -translate-x-1/2" style={tooltipStyle}>
-            <div className="whitespace-nowrap rounded-lg bg-surface-container-highest/95 border border-outline/[0.12] shadow-lg px-2.5 py-1.5 text-[11px] font-mono text-on-surface">
+        {active && (
+          <div
+            ref={tipRef}
+            className="pointer-events-none absolute top-1 z-20"
+            style={{ left: tipLeft ?? 0, opacity: tipLeft == null ? 0 : 1 }}
+          >
+            <div className="whitespace-nowrap rounded-lg bg-surface-container-highest border border-outline/[0.12] shadow-lg px-2.5 py-1.5 text-[11px] font-mono text-on-surface">
               {active.beforeCreation ? (
                 <div className="text-on-surface-variant">Before this habit existed</div>
               ) : (
