@@ -11,6 +11,12 @@
       "brief": "Pomodoro timer layout (25/5 cycling, click-to-edit duration, session persisted)",
       "status": "PARTIAL",
       "added": "2026-11-10"
+    },
+    {
+      "id": "E2",
+      "brief": "per-habit graphs page from the Stats Habits card: heatmap for simple/quit habits, counted bar chart with a floating quantity card on hover/drag",
+      "status": "PARTIAL",
+      "added": "2026-11-11"
     }
   ]
 }

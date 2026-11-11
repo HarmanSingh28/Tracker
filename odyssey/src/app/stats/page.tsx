@@ -6,8 +6,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUserStore } from "@/lib/stores/user-store";
 import { db, type Habit, type HabitLog, type ScheduleBlock } from "@/lib/db";
-import { HabitCompletionCard } from "@/components/stats/habit-completion-card";
+import { HabitsStatsSection } from "@/components/stats/habits-stats-section";
 import { getWeekComparison } from "@/lib/utils/weekly-completion";
+import { buildHistoryMapsForHabit, logsByHabitDateMap } from "@/lib/utils/habit-stats";
 import { calculateRank, getRankInfo, getNextRank } from "@/lib/utils/gamification";
 import { getJourneyStartDate, getJourneyDayNumberForDate } from "@/lib/utils/journey";
 import { useWallpaperToggle } from "@/lib/stores/wallpaper-toggle-store";
@@ -31,7 +32,6 @@ import {
   ChevronRight,
   Calendar,
   X,
-  Sparkles,
 } from "lucide-react";
 
 const MONTH_NAMES = [
@@ -122,6 +122,13 @@ export default function StatsPage() {
     [habits, habitLogs, todayStr]
   );
 
+  const logsByHabitDate = useMemo(() => logsByHabitDateMap(habitLogs), [habitLogs]);
+  const historyByHabit = useMemo(() => {
+    const map: Record<string, ReturnType<typeof buildHistoryMapsForHabit>> = {};
+    for (const h of habits) map[h.id] = buildHistoryMapsForHabit(habitLogs, h.id);
+    return map;
+  }, [habits, habitLogs]);
+
   // Resolve native state separately, and only reveal the studio once it has
   // actually answered -- see wallpaperResolved above.
   useEffect(() => {
@@ -199,7 +206,6 @@ export default function StatsPage() {
 
   const currentXp = user?.xp ?? 0;
   const currentLevel = user?.level || (Math.floor(currentXp / 500) + 1);
-  const targetXp = currentLevel * 500;
 
   // Month options starting from the user's initial join month to current month
   const availableMonths = useMemo(() => {
@@ -678,9 +684,14 @@ export default function StatsPage() {
         </div>
       </div>
 
-      {/* S23 — habit completion, this week against the same days last week.
-          Rendered only when both weeks have something to count. */}
-      {weekComparison && <HabitCompletionCard comparison={weekComparison} />}
+      <HabitsStatsSection
+        habits={habits}
+        logs={habitLogs}
+        logsByHabitDate={logsByHabitDate}
+        historyByHabit={historyByHabit}
+        todayStr={todayStr}
+        weekComparison={weekComparison}
+      />
 
       {/* Day Overview Pop-up Modal (Opens on Tap) */}
       {popupDate && popupDayStats && (

@@ -78,7 +78,7 @@ catalogue lands here.
 ### 4.5 Stats & reflection — `§5 E L274–300`
 
 - [x] **E1** — Monthly heatmap. `SHIPPED` — month grid + navigation · also: `HD21` (the 52-week variant is tracked separately)
-- [ ] **E2** - Per-habit history separate from global. `PARTIAL` - per-habit days-done shown on the card, no graph/milestone history of its own · retitled 2026-10-26 from `streak` per owner note - the system has no streak, only derived days-done (`B25`) · also: `S1`
+- [ ] **E2** - Per-habit history separate from global. `PARTIAL` - per-habit days-done shown on the card, no graph/milestone history of its own · retitled 2026-10-26 from `streak` per owner note - the system has no streak, only derived days-done (`B25`) · also: `S1` · status 2026-11-11: PARTIAL -- per-habit graphs page shipped 2026-11-11: heatmap for simple/quit, counted bar chart with hover/drag floating value card; opened from the merged Habits card on Stats; per-habit milestone history still not built
 - [x] **E3** — Milestones 7/14/30/60/100/365 with unique copy. **`SHIPPED` 2026-10-23 via `S24`** — every rung has its own title + narrative and is presented as a once-only popup; the shipped ladder is a superset (adds 3 and 21). · also: `S24`
 - [ ] **E4** — Weekly comparison/report. `PARTIAL` 2026-10-25 — the **comparison** half shipped with `S23`: a Habit completion card on the stats screen comparing this week with the same days last week, counts + percentage points. The fuller **weekly report** (a review artefact beyond the one card) is not built. · also: `S23`
 - [ ] **E5** — Time/day performance by period and weekday. `NOT BUILT` · also: `HD23`, `HD24`

@@ -1,0 +1,50 @@
+"use client";
+
+import type { Habit } from "@/lib/db";
+import { getHabitColor } from "@/lib/utils/habit-colors";
+import { habitTypeLabel, daysDoneForHabit, recentScheduledPerformance } from "@/lib/utils/habit-stats";
+import type { CompletedByDate, ValueByDate } from "@/lib/utils/compliance";
+import { HabitGraphHeatmap } from "./habit-graph-heatmap";
+import { HabitCountBarChart } from "./habit-count-bar-chart";
+
+interface Props {
+  habit: Habit;
+  completedByDate: CompletedByDate;
+  valueByDate: ValueByDate;
+  todayStr: string;
+}
+
+export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr }: Props) {
+  const color = getHabitColor(habit);
+  const type = habit.type ?? "simple";
+  const daysDone = daysDoneForHabit(habit, completedByDate, valueByDate);
+  const recent = recentScheduledPerformance(habit, completedByDate, valueByDate, todayStr, 14);
+  const recentPct = recent.due > 0 ? Math.round((recent.done / recent.due) * 100) : null;
+
+  return (
+    <section className="rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-3.5 sm:p-4 space-y-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
+            <h3 className="text-sm font-bold text-on-surface truncate">{habit.icon ? `${habit.icon} ` : ""}{habit.name}</h3>
+          </div>
+          <p className="text-[11px] font-mono text-on-surface-variant mt-0.5">
+            {habitTypeLabel(habit)} · {daysDone} days done
+            {recentPct !== null ? ` · last 14 days: ${recent.done}/${recent.due} (${recentPct}%)` : ""}
+          </p>
+        </div>
+      </div>
+
+      {type === "counted" ? (
+        <HabitCountBarChart habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} todayStr={todayStr} days={14} />
+      ) : (
+        <HabitGraphHeatmap habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} weeksCount={52} todayStr={todayStr} />
+      )}
+
+      {type === "avoid" && (
+        <p className="text-[10px] font-mono text-on-surface-variant/70">Heatmap shows clean days for this quit habit.</p>
+      )}
+    </section>
+  );
+}
