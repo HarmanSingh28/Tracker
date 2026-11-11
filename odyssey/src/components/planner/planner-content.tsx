@@ -1117,8 +1117,12 @@ export function PlannerContent() {
           reinstating that module, not writing a countdown inline here. */}
 
       {/* Infinite Horizontal Date Selector Strip with Sticky Today & HabitDriven Colored Rings.
-          Tapping a date opens the Distribution pop-up for that day (the rail bar
-          card this replaces). */}
+          A NEW date is a plain selection: it opens that day's schedule. Tapping
+          the date that is ALREADY open opens the Distribution pop-up for it --
+          that is the rail bar this replaces, and it stays about the day you
+          are actually looking at. (See M22: "clicks on the date that is
+          opened".) The strip owns the already-open test so the rule cannot be
+          forgotten at this call site. */}
       <InfiniteDateStrip
         selectedDate={selectedDate}
         onSelectDate={handleSelectDate}
@@ -1131,9 +1135,10 @@ export function PlannerContent() {
       />
 
       {/* The "Daily Schedule Rail" bar card was removed on owner instruction:
-          the day's shape is now reached by tapping the opened date in the date
+          the day's shape is reached by tapping the OPENED date in the date
           strip, which opens the Distribution pop-up for that day instead of
-          the bar duplicating it here. */}
+          the bar duplicating it here. Tapping a different date selects it and
+          shows its schedule — it does not open a breakdown. */}
 
       {/* M3 - Zero-block state for the selected day. 
           Only shown when there are NO blocks - hides the 24-hour timeline.

@@ -15,9 +15,15 @@ interface InfiniteDateStripProps {
   selectedDate: string;
   onSelectDate: (dateStr: string) => void;
   /**
-   * Fired after a date pill (or the sticky Today pill) commits the selection.
-   * The planner uses this to open the Distribution pop-up for the tapped day.
-   * Optional so other users of the strip keep the old tap-only behaviour.
+   * Fired when the user taps the date that is ALREADY open (the selected pill,
+   * or the sticky Today pill while today is the open day). The planner uses it
+   * to open the Distribution pop-up for that day -- "click the opened date"
+   * (M22), not "click any date".
+   *
+   * Deliberately NOT fired on a fresh selection: tapping a different date must
+   * open that day's schedule, and a pop-up over the day the user just navigated
+   * away from would be about the wrong day. Optional so other users of the
+   * strip keep the old tap-only behaviour.
    */
   onDateSelected?: (dateStr: string) => void;
   todayStr: string;
@@ -443,9 +449,16 @@ export function InfiniteDateStrip({
               data-date-pill={item.dateStr}
               type="button"
               onClick={() => {
+                // "Open the day's distribution" belongs to the day that is
+                // ALREADY open (M22: "when the user clicks on the date that is
+                // opened"). Firing it on every pill meant a first tap on a new
+                // date opened the pop-up over the day the user had just asked
+                // to see -- a different day. A new date is a plain selection;
+                // tapping the open one again is what reveals its breakdown.
+                const wasAlreadyOpen = isSelected;
                 onSelectDate(item.dateStr);
                 centerDate(item.dateStr, true);
-                onDateSelected?.(item.dateStr);
+                if (wasAlreadyOpen) onDateSelected?.(item.dateStr);
               }}
               className={`min-w-[48px] sm:min-w-[52px] py-2 px-1 rounded-xl flex flex-col items-center gap-0.5 transition-all shrink-0 cursor-pointer ${
                 // Identical to the habits date strip. The ring carries the state;
@@ -547,9 +560,13 @@ export function InfiniteDateStrip({
           <button
             type="button"
             onClick={() => {
+              // Same rule as the date pills: only the already-open day reveals
+              // its distribution. Landing on Today from another date is a
+              // selection, not a request for Today's breakdown.
+              const wasAlreadyOpen = selectedDate === todayStr;
               onSelectDate(todayStr);
               centerDate(todayStr, true);
-              onDateSelected?.(todayStr);
+              if (wasAlreadyOpen) onDateSelected?.(todayStr);
             }}
             className={`min-w-[48px] py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
               ${selectedDate === todayStr ? "date-ring-glow date-ring-pulse date-ring-today-wash-strong" : ""}`}
@@ -572,9 +589,13 @@ export function InfiniteDateStrip({
           <button
             type="button"
             onClick={() => {
+              // Same rule as the date pills: only the already-open day reveals
+              // its distribution. Landing on Today from another date is a
+              // selection, not a request for Today's breakdown.
+              const wasAlreadyOpen = selectedDate === todayStr;
               onSelectDate(todayStr);
               centerDate(todayStr, true);
-              onDateSelected?.(todayStr);
+              if (wasAlreadyOpen) onDateSelected?.(todayStr);
             }}
             className={`min-w-[48px] py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
               ${selectedDate === todayStr ? "date-ring-glow date-ring-pulse date-ring-today-wash-strong" : ""}`}

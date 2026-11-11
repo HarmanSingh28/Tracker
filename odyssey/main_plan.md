@@ -405,7 +405,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **M19** -- Daily Allocation bar reads as a timeline, not five buckets. `SHIPPED` · spec: `plans/phase-1.md L76`
 - [x] **M20** -- Remove the redundant per-row status chips. `SHIPPED` · spec: `plans/phase-1.md L77`
 - [x] **M21** -- The XP bar read backwards: the empty part was the loudest thing on it. `SHIPPED` · spec: `plans/phase-1.md L78`
-- [x] **M22** -- Planner: the Daily Schedule Rail bar card is removed; tapping a date in the date strip opens the Schedule D.... `SHIPPED` · spec: `plans/phase-1.md L80`
+- [x] **M22** -- Planner: the Daily Schedule Rail bar card is removed; tapping the date that is **already open** in the date.... `SHIPPED` · spec: `plans/phase-1.md L80`
 - [x] **M23** -- Distribution pop-up: dead text removed, one heading per category card. `SHIPPED` · spec: `plans/phase-1.md L81`
 - [x] **M24** -- Heatmap: one empty column of room to the right of the last week. `SHIPPED` · spec: `plans/phase-1.md L82`
 - [x] **M25** -- Heatmap shows a 16-week window with arrows; vertical page swipes work from the matrix; the habits screen op.... `SHIPPED` · spec: `plans/phase-1.md L83`
