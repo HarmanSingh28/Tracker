@@ -29,6 +29,18 @@
       "brief": "planner date strip: a different date now only selects it - the Schedule Distribution popup opens only when you tap the date you already have open (same fix on both sticky Today pills)",
       "status": "SHIPPED",
       "added": "2026-11-11"
+    },
+    {
+      "id": "BUG-21",
+      "brief": "stats screen hydration error fixed: it mounts client-side only now, so the month picker can never disagree with server HTML",
+      "status": "SHIPPED",
+      "added": "2026-11-11"
+    },
+    {
+      "id": "BUG-22",
+      "brief": "React 19 dev-overlay script warning fixed: the anti-FOUC theme script now renders server-side only, so React never re-creates it on the client; dark-before-paint preserved",
+      "status": "SHIPPED",
+      "added": "2026-11-11"
     }
   ]
 }

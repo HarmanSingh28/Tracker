@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/app-shell";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { ThemeFoucScript } from "@/components/theme/theme-fouc-script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -45,26 +46,10 @@ export default function RootLayout({
 
             Removing this is not a subsetting exercise. The font was dead, and the network
             cost was being paid anyway. */}
-        {/* Anti-FOUC Theme Script: executes synchronously before DOM paint */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  // Must stay self-contained: this runs before any bundle is
-                  // parsed, so readString/THEME_STORAGE_KEY/logWarn do not exist
-                  // here. Key must match THEME_STORAGE_KEY in theme-store.ts.
-                  var stored = localStorage.getItem('odyssey_theme_mode') || 'system';
-                  var isDark = stored === 'dark' || (stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                  var root = document.documentElement;
-                  root.classList.toggle('dark', isDark);
-                  root.classList.toggle('light', !isDark);
-                  root.style.colorScheme = isDark ? 'dark' : 'light';
-                } catch (e) { /* private mode / storage disabled */ }
-              })();
-            `,
-          }}
-        />
+        {/* Anti-FOUC Theme Script: executes synchronously before DOM paint.
+            Rendered server-side only (BUG-22) — see theme-fouc-script.tsx for
+            why the client branch returns null. */}
+        <ThemeFoucScript />
       </head>
       <body className={`${inter.variable} ${playfairDisplay.variable} min-h-screen flex flex-col text-on-surface font-body-md antialiased`} suppressHydrationWarning>
         <ThemeProvider>
