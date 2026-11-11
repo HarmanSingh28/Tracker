@@ -4,8 +4,12 @@ import type { Habit } from "@/lib/db";
 import { getHabitColor } from "@/lib/utils/habit-colors";
 import { habitTypeLabel, daysDoneForHabit, recentScheduledPerformance } from "@/lib/utils/habit-stats";
 import type { CompletedByDate, ValueByDate } from "@/lib/utils/compliance";
+import { daysDoneDates } from "@/lib/utils/compliance";
+import { earnedMilestones } from "@/lib/utils/achievements";
 import { HabitGraphHeatmap } from "./habit-graph-heatmap";
 import { HabitCountBarChart } from "./habit-count-bar-chart";
+import { HabitMilestoneList } from "./habit-milestone-list";
+import { useMemo } from "react";
 
 interface Props {
   habit: Habit;
@@ -20,6 +24,13 @@ export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr }
   const daysDone = daysDoneForHabit(habit, completedByDate, valueByDate);
   const recent = recentScheduledPerformance(habit, completedByDate, valueByDate, todayStr, 14);
   const recentPct = recent.due > 0 ? Math.round((recent.done / recent.due) * 100) : null;
+
+  // Ascending counted days feed the milestone dates positionally, so this list
+  // must stay in date order — `daysDoneDates` sorts.
+  const earned = useMemo(
+    () => earnedMilestones(daysDoneDates(habit, completedByDate, valueByDate)),
+    [habit, completedByDate, valueByDate]
+  );
 
   return (
     <section className="rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-3.5 sm:p-4 space-y-3">
@@ -37,10 +48,14 @@ export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr }
       </div>
 
       {type === "counted" ? (
-        <HabitCountBarChart habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} todayStr={todayStr} days={14} />
+        <HabitCountBarChart habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} todayStr={todayStr} />
       ) : (
         <HabitGraphHeatmap habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} weeksCount={52} todayStr={todayStr} />
       )}
+
+      <div className="pt-2 border-t border-outline/[0.06]">
+        <HabitMilestoneList earned={earned} daysDone={daysDone} accentColor={color} />
+      </div>
 
       {type === "avoid" && (
         <p className="text-[10px] font-mono text-on-surface-variant/70">Heatmap shows clean days for this quit habit.</p>

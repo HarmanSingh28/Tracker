@@ -97,35 +97,67 @@ export function emergencyMinimum(habit: Habit): number {
 }
 
 /**
- * Days done for one habit: days it was **scheduled** for, and was complete on.
+ * The single "did this day count?" predicate behind the days-done counter.
+ *
+ * Extracted so the counter, the milestone dates and any future reader cannot
+ * implement the rule twice and drift: a counted habit at its target is done;
+ * one that fell short but reached the emergency minimum is also done; a slip on
+ * a quit habit is not. The scheduling test is the caller's job, because only the
+ * caller knows which dates it is iterating.
+ */
+export function isDayDone(
+  habit: Habit,
+  completed: boolean | undefined,
+  value: number | undefined
+): boolean {
+  // Routes through the one shared predicate, so a counted habit below its
+  // target (or a slip on a quit habit) cannot be counted as a day done.
+  if (isHabitComplete(habit, { completed, value })) return true;
+  const floor = emergencyMinimum(habit);
+  if (floor <= 0) return false;
+  const safe = typeof value === "number" && Number.isFinite(value) ? value : 0;
+  return safe >= floor;
+}
+
+/**
+ * The dates this habit earned a day, ascending.
  *
  * The scheduling filter is the point (ADR 0005): a once-a-week habit ticked on
  * all seven days accrues one day, not seven — the same schedule-aware rule the
  * reward vault applies (ADR 0001 section 6.2).
  *
- * A counted day that fell short of `targetValue` but reached the emergency
- * minimum still counts; see `emergencyMinimum`.
+ * Ascending order is load-bearing for milestone dates: the nth entry is the day
+ * the counter reached n, so a rung's date is `dates[threshold - 1]`.
+ */
+export function daysDoneDates(
+  habit: Habit,
+  completedByDate: CompletedByDate = {},
+  valueByDate: ValueByDate = {}
+): string[] {
+  const dates: string[] = [];
+  for (const date of Object.keys(completedByDate)) {
+    if (!isHabitScheduledOnDate(habit, date)) continue;
+    if (isDayDone(habit, completedByDate[date], valueByDate[date])) dates.push(date);
+  }
+  return dates.sort();
+}
+
+/**
+ * Days done for one habit: how many dates it was scheduled for and completed.
+ *
+ * Counts in place rather than reusing `daysDoneDates`, because this runs for
+ * every habit on the stats screen and the array plus its sort is pure overhead
+ * when only the length is wanted.
  */
 export function countDaysDoneForHabit(
   habit: Habit,
   completedByDate: CompletedByDate = {},
   valueByDate: ValueByDate = {}
 ): number {
-  const floor = emergencyMinimum(habit);
   let count = 0;
   for (const date of Object.keys(completedByDate)) {
     if (!isHabitScheduledOnDate(habit, date)) continue;
-    const log = { completed: completedByDate[date], value: valueByDate[date] };
-    // Routes through the one shared predicate, so a counted habit below its
-    // target (or a slip on a quit habit) cannot be counted as a day done.
-    if (isHabitComplete(habit, log)) {
-      count++;
-      continue;
-    }
-    if (floor > 0) {
-      const value = typeof log.value === "number" && Number.isFinite(log.value) ? log.value : 0;
-      if (value >= floor) count++;
-    }
+    if (isDayDone(habit, completedByDate[date], valueByDate[date])) count++;
   }
   return count;
 }

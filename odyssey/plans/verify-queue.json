@@ -14,8 +14,8 @@
     },
     {
       "id": "E2",
-      "brief": "per-habit graphs page from the Stats Habits card: heatmap for simple/quit habits, counted bar chart with a floating quantity card on hover/drag",
-      "status": "PARTIAL",
+      "brief": "per-habit milestone history: collapsible newest-first list per habit card with dates derived from counted days, on a re-based 17-rung ladder (60 retired, 50/75/125/150/175/200/225/250/300/325 added); counted bar chart now paged with arrows and no crosshair cursor",
+      "status": "SHIPPED",
       "added": "2026-11-11"
     }
   ]

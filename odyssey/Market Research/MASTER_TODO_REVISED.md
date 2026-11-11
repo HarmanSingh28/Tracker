@@ -290,7 +290,7 @@ This catalogue deduplicates TODO.md, AI_TODO.md, both habit/schedule feature lis
 
 **E2. Per-habit history/streak:** Current streak, best streak, graph and milestone history separate from global streak.
 
-**E3. Milestones:** Celebrate 7/14/30/60/100/365 days with unique copy and brief toast; avoid repetitive interruption.
+**E3. Milestones:** Celebrate 3/7/14/21/30/50/75/100/125/150/175/200/225/250/300/325/365 days with unique copy and brief toast; avoid repetitive interruption. *(Ladder re-based 2026-11-11 by owner instruction: 60 retired, the ten rungs from 50 upward added — see `plans/phase-2.md` E3.)*
 
 **E4. Weekly comparison/report:** Compare this week and last week, completion trend, strongest habit, needs-attention habit, streak, one suggested action, warm closing. In-app or configurable Sunday notification.
 

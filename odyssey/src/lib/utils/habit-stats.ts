@@ -132,6 +132,38 @@ export function countedBarSeries(
   return points;
 }
 
+/**
+ * The full bar series from the habit's creation day to `endDate`, oldest first.
+ *
+ * Built once and paged by the chart, rather than asking for a window per render:
+ * the window changes on every arrow tap, so a days-parameterised builder would
+ * rebuild the same arithmetic each time. Cheap enough to hold — one object per
+ * day of the habit's life, and a habit's life is bounded by its own history.
+ *
+ * The start never precedes `createdAt` (the plan's eligibility rule): paging back
+ * past the day a habit existed would draw a row of days it was never scheduled
+ * for and could not have earned.
+ */
+export function countedBarSeriesAll(
+  habit: Habit,
+  completedByDate: CompletedByDate,
+  valueByDate: ValueByDate,
+  endDate: string
+): CountedBarPoint[] {
+  const first = typeof habit.createdAt === "string" ? habit.createdAt.slice(0, 10) : "";
+  // A creation date we cannot read means we cannot know when it began, so the
+  // series stops at today rather than inventing a start.
+  if (!first || first > endDate) {
+    return countedBarSeries(habit, completedByDate, valueByDate, endDate, 1);
+  }
+  const [fy, fm, fd] = first.split("-").map(Number);
+  const [ey, em, ed] = endDate.split("-").map(Number);
+  const span = Math.round(
+    (new Date(ey, em - 1, ed).getTime() - new Date(fy, fm - 1, fd).getTime()) / 86_400_000
+  );
+  return countedBarSeries(habit, completedByDate, valueByDate, endDate, Math.max(1, span + 1));
+}
+
 export function resolveToday(): string {
   return getLocalTodayStr();
 }

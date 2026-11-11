@@ -335,7 +335,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 80 lines, 2 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 45 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 44 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 21 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 25 lines, 25 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
@@ -488,8 +488,8 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **D7** -- Social unlock with avatar consequences. `NOT BUILT` · spec: `plans/phase-2.md L76`
 **4.5 Stats & reflection — `§5 E L274–300`**
 - [x] **E1** -- Monthly heatmap. `SHIPPED` · spec: `plans/phase-2.md L80`
-- [ ] **E2** -- Per-habit history separate from global. `PARTIAL` · spec: `plans/phase-2.md L81`
-- [x] **E3** -- Milestones 7/14/30/60/100/365 with unique copy. `SHIPPED` · spec: `plans/phase-2.md L82`
+- [x] **E2** -- Per-habit history separate from global. `SHIPPED` · spec: `plans/phase-2.md L81`
+- [x] **E3** -- Milestones with unique copy. `SHIPPED` · spec: `plans/phase-2.md L82`
 - [ ] **E4** -- Weekly comparison/report. `PARTIAL` · spec: `plans/phase-2.md L83`
 - [ ] **E5** -- Time/day performance by period and weekday. `NOT BUILT` · spec: `plans/phase-2.md L84`
 - [ ] **E6** -- Optional 1–5 morning energy log. `NOT BUILT` · spec: `plans/phase-2.md L85`
