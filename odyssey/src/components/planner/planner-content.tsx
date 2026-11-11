@@ -16,6 +16,10 @@ import { getJourneyDayNumber, getDateForJourneyDay, getJourneyDayNumberForDate }
 import { syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
 import { EditHourModal } from "@/components/planner/edit-hour-modal";
 import { DistributionModal } from "@/components/planner/distribution-modal";
+import { HabitSessionModal } from "@/components/habits/habit-session-modal";
+import { HabitSessionConnectSheet } from "@/components/habits/habit-session-connect";
+import { getCompletionRecord } from "@/lib/utils/habit-completion";
+import { clampCountedValue } from "@/lib/utils/habit-units";
 import { InfiniteDateStrip } from "@/components/planner/infinite-date-strip";
 import { CompletionFractionHeader } from "@/components/planner/completion-fraction-header";
 import { PlannerEmptyState } from "@/components/planner/planner-empty-state";
@@ -102,7 +106,7 @@ export function PlannerContent() {
   const router = useRouter();
   const queryDate = searchParams ? searchParams.get("date") : null;
   const { user, fetchUser, addXp } = useUserStore();
-  const { habits, todayLogs, historyLogs, fetchHabits, loading: habitsLoading } = useHabitStore();
+  const { habits, todayLogs, historyLogs, historyValues, fetchHabits, setHabitLogValue, loading: habitsLoading } = useHabitStore();
 
   const getLocalDateStr = (d = new Date()) => {
     const year = d.getFullYear();
@@ -135,6 +139,11 @@ export function PlannerContent() {
   const [editingBlock, setEditingBlock] = useState<ScheduleBlock | null>(null);
   const [editingHour, setEditingHour] = useState<number>(9);
   const [editingEndHour, setEditingEndHour] = useState<number>(10);
+  // D1/ADR 0009 — focus session opened from a Deep Focus block's category icon.
+  const [focusBlock, setFocusBlock] = useState<ScheduleBlock | null>(null);
+  const [focusConnectOpen, setFocusConnectOpen] = useState(false);
+  // Post-session "Mark done?" prompt; never writes without the owner's tap.
+  const [markDonePrompt, setMarkDonePrompt] = useState<ScheduleBlock | null>(null);
   const [recentlySavedHour, setRecentlySavedHour] = useState<number | null>(null);
   const [floatingBlocks, setFloatingBlocks] = useState<ScheduleBlock[]>([]);
   const [saveToast, setSaveToast] = useState<{ title: string; time: string } | null>(null);
@@ -304,6 +313,86 @@ export function PlannerContent() {
     // Reviewing hours can complete the day, which is what the app-wide "days
     // done" counter is derived from (ADR 0005). Re-read it here so the header and
     // the journey banner move on the same tick as the review.
+    await fetchUser();
+  };
+
+  // ── D1/ADR 0009: focus session opened from a Deep Focus block's icon ────
+  const handleOpenFocus = (block: ScheduleBlock) => {
+    setFocusBlock(block);
+    setFocusConnectOpen(false);
+  };
+
+  // A missing/deleted/archived habit resolves to "no habit" (ADR 0009): the
+  // stored id is left alone — no silent cleanup mutation — and the session
+  // simply runs unlinked until the owner reconnects one.
+  const focusLinkedHabit = useMemo(() => {
+    if (!focusBlock?.habitId) return null;
+    return habits.find((h) => h.id === focusBlock.habitId && !h.archivedAt) ?? null;
+  }, [focusBlock, habits]);
+
+  const focusValue = useMemo(() => {
+    if (!focusLinkedHabit) return 0;
+    const log = getCompletionRecord(focusLinkedHabit, selectedDate, todayStr, {
+      todayLogs,
+      historyLogs,
+      historyValues,
+    });
+    return typeof log?.value === "number" ? log.value : 0;
+  }, [focusLinkedHabit, selectedDate, todayStr, todayLogs, historyLogs, historyValues]);
+
+  // Today's value per counted habit, for the connect sheet's progress lines.
+  const connectValues = useMemo(() => {
+    const vals: Record<string, number> = {};
+    for (const h of habits) {
+      if (h.archivedAt || h.type !== "counted") continue;
+      const log = getCompletionRecord(h, selectedDate, todayStr, {
+        todayLogs,
+        historyLogs,
+        historyValues,
+      });
+      vals[h.id] = typeof log?.value === "number" ? log.value : 0;
+    }
+    return vals;
+  }, [habits, selectedDate, todayStr, todayLogs, historyLogs, historyValues]);
+
+  const handleConnectHabit = async (habitId: string) => {
+    if (!focusBlock) return;
+    await db.scheduleBlocks.update(focusBlock.id, { habitId });
+    // Update the local copy too: the open session re-renders linked on the
+    // same tick, so connecting mid-session keeps the running snapshot.
+    setFocusBlock({ ...focusBlock, habitId });
+    setFocusConnectOpen(false);
+    await loadBlocks(selectedDate);
+    syncCurrentScheduleToNative(selectedDate);
+    showHint("Connected — focus time now counts toward this habit");
+  };
+
+  const handleFocusClose = () => {
+    const block = focusBlock;
+    setFocusBlock(null);
+    // A still-pending block asks ONCE, and the owner's tap does the write
+    // (rule 19: never a silent status change). Deliberately NOT gated on the
+    // block having ended — the status pills' canReview rule stays untouched;
+    // this prompt only appears after a focus session actually ran (ADR 0009).
+    if (block && block.status === "pending") {
+      setMarkDonePrompt(block);
+    }
+  };
+
+  const handleMarkFocusDone = async () => {
+    const block = markDonePrompt;
+    setMarkDonePrompt(null);
+    if (!block) return;
+    if (user) addXp(XP_PER_BLOCK_COMPLETED);
+    triggerStreaksConfetti();
+    await db.scheduleBlocks.update(block.id, {
+      status: "completed",
+      completedAt: new Date().toISOString(),
+    });
+    await loadBlocks(selectedDate);
+    syncCurrentScheduleToNative(selectedDate);
+    // Completing a block can complete the day (ADR 0005) — the same re-read
+    // the review toggle does, so the header and banner move on the same tick.
     await fetchUser();
   };
 
@@ -900,6 +989,7 @@ export function PlannerContent() {
         onToggleStatus={handleToggleBlockStatus}
         onShowHint={showHint}
         onMoveBlock={handleMoveBlock}
+        onOpenFocus={handleOpenFocus}
         heightPx={heightPx}
       />
     );
@@ -1089,6 +1179,7 @@ export function PlannerContent() {
                 todayStr={todayStr}
                 currentHour={currentHour}
                 canReview={canReview}
+                onOpenFocus={handleOpenFocus}
               />
             );
           }
@@ -1156,6 +1247,72 @@ export function PlannerContent() {
         categoryStats={categoryStats}
         blocks={blocks}
       />
+
+      {/* D1/ADR 0009 — the focus session opened from a Deep Focus block's
+          category icon. Free (unlinked) when the block has no resolvable
+          habit; the connect sheet attaches one without restarting a run. */}
+      {focusBlock && (
+        <HabitSessionModal
+          key={focusBlock.id}
+          habit={focusLinkedHabit}
+          block={{ id: focusBlock.id, title: focusBlock.title || "Focus session" }}
+          currentValue={focusValue}
+          isFutureSelectedDate={selectedDate > todayStr}
+          onSetValue={(value) => {
+            if (!user || !focusLinkedHabit) return;
+            void setHabitLogValue(user.id, focusLinkedHabit.id, selectedDate, clampCountedValue(value));
+          }}
+          showToast={showHint}
+          onClose={handleFocusClose}
+          onOpenConnect={() => setFocusConnectOpen(true)}
+        />
+      )}
+
+      {/* D1/ADR 0009 — the habit picker behind the connect control. */}
+      <HabitSessionConnectSheet
+        open={focusConnectOpen && focusBlock !== null}
+        habits={habits}
+        todayValues={connectValues}
+        linkedHabitId={focusBlock?.habitId ?? null}
+        onPick={handleConnectHabit}
+        onClose={() => setFocusConnectOpen(false)}
+      />
+
+      {/* D1/ADR 0009 — the once-only "mark done?" prompt after a session. */}
+      {markDonePrompt && (
+        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-4 bg-surface-container-lowest/85 animate-in fade-in duration-200">
+          <div className="w-full max-w-sm bg-surface-container rounded-[24px] border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300">
+            <div>
+              <h3 className="text-base font-bold tracking-tight text-on-surface">
+                Focus session closed
+              </h3>
+              <p className="text-xs text-on-surface-variant mt-1">
+                Mark{" "}
+                <span className="font-bold text-on-surface">
+                  {markDonePrompt.title || "this block"}
+                </span>{" "}
+                ({markDonePrompt.startTime}–{markDonePrompt.endTime}) as done?
+              </p>
+            </div>
+            <div className="flex items-center gap-2 justify-end">
+              <button
+                type="button"
+                onClick={() => setMarkDonePrompt(null)}
+                className="px-4 py-2.5 rounded-full bg-surface-container-high text-on-surface text-xs font-bold cursor-pointer active:scale-95 transition-transform"
+              >
+                Not now
+              </button>
+              <button
+                type="button"
+                onClick={handleMarkFocusDone}
+                className="px-5 py-2.5 rounded-full bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
+              >
+                Mark done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Scheduled Confirmation Toast Feedback */}
       {saveToast && (

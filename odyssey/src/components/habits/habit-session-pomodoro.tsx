@@ -22,7 +22,8 @@ import { getHabitColor } from "@/lib/utils/habit-colors";
 import { Check, Pause, Play, RotateCcw } from "lucide-react";
 
 interface HabitSessionPomodoroProps {
-  habit: Habit;
+  /** Null = the block-entry free session (D1/ADR 0009): neutral ring colour. */
+  habit: Habit | null;
   settings: PomodoroSettings;
   phaseElapsedMs: number;
   phase: "focus" | "relax";
@@ -52,7 +53,7 @@ export function HabitSessionPomodoro({
   onRestart,
   onEditPhaseDuration,
 }: HabitSessionPomodoroProps) {
-  const habitColor = getHabitColor(habit);
+  const habitColor = habit ? getHabitColor(habit) : null;
   const phaseDurationMs =
     (phase === "focus" ? settings.focusMin : settings.relaxMin) * 60000;
   const remaining = Math.max(0, phaseDurationMs - phaseElapsedMs);
@@ -107,7 +108,7 @@ export function HabitSessionPomodoro({
             fill="none"
             strokeWidth="10"
             strokeLinecap="round"
-            stroke={habitColor}
+            {...(habitColor ? { stroke: habitColor } : { className: "stroke-primary" })}
             strokeDasharray={CIRCUMFERENCE}
             strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
             className="transition-[stroke-dashoffset] duration-500 ease-out"

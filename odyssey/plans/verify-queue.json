@@ -17,6 +17,12 @@
       "brief": "per-habit milestone history: collapsible newest-first list per habit card with dates derived from counted days, on a re-based 17-rung ladder (60 retired, 50/75/125/150/175/200/225/250/300/325 added); counted bar chart now paged with arrows and no crosshair cursor",
       "status": "SHIPPED",
       "added": "2026-11-11"
+    },
+    {
+      "id": "D1",
+      "brief": "focus session from a planner block's category icon",
+      "status": "SHIPPED",
+      "added": "2026-11-11"
     }
   ]
 }

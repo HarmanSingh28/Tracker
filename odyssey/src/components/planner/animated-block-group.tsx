@@ -45,6 +45,8 @@ export interface AnimatedBlockGroupProps {
   todayStr: string;
   currentHour: number;
   canReview: boolean;
+  /** D1/ADR 0009: Deep Focus groups' category icon opens the focus session. */
+  onOpenFocus?: (block: ScheduleBlock) => void;
 }
 
 /**
@@ -76,6 +78,7 @@ export function AnimatedBlockGroup({
   todayStr,
   currentHour,
   canReview,
+  onOpenFocus,
 }: AnimatedBlockGroupProps) {
   // Memoize: only recompute height when minute-level span changes, not on
   // every render. A wrap past midnight (22:00 → 06:00) counts as its two
@@ -175,16 +178,32 @@ export function AnimatedBlockGroup({
         </span>
       </div>
 
-      {/* Category icon */}
+      {/* Category icon. For a Deep Focus (`work`) group the glyph opens the
+          focus session for the group's primary block (D1/ADR 0009) — a 2-hour
+          Deep Work card is exactly the case this feature exists for. */}
       <div className="relative shrink-0">
         {isCurrent && (
           <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
         )}
-        <div
-          className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
-        >
-          <CatIcon className="w-4 h-4" />
-        </div>
+        {group.category === "work" && group.primaryBlock && onOpenFocus ? (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenFocus(group.primaryBlock as ScheduleBlock);
+            }}
+            title="Open focus session for this block"
+            className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner cursor-pointer hover:brightness-110 active:scale-95 transition-all`}
+          >
+            <CatIcon className="w-4 h-4" />
+          </button>
+        ) : (
+          <div
+            className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
+          >
+            <CatIcon className="w-4 h-4" />
+          </div>
+        )}
       </div>
 
       {/* Title, category and live duration */}

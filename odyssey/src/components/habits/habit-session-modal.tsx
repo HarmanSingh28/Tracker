@@ -9,13 +9,18 @@
  * running past it); any other unit renders the minus/plus counter with
  * tap-to-type.
  *
+ * D1/ADR 0009: the modal also opens from a planner block's category icon. In
+ * that context `habit` may be null — a pure focus session with no target that
+ * banks nothing — and `block` names the block, exposing the connect control so
+ * the owner can attach (and later switch) the habit that focus time banks into.
+ *
  * The timer snapshot lives HERE, not in the timer view: "Edit habit" stacks
  * the edit sheet on top without unmounting this page, so a running session
  * survives the detour and banking elapsed minutes on close needs no ref.
  */
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { X, Pencil, Timer, Focus } from "lucide-react";
+import { X, Pencil, Timer, Focus, Link2 } from "lucide-react";
 import { type Habit } from "@/lib/db";
 import {
   freshTimer,
@@ -46,13 +51,19 @@ import { HabitSessionPomodoro } from "./habit-session-pomodoro";
 export type SessionMode = "simple" | "pomodoro";
 
 interface HabitSessionModalProps {
-  habit: Habit;
+  /** Null = the block-entry free session: pure focus timer, banks nothing. */
+  habit: Habit | null;
+  /** Present when opened from a planner block (D1/ADR 0009); names the block. */
+  block?: { id: string; title: string } | null;
   currentValue: number;
   isFutureSelectedDate: boolean;
   onSetValue: (value: number) => void;
   showToast: (msg: string) => void;
-  /** Opens the edit sheet ABOVE this page without unmounting it. */
-  onRequestEdit: () => void;
+  /** Opens the edit sheet ABOVE this page. Absent in the block context, which
+   * hides the Edit button — habit editing stays on the Habits screen. */
+  onRequestEdit?: () => void;
+  /** Opens the habit picker (planner entry only, block context only). */
+  onOpenConnect?: () => void;
   onClose: () => void;
 }
 
@@ -89,16 +100,21 @@ function clearPomodoroSession() {
 
 export function HabitSessionModal({
   habit,
+  block,
   currentValue,
   isFutureSelectedDate,
   onSetValue,
   showToast,
   onRequestEdit,
+  onOpenConnect,
   onClose,
 }: HabitSessionModalProps) {
-  const habitColor = getHabitColor(habit);
-  const factor = timeUnitMinuteFactor(habit.unit);
-  const target = habit.targetValue ?? 0;
+  // Free session (block entry, no habit linked): no colour, no unit, no target.
+  const isFree = habit === null;
+  const habitColor = habit ? getHabitColor(habit) : null;
+  const factor = habit ? timeUnitMinuteFactor(habit.unit) : null;
+  const target = habit ? (habit.targetValue ?? 0) : 0;
+  const focusTitle = habit ? habit.name : (block?.title ?? "Focus session");
 
   const [timer, setTimer] = useState(freshTimer);
   const [nowMs, setNowMs] = useState(0);
@@ -171,7 +187,7 @@ export function HabitSessionModal({
           const writeValue = Math.max(currentValue, target);
           if (writeValue > currentValue) {
             onSetValue(writeValue);
-            showToast(`Target reached — ${target} ${habit.unit ?? "units"} logged`);
+            showToast(`Target reached — ${target} ${habit?.unit ?? "units"} logged`);
           } else {
             showToast("Target reached — earlier logged time already covers today");
           }
@@ -193,7 +209,7 @@ export function HabitSessionModal({
     }, TICK_MS);
 
     return () => clearInterval(id);
-  }, [running, pomRunning, targetMs, timer, currentValue, target, isFutureSelectedDate, pomodoroSettings, onSetValue, showToast, habit.unit]);
+  }, [running, pomRunning, targetMs, timer, currentValue, target, isFutureSelectedDate, pomodoroSettings, onSetValue, showToast, habit?.unit]);
 
   /**
    * Bank the elapsed focused minutes over whatever was already logged.
@@ -208,6 +224,10 @@ export function HabitSessionModal({
    */
   const bankElapsed = useCallback(
     (value?: number) => {
+      // A free session (block entry, no habit linked) banks nowhere — ADR 0009.
+      // Deliberate no-op, not a dropped guard: the linked-habit path below is
+      // the guard, and removing the whole branch would strand the habit model.
+      if (!habit) return;
       if (isFutureSelectedDate) return;
       if (factor === null || target <= 0) return; // counter writes land directly
 
@@ -220,11 +240,13 @@ export function HabitSessionModal({
       }
       return minutes;
     },
-    [factor, target, currentValue, isFutureSelectedDate, onSetValue]
+    [habit, factor, target, currentValue, isFutureSelectedDate, onSetValue]
   );
 
   const handleToggle = () => {
-    if (isFutureSelectedDate) {
+    // A future-date warning only matters when something could be written; a
+    // free session writes nothing, so it may run on any date it was opened on.
+    if (isFutureSelectedDate && habit) {
       showToast("Cannot complete habits for future dates.");
       return;
     }
@@ -337,26 +359,35 @@ export function HabitSessionModal({
           <div className="w-12 h-1.5 rounded-full bg-outline/20 mb-3" />
           <div className="w-full flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="text-2xl shrink-0">{habit.icon}</span>
+              <span className="text-2xl shrink-0">{habit ? habit.icon : "🎯"}</span>
               <div className="min-w-0">
                 <h2 className="text-lg font-bold tracking-tight text-on-surface truncate">
-                  {habit.name}
+                  {focusTitle}
                 </h2>
-                <p className="text-[11px] font-mono" style={{ color: habitColor }}>
-                  {target > 0 ? `${target} ${habit.unit ?? "units"} / day` : "No daily target yet"}
+                <p
+                  className="text-[11px] font-mono"
+                  style={habitColor ? { color: habitColor } : undefined}
+                >
+                  {habit
+                    ? target > 0
+                      ? `${target} ${habit.unit ?? "units"} / day`
+                      : "No daily target yet"
+                    : "Focus session · from your schedule"}
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={onRequestEdit}
-                className="h-9 px-3 rounded-full bg-surface-container-high flex items-center gap-1.5 text-xs font-bold text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-                title="Edit this habit"
-              >
-                <Pencil className="w-3.5 h-3.5" />
-                Edit habit
-              </button>
+              {onRequestEdit && (
+                <button
+                  type="button"
+                  onClick={onRequestEdit}
+                  className="h-9 px-3 rounded-full bg-surface-container-high flex items-center gap-1.5 text-xs font-bold text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+                  title="Edit this habit"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                  Edit habit
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onClose}
@@ -369,8 +400,28 @@ export function HabitSessionModal({
           </div>
         </div>
 
-        {/* Mode toggle — only for time-unit habits with a target */}
-        {factor !== null && target > 0 && (
+        {/* D1/ADR 0009 — block-entry connect control. The picker sheet itself
+            lives with the planner (it owns the habit list); this only hands off. */}
+        {block && onOpenConnect && (
+          <button
+            type="button"
+            onClick={onOpenConnect}
+            className="w-full rounded-2xl border border-outline/15 bg-surface-container-low px-4 py-2.5 flex items-center gap-2.5 text-left cursor-pointer hover:bg-surface-container-high transition-colors"
+            title={isFree ? "Link a habit so this focus time counts toward it" : "Link this block to a different habit"}
+          >
+            <Link2 className="w-4 h-4 text-primary shrink-0" />
+            <span className="text-xs text-on-surface min-w-0 truncate">
+              {isFree ? (
+                <>Connect to a habit — focus time will count toward it</>
+              ) : (
+                <>Connected: <span className="font-bold">{habit?.name}</span> · change</>
+              )}
+            </span>
+          </button>
+        )}
+
+        {/* Mode toggle — for free sessions and time-unit habits with a target */}
+        {(isFree || (factor !== null && target > 0)) && (
           <div className="flex items-center justify-center">
             <div className="inline-flex rounded-xl bg-surface-container-low border border-outline/10 p-1">
               <button
@@ -401,16 +452,44 @@ export function HabitSessionModal({
           </div>
         )}
 
-        {factor === null ? (
-          <HabitSessionCounter
-            habit={habit}
-            target={target}
-            value={currentValue}
-            disabled={isFutureSelectedDate}
-            blockedMessage="Cannot log habits for future dates"
-            onSetValue={onSetValue}
-          />
-        ) : target > 0 ? (
+        {isFree ? (
+          /* Free block session (no habit linked): pure focus time — a count-up
+             stopwatch or a Pomodoro. Nothing is written anywhere on stop/close. */
+          sessionMode === "pomodoro" ? (
+            <HabitSessionPomodoro
+              habit={null}
+              settings={pomodoroSettings}
+              phaseElapsedMs={pomRunning ? pomodoroPhaseElapsedMs(pomodoro, nowMs) : 0}
+              phase={pomodoro.phase}
+              running={pomRunning}
+              bankedMinutes={pomodoro.bankedMinutes}
+              targetMinutes={0}
+              onToggle={handleToggle}
+              onRestart={handleRestart}
+              onEditPhaseDuration={handleEditPhaseDuration}
+            />
+          ) : (
+            <HabitSessionTimer
+              habit={null}
+              targetMs={0}
+              elapsedMs={elapsed}
+              running={running}
+              loggedValue={0}
+              onToggle={handleToggle}
+              onRestart={handleRestart}
+            />
+          )
+        ) : habit ? (
+          factor === null ? (
+            <HabitSessionCounter
+              habit={habit}
+              target={target}
+              value={currentValue}
+              disabled={isFutureSelectedDate}
+              blockedMessage="Cannot log habits for future dates"
+              onSetValue={onSetValue}
+            />
+          ) : target > 0 ? (
           sessionMode === "pomodoro" ? (
             <HabitSessionPomodoro
               habit={habit}
@@ -440,18 +519,23 @@ export function HabitSessionModal({
             <p className="text-sm text-on-surface font-semibold">
               This habit has no daily target yet.
             </p>
-            <button
-              type="button"
-              onClick={onRequestEdit}
-              className="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-bold cursor-pointer active:scale-95 transition-transform"
-            >
-              Set a target
-            </button>
+            {onRequestEdit && (
+              <button
+                type="button"
+                onClick={onRequestEdit}
+                className="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-bold cursor-pointer active:scale-95 transition-transform"
+              >
+                Set a target
+              </button>
+            )}
           </div>
-        )}
+        )
+        ) : null}
 
         <p className="text-center text-[10px] font-mono text-on-surface-variant/70">
-          Press and hold the habit card anytime to come back here
+          {block
+            ? "Tap the block's category icon anytime to come back here"
+            : "Press and hold the habit card anytime to come back here"}
         </p>
       </div>
     </div>

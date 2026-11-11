@@ -18,8 +18,10 @@ import { getHabitColor } from "@/lib/utils/habit-colors";
 import { Check, Pause, Play, RotateCcw } from "lucide-react";
 
 interface HabitSessionTimerProps {
-  habit: Habit;
-  /** The target in ms of running time. */
+  /** Null = the block-entry free session (D1/ADR 0009): no habit, so the
+   * clock is a pure count-up and the ring stays empty — nothing to reach. */
+  habit: Habit | null;
+  /** The target in ms of running time. 0 = no target: count up instead. */
   targetMs: number;
   elapsedMs: number;
   running: boolean;
@@ -41,16 +43,17 @@ export function HabitSessionTimer({
   onToggle,
   onRestart,
 }: HabitSessionTimerProps) {
-  const habitColor = getHabitColor(habit);
+  const habitColor = habit ? getHabitColor(habit) : null;
   const reached = targetMs > 0 && elapsedMs >= targetMs;
   const progress = targetMs > 0
     ? Math.min(1, Math.max(0, elapsedMs / targetMs))
     : 0;
 
-  // Before the target the big clock is what is LEFT; once the target is
-  // reached it becomes the elapsed count-up. The flip is the completion
-  // animation working with the ring turning full-circle.
-  const clock = reached ? elapsedMs : Math.max(0, targetMs - elapsedMs);
+  // No target: the clock IS the elapsed count (a free focus session has
+  // nothing to count down to). Before the target the big clock is what is
+  // LEFT; once the target is reached it becomes the elapsed count-up. The
+  // flip is the completion animation working with the ring turning full-circle.
+  const clock = targetMs === 0 ? elapsedMs : reached ? elapsedMs : Math.max(0, targetMs - elapsedMs);
 
   return (
     <div className="flex flex-col items-center gap-4 py-2">
@@ -67,10 +70,10 @@ export function HabitSessionTimer({
             fill="none"
             strokeWidth="10"
             strokeLinecap="round"
-            stroke={habitColor}
+            {...(habitColor ? { stroke: habitColor } : { className: "stroke-primary" })}
             strokeDasharray={CIRCUMFERENCE}
             strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
-            className="transition-[stroke-dashoffset] duration-500 ease-out"
+            style={{ transition: "stroke-dashoffset 500ms ease-out" }}
           />
         </svg>
         <div className="flex flex-col items-center gap-1">
@@ -78,7 +81,7 @@ export function HabitSessionTimer({
             {formatStopwatch(clock)}
           </span>
           <span className="text-[10px] font-mono text-on-surface-variant uppercase tracking-wide">
-            {reached ? "Focused — target reached" : "Remaining"}
+            {reached ? "Focused — target reached" : targetMs === 0 ? "Focused time" : "Remaining"}
           </span>
         </div>
       </div>
@@ -100,7 +103,9 @@ export function HabitSessionTimer({
       )}
 
       <p className="text-xs font-mono text-on-surface-variant">
-        {loggedValue} of {targetMs / 60000} {habit.unit ?? "units"} logged today
+        {targetMs === 0
+          ? "Free focus — nothing is logged"
+          : `${loggedValue} of ${targetMs / 60000} ${habit?.unit ?? "units"} logged today`}
       </p>
 
       <div className="flex items-center gap-3">

@@ -312,6 +312,14 @@ export interface ScheduleBlock {
   /** Evening reflection for the day. Written by the 20:00 shutdown flow,
    * viewable per day on the planner; optional, never required to close the day. */
   reflection?: string;
+  /**
+   * D1 / ADR 0009: optional link to the habit this block's focus time banks
+   * into. Absent = the block runs a pure focus timer that logs nowhere. Set
+   * and cleared ONLY from the focus session's connect control; never written
+   * by the block editor or any other path. Not indexed: nothing queries
+   * blocks-by-habit, and an index would need a schema version bump.
+   */
+  habitId?: string;
 }
 
 /**

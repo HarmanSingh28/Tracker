@@ -40,6 +40,12 @@ interface TimelineHourSlotProps {
   onShowHint: (msg: string) => void;
   onMoveBlock?: (block: ScheduleBlock, toHour: number) => void;
   /**
+   * D1/ADR 0009: tapping a Deep Focus (`work`) block's category icon opens the
+   * focus session for that block. Other categories keep the decorative badge;
+   * absent = feature off (the icon stays a badge everywhere).
+   */
+  onOpenFocus?: (block: ScheduleBlock) => void;
+  /**
    * Proportional card height in pixels, computed by the rail from the block's
    * actual minute span (`calculateBlockHeight(minutes)`, the owner-chosen log
    * curve). When given, the card
@@ -73,6 +79,7 @@ export function TimelineHourSlot({
   onToggleStatus,
   onShowHint,
   onMoveBlock,
+  onOpenFocus,
   heightPx,
 }: TimelineHourSlotProps) {
   const longPressTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -451,16 +458,33 @@ export function TimelineHourSlot({
           </span>
         </div>
 
-        {/* Structured Node Glyph on Rail */}
+        {/* Structured Node Glyph on Rail. For a Deep Focus (`work`) block the
+            glyph is the focus entry (D1/ADR 0009): tap it to open the focus
+            session for that block. stopPropagation keeps the row's editor tap
+            from also firing. Every other category keeps the plain badge. */}
         <div className="relative shrink-0">
           {isCurrent && (
             <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
           )}
-          <div
-            className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
-          >
-            <CatIcon className="w-4 h-4" />
-          </div>
+          {slot.block && slot.block.category === "work" && onOpenFocus ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenFocus(slot.block as ScheduleBlock);
+              }}
+              title="Open focus session for this block"
+              className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner cursor-pointer hover:brightness-110 active:scale-95 transition-all`}
+            >
+              <CatIcon className="w-4 h-4" />
+            </button>
+          ) : (
+            <div
+              className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
+            >
+              <CatIcon className="w-4 h-4" />
+            </div>
+          )}
         </div>
 
         {/* Title & Details */}
