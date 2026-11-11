@@ -249,6 +249,17 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
   startMin: number;
   endMin: number;
   candidates: readonly T[];
+  /**
+   * Refuse to absorb a block that starts BEFORE `q.startMin`.
+   *
+   * A block with no stored category is painted as its hour default, so growing
+   * the union upward moves the card's start hour and silently repaints it: a
+   * 23:00 `Rest & Sleep` stub joining its 22:00 neighbour came back as
+   * `Deep Focus`. `/day-schedule` sets this for blank rows and for a block it is
+   * creating in this save, so the card the user just wrote keeps the category
+   * they watched while typing.
+   */
+  noUpwardMerge?: boolean;
 }): MergeMinutesResult | null => {
   if (q.endMin <= q.startMin) return null;
   const title = (q.title || "").trim().toLowerCase();
@@ -284,6 +295,7 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
       if (!range) continue;
       const [cs, ce] = range;
       if ((c.title || "").trim().toLowerCase() !== title) continue;
+      if (q.noUpwardMerge && cs < q.startMin) continue;
       // The entry text alone is not enough (owner rule: same text AND same
       // category), but the category has to be compared as a FAMILY, not as a
       // spelling: identical-text sleep rows stored `sleep` and `rest` displayed

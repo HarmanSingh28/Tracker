@@ -39,6 +39,8 @@ import { FloatingBlock } from "@/components/planner/floating-block";
 import { FlyingToCorner, type CornerFlight } from "@/components/planner/flying-to-corner";
 import { AnimatedBlockGroup } from "@/components/planner/animated-block-group";
 import { groupPlannerHours } from "@/lib/utils/planner-hour-groups";
+import type { PlannerHourSlotLike } from "@/lib/utils/planner-hour-groups";
+import { effectiveCategoryKey } from "@/lib/utils/schedule-category-key";
 import {
   minuteOfLabel,
   blockDurationMinutes,
@@ -549,7 +551,7 @@ export function PlannerContent() {
   }, [setSelectedDate, setBlocks]);
 
   // Build full 24 hours array (Unscheduled hours remain EMPTY - no fake titles)
-  const full24Hours = useMemo(() => {
+  const full24Hours = useMemo<PlannerHourSlotLike[]>(() => {
     return Array.from({ length: 24 }, (_, h) => {
       const sTime = `${String(h).padStart(2, "0")}:00`;
       const eTime = `${String((h + 1) % 24 === 0 ? 24 : h + 1).padStart(2, "0")}:00`;
@@ -578,7 +580,12 @@ export function PlannerContent() {
         endTime: matching ? matching.endTime : eTime,
         block: matching || null,
         title: matching ? matching.title : "", // KEEP EMPTY IF NOT WRITTEN BY USER!
-        category: matching ? matching.category : "",
+        // A saved block with no stored category is painted as its HOUR default —
+        // the same table `/day-schedule` paints it with. Without this fold the
+        // planner fell through to the "Open Slot" clock badge, so every block
+        // the user typed without picking a category showed a clock instead of
+        // its category icon. Empty (unwritten) hours still pass "".
+        category: matching ? effectiveCategoryKey(matching.category, h) : "",
         isCustom: !!matching,
         status: matching?.status || "pending",
       };

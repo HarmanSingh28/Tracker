@@ -325,6 +325,39 @@ describe("findAdjacentMergeMinutes", () => {
     expect(out!.absorbedIds).toEqual(["c"]);
   });
 
+  it("never absorbs the block above when noUpwardMerge is set", () => {
+    // A blank block is painted as its HOUR default, so growing the union upward
+    // moves the start hour and repaints it. /day-schedule sets this for a block
+    // it is creating right now and for blank rows.
+    const above = b("above", "21:00", "22:00", "sleep", "");
+    const below = b("below", "23:00", "24:00", "sleep", "");
+
+    const upward = findAdjacentMergeMinutes({
+      title: "sleep",
+      category: "",
+      startMin: 1320, // 22:00
+      endMin: 1380,
+      candidates: [above],
+      noUpwardMerge: true,
+    });
+    expect(upward).toBeNull();
+
+    // Joining a LATER neighbour keeps the start hour (and the painted
+    // category) where the user left it.
+    const downward = findAdjacentMergeMinutes({
+      title: "sleep",
+      category: "",
+      startMin: 1320,
+      endMin: 1380,
+      candidates: [below],
+      noUpwardMerge: true,
+    });
+    expect(downward).not.toBeNull();
+    expect(downward!.startMin).toBe(1320);
+    expect(downward!.endMin).toBe(1440);
+    expect(downward!.absorbedIds).toEqual(["below"]);
+  });
+
   it("refuses a union that would cover the whole day", () => {
     // A 00:00–24:00 row is trimmed to its first hour on load, so creating one
     // here would lose 23 hours the moment the page reloads.

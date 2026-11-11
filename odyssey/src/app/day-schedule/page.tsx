@@ -838,12 +838,26 @@ function DayScheduleContent() {
         // stayed split forever.
         const fresh = await db.scheduleBlocks.where("date").equals(dateStr).toArray();
         const savedCategory = row.kind === "block" ? blockSavedCategory : newBlockCategory;
+        /**
+         * Owner bug report (2026-11-11): typing a block whose text matches the
+         * block ABOVE made the new card jump into it and change category. Two
+         * causes, both closed here:
+         *
+         * - A block created in this save must never be swallowed upward — the
+         *   user just wrote it as its own card.
+         * - A blank stored category is painted as the HOUR default, so absorbing
+         *   the block above moves the start hour and repaints the card (23:00
+         *   `Rest & Sleep` → 22:00 `Deep Focus`). Blank rows therefore never
+         *   grow upward; joining a later neighbour keeps the start — and the
+         *   category the user watched — where it is.
+         */
         const merge = savedId && titleToSave
           ? findAdjacentMergeMinutes({
               title: titleToSave,
               category: savedCategory,
               startMin: row.startMin,
               endMin: row.endMin,
+              noUpwardMerge: row.kind === "empty" || !(savedCategory || "").trim(),
               candidates: fresh.filter(
                 (r) => r.id !== savedId && r.userId === userId
               ),
@@ -1301,12 +1315,13 @@ function DayScheduleContent() {
             title="Click to change block type"
             className={`relative w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} hover:brightness-110 active:scale-95 transition-all cursor-pointer shadow-inner`}
           >
-            {/* Keyed by category: a suggestion appearing (or changing) under
-                the user's fingers remounts the icon and replays the fade, so
-                the remembered category eases in instead of popping. */}
-            <span key={cat.label} className="inline-flex animate-in fade-in duration-150">
-              <CatIcon className="w-4 h-4" />
-            </span>
+            {/* The icon deliberately carries no entrance animation and no
+                `key`. Keying it by category remounted the span whenever the
+                suggestion flipped (first letter typed, remembered category
+                appearing) or Enter merged the row, which replayed the fade —
+                the owner saw the icon blink on every linebreak. Swapping the
+                Lucide component in place is enough. */}
+            <CatIcon className="w-4 h-4" />
           </button>
 
           {/* Category Selection Dropdown Popup.
