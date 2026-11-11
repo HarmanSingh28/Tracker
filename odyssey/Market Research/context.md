@@ -678,6 +678,14 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-11 - Stats: Habits card moved directly under the calendar
+
+**What shipped:** on the Stats screen the Habits card now sits **immediately after the monthly heatmap calendar**, ahead of the Wallpaper Studio gateway and the 2x2 KPI tiles. Pure JSX reorder of an already-shipped block — the card itself, its content, and `/stats/habits` are unchanged; nothing else on the screen moved relative to each other.
+
+**Why:** the calendar and the habits card are both "how have I been doing" surfaces and belong together; the wallpaper promo and the KPI numbers are secondary and now sit below the fold of that pair.
+
+**Verification:** `npm run verify` EXIT 0 (no logic touched).
+
 ### 2026-11-11 - D1 focus session from a planner block's category icon (SHIPPED)
 
 **What shipped:** tapping a Deep Focus (`work`) block's **category icon** on the Planner — on the single-hour rail and on the merged multi-hour card (the typical 2-hour Deep Work case, wired via `primaryBlock`) — opens the focus session for that block; tapping the block anywhere else still opens the editor, which gained **no** Start focus button. Quick Schedule is untouched (its icon keeps the type switcher), and every other category's icon stays a decorative badge. The session page: an unlinked block runs **free focus** — a count-up stopwatch or a Pomodoro with a neutral primary ring ("Focused time" / "Free focus — nothing is logged") that writes **nothing** on stop or close. A "Connect to a habit" control attaches the block to a habit **persistently** (`ScheduleBlock.habitId?`, additive schema, ADR 0009); linked sessions then behave exactly like habit-card sessions — target countdown, day auto-complete at target, max-model banking of elapsed minutes, Pomodoro phases. Closing a session whose block is still `pending` asks **once** "Mark done?"; the owner's tap does the write (XP + confetti + `completedAt`). Never automatic — and deliberately **not** gated on the block's end time, an exception to the status pills' `canReview` rule recorded in ADR 0009 (the prompt only ever appears because a session actually ran).

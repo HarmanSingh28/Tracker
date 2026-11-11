@@ -575,6 +575,15 @@ export default function StatsPage() {
         </div>
       </div>
 
+      <HabitsStatsSection
+        habits={habits}
+        logs={habitLogs}
+        logsByHabitDate={logsByHabitDate}
+        historyByHabit={historyByHabit}
+        todayStr={todayStr}
+        weekComparison={weekComparison}
+      />
+
       {/* WALLPAPER STUDIO GATEWAY CARD -- hidden entirely when the wallpaper
           master switch is off, so the feature is unreachable rather than
           merely inert. Also hidden until the authoritative state resolves, so
@@ -683,15 +692,6 @@ export default function StatsPage() {
           </div>
         </div>
       </div>
-
-      <HabitsStatsSection
-        habits={habits}
-        logs={habitLogs}
-        logsByHabitDate={logsByHabitDate}
-        historyByHabit={historyByHabit}
-        todayStr={todayStr}
-        weekComparison={weekComparison}
-      />
 
       {/* Day Overview Pop-up Modal (Opens on Tap) */}
       {popupDate && popupDayStats && (
