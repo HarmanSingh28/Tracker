@@ -335,7 +335,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 80 lines, 2 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 49 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 48 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 21 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 25 lines, 25 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
@@ -479,7 +479,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **C10** -- Desktop keyboard shortcuts. `NOT BUILT` · spec: `plans/phase-2.md L64`
 **4.4 Focus & digital wellbeing — `§5 D L256–272`**
 - [x] **D1** -- Full-screen Focus Session with Why, countdown, Mark Complete. `PARTIAL` · spec: `plans/phase-2.md L69`
-- [ ] **D2** -- Timer choices: stopwatch / countdown / Pomodoro layouts. `PARTIAL` · spec: `plans/phase-2.md L70`
+- [x] **D2** -- Timer choices: stopwatch / countdown / Pomodoro layouts. `SHIPPED` · spec: `plans/phase-2.md L70`
 - [ ] **D3** -- Subject/category analytics for sessions. `NOT BUILT` · spec: `plans/phase-2.md L71`
 - [ ] **D5** -- Focus Guard nudge, soundscapes, breathing. `NOT BUILT` · spec: `plans/phase-2.md L72`
 - [ ] **D8** -- Focus start animation (radar/ripple). `NOT BUILT` · spec: `plans/phase-2.md L73`
