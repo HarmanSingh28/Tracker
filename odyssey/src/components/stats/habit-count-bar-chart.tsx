@@ -5,10 +5,13 @@
  *
  * Two behaviours the owner asked for specifically:
  *
- * 1. **Horizontal paging, not a scroll container.** A visible window of bars with
- *    a chevron on each side, one arrow tap = `BAR_WINDOW_STEP` bars. A nested
+ * 1. **Horizontal paging, not a scroll container.** A visible window of 14 bars
+ *    with a chevron on each side, one arrow tap = `BAR_WINDOW_STEP` bars. A nested
  *    scroller would capture vertical page swipes (the same reason the heatmap
  *    pages instead of scrolling — see `heatmap-window.ts`).
+ *    The chevrons are always rendered and disabled at the ends. They used to be
+ *    conditional on there being more than one window, which made a short history
+ *    look like paging had not been built at all.
  * 2. **The cursor stays the ordinary arrow.** The container used to carry
  *    `cursor-crosshair`, which read as "click to inspect"; the value card now
  *    appears by itself as the pointer moves, so there is nothing to click and the
@@ -41,6 +44,7 @@ interface Props {
 }
 
 function detailText(habit: Habit, p: CountedBarPoint): string {
+  if (p.beforeCreation) return "Before this habit existed";
   if (!p.scheduled) return "Rest day";
   const unit = habit.unit ? ` ${habit.unit}` : "";
   if (p.value <= 0) return `No entry · target ${p.target}${unit}`;
@@ -50,7 +54,7 @@ function detailText(habit: Habit, p: CountedBarPoint): string {
 export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayStr }: Props) {
   const color = useMemo(() => getHabitColor(habit), [habit]);
   const allPoints = useMemo(
-    () => countedBarSeriesAll(habit, completedByDate, valueByDate, todayStr),
+    () => countedBarSeriesAll(habit, completedByDate, valueByDate, todayStr, BAR_VISIBLE_DAYS),
     [habit, completedByDate, valueByDate, todayStr]
   );
 
@@ -71,14 +75,13 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
   // Rescales to the visible window only: a single spike last year must not
   // flatten every bar on screen for the two weeks the user is looking at.
   const maxVal = useMemo(
-    () => Math.max(habit.targetValue || 1, ...points.map((p) => p.value), 1),
+    () => Math.max(habit.targetValue || 1, ...points.map((p) => (p.beforeCreation ? 0 : p.value)), 1),
     [habit.targetValue, points]
   );
 
   const active = activeIdx != null ? points[activeIdx] : null;
   const atOldest = start === 0;
   const atNewest = start >= maxStart;
-  const pager = maxStart > 0;
 
   const page = useCallback(
     (dir: -1 | 1) => {
@@ -116,18 +119,15 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
 
   return (
     <div className="flex items-center gap-1 min-w-0">
-      {pager ? (
-        <button
-          type="button"
-          onClick={() => page(-1)}
-          disabled={atOldest}
-          aria-label="Earlier days"
-          className={`${arrowBase} ${atOldest ? "text-on-surface-variant/25" : "text-on-surface-variant hover:bg-surface-container-highest cursor-pointer"}`}
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-      ) : null}
-
+      <button
+        type="button"
+        onClick={() => page(-1)}
+        disabled={atOldest}
+        aria-label="Earlier days"
+        className={`${arrowBase} ${atOldest ? "text-on-surface-variant/25" : "text-on-surface-variant hover:bg-surface-container-highest cursor-pointer"}`}
+      >
+        <ChevronLeft className="w-4 h-4" />
+      </button>
       <div
         className="relative flex-1 min-w-0 h-28 rounded-xl bg-surface-container-high/40 border border-outline/[0.06] px-2 pt-2 pb-5 select-none touch-none"
         onPointerDown={onPointerDown}
@@ -145,6 +145,15 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
         )}
         <div className="pointer-events-none absolute inset-x-2 top-2 bottom-5 flex items-end gap-[3px]">
           {points.map((p, i) => {
+            if (p.beforeCreation) {
+              // A day before the habit existed: drawn as an empty slot so the
+              // two-week grid stays regular without implying a missed day.
+              return (
+                <div key={p.date} className="flex-1 min-w-0 h-full flex items-end justify-center" aria-hidden="true">
+                  <span className="w-full rounded-t-[3px]" style={{ height: "2px", backgroundColor: "transparent" }} />
+                </div>
+              );
+            }
             const h = p.value > 0 ? Math.max(3, (p.value / maxVal) * 100) : 0;
             const isActive = activeIdx === i;
             const fill = !p.scheduled ? "transparent" : p.complete ? color : `${color}88`;
@@ -178,26 +187,30 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
         {active && tooltipStyle && (
           <div className="pointer-events-none absolute bottom-[calc(100%-0.25rem)] z-20 -translate-x-1/2" style={tooltipStyle}>
             <div className="whitespace-nowrap rounded-lg bg-surface-container-highest/95 border border-outline/[0.12] shadow-lg px-2.5 py-1.5 text-[11px] font-mono text-on-surface">
-              <div className="font-bold" style={{ color }}>
-                {active.value}{habit.unit ? ` ${habit.unit}` : ""}
-              </div>
-              <div className="text-on-surface-variant text-[10px]">{active.shortLabel} · {detailText(habit, active)}</div>
+              {active.beforeCreation ? (
+                <div className="text-on-surface-variant">Before this habit existed</div>
+              ) : (
+                <>
+                  <div className="font-bold" style={{ color }}>
+                    {active.value}{habit.unit ? ` ${habit.unit}` : ""}
+                  </div>
+                  <div className="text-on-surface-variant text-[10px]">{active.shortLabel} · {detailText(habit, active)}</div>
+                </>
+              )}
             </div>
           </div>
         )}
       </div>
 
-      {pager ? (
-        <button
-          type="button"
-          onClick={() => page(1)}
-          disabled={atNewest}
-          aria-label="Later days"
-          className={`${arrowBase} ${atNewest ? "text-on-surface-variant/25" : "text-on-surface-variant hover:bg-surface-container-highest cursor-pointer"}`}
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      ) : null}
+      <button
+        type="button"
+        onClick={() => page(1)}
+        disabled={atNewest}
+        aria-label="Later days"
+        className={`${arrowBase} ${atNewest ? "text-on-surface-variant/25" : "text-on-surface-variant hover:bg-surface-container-highest cursor-pointer"}`}
+      >
+        <ChevronRight className="w-4 h-4" />
+      </button>
     </div>
   );
 }

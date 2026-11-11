@@ -102,6 +102,8 @@ export interface CountedBarPoint {
   target: number;
   scheduled: boolean;
   complete: boolean;
+  /** The day is before this habit existed, so it can show nothing at all. */
+  beforeCreation?: boolean;
 }
 
 export function countedBarSeries(
@@ -140,28 +142,49 @@ export function countedBarSeries(
  * rebuild the same arithmetic each time. Cheap enough to hold — one object per
  * day of the habit's life, and a habit's life is bounded by its own history.
  *
- * The start never precedes `createdAt` (the plan's eligibility rule): paging back
- * past the day a habit existed would draw a row of days it was never scheduled
- * for and could not have earned.
+ * **The series is padded back to at least `BAR_MIN_DAYS` before `endDate`**, even
+ * when the habit is younger than that. This is deliberate: the chart pages in
+ * fixed windows, so a habit created three days ago would otherwise produce three
+ * bars and no window to page — the arrows silently disappeared. Days before
+ * `createdAt` are marked `beforeCreation` and drawn as empty columns, which is
+ * also the truthful reading: the habit did not exist, so nothing was missed.
  */
 export function countedBarSeriesAll(
   habit: Habit,
   completedByDate: CompletedByDate,
   valueByDate: ValueByDate,
-  endDate: string
+  endDate: string,
+  minDays = 14
 ): CountedBarPoint[] {
   const first = typeof habit.createdAt === "string" ? habit.createdAt.slice(0, 10) : "";
-  // A creation date we cannot read means we cannot know when it began, so the
-  // series stops at today rather than inventing a start.
-  if (!first || first > endDate) {
-    return countedBarSeries(habit, completedByDate, valueByDate, endDate, 1);
-  }
-  const [fy, fm, fd] = first.split("-").map(Number);
+
+  // The window must never start before the oldest of (creation day, the minimum
+  // span). A creation date we cannot read still pages through `minDays`, so the
+  // control does not vanish on legacy rows.
+  let start = first && first <= endDate ? first : endDate;
+  const [sy, sm, sd] = start.split("-").map(Number);
   const [ey, em, ed] = endDate.split("-").map(Number);
+  const spanToToday = Math.round(
+    (new Date(ey, em - 1, ed).getTime() - new Date(sy, sm - 1, sd).getTime()) / 86_400_000
+  );
+  if (spanToToday + 1 < minDays) {
+    start = addDays(endDate, -(minDays - 1));
+  }
+
+  const [fy, fm, fd] = start.split("-").map(Number);
   const span = Math.round(
     (new Date(ey, em - 1, ed).getTime() - new Date(fy, fm - 1, fd).getTime()) / 86_400_000
   );
-  return countedBarSeries(habit, completedByDate, valueByDate, endDate, Math.max(1, span + 1));
+  const points = countedBarSeries(habit, completedByDate, valueByDate, endDate, Math.max(1, span + 1));
+
+  // Only a usable creation day (one at or before the window's end) can label a
+  // column as pre-existence. A creation stamp in the future — clock skew, a
+  // restored backup — would otherwise blank every real bar in the window.
+  if (!first || first > endDate) return points;
+  for (const p of points) {
+    if (p.date < first) p.beforeCreation = true;
+  }
+  return points;
 }
 
 export function resolveToday(): string {

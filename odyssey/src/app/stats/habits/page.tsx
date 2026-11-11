@@ -58,7 +58,7 @@ export default function HabitGraphsPage() {
         <div>
           <h2 className="text-xl font-bold tracking-tight text-on-surface">Habit graphs</h2>
           <p className="text-[11px] font-mono text-on-surface-variant">
-            Tap a day or bar for details · simple & quit habits show heatmaps, counted habits show values
+            Tap a day for details · drag across counted bars for their values
           </p>
         </div>
       </div>
