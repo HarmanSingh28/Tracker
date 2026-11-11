@@ -83,9 +83,14 @@ process rules (§6), the risk register (§7), and resolved conflicts (§2).
     The status record is not optional paperwork; a commit that ships code without it is
     the same defect as uncommitted work, just harder to spot. The pre-commit hook
     enforces this (see "The commit sequence" below).
-12. **Never leave a background server running.** Start it, assert `Ready`, use it, and
-    kill it by the port's owning PID — `scripts/dev-server.ps1 up|down` does all of it
-    for you. Never issue raw `Start-Process`.
+12. **Never leave a background server running — and NEVER stop the one on port 3000.**
+    Start yours on 3100, assert `Ready`, use it, kill it by the port's owning PID —
+    `scripts/dev-server.ps1 up|down` does all of it for you. Never issue raw `Start-Process`.
+    **Port 3000 is the owner's own server, in every environment, for every agent.** Do not
+    start on it, do not stop it, do not "free" it. An agent that kills 3000 takes the owner's
+    app away mid-use, and the next agent then tests against a dead port. The script enforces
+    this in code — `down` only touches 3100 and 3001, and `up -Port 3000` is refused — so the
+    rule survives even if this sentence is edited away.
 13. **Max component file size: 200–250 lines.** Never write monolithic components. If a file
     approaches 250 lines, subcomponents (rows, cards, modals, toolbars) MUST be extracted
     into `src/components/<feature>/`.
@@ -216,11 +221,17 @@ mode `context.md` §0.2 exists to prevent.
 running forever, holding its port — the tool call *looks* finished. That trap
 happened three times in one session before it was written down.
 
+**Port 3000 belongs to the owner. No agent starts it, stops it, or frees it.**
+Your server goes on **3100**. `down` deliberately leaves 3000 alone and says so
+in its output; `up -Port 3000` is refused. This is enforced in the script, not
+only stated here, because it is the one rule whose violation is invisible to
+whoever breaks it.
+
 **Use the script; never issue raw `Start-Process`:**
 
 ```powershell
 powershell -File scripts\dev-server.ps1 up      # next start on 3100 + asserts Ready (exit 1 if not)
-powershell -File scripts\dev-server.ps1 down    # kills every listener on 3000/3001/3100 by port PID
+powershell -File scripts\dev-server.ps1 down    # kills 3001/3100 by port PID; 3000 is left running
 powershell -File scripts\dev-server.ps1 status  # what is listening right now
 ```
 
@@ -229,9 +240,10 @@ requests — with the **previous** build. `down` kills by the port's owning PID
 because `next start` spawns a child: the process you started may already be
 gone, and the one holding the port is not the one you know about.
 
-Kill **every** listener on 3000 / 3001 / 3100 before finishing a task, and say so in the
+Leave no listener of **yours** on 3001 or 3100 before finishing a task, and say so in the
 report. A server left running is the one mistake that silently corrupts the *next* task
-rather than the current one.
+rather than the current one. **Port 3000 is reported by `status` and otherwise untouched** —
+if it is listening, that is the owner's, and it stays listening.
 
 ### Before you finish
 
@@ -316,8 +328,10 @@ approval), **DURING** (one feature, nothing else), **AFTER** (plain-language rep
 7. After completing a feature, **stop** and let the user decide what is next.
 8. **Update `main_plan.md`, then `context.md`, then commit** — every feature, every time.
    Status that is not written down before the commit did not ship. See "The commit sequence".
-9. **Leave no background server running.** Start it, assert `Ready`, use it, and kill it by the
-   port's owning PID inside one chained command. See "Background servers".
+9. **Leave no background server of your own running — and never stop the one on port 3000.**
+   Start yours on 3100, assert `Ready`, use it, and kill it by the port's owning PID inside
+   one chained command. **Port 3000 is the owner's server: never start, stop, or free it.**
+   See "Background servers".
 ---
 
 # Project memory (Hindsight)

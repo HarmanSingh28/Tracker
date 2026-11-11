@@ -158,7 +158,9 @@ Use the wrapper — it refuses to start on a busy port, asserts `Ready`, and kil
 serves the last production build; editing a stylesheet and checking without rebuilding
 verifies the *previous* build and produces confident, wrong results.
 
-Verify ports yourself at the end: **3000, 3001, 3100.**
+Verify ports yourself at the end: **3001 and 3100 must be free.** Never stop
+**port 3000** — that is the owner's own server in every environment. It is fine,
+and expected, for 3000 to still be listening when you finish.
 
 ---
 
@@ -203,7 +205,8 @@ of `main_plan.md`, and `Set-Content -Encoding UTF8` adds a **BOM**.
 npx tsc --noEmit && npx eslint src && npx vitest run && npm run build
 ```
 
-Then: `main_plan.md` → `context.md` → commit. And confirm no listener on 3000/3001/3100.
+Then: `main_plan.md` → `context.md` → commit. And confirm no listener **of yours** on
+3001/3100 — port **3000** is the owner's and must still be running.
 
 Verification scripts live in `%TEMP%\opencode\verify\`. The reusable ones assert against
 the real UI and read state back out of IndexedDB, so prefer them over a fresh ad-hoc

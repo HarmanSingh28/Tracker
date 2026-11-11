@@ -409,9 +409,16 @@ to v2.0 (ECON-2, contradiction C3).
 
 ```powershell
 powershell -File scripts\dev-server.ps1 up        # start on 3100 + assert Ready (fails if not)
-powershell -File scripts\dev-server.ps1 down      # kill ALL listeners on 3000/3001/3100 by port PID
+powershell -File scripts\dev-server.ps1 down      # kill 3001/3100 by port PID; 3000 is LEFT RUNNING
 powershell -File scripts\dev-server.ps1 status    # what is listening right now
 ```
+
+**Port 3000 is the owner's server and no agent ever stops it.** It is the owner's
+own long-running app in every environment. `down` deliberately skips it and prints
+that it did; `up -Port 3000` is refused with an error. Agents work on 3100. This
+is enforced in `scripts/dev-server.ps1` itself, not only documented, because the
+agent who breaks it sees no failure at all — the owner just loses their app, and
+the next agent tests against a dead port.
 
 The script starts the production server (`next start`, not `next dev`), asserts
 `Ready`, and kills by the port's owning PID, exactly as the historical
@@ -426,9 +433,11 @@ with the **previous** build. "The page loaded" is therefore not evidence that
 what you are testing is what you changed. `EADDRINUSE` in the error log means
 you are reading stale output.
 
-Kill **every** listener on 3000 / 3001 / 3100 before finishing (`down` does
+Kill **every listener of your own** on 3001 / 3100 before finishing (`down` does
 this), and say so in the report. A server left running is the one mistake that
-silently corrupts the *next* task rather than the current one.
+silently corrupts the *next* task rather than the current one. If `status` shows
+**3000 listening, that is the owner's and it stays that way** — report it, do not
+touch it.
 
 **Headless Chrome defaults to `prefers-color-scheme: dark`.** The theme resolves
 through that media query (`theme-store.ts` + the anti-FOUC script in
@@ -678,6 +687,18 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-11 - Port 3000 is the owner's server — never stopped by an agent
+
+**Owner instruction:** never kill the server running at port 3000. Written into every agent-facing surface, and enforced in the script rather than left as prose.
+
+**What changed:** `scripts/dev-server.ps1` now has three port groups — `$ownerPorts = @(3000)` and `$ownPorts = @(3001, 3100)`. `down` stops **only** 3001/3100 and prints `port 3000 left alone (owner-controlled)` when it is listening; `up -Port 3000` is **refused** with exit 1; `status` labels 3000 `(owner-controlled, agents never stop it)`. The rule is repeated in `AGENTS.md` (non-negotiable 12, the Background-servers section, and the FEATURE_WORKFLOW list), `FEATURE_WORKFLOW.md`'s process traps, `docs/TWO-AGENT-WORKING-GUIDE.md` §7 and §9, the workspace-root `AGENTS.md` servers bullet, and `context.md` §7.
+
+**Why enforcement in code, not just docs:** an agent that wrongly kills 3000 sees **no failure at all** — the owner just loses their app mid-use, and the next agent tests against a dead port with a stale-build assumption. Prose in a document can be edited away or skimmed; `$ownPorts` cannot.
+
+**Verified with a real listener:** a throwaway server was bound to 3000, then `down` was run — output reported `port 3000 left alone (owner-controlled)`, `status` still showed it LISTENING on the same pid, and `Invoke-WebRequest http://localhost:3000/` returned **200**. `up -Port 3000` returned `REFUSED ... exit=1`. The throwaway listener was then removed by hand (it was started for the test, not by the owner; 3000 was free before and is free after). `status` now reports 3000 free / 3001 free / 3100 free.
+
+**Superseded guidance:** every earlier statement in this file and in the docs saying "kill every listener on 3000/3001/3100" is **wrong from now on**. 3001 and 3100 are the agent's to clean up; 3000 is not.
+
 ### 2026-11-11 - Stats: Habits card moved directly under the calendar
 
 **What shipped:** on the Stats screen the Habits card now sits **immediately after the monthly heatmap calendar**, ahead of the Wallpaper Studio gateway and the 2x2 KPI tiles. Pure JSX reorder of an already-shipped block — the card itself, its content, and `/stats/habits` are unchanged; nothing else on the screen moved relative to each other.
@@ -817,7 +838,7 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 - **`scripts/plan.js`** owns all status reads/writes: `list / next / show / done / status / refs / reindex / check / queue`. `done` and `status` edit the phase-file line AND regenerate the index in one step, so they cannot drift. `refs` automates the cross-reference sweep. `check` fails on status conflicts and a stale index (it is a dry run - it never writes).
 - **Pre-commit hook** `.githooks/pre-commit` (repo root; `npm run postinstall` sets `core.hooksPath .githooks`): runs `plan.js check` when plan files are staged, and **blocks commits that touch app code but neither the plan nor `context.md`**. Bypass only with `--no-verify` for genuinely docs-exempt changes.
 - **`npm run verify`** = typecheck → lint → tests → build, cheapest that can fail first.
-- **`scripts/dev-server.ps1 up|down|status`** replaces the raw `Start-Process` incantation (start + assert `Ready`, kill 3000/3001/3100 by port PID).
+- **`scripts/dev-server.ps1 up|down|status`** replaces the raw `Start-Process` incantation (start on 3100 + assert `Ready`, kill 3001/3100 by port PID). **Port 3000 is the owner's server and is never stopped by an agent** — `down` skips it by design.
 - **`context.md` §9 is a rolling window** (~6 newest entries). 16 older entries archived to `Market Research/context-log.md` by `scripts/split-context.ps1` (1417 → 814 lines). Durable learnings should be stored in Hindsight; recall instead of re-reading archives. Two session entries that had been pasted inside §0.2 were relocated (the 11-09 one back into §9, the 11-01 one to the archive).
 - **`/verify`** (new OpenCode command, `.opencode/commands/verify.md`): models queue each shipped feature via `plan.js queue add <ID> "<brief>"`; at 5 the queue is full and the owner runs `/verify`, which runs `npm run verify` once and audits all five (status honest, cross-refs swept, session log recorded), reports anything wrong in app terms, then clears the queue.
 - **Root `AGENTS.md`** slimmed to a 60-second orientation + pointer; **`odyssey/AGENTS.md`** is the canonical rulebook (rules 7/11/12 and the commit sequence now reference the tooling; a new "The plan CLI and the /verify queue" section carries the wise-use instructions). `FEATURE_WORKFLOW.md` Stage 3 and `DEVELOPMENT_PLAN.md` §6.5 updated to match.
@@ -880,6 +901,7 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
+- **2026-11-11 (PORT 3000 IS THE OWNER'S — never stopped by an agent):** `scripts/dev-server.ps1` now keeps `$ownerPorts = @(3000)` separate from `$ownPorts = @(3001, 3100)`. `down` stops only 3001/3100 and reports `port 3000 left alone (owner-controlled)`, `up -Port 3000` is refused (exit 1), and `status` labels 3000. Enforced in code because the agent who breaks it sees no failure. Proven with a real listener: bound 3000, ran `down`, still LISTENING on the same pid and `GET /` returned 200; the throwaway was then removed by hand. Every "kill every listener on 3000/3001/3100" sentence in the docs was corrected. **3001/3100 are the agent's to leave free; 3000 stays listening.**
 - **2026-11-11 (D1 SHIPPED — focus session from a planner block's category icon):** Deep Focus (`work`) blocks' category icons (single-hour rail + merged multi-hour card) open the focus session; tapping the block elsewhere still opens the editor. Unlinked = free focus (timer or Pomodoro, neutral ring, banks nothing); "Connect to a habit" links a **counted** habit persistently (`ScheduleBlock.habitId?`, ADR 0009) and linked sessions behave like habit-card sessions. Closing a still-pending block's session asks **once** "Mark done?" — the tap does the write. Deliberately not built (rule 23): editor Start focus button, Quick Schedule entry, focus entry on non-`work` categories, disconnect control, habit linking outside the planner. `npm run verify` EXIT 0; `plan.js check` OK.
 - **2026-11-11 (M22 correction — the planner date strip no longer opens the day it just left):** tapping a **different** date now only selects it; Schedule Distribution opens **only** when the tapped pill is the **already-open** day. The guard (`wasAlreadyOpen = isSelected`) lives in the strip, so a call site cannot forget it, and both sticky **Today** pills got the same fix — they had the identical defect. Verified with real mouse clicks at 390×844: new date → no pop-up, same date → pop-up, third date → no pop-up, Today from another date → no pop-up, Today while open → pop-up; light + dark screenshots, 0 console errors. `M22` stayed `SHIPPED`; the correction is appended to its line and its two now-false sentences were rewritten in the `refs` sweep.
 - **Verify queue is FULL (5/5)** — `DS-1`, `D2`, `E2`, `D1`, `M22`. Run `/verify` to batch-audit all five, then `node scripts/plan.js queue clear`.

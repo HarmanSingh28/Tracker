@@ -27,7 +27,9 @@ odyssey work. It is the only copy; this file only orients you.
 - **Gates:** `npm run verify` in `odyssey/` runs typecheck → lint → tests →
   build, cheapest that can fail first. Plus Kotlin compile if Kotlin changed.
 - **Servers:** `powershell -File scripts/dev-server.ps1 up|down|status`. Never
-  raw `Start-Process`; never leave a listener on 3000/3001/3100.
+  raw `Start-Process`. **Port 3000 is the owner's server — never start it, stop
+  it, or free it, in any environment.** Agents start theirs on 3100; leave no
+  listener of your own on 3001/3100.
 - **Status:** feature lines live in `odyssey/plans/phase-*.md` and are edited
   only via `node scripts/plan.js done|status` (which regenerates the index in
   `main_plan.md`). Never hand-edit status lines.
@@ -45,6 +47,9 @@ odyssey work. It is the only copy; this file only orients you.
 
 This project keeps persistent cross-session memory via Hindsight. See `docs/HINDSIGHT.md` for setup.
 
+- If the `hindsight_*` MCP tools are missing, the server is down: run
+  `powershell -ExecutionPolicy Bypass -File C:\PROJECTS\scripts\hindsight.ps1 up`
+  then reconnect (`opencode mcp list` should show `connected`).
 - **Before non-trivial work**, recall prior context so you do not rediscover it.
 - **After learning something durable** (an architecture decision, a non-obvious constraint, a bug
   and its real fix), store it.
@@ -53,5 +58,5 @@ This project keeps persistent cross-session memory via Hindsight. See `docs/HIND
   Use the REST API examples in `docs/HINDSIGHT.md`.
 - **Never** store secrets, API keys, or user PII in memory.
 - The `Market Research/context.md` §9 session log is a rolling window (~6 newest
-  entries). Older entries are archived in `Market Research/context-log.md` and
-  should be recallable from Hindsight — prefer recall over re-reading archives.
+  entries). Older historical entries are preserved directly in Hindsight memory —
+  recall them via Hindsight instead of maintaining archive log files.

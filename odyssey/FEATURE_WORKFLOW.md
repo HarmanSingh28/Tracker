@@ -181,9 +181,11 @@ Recorded because each one cost real time this session.
 
 - **`Start-Process` never terminates.** It returns while the server keeps running
   forever. Use `powershell -File scripts\dev-server.ps1 up` (asserts `Ready`),
-  then `dev-server.ps1 down` — it kills every listener on 3000/3001/3100 by the
-  port's owning PID. A stale server answers requests with the *previous* build,
-  so a clean page load is not proof you are testing your change.
+  then `dev-server.ps1 down` — it kills every listener of **yours** on 3001/3100
+  by the port's owning PID. **Port 3000 is the owner's server; `down` never
+  touches it and `up -Port 3000` is refused.** A stale server answers requests
+  with the *previous* build, so a clean page load is not proof you are testing
+  your change.
 - **Headless Chrome reports `prefers-color-scheme: dark`.** A "light mode" pass that only
   leaves the theme on `system` silently renders dark. Force both the emulation and
   `odyssey_theme_mode`, then assert the rendered background.
