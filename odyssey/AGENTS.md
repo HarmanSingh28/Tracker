@@ -34,9 +34,9 @@ ONE live entry, never history).
 Protocol in `context.md` §0.2. `context.md` never holds feature status.
 
 **Session log is a rolling window** — the newest ~6 entries live in `context.md`
-§9; older ones are archived in `Market Research/context-log.md` and in Hindsight
-memory. Store durable learnings in Hindsight (see the memory section below);
-recall from it instead of re-reading archives.
+§9; older historical entries are preserved directly in Hindsight memory.
+Store durable learnings in Hindsight (see the memory section below);
+recall from it instead of maintaining archive log files.
 
 `main_plan.md` is the single source of truth for what gets built, in what order,
 and its status. Read it before starting any task. It contains:
@@ -62,6 +62,10 @@ process rules (§6), the risk register (§7), and resolved conflicts (§2).
    Next.js API. Do not rely on training-data knowledge.
 5. **Never raw hex in components** — use the CSS-var Tailwind tokens from `globals.css`.
 6. **Every UI change must work in light AND dark mode.**
+6a. **Any feature that creates or changes UI names its primitive source before code** — existing
+   Odyssey component → Astryx component (`ADR 0008`) → hand-written, in that order. Rules 27–28
+   below carry the detail; `FEATURE_WORKFLOW.md` Stage 1 requires it in the briefing, and Stage 2
+   has the matching verification check.
 7. **Status lives only in `main_plan.md`'s phase files** (`plans/phase-*.md`).
    Update feature lines **only** via `node scripts/plan.js done|status` — it
    edits the line and regenerates the §2.5 index so they cannot drift. Do not
@@ -143,6 +147,36 @@ named. My last report ended with a pitch for the next feature instead of what I 
 26. **Never cut, for being lazy:** validation at trust boundaries, error handling that
     prevents data loss, security, accessibility, the calibration real hardware needs, and
     anything the owner asked for. Laziness applies to the size of a solution, never to these.
+
+### 27–28 — the UI source rule (ADR 0008, adopted 2026-11-11)
+
+Any feature that **creates or changes a UI surface** answers one question before code, in
+this order, and the answer goes in the briefing:
+
+1. **An existing Odyssey component** (`src/components/ui/` or one already in use) — the
+   default, and the cheapest answer.
+2. **An Astryx component** (`@astryxdesign/core`, ADR 0008) — when Odyssey has no hardened
+   equivalent. Preferred over hand-rolling an accessibility-heavy primitive: menus,
+   combobox, select, dialogs, sheets, tables.
+3. **Hand-written** — only when neither fits.
+
+27. **One control, one implementation.** Never ship a second `Button`, `Switch`, `Dialog` or
+    toggle beside one that already exists. A Base UI primitive migrates to Astryx only on a
+    **concrete defect** — never as cleanup, never as preference. Three implementations of one
+    control is the specific drift `DS-3` exists to prevent.
+28. **Astryx imports are subpaths, only.** `from "@astryxdesign/core"` is blocked by
+    `eslint.config.mjs`, deliberately: `DS-1` measured the barrel at **+626 KB gzip** against
+    **+51 KB JS / +38 KB CSS** for the same components via `@astryxdesign/core/<Component>`.
+    No `@astryxdesign/theme-*` package ever. `globals.css` stays the only token source, so an
+    adopted component is styled *through* Odyssey's vars — never with Astryx's default
+    palette, which renders Meta blue `rgb(0,100,224)` where Odyssey draws violet `#6C00FF`
+    (measured in `DS-1`). Run `npx @astryxdesign/cli component <Name>` for the live prop table
+    before writing the call; `DS-1` found it caught every wrong call in its first draft.
+
+**`DS-2` gates adoption.** Until the token alignment layer ships, an Astryx surface cannot
+follow Odyssey's dark mode at all — `DS-1` proved a bare `data-theme`, `color-scheme` or the
+`.dark` class produces **no computed-style change** — so no UI feature adopts Astryx before
+`DS-2`, and a briefing proposing it must say so rather than ship off-brand colour.
 
 **Dropped permanently: `lite`/`full`/`ultra` modes.** They select how much to report, which
 collides with the binding workflow in §1. The reporting *rule* survives as 22; the mode

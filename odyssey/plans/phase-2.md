@@ -152,6 +152,14 @@ the repo's constraints (no raw hex, light+dark, reduced motion/low-end, offline,
 bundle budget), not as a big-bang swap — wholesale adoption was evaluated and
 rejected in the ADR unless the owner explicitly reverses it.
 
+**This is wired into the workflow, not just this section** (owner instruction
+2026-11-11): every feature that creates or changes a UI surface must name its
+primitive source — existing Odyssey component → Astryx → hand-written — in the
+briefing (`FEATURE_WORKFLOW.md` Stage 1), verify it before finishing (Stage 2 +
+`main_plan.md` §1 Definition of Done), and obey `AGENTS.md` rules 27–28. The
+subpath-only rule is **enforced** by `eslint.config.mjs`
+(`no-restricted-imports`), because `DS-1` measured the barrel at +626 KB gzip.
+
 - [x] **DS-1** — Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `globals.css`, dark/light rendering on Odyssey tokens, bundle impact (`measure-bundle`), reduced-motion/`data-lowend` parity, and offline behaviour on a scratch route; append findings to ADR 0008 and return a verdict for DS-2/DS-3. Ships no product UI. `SHIPPED` · src: `ADR 0008` · done 2026-11-10: Spike complete: build+SSR+hydration verified under Next 16/React 19; subpath imports only (barrel = +626 KB gzip); CSS 260 KB raw/42 KB gzip per importing route, zero network imports; astryx dark mode NOT wired by bare attribute - Theme component or token vars needed (DS-2); deps kept installed for DS-2; scratch route deleted.
 - [ ] **DS-2** — Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so adopted components render Odyssey's identity. No Astryx theme packages, no duplicate palette. `BLOCKED` — waits on DS-1's verdict. · src: `ADR 0008`
 - [ ] **DS-3** — Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks a hardened component (complex form controls, menus/select/combobox, dialogs/sheets, stats list/table views, settings/detail patterns); each adoption is its own feature with full DoD verification. Existing Base UI primitives migrate only on a concrete defect — not as cleanup. `BLOCKED` — waits on DS-2. · src: `ADR 0008`

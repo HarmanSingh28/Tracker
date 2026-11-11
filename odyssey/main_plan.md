@@ -128,6 +128,13 @@ deliberately not sufficient — plus the `src:` document it cites. The research
 holds the constraints, the "never do this" clauses, and the acceptance detail.
 Skipping this step is how the wrong thing gets built.
 
+**If the feature touches the UI, also read `ADR 0008`.** It settles where a
+control comes from — existing Odyssey component, then Astryx, then hand-written
+— and it records the constraints an Astryx adoption has to meet (subpath imports
+only, `DS-2` before any adoption, tokens from `globals.css`, no theme packages).
+`AGENTS.md` rules 27–28 and `FEATURE_WORKFLOW.md` Stage 1/2 carry the same rule
+from the workflow side.
+
 ### Step 3 — Follow every cross-reference
 
 Where a line says `also: HD7`, the same capability is described in another document
@@ -284,6 +291,9 @@ verified.** If something could not be proven (e.g. a clock-dependent fix tested 
 - [ ] Offline behaviour verified — local-first is a product promise
 - [ ] No analytics or telemetry added — this is a zero-tracking product
 - [ ] Any new schema field documented in `src/lib/db.ts` with a migration note
+- [ ] **UI features only:** every new or changed control traces to one source — existing Odyssey
+      component, Astryx subpath, or hand-written (ADR 0008, `AGENTS.md` 27–28); no second
+      implementation of one control; `measure-bundle` before/after recorded in the session log
 - [ ] **This file updated** via `node scripts/plan.js done/status` (checkbox + status + index) in the same commit
 - [ ] **`context.md` written back** (§0.2) and the feature queued (`plan.js queue add`) in the same commit
 - [ ] **Committed** — an uncommitted feature is in progress, not done
@@ -534,9 +544,9 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-2.md L142`
 - [ ] **BP-2** -- Landing-page particle motion. `NOT BUILT` · spec: `plans/phase-2.md L143`
 **4.8 UI platform — design-system adoption (owner decision 2026-11-10)**
-- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L155`
-- [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L156`
-- [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L157`
+- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L163`
+- [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L164`
+- [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L165`
 
 ### phase-3
 
@@ -989,6 +999,7 @@ superseded archives contribute no features that are absent above.
 
 | Date | Change |
 |---|---|
+| 2026-11-11 | **`ADR 0008` (Astryx) wired into every gate that touches UI, and made machine-enforceable where the cost is measurable — owner instruction: "add it into the workflow wherever we need to change or create the UI of the app".** The adoption previously had a verdict and an ADR but nothing that forced anyone to consult it. It now appears at: `AGENTS.md` non-negotiable **6a** + rules **27–28** (one control one implementation; Astryx subpaths only, no theme packages); `FEATURE_WORKFLOW.md` **Stage 1** (a UI briefing must state its primitive source — existing Odyssey component → Astryx → hand-written — in section 4) and **Stage 2** (a UI-source verification row: trace every control, no duplicate primitives, `measure-bundle` before/after in the session log, live prop table via `npx @astryxdesign/cli component <Name>`); this file's **Step 2** and **Definition of Done**; `.clinerules` Phase 1 step 6. **`eslint.config.mjs` now fails the build** on `from "@astryxdesign/core"` and on `@astryxdesign/theme-*` — `DS-1` measured the barrel at **+626 KB gzip** against **+51 KB JS / +38 KB CSS** for the same components by subpath, and a one-character import mistake is not something review reliably catches. Verified both directions by probe. Also corrected two false facts in `context.md` (Astryx "not installed yet"; "six odyssey rules"). No feature line changed and none was queued. Gates: `npm run verify` EXIT 0 (tsc clean, lint 0 errors / 79 pre-existing warnings, 54 suites / 773 tests, 12 routes prerendered), `plan.js check` OK. |
 | 2026-11-09 | **Workflow restructure: the mandatory session read dropped from ~160K to ~15K tokens.** The phase sections of this file now live verbatim in `plans/phase-1.md` … `plans/phase-7.md` + `plans/phase-performance.md` (extracted mechanically by `scripts/split-mainplan.ps1`, nothing rewritten); §2.5 here is a GENERATED one-line-per-feature index produced by `node scripts/plan.js reindex`. Status lines live in the phase files and are edited only via `scripts/plan.js` (`next / show / done / status / refs / check`); the pre-commit hook (`.githooks/pre-commit`, wired by `npm run postinstall`) runs `plan.js check` and blocks code-only commits. `npm run verify` runs the four web gates in order. `scripts/dev-server.ps1 up|down|status` replaces the raw `Start-Process` incantation. `context.md` §9 is now a rolling window (~6 newest entries; 16 older ones archived to `Market Research/context-log.md`, split by `scripts/split-context.ps1`). New `/verify` OpenCode command batch-audits every 5th shipped feature (queue: `plan.js queue add`, max 5). Root `AGENTS.md` slimmed to a pointer; `odyssey/AGENTS.md` is canonical. Docs+tooling only — no app code, no schema. |
 | 2026-11-09 | **New feature `XL16` (Phase 5 §7.4): the reels/Shorts tally on the home-screen widget.** Owner request, wired to the BrainPal series (`BP-1`, Phase 2 §4.7) and the widget surfaces (`XL12`). It is `BLOCKED`, not `NOT BUILT`, because it has two named dependencies and neither exists: `BP-1` owns the count and is itself `GATED` on a Play Accessibility-policy decision + ADR, and `XL12` owns the widget. The four deciding constraints are recorded on the line so neither half is re-derived — the widget cannot read IndexedDB (native storage, mirrored read-only through the bridge), no wake loop (Glance's bounded interval, derived-midnight reset rather than an alarm), default off with a defined frozen "counting off" state, and minutes-not-count if `BP-1` ships the `UsageStatsManager` fallback. Docs-only; no code, no schema. |
 | 2026-10-26 | **Plan sweep: the streak vocabulary is retired.** Owner note: **"there is nothing like streak in our system right now"** - the web counts days done, derived (`B25`), full stop. All current-state and forward-looking lines reworded onto days done: the screen inventory (Habits/Shop/Gamification), the S1 flame note, C3`s pending header, E2, HD8, HD18, F8 (now `RETIRED with B25`), G10, FD2, AI-8, and a count-safety note on B13 (a pause bends no number). Historical records keep their original streak wording on purpose - BUG-5/BUG-15, M4/M5/M13/M15, the S24 title, D1/D9, P0-T6, the store-split debt line and the field-mapping audit note are records of what happened, not claims about today. Docs-only sweep; no schema or code change. |

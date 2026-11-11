@@ -197,3 +197,37 @@ packages; subpath imports only; dark mode must be driven through the
 theme-store → token mapping (a bare `data-theme` attribute is not a
 mechanism); every adopted component goes through the full DoD; per-adoption
 `measure-bundle` before/after in the session log.
+
+## Enforcement (added 2026-11-11, owner instruction)
+
+The owner asked for this adoption to be wired into the workflow "wherever we
+need to change or create the UI of the app", so it is not left as an ADR that
+someone has to remember. Six places now carry it, and one of them is mechanical:
+
+| Where | What it says |
+|---|---|
+| `AGENTS.md` non-negotiable **6a** | A UI feature names its primitive source before code |
+| `AGENTS.md` rules **27–28** | One control, one implementation; Astryx subpaths only |
+| `FEATURE_WORKFLOW.md` **Stage 1** | The briefing must state the source, in order; `globals.css` is never a second palette |
+| `FEATURE_WORKFLOW.md` **Stage 2** | Verification check: trace every control, no duplicate primitives, `measure-bundle` before/after recorded |
+| `main_plan.md` **Step 2 + Definition of Done** | Read this ADR for UI features; the DoD has a UI-source checkbox |
+| `eslint.config.mjs` | **`no-restricted-imports` fails the build** on the barrel and on theme packages |
+
+The ESLint rule is the only enforcement that does not depend on an agent
+reading prose, which is why it exists: the barrel is a one-character mistake
+(`@astryxdesign/core` instead of `@astryxdesign/core/Button`) that no review
+reliably catches and that measurement says costs **626 KB gzip**.
+
+**Verified both ways when added:** a file importing `@astryxdesign/core`
+errors with the ADR message; the same import as `@astryxdesign/core/Button`
+passes; `eslint src` reports **0 errors** across the repo afterwards (79
+pre-existing warnings, none from this change).
+
+**A note on the guard that was nearly shipped wrong.** The first draft used
+`no-restricted-imports` `patterns` with `group: ["@astryxdesign/core"]`, on the
+assumption that a gitignore-style glob matches only the bare specifier. It does
+not — it treats the package as a directory and **also blocked
+`@astryxdesign/core/Button`**, i.e. it enforced the opposite of the rule. Caught
+by probing both cases rather than probing the failure only. The shipped version
+uses `paths` (exact module-name match) for the barrel and `patterns` solely for
+the `@astryxdesign/theme-*` family.

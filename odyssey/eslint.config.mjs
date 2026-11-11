@@ -105,6 +105,45 @@ const eslintConfig = defineConfig([
   },
 
   {
+    // ADR 0008 / DS-1 measured this: the package barrel pulls effectively the
+    // whole library (+626 KB gzip, one 406 KB chunk). Subpath imports cost
+    // +51 KB JS / +38 KB CSS for the same components, on the importing route
+    // only. The rule is mechanical here because the barrel is a one-character
+    // mistake that no review reliably catches.
+    //
+    // `paths` matches the module name EXACTLY, which is what this needs: the
+    // gitignore-style `patterns` glob treats `@astryxdesign/core` as a
+    // directory and also matches `@astryxdesign/core/Button` -- a guard that
+    // blocks the correct import is worse than none, because it reads as
+    // enforcement. Verified by probe both ways.
+    // Theme packages are blocked by pattern: the token bridge is DS-2's
+    // single seam, never an upstream theme.
+    name: "odyssey/astryx-imports",
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@astryxdesign/core",
+              message:
+                "Import the Astryx subpath (@astryxdesign/core/<Component> or .../astryx.css), never the package barrel - the barrel adds ~626 KB gzip. See ADR 0008.",
+            },
+          ],
+          patterns: [
+            {
+              group: ["@astryxdesign/theme-*"],
+              message:
+                "No Astryx theme packages (ADR 0008). Odyssey's globals.css stays the single token source; DS-2 is the only bridge.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  {
     // PERF-5 -- the measurement scripts are Node CLIs, not app code: they
     // `require()` their modules and printing to stdout IS the feature. The
     // exemption is scoped to the directory rather than per file, and it retires

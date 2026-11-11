@@ -540,6 +540,18 @@ Framer Motion 13 | Recharts 3
   `className`), never carry Astryx's default palette or theme packages, and satisfy the same DoD
   (light + dark, reduced motion, offline, bundle budget via `measure-bundle`). Base UI primitives
   migrate only on a concrete defect, not as cleanup.
+- **Choosing a primitive is a decision with an order to it** (ADR 0008, `AGENTS.md` rules 27–28):
+  1. **Existing Odyssey component** (`src/components/ui/` or one already in use) — default.
+  2. **Astryx component** via a **subpath import** — when Odyssey has no hardened equivalent.
+  3. **Hand-written** — only when neither fits.
+  - **The barrel is a build error, not a warning.** `from "@astryxdesign/core"` is blocked in
+    `eslint.config.mjs` because `DS-1` measured **+626 KB gzip** for the barrel against **+51 KB JS /
+    +38 KB CSS** for the same components imported by path. No `@astryxdesign/theme-*` package either.
+  - **`DS-2` gates all of it.** Without the token alignment layer an Astryx surface renders Meta's
+    palette (`rgb(0,100,224)` measured) and ignores Odyssey's dark mode entirely, so adoption starts
+    only after `DS-2` ships.
+  - **Never two implementations of one control.** Coexisting `Button`/`Switch`/`Dialog` variants are
+    the drift `DS-3` exists to prevent.
 ### 5.5 Data rules
 
 - Dates: `YYYY-MM-DD`. Times: 24-hour `HH:mm`. Timestamps: UTC ISO.

@@ -35,6 +35,39 @@ Every briefing contains these sections, in this order:
 6. **What this deliberately excludes** -- the scope boundary.
 7. **Anything you may want to change** -- an explicit invitation to redirect.
 
+### If the feature creates or changes a UI surface
+
+The UI is not a free-form decision in this repo. **Any feature that adds a
+screen, panel, dialog, sheet, form control, menu, list/table view or settings
+pattern must state, in section 4, where its primitives come from** — and the
+answer is taken in this order, which is binding:
+
+1. **An existing Odyssey component** (`src/components/ui/`, or a component
+   already used elsewhere). This is the default and the cheapest answer.
+2. **An Astryx component** (`@astryxdesign/core`, adopted under **ADR 0008**),
+   when Odyssey has no hardened equivalent — this is exactly what `DS-3` exists
+   to supply, and it is preferred over hand-rolling an accessibility-heavy
+   primitive (menus, combobox, select, dialogs, sheets, tables).
+3. **A hand-written component**, only when neither above fits.
+
+Two consequences the briefing must respect:
+
+- **`DS-2` gates everything.** Until the token alignment layer exists, an
+  Astryx component renders *Meta's* palette (`DS-1` measured Meta blue
+  `rgb(0,100,224)` where Odyssey draws violet `#6C00FF`) and does not follow
+  Odyssey's dark mode at all. So a UI feature cannot adopt Astryx before `DS-2`
+  ships, and a briefing that proposes it must say so rather than silently
+  shipping off-brand colour.
+- **A briefing must never propose a second design system.** `globals.css` is
+  the single token source (rule 5 of `AGENTS.md`). Astryx is a supplier of
+  component *behaviour* underneath those tokens, not a competing palette,
+  theme package, or visual language.
+
+Naming the source in the briefing is not paperwork — it is what stops the same
+control being built three ways (a Base UI `switch` beside a hand-rolled toggle
+beside an Astryx one), which is the defect the adoption ladder was set up to
+avoid.
+
 ### Rules
 
 - **No code, no file paths, no technical jargon** in a briefing. Speak in terms of the app.
@@ -61,6 +94,37 @@ Every briefing contains these sections, in this order:
 | States | Empty, loading, error, and long-content states handled |
 | Offline | Core still works with no network (local-first promise) |
 | Regression | Nothing that previously worked is now broken |
+| **UI source (ADR 0008)** | **Every new or changed control traces to one of the three sources below — and if it is Astryx, the import is a subpath, never the barrel** |
+
+#### The UI source check, concretely
+
+This is the DURING-stage half of the briefing rule above. Before calling a UI
+feature finished, confirm the primitives, not just the pixels:
+
+- **Trace every control to its source.** Existing Odyssey component → Astryx
+  subpath → hand-written. If a control was hand-rolled while a suitable
+  existing or Astryx primitive was available, that is a finding to name, not to
+  leave for review.
+- **No second `Button`, `Switch`, `Dialog` or toggle.** Coexisting
+  implementations of the same control are the specific drift `DS-3` prevents.
+  A Base UI primitive migrates to Astryx only on a **concrete defect** —
+  never as cleanup, never as a preference.
+- **The barrel import fails the build, and that is deliberate.**
+  `eslint.config.mjs` blocks `from "@astryxdesign/core"` and any
+  `@astryxdesign/theme-*` package. `DS-1` measured the barrel at **+626 KB
+  gzip** versus **+51 KB JS / +38 KB CSS** for the same components via
+  subpaths. If you need a component, import its path:
+  `@astryxdesign/core/Button`.
+- **Confirm the live prop table before writing Astryx code.** `DS-1` found
+  `npx @astryxdesign/cli component <Name>` caught every wrong call in its first
+  draft (`label` is required, it is `isDisabled` not `disabled`, `gap` takes a
+  numeric step). Read it rather than recalling it.
+- **Bundle comparison is part of the feature.** Run `npm run measure-bundle`
+  before and after and record both figures in the session-log entry. A UI
+  adoption that cannot state its cost has not been verified.
+- **Offline stays clean.** `DS-1` verified `astryx.css` has zero network
+  imports. If an adopted surface ever needs a runtime fetch, that is a
+  **blocker**, not technical debt — local-first is a product promise.
 
 ---
 

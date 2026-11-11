@@ -39,6 +39,14 @@ For EACH queued item, check:
 3. **The session log recorded it.** `Market Research/context.md` section 9 (or
    `context-log.md` for older work) has an entry naming this ID with what
    shipped and what was skipped.
+4. **If it touched UI, the primitive source is traceable** (`ADR 0008`,
+   `AGENTS.md` 27-28). A UI feature must not have introduced a second
+   implementation of a control that already exists (`Button`, `Switch`,
+   `Dialog`, a toggle), and any Astryx import must be a subpath
+   (`@astryxdesign/core/<Component>`) - the barrel is an ESLint error, so a
+   green lint gate covers this mechanically, but say which source each new
+   control came from. If the feature adopted an Astryx component, its
+   `measure-bundle` before/after figures must be in the session-log entry.
 
 ## Step 4 - report to the owner, in app terms
 

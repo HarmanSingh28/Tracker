@@ -111,7 +111,7 @@ there). Live on Vercel, APK at `/downloads/odyssey-latest.apk`.
 | Layer | Choice |
 |---|---|
 | Framework | Next.js **16.3.5** (NOT 14 — `PHASE_0_AUDIT_REPORT.md` says 14; that is a documented factual error), App Router, React 19.2.8 |
-| UI | Tailwind CSS v4 via `@tailwindcss/postcss`; `lucide-react`, `framer-motion` 13.2.0, `tw-animate-css`, `@base-ui/react`, `shadcn` 4.21; **`@astryxdesign/core` PLANNED behind ADR 0008** (owner decision 2026-11-10 — spike-first selective adoption, `DS-1..DS-3`, Phase 2 §4.8; not installed yet) |
+| UI | Tailwind CSS v4 via `@tailwindcss/postcss`; `lucide-react`, `framer-motion` 13.2.0, `tw-animate-css`, `@base-ui/react`, `shadcn` 4.21; **`@astryxdesign/core` 0.7.11 + `@stylexjs/stylex` 0.19.1 INSTALLED** behind ADR 0008 (owner decision 2026-11-10 — spike-first selective adoption, `DS-1..DS-3`, Phase 2 §4.8). Unused today, so bundle impact is **zero**; adoption gated on `DS-2` (token bridge). **Subpath imports only — barrel is an ESLint error** (+626 KB gzip measured) |
 | State | Zustand 5 — **6** stores, see §5 |
 | Data | Dexie 4 (`dexie-react-hooks`) `OdysseyDB`, **7 tables** (Dexie `version(2)`), compound indexes, UTC timestamps; `fake-indexeddb` in tests |
 | Dates | `date-fns` 4; `react-day-picker` 10. Habit dates are `YYYY-MM-DD` **local** strings |
@@ -537,11 +537,14 @@ Current: **31 suites, 469 tests, all green**.
 
 ### ESLint guard rails (`eslint.config.mjs`)
 
-Next `core-web-vitals` + `typescript`, then six odyssey rules:
+Next `core-web-vitals` + `typescript`, then seven odyssey rules:
 `no-empty` (empty catch is an **error** — this is how 77 silent failures
 happened), `no-console` (warn; `warn`/`error` allowed),
 `@typescript-eslint/no-explicit-any` (error — zero remain), `eqeqeq` smart,
-`prefer-const`, plus the two boundary rules in §5.
+`prefer-const`, plus the two boundary rules in §5, plus
+**`no-restricted-imports`** (ADR 0008: `@astryxdesign/core` barrel and
+`@astryxdesign/theme-*` are **errors** — subpath imports only; see §7 Design
+system).
 
 ### Definition of Done (`main_plan.md` §1 + `DEVELOPMENT_PLAN.md` §6.5)
 
@@ -561,6 +564,25 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
   `--journey-upcoming`, node bg/text/border.
 - **Never raw hex in components** — CSS-var Tailwind tokens only
   (`bg-surface-container`, `text-on-surface-variant`, `border-outline/10`).
+- **Where a UI primitive comes from is a rule, not a preference** (ADR 0008,
+  `AGENTS.md` 27–28). Order: **existing Odyssey component** (`src/components/ui/`:
+  `button`, `dialog`, `switch` on `@base-ui/react`) → **Astryx component** →
+  **hand-written**. Name it in the briefing; check it before finishing.
+  - Astryx is adopted **selectively** — component behaviour underneath these
+    tokens, never a second palette. `globals.css` stays the single token source.
+  - **Subpath imports only.** `eslint.config.mjs` **fails the build** on
+    `from "@astryxdesign/core"` and on `@astryxdesign/theme-*`: `DS-1` measured
+    the barrel at **+626 KB gzip**, subpaths at **+51 KB JS / +38 KB CSS**.
+  - **`DS-2` comes first.** Without the token bridge an Astryx component renders
+    Meta blue `rgb(0,100,224)` (not violet) and **ignores dark mode** — `DS-1`
+    proved a bare `data-theme`/`color-scheme`/`.dark` changes nothing.
+  - **Never two implementations of one control** (`Button`/`Switch`/`Dialog`).
+    Base UI primitives migrate only on a concrete defect.
+  - **Check the live prop table before writing Astryx code:**
+    `npx @astryxdesign/cli component <Name>`. `DS-1` found it caught every wrong
+    call in its first draft (`label` required, `isDisabled` not `disabled`).
+  - Astryx CSS is offline-clean (269 KB raw / 42 KB gzip, **zero** network
+    imports) and carries **65** CSS-level `prefers-reduced-motion` rules.
 - Motion: framer-motion `AnimatePresence` + `motion`; keyframes in `globals.css`
   (`modalBackdropFadeIn/Out`, `modalSheetSlideUp/Down`, `floatSlow`,
   `radarWave`, `pulseGlow`, `shimmerGlow`, `pageFadeIn`, `viewSlideIn`) plus
@@ -655,6 +677,32 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > directly in Hindsight memory -- recall them via Hindsight (docs/HINDSIGHT.md)
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
+
+### 2026-11-11 - Astryx adoption wired into the workflow + enforced by ESLint
+
+**Owner instruction:** "add it into the workflow wherever we need to change or create the UI of the app." The adoption from `DS-1` had a verdict and an ADR but **nothing forced anyone to consult it**, so it was a document that could be skipped silently. It now sits at every gate an agent actually passes through:
+
+| Gate | What it now says |
+|---|---|
+| `AGENTS.md` non-negotiable **6a** | A UI feature names its primitive source before code |
+| `AGENTS.md` rules **27–28** | One control one implementation; Astryx subpaths only |
+| `FEATURE_WORKFLOW.md` **Stage 1** | The briefing must state the source, in order (existing → Astryx → hand-written) |
+| `FEATURE_WORKFLOW.md` **Stage 2** | Verification check: trace every control, no duplicate primitives, `measure-bundle` before/after |
+| `main_plan.md` **Step 2 + DoD** | Read `ADR 0008` for UI features; the DoD gained a UI-source checkbox |
+| `.clinerules` **Phase 1 step 6** | Same rule on the other agent's entry path |
+| `eslint.config.mjs` | **`no-restricted-imports` fails the build** on the barrel + theme packages |
+
+**The one piece that is machine-enforced, and why.** The barrel is a one-character mistake (`@astryxdesign/core` instead of `.../Button`) that no review reliably catches and that `DS-1` measured at **+626 KB gzip**. ESLint now blocks it outright, along with every `@astryxdesign/theme-*` package.
+
+**Durable trap — the guard was nearly shipped backwards.** The first draft used `patterns` with `group: ["@astryxdesign/core"]`, assuming the gitignore-style glob matches only the bare specifier. It does **not**: it treats the package as a directory and **also blocked `@astryxdesign/core/Button`**, i.e. it enforced the exact opposite of the rule while reading as enforcement. Only probing **both** cases caught it (the barrel failed as intended, so a failure-only probe would have passed). The shipped rule uses `no-restricted-imports` **`paths`** (exact module-name match) for the barrel and `patterns` solely for the `@astryxdesign/theme-*` family. **Generalised: when writing a negatable guard, probe the case that must pass, not just the case that must fail.**
+
+**Constraints carried, unchanged from `DS-1`:** `globals.css` stays the single token source; **`DS-2` gates all adoption** (without the token bridge an Astryx surface renders Meta blue `rgb(0,100,224)` and a bare `data-theme`/`color-scheme`/`.dark` produces **no computed-style change at all**, so dark mode would be silently broken); subpath imports only; check live prop tables with `npx @astryxdesign/cli component <Name>`; a runtime fetch in any adopted surface is a blocker, not debt.
+
+**Also corrected in this pass:** `context.md` §2 still said Astryx was "PLANNED … not installed yet" — false since `DS-1` installed `0.7.11` + `@stylexjs/stylex` 0.19.1. §7 ESLint list said "six odyssey rules", now seven.
+
+**Verification:** `npm run verify` EXIT 0 — tsc clean, lint **0 errors / 79 warnings** (all pre-existing), **54 suites / 773 tests**, build with all 12 routes prerendered. ESLint guard verified **both directions** by probe file (barrel errors with the ADR message, subpath passes), then the probes were deleted. `plan.js check` OK (335 lines, 321 ids, index fresh — `reindex` was needed because the §4.8 prose edit shifted the DS spec line numbers).
+
+**Not checked:** no Astryx component was actually rendered in this pass (that is `DS-2`/`DS-3` work), so the enforcement is verified as *policy + lint*, not as a working adoption.
 
 ### 2026-11-11 - E2 milestone history + ladder re-base (60 retired, 50→325 added)
 
@@ -792,5 +840,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-11 (E2 SHIPPED — milestone history + ladder re-base + bar paging fix):** every habit card on `/stats/habits` now carries a collapsible newest-first milestone list with dates derived from counted days; the ladder is **17 rungs** (`3, 7, 14, 21, 30, 50, 75, 100, 125, 150, 175, 200, 225, 250, 300, 325, 365`) with **60 retired** by owner instruction; counted bar charts page in fixed 14-day windows (one week per arrow tap) and the crosshair cursor is gone. **Post-ship owner-reported bug fixed:** a habit younger than 14 days yielded fewer than 14 bars, so the window start clamped to 0 and the arrows never appeared — the series is now padded to a 14-day minimum with `beforeCreation` empty columns, and the arrows always render (disabled at the ends). **Visual pass at 390px light/dark found a second bug:** the floating value card hung 74px/62px outside the chart at the first and last bars, off-screen on a phone — now measured and clamped inside the chart, at its top edge rather than over the habit title. `npm run verify` EXIT 0 (54 suites / **773 tests**, lint 0 errors, build with `/stats/habits` prerendered). `E2` → `SHIPPED`; `E3`'s line rewritten onto the new ladder; `MASTER_TODO_REVISED` §E3 copy re-based. Not checked: 360/430px, heatmap tap detail, real device touch. Verify queue 3/5 (`DS-1`, `D2`, `E2`).
-- **Next feature:** owner's pick via `node scripts/plan.js show <ID>` (skip the held `BUG-19`). Open items in Phase 2 §4.5: `E4` (weekly report half), `E5`, `E7`–`E10`, `E13`; elsewhere `HD8`–`HD12`, `HD15`, `HD28`, `D3`/`D5`/`D8`, `DS-2`/`DS-3`. `DS-2` (Astryx token alignment) is BLOCKED on an owner go-ahead + brief. Standing recommendation: Phase 1 performance audit (`PERF`).
+- **2026-11-11 (Astryx wired into the UI workflow, machine-enforced where possible):** the ADR 0008 adoption now appears at every gate an agent actually passes — `AGENTS.md` non-negotiable 6a + rules 27–28, `FEATURE_WORKFLOW.md` Stage 1 (briefing must name the primitive source: existing Odyssey component → Astryx → hand-written) and Stage 2 (trace every control, no duplicate primitives, `measure-bundle` before/after), `main_plan.md` Step 2 + the Definition of Done, `.clinerules` Phase 1, and `eslint.config.mjs`. The one mechanical piece: `no-restricted-imports` **fails the build** on `from "@astryxdesign/core"` (the barrel, `DS-1`-measured at **+626 KB gzip**) and on any `@astryxdesign/theme-*`. Shipped with a durable trap recorded in §9 — the first draft used a `patterns` glob that also blocked the *correct* subpath import, caught only by probing both directions. Also corrected two stale facts: §2 still claimed Astryx was "not installed yet" (false since `DS-1`), and §7 said "six odyssey rules" (now seven). `npm run verify` EXIT 0 — tsc clean, lint **0 errors / 79 pre-existing warnings**, **54 suites / 773 tests**, build with all 12 routes prerendered; `plan.js check` OK after `reindex` (the §4.8 prose shifted the DS spec line numbers). No feature line changed, so nothing was queued.
+- **Working tree at this write-back:** the commit carrying this entry is the Astryx-workflow one. **Another session has unrelated work in flight and was actively writing during this task** (`src/lib/db.ts` + `docs/adr/0009-block-habit-link.md` for `D1`'s block↔habit link, `habit-session-timer.tsx`, `pomodoro-settings-modal.tsx`, `docs/AI-TOOLKIT.md`, `Market Research/ai-web-dev-toolkit.md`, `Market Research/context-log.md` deleted, `scripts/plan.js` + `AGENTS.md` + `.gitignore` tweaks). That work is **not** mine, is **not** verified by my run, and needs its own commit sequence — do not assume it is clean because this entry's gates were.
+- **Next feature:** owner's pick via `node scripts/plan.js show <ID>` (skip the held `BUG-19`). **`DS-2` (Astryx token alignment) is the unblocking item for any Astryx adoption** — it is still `BLOCKED` on an owner go-ahead + brief, and without it every adopted component renders Meta's palette and ignores dark mode. Open items elsewhere in Phase 2 §4.5: `E4` (weekly report half), `E5`, `E7`–`E10`, `E13`; `HD8`–`HD12`, `HD15`, `HD28`, `D3`/`D5`/`D8`, `DS-3`. Standing recommendation: Phase 1 performance audit (`PERF`). Verify queue 3/5 (`DS-1`, `D2`, `E2`).
+- **Hindsight is quota-blocked:** `HTTP 500` / `429 RESOURCE_EXHAUSTED` — the free tier's daily 20-request cap on `gemini-3.8-flash`. The `DS-1` payload is prepared and ready to POST; retry after reset. **Consequence for §9:** the rolling window is now 14 entries against a ~8-entry protocol because trimming requires storing the older ones in Hindsight first. Nothing was deleted — trim once the quota clears.
