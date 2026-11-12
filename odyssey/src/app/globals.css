@@ -4,14 +4,23 @@
 :root, .light {
   --background: #F8F5FB;
   --body-bg: linear-gradient(180deg, #ffffff 0%, #fff9f6 48%, #f4efff 100%);
-  /* HD31 -- the radiant-glow layer (body::before). Two stacked radial
-     gradients paint a vertical violet beam: the first listed paints on top
-     (narrow hot core), the wide soft halo under it. Stops are color-mix over
-     --primary so the beam tracks the brand token in this theme; light mode is
-     deliberately pastel (owner brief: subtle, never behind-text contrast). */
-  --body-glow:
-    radial-gradient(ellipse 20% 62% at 50% 50%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 100%),
-    radial-gradient(ellipse 55% 85% at 50% 50%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 100%);
+  /* HD31 -- the radiant-glow layer (body::before). Owner correction (2026-11-12):
+     the beam is a pure HORIZONTAL fade -- brightest along the screen's central
+     vertical line, fading only left/right, and every vertical line's brightness
+     is constant top-to-bottom. The first attempt stacked two radial ellipses
+     and their curved contours read as horizontal lines; a 90deg linear
+     gradient has vertical contours, which are invisible because the colour is
+     uniform along them. Stops shape a soft bell (0 / mid / peak / mid / 0).
+     Stops are color-mix over --primary so the beam tracks the brand token in
+     this theme; light mode is deliberately pastel (owner brief: subtle). */
+  --body-glow: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--primary) 0%, transparent) 0%,
+    color-mix(in srgb, var(--primary) 6%, transparent) 30%,
+    color-mix(in srgb, var(--primary) 14%, transparent) 50%,
+    color-mix(in srgb, var(--primary) 6%, transparent) 70%,
+    color-mix(in srgb, var(--primary) 0%, transparent) 100%
+  );
   --surface: #FFFDFF;
   --surface-dim: #F1ECF5;
   --surface-bright: #FFFFFF;
@@ -120,11 +129,17 @@
 .dark {
   --background: #0b1326;
   --body-bg: #0b1326;
-  /* HD31 -- same beam over the app's own navy canvas (owner brief: keep the
-     navy base, not the reference image's near-black), at neon strength. */
-  --body-glow:
-    radial-gradient(ellipse 20% 62% at 50% 50%, color-mix(in srgb, var(--primary) 55%, transparent), transparent 100%),
-    radial-gradient(ellipse 55% 85% at 50% 50%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 100%);
+  /* HD31 -- same horizontal beam over the app's own navy canvas (owner brief:
+     keep the navy base, not the reference image's near-black), at neon
+     strength, and uniform along the vertical like the light token. */
+  --body-glow: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--primary) 0%, transparent) 0%,
+    color-mix(in srgb, var(--primary) 18%, transparent) 30%,
+    color-mix(in srgb, var(--primary) 45%, transparent) 50%,
+    color-mix(in srgb, var(--primary) 18%, transparent) 70%,
+    color-mix(in srgb, var(--primary) 0%, transparent) 100%
+  );
   --surface: #0b1326;
   --surface-dim: #0b1326;
   --surface-bright: #31394d;
