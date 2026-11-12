@@ -41,6 +41,12 @@
       "brief": "React 19 dev-overlay script warning fixed: the anti-FOUC theme script now renders server-side only, so React never re-creates it on the client; dark-before-paint preserved",
       "status": "SHIPPED",
       "added": "2026-11-11"
+    },
+    {
+      "id": "HD31",
+      "brief": "the app background is now a code-drawn glowing light beam - violet in light mode, mint at night, breathing gently, with reduced-motion and low-end fallbacks",
+      "status": "SHIPPED",
+      "added": "2026-11-12"
     }
   ]
 }

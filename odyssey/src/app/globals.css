@@ -4,6 +4,14 @@
 :root, .light {
   --background: #F8F5FB;
   --body-bg: linear-gradient(180deg, #ffffff 0%, #fff9f6 48%, #f4efff 100%);
+  /* HD31 -- the radiant-glow layer (body::before). Two stacked radial
+     gradients paint a vertical violet beam: the first listed paints on top
+     (narrow hot core), the wide soft halo under it. Stops are color-mix over
+     --primary so the beam tracks the brand token in this theme; light mode is
+     deliberately pastel (owner brief: subtle, never behind-text contrast). */
+  --body-glow:
+    radial-gradient(ellipse 20% 62% at 50% 50%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 100%),
+    radial-gradient(ellipse 55% 85% at 50% 50%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 100%);
   --surface: #FFFDFF;
   --surface-dim: #F1ECF5;
   --surface-bright: #FFFFFF;
@@ -112,6 +120,11 @@
 .dark {
   --background: #0b1326;
   --body-bg: #0b1326;
+  /* HD31 -- same beam over the app's own navy canvas (owner brief: keep the
+     navy base, not the reference image's near-black), at neon strength. */
+  --body-glow:
+    radial-gradient(ellipse 20% 62% at 50% 50%, color-mix(in srgb, var(--primary) 55%, transparent), transparent 100%),
+    radial-gradient(ellipse 55% 85% at 50% 50%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 100%);
   --surface: #0b1326;
   --surface-dim: #0b1326;
   --surface-bright: #31394d;
@@ -319,6 +332,38 @@
     /* No background-attachment: fixed -- on desktop engines it couples the
        body's paint to every scroll frame (a scroll-jank classic). */
     color: var(--on-surface);
+  }
+
+  /* HD31 -- the neon-violet radiant background, code-drawn from the owner's
+     reference image. A separate fixed layer rather than background-attachment:
+     fixed: the fixed element is its own compositor layer, so scrolling
+     repaints nothing (the jank rule the comment above protects) while the
+     beam still holds still behind content. It paints above the body canvas
+     but below every content node, so opaque cards keep their contrast in both
+     themes. z-index: -1 joins the root stacking context's negative layer,
+     which paints after the canvas background and before content. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--body-glow);
+  }
+
+  /* The breathing is opacity-only, so it never triggers repaint: the layer is
+     already its own compositor surface. Keyframes live inside the
+     no-preference gate per the house convention (PERF-9a); under
+     `prefers-reduced-motion: reduce` the shorthand never applies, so no
+     separate reduce rule is needed. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes body-glow-breathe {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    body::before {
+      animation: body-glow-breathe 9s ease-in-out infinite;
+    }
   }
 
   h1, h2 {
@@ -984,5 +1029,20 @@ button, a, input, select {
 
 html[data-lowend] [class*="backdrop-blur"]:not([data-blur-essential]) {
   backdrop-filter: none;
+}
+
+/* HD31 -- the background glow's low-end fallback, driven by the same two
+   switches as PERF-7e. The static gradient STAYS (it is one pre-composited
+   layer, far cheaper than the blur passes above strip); only the continuous
+   breathing stops. Both rules come after the animation declaration in file
+   order, so plain `animation: none` wins the cascade without !important. */
+@media (prefers-reduced-transparency: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+html[data-lowend] body::before {
+  animation: none;
 }
 

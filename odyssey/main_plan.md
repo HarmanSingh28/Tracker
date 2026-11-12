@@ -517,7 +517,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **HD2** -- Left-rail structured timeline layout. `PARTIAL` · spec: `plans/phase-2.md L100`
 - [ ] **HD3** -- Inbox drawer for unscheduled backlog. `NOT BUILT` · spec: `plans/phase-2.md L101`
 - [ ] **HD4** -- Consistent light theme polish (Lifestack-inspired palette). `PARTIAL` · spec: `plans/phase-2.md L102`
-- [ ] **HD31** -- Neon-violet radiant app background: the app's canvas becomes a code-drawn vertical violet light beam (owner.... `UNKNOWN` · spec: `plans/phase-2.md L103`
+- [x] **HD31** -- Neon-violet radiant app background: the app's canvas becomes a code-drawn vertical violet light beam (owner.... `SHIPPED` · spec: `plans/phase-2.md L103`
 - [ ] **HD6** -- Multi-trigger habit notifications (exact / −5 / −15 / on end). `NOT BUILT` · spec: `plans/phase-2.md L104`
 - [ ] **HD7** -- Morning blueprint push 07:00. `NOT BUILT` · spec: `plans/phase-2.md L105`
 - [ ] **HD8** -- Evening defence alert 20:00 - nudge while a habit with a long days-done history is still uncompleted late i.... `NOT BUILT` · spec: `plans/phase-2.md L106`
