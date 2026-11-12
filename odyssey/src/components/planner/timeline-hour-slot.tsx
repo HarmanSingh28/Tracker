@@ -469,14 +469,24 @@ export function TimelineHourSlot({
           {slot.block && slot.block.category === "work" && onOpenFocus ? (
             <button
               type="button"
+              // onPointerDown handles touch + pen + mouse: opens focus, stops
+              // the card's drag from arming on touch, and preventDefault blocks
+              // the synthetic click on mobile so the focus session stays open
+              // without the card also opening.
               onPointerDown={(e) => {
-                // The parent slot's gesture handler (drag, swipe) must never arm
-                // on a button tap. Intercept here at pointer level so onClick also
-                // fires cleanly on touch. Matches the card's own controls guard (L300).
                 e.stopPropagation();
                 e.preventDefault();
                 onOpenFocus(slot.block as ScheduleBlock);
               }}
+              // onClick: the merged card's real editor tap runs on click, so this
+              // must stop the bubble or both the session and the editor open.
+              // Keyboard/AT activation arrives as a click with detail 0 and no
+              // pointerdown, so that is the one case that must open the session here.
+              onClick={(e) => {
+                e.stopPropagation();
+                if (e.detail === 0) onOpenFocus(slot.block as ScheduleBlock);
+              }}
+              onKeyDown={(e) => e.stopPropagation()}
               title="Open focus session for this block"
               className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner cursor-pointer hover:brightness-110 active:scale-95 transition-all`}
             >
