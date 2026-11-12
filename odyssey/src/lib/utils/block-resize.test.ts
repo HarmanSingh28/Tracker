@@ -11,6 +11,7 @@ import {
   quantizeEndMinutes,
   rowKey,
   splitFreedStretch,
+  resolveMergedCategory,
 } from "./block-resize";
 import type { MinBlockLike } from "./block-resize";
 
@@ -297,28 +298,30 @@ describe("findAdjacentMergeMinutes", () => {
     expect(out).toBeNull();
   });
 
-  it("merges two blank-category blocks whose hour defaults agree", () => {
-    // Both at 11:00 and 12:00 fall to "work".  Nothing chosen means nothing
-    // conflicts, so they still join.
+  it("merges two uncategorised blocks even when their hour defaults differ", () => {
+    // Stubs carry no category. Their chips fall back to the hour default, which
+    // differs at 22:00 and 23:00 — but nothing was chosen on either side, so
+    // there is no category disagreement to honour. Same text, same merge; the
+    // type is preserved afterwards by `handleSaveRow` pinning the surviving row
+    // to the category the saved card displayed (block-resize just does the join).
     const out = findAdjacentMergeMinutes({
-      title: "Deep work",
+      title: "Sleep",
       category: "",
-      startMin: 600,
-      endMin: 660,
-      candidates: [b("c", "11:00", "12:00", "deep work", "")],
+      startMin: 1320,
+      endMin: 1380,
+      candidates: [b("c", "23:00", "24:00", "sleep", "")],
     });
     expect(out).not.toBeNull();
-    expect(out!.startMin).toBe(600);
-    expect(out!.endMin).toBe(720);
-    expect(out!.absorbedIds).toEqual(["c"]);
+    expect(out!.startMin).toBe(1320);
+    expect(out!.endMin).toBe(1440);
   });
 
-  it("blocks upward candidates; downward merging uses normal category rules", () => {
-    // noUpwardMerge is a belt-and-suspenders guard (primary protection is the
-    // display-category comparison).  Downward merging is unaffected by the flag
-    // and still requires the displayed categories to match.
+  it("merges blank blocks upward and downward, whatever hour paints them", () => {
+    // Both sides blank means nothing was chosen, so there is no category
+    // disagreement: the join happens in either direction. The caller pins the
+    // surviving row's category to what the saved card displayed, so the card
+    // does not repaint when the union's start hour moves.
     const above = b("above", "21:00", "22:00", "sleep", "");
-    const below = b("below", "23:00", "24:00", "sleep", "");
 
     const upward = findAdjacentMergeMinutes({
       title: "sleep",
@@ -326,52 +329,47 @@ describe("findAdjacentMergeMinutes", () => {
       startMin: 1320, // 22:00
       endMin: 1380,
       candidates: [above],
-      noUpwardMerge: true,
     });
-    expect(upward).toBeNull(); // blocked by noUpwardMerge AND category mismatch
+    expect(upward).not.toBeNull();
+    expect(upward!.startMin).toBe(1260); // 21:00
+    expect(upward!.endMin).toBe(1380);
+    expect(upward!.absorbedIds).toEqual(["above"]);
 
-    // Below at 23:00 shows "sleep"; query at 22:00 shows "work" — different
-    // display categories, so no merge even without noUpwardMerge.
+    // Downward: query at 22:00 ("work"), below at 23:00 ("sleep") — both
+    // blank, so it still joins.
+    const below = b("below", "23:00", "24:00", "sleep", "");
     const downward = findAdjacentMergeMinutes({
       title: "sleep",
       category: "",
       startMin: 1320,
       endMin: 1380,
       candidates: [below],
-      noUpwardMerge: true,
     });
-    expect(downward).toBeNull(); // category mismatch (23:00 shows "sleep")
+    expect(downward).not.toBeNull();
+    expect(downward!.absorbedIds).toEqual(["below"]);
   });
 
-  it("two blank blocks with matching displayed categories DO merge downward", () => {
-    // When both show the same category they merge; when they show different
-    // categories they do not — even when both are blank.  This is the fix for
-    // the owner bug: a 22:00 "Rest & Sleep" stub and a 23:00 "Deep Focus"
-    // stub (both blank) must not absorb each other.
-    // Query at 23:00-24:00 (shows "sleep"); below at 22:00-23:00 (shows "work")
-    // — different, no merge.
-    const below2 = b("below2", "22:00", "23:00", "sleep", "");
-    const diffHour = findAdjacentMergeMinutes({
+  it("does NOT merge blanks across a stored category, or two stored families", () => {
+    // A stored category is real user intent and still gates the merge: a blank
+    // 23:00 row must not join a 22:00 `work` row, and two different stored
+    // families never join.
+    const blankIntoWork = findAdjacentMergeMinutes({
       title: "sleep",
       category: "",
-      startMin: 1380, // 23:00
+      startMin: 1380,
       endMin: 1440,
-      candidates: [below2],
+      candidates: [b("c", "22:00", "23:00", "sleep", "work")],
     });
-    expect(diffHour).toBeNull(); // 22:00 shows "work" ≠ 23:00 "sleep"
+    expect(blankIntoWork).toBeNull();
 
-    // Query at 22:00-23:00 (shows "work"); below at 21:00-22:00 (also "work")
-    // — same display, merge downward.
-    const below3 = b("below3", "21:00", "22:00", "sleep", "");
-    const sameHour = findAdjacentMergeMinutes({
+    const twoFamilies = findAdjacentMergeMinutes({
       title: "sleep",
-      category: "",
+      category: "sleep",
       startMin: 1320,
       endMin: 1380,
-      candidates: [below3],
+      candidates: [b("d", "23:00", "24:00", "sleep", "vitality")],
     });
-    expect(sameHour).not.toBeNull();
-    expect(sameHour!.absorbedIds).toEqual(["below3"]);
+    expect(twoFamilies).toBeNull();
   });
 
   it("refuses a union that would cover the whole day", () => {
@@ -388,6 +386,87 @@ describe("findAdjacentMergeMinutes", () => {
       ],
     });
     expect(out).toBeNull();
+  });
+});
+
+describe("resolveMergedCategory", () => {
+  it("keeps the surviving row's own stored category", () => {
+    expect(
+      resolveMergedCategory({
+        savedCategory: "vitality",
+        savedStartMin: 1380,
+        absorbedCategories: ["", "sleep"],
+      })
+    ).toBeNull();
+  });
+
+  it("inherits a real category from an absorbed row when the survivor is blank", () => {
+    expect(
+      resolveMergedCategory({
+        savedCategory: "",
+        savedStartMin: 1380,
+        absorbedCategories: ["", "sleep"],
+      })
+    ).toBe("sleep");
+  });
+
+  it("pins the survivor's pre-merge display type when both sides are blank", () => {
+    // Owner bug: a 23:00 `Rest & Sleep` stub merging upward with a 22:00 stub
+    // must NOT repaint as `Deep Focus` (22:00's work default). The category is
+    // pinned to the saved row's own hour, so the card keeps its type.
+    expect(
+      resolveMergedCategory({
+        savedCategory: "",
+        savedStartMin: 1380, // 23:00 -> "sleep"
+        absorbedCategories: ["", undefined],
+      })
+    ).toBe("sleep");
+
+    // A daytime blank pins to the work default of its own hour.
+    expect(
+      resolveMergedCategory({
+        savedCategory: "",
+        savedStartMin: 660, // 11:00 -> "work"
+        absorbedCategories: [""],
+      })
+    ).toBe("work");
+  });
+
+  it("treats whitespace-only categories as blank", () => {
+    expect(
+      resolveMergedCategory({
+        savedCategory: "   ",
+        savedStartMin: 1380,
+        absorbedCategories: [" sleep "],
+      })
+    ).toBe("sleep");
+  });
+
+  it("composes: same-text blanks merge upward and the surviving card keeps its type", () => {
+    // Exact owner bug trace: existing 22:00-23:00 stub (text "Sleep", stored "")
+    // shows "Deep Focus". A new 23:00-24:00 row typed "Sleep" (stored "") shows
+    // "Rest & Sleep". After the upward merge the surviving card (the one the
+    // user just wrote) must still show "Rest & Sleep", not repaint to "Deep
+    // Focus" because the union's start moved to 22:00.
+    const merged = findAdjacentMergeMinutes({
+      title: "Sleep",
+      category: "",
+      startMin: 1380, // 23:00 (saved row)
+      endMin: 1440,
+      candidates: [b("abs", "22:00", "23:00", "sleep", "")],
+    });
+    expect(merged).not.toBeNull();
+    expect(merged!.startMin).toBe(1320); // union now starts at 22:00
+    expect(merged!.absorbedIds).toEqual(["abs"]);
+
+    // Pinning reads the saved row's pre-merge hour, not the union's.
+    expect(
+      resolveMergedCategory({
+        savedCategory: "",
+        savedStartMin: 1380, // 23:00, NOT merged startMin 1320
+        absorbedCategories: [""],
+      })
+    ).toBe("sleep"); // stays "Rest & Sleep"
   });
 });
 

@@ -30,6 +30,7 @@ import {
   MIN_BLOCK_MINUTES,
   quantizeEndMinutes,
   rowKey,
+  resolveMergedCategory,
   splitFreedStretch,
   type DayRow,
 } from "@/lib/utils/block-resize";
@@ -839,17 +840,14 @@ export function DayScheduleContent() {
         const fresh = await db.scheduleBlocks.where("date").equals(dateStr).toArray();
         const savedCategory = row.kind === "block" ? blockSavedCategory : newBlockCategory;
         /**
-         * Owner bug report (2026-11-11): typing a block whose text matches the
-         * block ABOVE made the new card jump into it and change category. Two
-         * causes, both closed here:
-         *
-         * - A block created in this save must never be swallowed upward — the
-         *   user just wrote it as its own card.
-         * - A blank stored category is painted as the HOUR default, so absorbing
-         *   the block above moves the start hour and repaints the card (23:00
-         *   `Rest & Sleep` → 22:00 `Deep Focus`). Blank rows therefore never
-         *   grow upward; joining a later neighbour keeps the start — and the
-         *   category the user watched — where it is.
+         * Save-time merge: same title (case-insensitive) + same category family +
+         * touching, never overlapping. Blank-stored blocks merge with each other
+         * because nothing was chosen on either side, so there is no category
+         * disagreement to honour. If the saved row is blank, the type the user was
+         * watching is preserved afterwards by the pinning below (`row.startMin`
+         * is the pre-merge hour), so the card no longer repaints when the union's
+         * start moves — a 23:00 "Rest & Sleep" stub stays "Rest & Sleep" after
+         * joining its 22:00 neighbour.
          */
         const merge = savedId && titleToSave
           ? findAdjacentMergeMinutes({
@@ -857,27 +855,34 @@ export function DayScheduleContent() {
               category: savedCategory,
               startMin: row.startMin,
               endMin: row.endMin,
-              noUpwardMerge: row.kind === "empty" || !(savedCategory || "").trim(),
               candidates: fresh.filter(
                 (r) => r.id !== savedId && r.userId === userId
               ),
             })
           : null;
         if (merge && savedId) {
-          // A merge must not lose a category. The surviving row is the one just
-          // saved; if it carries no stored category but the block it swallowed
-          // did, the union keeps that value rather than reverting to the hour
-          // default (which would look like the merge changed the category).
-          const inheritedCategory = (savedCategory || "").trim()
-            ? null
-            : fresh.find(
-                (c) =>
-                  merge.absorbedIds.includes(c.id) && (c.category || "").trim()
-              )?.category ?? null;
+          // A merge must not lose the type of the row the user was looking at.
+          //
+          // `resolveMergedCategory` encodes the pinning rule: a stored category
+          // on the surviving row wins (the user chose it), a stored category on
+          // any absorbed row is inherited (a real value beats a display
+          // default), and with nothing stored on either side the surviving row
+          // is pinned to the display type its own start hour painted BEFORE the
+          // merge. Without this the union's new start hour repaints the card —
+          // a 23:00 "Rest & Sleep" stub absorbed upward becomes "Deep Focus" at
+          // 22:00 — which is exactly the change the owner reported. Same text,
+          // same merge, but the type is preserved.
+          const pinnedCategory = resolveMergedCategory({
+            savedCategory,
+            savedStartMin: row.startMin,
+            absorbedCategories: fresh
+              .filter((c) => merge.absorbedIds.includes(c.id))
+              .map((c) => c.category),
+          });
           await updateBlock(savedId, {
             startTime: labelFromMinutes(merge.startMin),
             endTime: labelFromMinutes(merge.endMin),
-            ...(inheritedCategory ? { category: inheritedCategory } : {}),
+            ...(pinnedCategory ? { category: pinnedCategory } : {}),
           });
           for (const absorbedId of merge.absorbedIds) {
             await deleteBlock(absorbedId);

@@ -16,7 +16,10 @@
  * touching shared semantics.
  */
 
-import { effectiveCategoryKey } from "./schedule-category-key";
+import {
+  defaultCategoryForHour,
+  effectiveCategoryKey,
+} from "./schedule-category-key";
 
 /** Minutes in a day: an end of `24:00` parses to this. */
 export const DAY_END_MINUTES = 1440;
@@ -249,17 +252,6 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
   startMin: number;
   endMin: number;
   candidates: readonly T[];
-  /**
-   * Refuse to absorb a block that starts BEFORE `q.startMin`.
-   *
-   * A block with no stored category is painted as its hour default, so growing
-   * the union upward moves the card's start hour and silently repaints it: a
-   * 23:00 `Rest & Sleep` stub joining its 22:00 neighbour came back as
-   * `Deep Focus`. `/day-schedule` sets this for blank rows and for a block it is
-   * creating in this save, so the card the user just wrote keeps the category
-   * they watched while typing.
-   */
-  noUpwardMerge?: boolean;
 }): MergeMinutesResult | null => {
   if (q.endMin <= q.startMin) return null;
   const title = (q.title || "").trim().toLowerCase();
@@ -275,9 +267,11 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
    * their hour (nothing was chosen, so there is nothing to disagree about).
    * Stored spellings still fold through the family key (`rest` ≡ `sleep`).
    */
+  const isBlank = (c: string | undefined | null) => !(c || "").trim();
   const mergeCatKey = (category: string | undefined | null, startMin: number) =>
     effectiveCategoryKey(category, Math.floor(startMin / 60));
   const wantedCategory = mergeCatKey(q.category, q.startMin);
+  const queryBlank = isBlank(q.category);
 
   let start = q.startMin;
   let end = q.endMin;
@@ -293,14 +287,20 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
       if (!range) continue;
       const [cs, ce] = range;
       if ((c.title || "").trim().toLowerCase() !== title) continue;
-      if (q.noUpwardMerge && cs < q.startMin) continue;
-      // Category must match as a family — not just as a stored spelling:
-      // identical-text sleep rows stored `sleep` and `rest` displayed as one
-      // category and never merged while raw strings were compared.  Unlike the
-      // planner's `findMerge` (which uses `""` for blank), blanks here pass
-      // `effectiveCategoryKey` so a 22:00 blank and 23:00 blank correctly
-      // produce DIFFERENT families and do NOT merge.
-      if (mergeCatKey(c.category, cs) !== wantedCategory) {
+      // The entry text alone is not enough (owner rule: same text AND same
+      // category), but the category has to be compared as a FAMILY, not as a
+      // spelling: identical-text sleep rows stored `sleep` and `rest` displayed
+      // as one category and never merged while raw strings were compared.
+      //
+      // Two rows with NO stored category merge whatever their hour paints them
+      // as: nothing was chosen on either side, so there is no category
+      // disagreement to honour — a 22:00 and a 23:00 stub must still join. The
+      // type the user was looking at is preserved afterwards by the caller
+      // (`handleSaveRow`), which pins the surviving row to the category the
+      // saved card displayed instead of letting the union's new start hour
+      // repaint it.
+      const bothUncategorised = queryBlank && isBlank(c.category);
+      if (!bothUncategorised && mergeCatKey(c.category, cs) !== wantedCategory) {
         continue;
       }
       if (cs !== end && ce !== start) continue;
@@ -317,6 +317,38 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
   // outcome; the user can still resize each one.
   if (start === 0 && end === DAY_END_MINUTES) return null;
   return { startMin: start, endMin: end, absorbedIds };
+};
+
+/**
+ * The category the SURVIVING row should carry after a merge, so the merge never
+ * changes the type the user was looking at.
+ *
+ * - A stored category on the surviving row wins: the user chose it.
+ * - Failing that, a stored category on any absorbed row is inherited (a real
+ *   value beats a display default).
+ * - With nothing stored on either side the merge used the `bothUncategorised`
+ *   rule to join two blanks; the surviving row is then pinned to the display
+ *   type its own start hour painted BEFORE the merge. Without this the union's
+ *   new start hour repaints the card — a 23:00 `Rest & Sleep` stub absorbed
+ *   upward becomes `Deep Focus` at 22:00 — which is the bug the owner reported.
+ *
+ * Returns `null` when nothing should be written (the saved row already carries
+ * a stored category of its own, or it is blank and no pin can be derived).
+ */
+export const resolveMergedCategory = <C extends string>(q: {
+  /** Stored category of the row that survives the merge (the one just saved). */
+  savedCategory: C | null | undefined;
+  /** Its start minute BEFORE the merge. */
+  savedStartMin: number;
+  /** Stored categories of every row the merge swallowed. */
+  absorbedCategories: ReadonlyArray<C | null | undefined>;
+}): C | null => {
+  if ((q.savedCategory || "").trim()) return null;
+  const absorbed = q.absorbedCategories.find((c) => (c || "").trim());
+  if (absorbed) return (absorbed || "").trim() as C;
+  // The hour default is one of the five pickable families, which is always a
+  // member of the stored-category union the caller works in.
+  return defaultCategoryForHour(Math.floor(q.savedStartMin / 60)) as C;
 };
 
 export type DayRow<T> =
