@@ -469,8 +469,12 @@ export function TimelineHourSlot({
           {slot.block && slot.block.category === "work" && onOpenFocus ? (
             <button
               type="button"
-              onClick={(e) => {
+              onPointerDown={(e) => {
+                // The parent slot's gesture handler (drag, swipe) must never arm
+                // on a button tap. Intercept here at pointer level so onClick also
+                // fires cleanly on touch. Matches the card's own controls guard (L300).
                 e.stopPropagation();
+                e.preventDefault();
                 onOpenFocus(slot.block as ScheduleBlock);
               }}
               title="Open focus session for this block"

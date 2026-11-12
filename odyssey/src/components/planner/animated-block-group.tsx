@@ -188,8 +188,12 @@ export function AnimatedBlockGroup({
         {group.category === "work" && group.primaryBlock && onOpenFocus ? (
           <button
             type="button"
-            onClick={(e) => {
+            onPointerDown={(e) => {
+              // Same reason as the single-hour rail: the merged card's pointer
+              // handlers would otherwise eat the tap on touch. Intercept at
+              // pointer level, and keep onClick as the keyboard/AT path.
               e.stopPropagation();
+              e.preventDefault();
               onOpenFocus(group.primaryBlock as ScheduleBlock);
             }}
             title="Open focus session for this block"
