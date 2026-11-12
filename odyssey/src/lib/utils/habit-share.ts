@@ -1,21 +1,21 @@
 import type { HabitType } from "@/lib/db";
 
 /**
- * B1 (owner scope 2026-10-28) — habit-share links.
+ * B1 (owner scope 2026-10-28) , habit-share links.
  *
  * The app is local-first: no accounts, no server, no network at all. So the
  * only way to move a habit between two people (or two of one person's devices)
- * is to put the habit itself inside the link. The link is self-contained —
+ * is to put the habit itself inside the link. The link is self-contained , 
  * anyone opening it in this app sees a preview card and can add it, no
  * connection needed.
  *
  * Trust boundary (rule 26): `decodeShareLink` parses attacker-controlled bytes.
  * It validates every field, caps lengths, and returns `null` instead of
- * throwing, so a corrupt or hostile link can only ever fail flat — it can
+ * throwing, so a corrupt or hostile link can only ever fail flat , it can
  * never shape the UI or write to the database on its own.
 
  * Shared by design: name, icon, category, weekday schedule, time of day,
- * type/unit/target, emergency minimum (functional — changes what counts).
+ * type/unit/target, emergency minimum (functional , changes what counts).
  * Deliberately NOT shared: cue/reward (personal ritual text), priority and
  * colour (visual, imported habits take the form's defaults).
  */
@@ -88,7 +88,7 @@ function cleanDays(raw: unknown): number[] {
     if (n >= 1 && n <= 7) set.add(n);
   }
   const days = [...set].sort((a, b) => a - b);
-  // A shared habit never imports into an empty week — weekdays is the form's
+  // A shared habit never imports into an empty week , weekdays is the form's
   // own default, so the receiver sees exactly what a fresh habit would.
   return days.length > 0 ? days : [1, 2, 3, 4, 5];
 }
@@ -112,7 +112,7 @@ export function encodeShareLink(data: ShareHabitInput, origin?: string): string 
 
 /**
  * Extracts the habit from a full share URL, a bare `?import=` fragment, or the
- * base64url token itself. Returns `null` for anything unreadable — never
+ * base64url token itself. Returns `null` for anything unreadable , never
  * throws, never invents a habit.
  */
 export function decodeShareLink(raw: string): SharedHabitData | null {
@@ -151,7 +151,7 @@ export function decodeShareLink(raw: string): SharedHabitData | null {
 
   // Only the app's three habit types exist; anything else degrades to a
   // simple tap habit rather than refusing to import a friend's habit. A
-  // shared quit habit must stay a quit habit — importing it as a simple
+  // shared quit habit must stay a quit habit , importing it as a simple
   // "tap to complete" habit would quietly change its meaning.
   const type: HabitType =
     obj.type === "counted" ? "counted" : obj.type === "avoid" ? "avoid" : "simple";

@@ -15,12 +15,12 @@
  * store the component never sees. So the *previous* rank has to be remembered
  * from last time this component ran. Three consequences, all deliberate:
  *
- * - **First run stores the current rank without a dialog.** A new user has not
+ * - First run stores the current rank without a dialog. A new user has not
  *   earned anything by opening the app; showing "Welcome, Novice!" for the rank
  *   they were born into would be a fabricated achievement.
- * - **A drop updates the stored value silently.** Losing days should not leave a
+ * - A drop updates the stored value silently. Losing days should not leave a
  *   stale high-water mark that fires a false promotion later.
- * - **Dismissing is permanent for that promotion.** The rank is written back
+ * - Dismissing is permanent for that promotion. The rank is written back
  *   immediately, so a refresh cannot replay the dialog.
  */
 import { useCallback, useEffect, useRef, useState } from "react";

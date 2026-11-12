@@ -5,7 +5,7 @@ import { type HabitCategory } from "@/lib/db";
  *
  * These three constants were previously duplicated verbatim in
  * create-habit-modal.tsx and edit-habit-modal.tsx, which is how the icon grids
- * had already drifted (h-11 vs h-12 tiles). One source, both forms — the same
+ * had already drifted (h-11 vs h-12 tiles). One source, both forms , the same
  * reason the unit picker is one component. Values are unchanged; nothing
  * saved or displayed differs.
  */
@@ -36,7 +36,7 @@ export const EMOJIS = [
 ];
 
 // P0-T3: typed as HabitCategory so the form and the schema cannot drift apart
-// again. These four ARE the canonical list — the previous divergence is exactly
+// again. These four ARE the canonical list , the previous divergence is exactly
 // what forced the `| (string & {})` escape hatch off `Habit.category`.
 export const DOMAINS: { id: HabitCategory; label: string; color: string; bg: string }[] = [
   { id: "Mindful Focus", label: "Mindful Focus", color: "text-secondary border-secondary/30", bg: "bg-secondary-container text-on-secondary-container" },

@@ -9,24 +9,24 @@ import { type HabitCategory } from "@/lib/db";
  *
  * ## Two lists in the source, and which one won
  *
- * `A1` (L199) describes the first-run goal question differently — *"Focus,
- * Health, Sleep, Balance, Digital Detox, Custom"* — six options, two of which
+ * `A1` (L199) describes the first-run goal question differently , *"Focus,
+ * Health, Sleep, Balance, Digital Detox, Custom"* , six options, two of which
  * (`Sleep`, `Balance`, `Custom`) do not appear in the M16 list at all. The two
- * lists disagree. **M16's five labels are implemented verbatim** because M16 is
+ * lists disagree. M16's five labels are implemented verbatim because M16 is
  * the feature that names them and its list is the specific one; the `A1` wording
  * is recorded here rather than silently blended in, because quietly unioning two
  * conflicting lists is how a spec stops meaning anything.
  *
  * ## A tag that changes nothing is just a label
  *
- * Each tag carries a **suggested habit** — a name, an icon and a category — so
+ * Each tag carries a suggested habit , a name, an icon and a category , so
  * tapping a tag opens the add-habit form already filled in. A row of chips that
  * only says five things back to the user is exactly the "generic label" problem
  * this sequence of features has been removing.
  *
- * The category on each suggestion is one of the **four** domains
- * `CreateHabitModal` actually offers — `Mindful Focus`, `Vitality & Fitness`,
- * `Renewal & Health`, `Craft & Skill` — because pre-filling a string the form has
+ * The category on each suggestion is one of the four domains
+ * `CreateHabitModal` actually offers , `Mindful Focus`, `Vitality & Fitness`,
+ * `Renewal & Health`, `Craft & Skill` , because pre-filling a string the form has
  * no option for would show a chip that does nothing when tapped. Two tags share
  * `Mindful Focus` (`Deep Focus` and `Mindfulness`) because four domains cannot
  * cover five tags distinctly; that collision is a fact of the picker, not a
@@ -60,7 +60,7 @@ export const GOAL_TAGS: GoalTag[] = [
   {
     id: "health",
     label: "Peak Health",
-    blurb: "Training, food and sleep — the unglamorous basics.",
+    blurb: "Training, food and sleep  -  the unglamorous basics.",
     suggestion: { name: "Workout", icon: "🏋️", category: "Vitality & Fitness" },
   },
   {

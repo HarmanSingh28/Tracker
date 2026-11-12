@@ -25,7 +25,7 @@ interface CompletionFractionHeaderProps {
  * Compact animated planner header.
  *
  * A full-width two-slide carousel (auto-loops, manually scrollable):
- *   - Habits: "Habits  X/Y done  ·  All done ✓" or "Habits X/Y done · Next: —" (single line)
+ *   - Habits: "Habits  X/Y done  ·  All done ✓" or "Habits X/Y done · Next: , " (single line)
  *   - Now:    "Now: block title" (single line)
  */
 export function CompletionFractionHeader({
@@ -94,7 +94,7 @@ export function CompletionFractionHeader({
             {hasHabits && completedCount >= denominator ? (
               <span className="text-emerald-400"> · All done ✓</span>
             ) : (
-              <span className="text-on-surface-variant"> · Next: —</span>
+              <span className="text-on-surface-variant"> · Next:  - </span>
             )}
           </span>
         </button>

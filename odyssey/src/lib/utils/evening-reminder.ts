@@ -1,11 +1,11 @@
 /**
- * Evening reminder (20:00 "plan tomorrow") — the decisions, as pure functions.
+ * Evening reminder (20:00 "plan tomorrow") , the decisions, as pure functions.
  *
  * ## Why this exists
  *
  * The check lived inline in the component and ran on a **60-second `setInterval`
  * for the life of the app**. That is a database read a minute, forever, while the
- * app is open — roughly **1,440 reads a day** — and it did the read *before*
+ * app is open , roughly 1,440 reads a day , and it did the read *before*
  * asking whether it could possibly show anything. Between 00:00 and 19:59 it
  * queried tomorrow's blocks, ran four `setState` calls, re-rendered, and then
  * decided not to open. That is timer sprawl (`AGENTS.md` rule 16) and wasted work
@@ -13,11 +13,11 @@
  *
  * ## The UTC bug found while fixing it
  *
- * The dismissal key was `` `${now.toISOString().split("T")[0]}` `` — the **UTC**
- * date — while the trigger condition was `now.getHours()` — the **local** hour.
+ * The dismissal key was `` `${now.toISOString().split("T")[0]}` `` , the UTC
+ * date , while the trigger condition was `now.getHours()` , the local hour.
  * For anyone whose local date differs from UTC, which is most of the world for
  * part of every day, "dismissed" was written under the wrong day and not found on
- * the next evening, so **the modal reappeared after being dismissed.** Same class
+ * the next evening, so the modal reappeared after being dismissed. Same class
  * as the chest key that `A7`-era work already fixed once; it is a recurring shape,
  * not a one-off.
  *
@@ -38,7 +38,7 @@ export interface PlannedBlockLike {
 }
 
 /**
- * `YYYY-MM-DD` in **local** time.
+ * `YYYY-MM-DD` in local time.
  *
  * Deliberately local, never `toISOString()`: the key is compared against local
  * days, and a UTC key disagrees for every timezone that is not UTC.
@@ -75,7 +75,7 @@ export function tomorrowDateStr(now: Date): string {
 /**
  * Total distinct hours covered by these blocks.
  *
- * Overlapping and adjacent blocks are counted once — a day is "planned" by the
+ * Overlapping and adjacent blocks are counted once , a day is "planned" by the
  * hours it contains, not by how many blocks happen to land in them.
  */
 export function countPlannedHours(blocks: readonly PlannedBlockLike[]): number {
@@ -98,13 +98,13 @@ export function shouldOpenReminder(plannedHours: number, now: Date): boolean {
 /**
  * Milliseconds until the next moment a re-evaluation could change the answer.
  *
- * Before the hour, that is **20:00 today** — so an idle app schedules **one**
+ * Before the hour, that is 20:00 today , so an idle app schedules one
  * timer for the whole afternoon instead of 1,200. After the hour it is the next
  * minute boundary, which preserves the original "did the user finish planning?"
  * behaviour but only inside the four-hour window where it can matter.
  *
- * **No cap, deliberately.** An earlier version capped this at 90s, which would
- * have made the daytime case poll *more* often than the 60s interval it replaced —
+ * No cap, deliberately. An earlier version capped this at 90s, which would
+ * have made the daytime case poll *more* often than the 60s interval it replaced , 
  * a "fix" that quietly tripled the work. A suspended tab is handled by the
  * `visibilitychange` handler re-evaluating on wake, which is both cheaper and
  * more correct than a short timer that fires into a hidden document.

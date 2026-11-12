@@ -2,7 +2,7 @@
 
 
 /**
- * PERF-8b — the list-view habit card, extracted from `habits/page.tsx` and
+ * PERF-8b , the list-view habit card, extracted from `habits/page.tsx` and
  * wrapped in `React.memo`.
  *
  * The page used to render this row as inline JSX, so every state change on the
@@ -16,7 +16,7 @@
  * per-habit record identities (`{...prev}` top-level spread), so an
  * unaffected habit's slices are the same objects between renders and memo
  * holds. Passing page-wide merged records here would re-render every row on
- * any single habit's write — the exact measured cost this extraction removes.
+ * any single habit's write , the exact measured cost this extraction removes.
  */
 
 import { memo, useMemo } from "react";
@@ -40,16 +40,16 @@ interface HabitListCardProps {
   selectedDate: string;
   todayStr: string;
   isFutureSelectedDate: boolean;
-  /** Habit-scoped log slices — not the page-wide merged records. */
+  /** Habit-scoped log slices , not the page-wide merged records. */
   todayRecord?: HabitLog;
   historyRecord?: Record<string, boolean>;
   valueRecord?: Record<string, number>;
   /** `daysDoneByHabit[habit.id] ?? 0`, kept as a scalar so memo holds. */
   daysDone: number;
-  /** `lastCompletedAt[habit.id]` — formatted inside, see the M7 note below. */
+  /** `lastCompletedAt[habit.id]` , formatted inside, see the M7 note below. */
   lastDoneAt?: string;
   userId: string | null;
-  /** S19 — the user's one keystone habit; stable boolean, so memo still holds. */
+  /** S19 , the user's one keystone habit; stable boolean, so memo still holds. */
   isKeystone?: boolean;
   onSelectDate: (date: string) => void;
   onToggle: (
@@ -106,10 +106,10 @@ export const HabitListCard = memo(function HabitListCard({
     () => isHabitScheduledOnDate(habit, selectedDate),
     [habit, selectedDate]
   );
-  // M7 — "Last done: Today at 8:15 AM", anchored to `todayStr`, not the
+  // M7 , "Last done: Today at 8:15 AM", anchored to `todayStr`, not the
   // selected date; null rather than "never" for a habit uncompleted so far.
   const lastDone = formatLastDone(lastDoneAt, todayStr);
-  // M11 — null for a habit with no period ("anytime") or an unknown stored
+  // M11 , null for a habit with no period ("anytime") or an unknown stored
   // period; both render nothing rather than an undefined class.
   const period = getTimePeriodAccent(habit);
 
@@ -366,7 +366,7 @@ export const HabitListCard = memo(function HabitListCard({
         </div>
       </div>
 
-      {/* Inline Monthly Calendar preview — unless this habit belongs to a
+      {/* Inline Monthly Calendar preview  -  unless this habit belongs to a
           challenge, in which case the challenge's own Day 1..N heatmap/list
           takes over (day 1 is the day the habit was added). */}
       {habit.challengeId ? (

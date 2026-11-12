@@ -109,7 +109,7 @@ describe("buildHistoryMaps", () => {
       "2026-01-02": 1,
     });
     expect(byHabit.h2.completedByDate).toEqual({ "2026-01-01": false });
-    // A log with no value contributes no value entry — the counted chart reads
+    // A log with no value contributes no value entry , the counted chart reads
     // "no entry" from a missing key, not from a zero.
     expect(byHabit.h2.valueByDate).toEqual({});
   });

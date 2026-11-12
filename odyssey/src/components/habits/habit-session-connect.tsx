@@ -4,7 +4,7 @@
  * The habit picker for the block-entry focus session (D1 / ADR 0009).
  *
  * Opened from the focus page's "Connect to a habit" control. Lists COUNTED
- * habits only — simple and quit habits have no daily quantity to bank focus
+ * habits only , simple and quit habits have no daily quantity to bank focus
  * minutes against, so linking them would promise something that never writes.
  * Tapping a row links the block to that habit; the row already linked is
  * marked so the user can see the current connection.

@@ -31,7 +31,7 @@ export function buildHistoryMapsForHabit(
 
 /**
  * Every habit's history in ONE pass over the logs (rule 17): the per-habit
- * builder above scans the whole array once per habit — O(habits × logs) — which
+ * builder above scans the whole array once per habit , O(habits × logs) , which
  * on the stats screens multiplied a full log scan by the habit count. This
  * builder groups each log into its habit's maps as it goes and skips logs for
  * habits nobody asked for, so the cost is one scan regardless of habit count.
@@ -168,13 +168,13 @@ export function countedBarSeries(
  *
  * Built once and paged by the chart, rather than asking for a window per render:
  * the window changes on every arrow tap, so a days-parameterised builder would
- * rebuild the same arithmetic each time. Cheap enough to hold — one object per
+ * rebuild the same arithmetic each time. Cheap enough to hold , one object per
  * day of the habit's life, and a habit's life is bounded by its own history.
  *
- * **The series is padded back to at least `BAR_MIN_DAYS` before `endDate`**, even
+ * The series is padded back to at least `BAR_MIN_DAYS` before `endDate`, even
  * when the habit is younger than that. This is deliberate: the chart pages in
  * fixed windows, so a habit created three days ago would otherwise produce three
- * bars and no window to page — the arrows silently disappeared. Days before
+ * bars and no window to page , the arrows silently disappeared. Days before
  * `createdAt` are marked `beforeCreation` and drawn as empty columns, which is
  * also the truthful reading: the habit did not exist, so nothing was missed.
  */
@@ -207,8 +207,8 @@ export function countedBarSeriesAll(
   const points = countedBarSeries(habit, completedByDate, valueByDate, endDate, Math.max(1, span + 1));
 
   // Only a usable creation day (one at or before the window's end) can label a
-  // column as pre-existence. A creation stamp in the future — clock skew, a
-  // restored backup — would otherwise blank every real bar in the window.
+  // column as pre-existence. A creation stamp in the future , clock skew, a
+  // restored backup , would otherwise blank every real bar in the window.
   if (!first || first > endDate) return points;
   for (const p of points) {
     if (p.date < first) p.beforeCreation = true;

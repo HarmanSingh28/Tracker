@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { IDENTITY_ATTRIBUTION, IDENTITY_QUOTE } from "./identity-line";
 
 /**
- * These constants are **edited by hand** -- that is the whole point of `A5`'s
+ * These constants are edited by hand -- that is the whole point of `A5`'s
  * quote. So these tests are not pinning a value to freeze it; they are guards
  * against the edit going wrong in the ways that are easy to make and hard to see:
  * a stray newline from a copy-paste, an unbalanced quote mark, a name left behind
@@ -38,7 +38,7 @@ describe("identity quote", () => {
   });
 
   it("does not carry its own em-dash attribution that could contradict the one beside it", () => {
-    // An em-dash inside the text plus a rendered "— Name" underneath would read as
+    // An em-dash inside the text plus a rendered ", Name" underneath would read as
     // two attributions. Keep the name out of the sentence.
     expect(IDENTITY_QUOTE).not.toContain("\u2014");
   });

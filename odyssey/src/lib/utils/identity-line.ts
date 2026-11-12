@@ -15,7 +15,7 @@
  * careful never to claim the user had written it. One constant cannot be wrong
  * about who said something.
  *
- * **Attribution is part of the display, not decoration.** It is stored beside the
+ * Attribution is part of the display, not decoration. It is stored beside the
  * text rather than hardcoded into it so the two cannot drift apart, and so
  * repointing the quote does not leave a stale name underneath it. Set
  * `IDENTITY_ATTRIBUTION` to an empty string if the quote is unattributed.

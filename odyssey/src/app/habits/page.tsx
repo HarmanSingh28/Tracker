@@ -58,17 +58,17 @@ import { HabitSessionModal } from "@/components/habits/habit-session-modal";
 import { clampCountedValue } from "@/lib/utils/habit-units";
 import { halfTargetFloor } from "@/lib/utils/swipe-gesture";
 
-// B4 (2026-10-20, owner instruction): the grid view was removed — grid cards
+// B4 (2026-10-20, owner instruction): the grid view was removed , grid cards
 // are now list rows, so list and heatmap are the whole switcher.
 type HabitViewMode = "list" | "heatmap";
 
-/** Where the Habits view-mode preference is stored — `B6` requires a "saved preference". */
+/** Where the Habits view-mode preference is stored , `B6` requires a "saved preference". */
 const HABITS_VIEW_STORAGE_KEY = "odyssey_habits_view";
 
 /**
  * B13: the 14-day review's dismiss marker. It stores WHICH habit ids were
  * dismissed (not a date), so the review card only re-opens when a NEW habit
- * crosses the 14 quiet days — resuming or pausing a dismissed one does not
+ * crosses the 14 quiet days , resuming or pausing a dismissed one does not
  * resurrect the same annoyance.
  */
 const REVIEW_DISMISS_STORAGE_KEY = "odyssey_b13_review";
@@ -122,11 +122,11 @@ export default function HabitsPage() {
   const [sessionHabit, setSessionHabit] = useState<Habit | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   // `B6` + M25: the view mode is a *saved preference*, and the heatmap is the
-  // default (the owner's choice — a long-history view on opening the screen).
+  // default (the owner's choice , a long-history view on opening the screen).
   // The stored value is applied once the client has hydrated, because reading
   // `localStorage` during the first render would make the server and client
   // markup disagree. M25: the first render assumes NOTHING (not even the
-  // heatmap default) — the old default-then-correct swap mounted every matrix
+  // heatmap default) , the old default-then-correct swap mounted every matrix
   // TWICE and flashed heatmap-then-list; `null` shows the skeleton instead.
   const [viewMode, setViewModeState] = useState<HabitViewMode | null>(null);
   const setViewMode = useCallback((next: HabitViewMode) => {
@@ -136,12 +136,12 @@ export default function HabitsPage() {
   const [valueInputHabit, setValueInputHabit] = useState<{ habit: Habit; log: { completed?: boolean; value?: number } | undefined; date: string } | null>(null);
   const [valueInputAmount, setValueInputAmount] = useState("");
 
-  // B13 — the review's dismissed-ids marker, `null` until the client marker is
+  // B13 , the review's dismissed-ids marker, `null` until the client marker is
   // read (SSR-safe: an `useState(localStorage...)` initializer would desync
   // server markup). The archive itself lives on the profile page now.
   const [dismissedStaleIds, setDismissedStaleIds] = useState<string[] | null>(null);
 
-  // B1 — a habit-share link that landed on this screen (?import=…).
+  // B1 , a habit-share link that landed on this screen (?import=…).
   // `undefined` means "not read yet" (so the server never paints the offer);
   // `null` means read and absent/dismissed. The URL parameter is stripped the
   // moment it is read, so a refresh never re-offers an already-added habit.
@@ -154,8 +154,8 @@ export default function HabitsPage() {
 
   // `B6` + M25: apply the saved view once the client has hydrated, and resolve
   // it before ANY card content renders (the skeleton gate above). Deferred with
-  // `queueMicrotask` rather than set synchronously — the same fix `M14` used
-  // for the rank dialog — because a synchronous `setState` in an effect
+  // `queueMicrotask` rather than set synchronously , the same fix `M14` used
+  // for the rank dialog , because a synchronous `setState` in an effect
   // cascades a second render pass. An unset preference resolves to the
   // heatmap default at this point, which is where the default belongs.
   useEffect(() => {
@@ -332,9 +332,9 @@ export default function HabitsPage() {
     });
   }, [fetchUser, fetchHabits, selectedDate]);
 
-  // B13 — read the review dismiss marker once, after hydration (SSR safety:
-  // never inside an useState initializer). Deferred with `queueMicrotask` —
-  // the same pattern the view-mode effect uses — because a synchronous
+  // B13 , read the review dismiss marker once, after hydration (SSR safety:
+  // never inside an useState initializer). Deferred with `queueMicrotask` , 
+  // the same pattern the view-mode effect uses , because a synchronous
   // setState in an effect cascades a second render pass.
   useEffect(() => {
     queueMicrotask(() => {
@@ -357,7 +357,7 @@ export default function HabitsPage() {
     });
   }, []);
 
-  // B1 — read the share-link offer once, after hydration (same SSR-safety
+  // B1 , read the share-link offer once, after hydration (same SSR-safety
   // pattern as the dismiss marker above). Malformed links fail flat with a
   // plain-language answer; nothing is ever written from unreadable bytes.
   useEffect(() => {
@@ -391,7 +391,7 @@ export default function HabitsPage() {
     return habits.filter((h) => isHabitScheduledOnDate(h, selectedDate));
   }, [habits, selectedDate]);
 
-  // S19 — the keystone leads both views; a stale or archived id changes nothing.
+  // S19 , the keystone leads both views; a stale or archived id changes nothing.
   // B13: paused habits sort to the BOTTOM of this list (keystone.ts), and the
   // views below render them as quiet rows instead of full cards.
   const orderedHabits = useMemo(
@@ -399,7 +399,7 @@ export default function HabitsPage() {
     [habits, user?.keystoneHabitId]
   );
 
-  // B13 — split the display list: full cards first, paused quiet-rows last.
+  // B13 , split the display list: full cards first, paused quiet-rows last.
   const pausedHabits = useMemo(
     () => orderedHabits.filter((h) => isPauseActive(h.pausedUntil, todayStr)),
     [orderedHabits, todayStr]
@@ -409,9 +409,9 @@ export default function HabitsPage() {
     [orderedHabits, todayStr]
   );
 
-  // B13 — the 14-day review's candidates: every non-paused, non-archived habit
+  // B13 , the 14-day review's candidates: every non-paused, non-archived habit
   // whose last ANY-log day (or, for one never touched, its created day) is 14+
-  // days ago. A partial counted fill still counts as a touch — the review only
+  // days ago. A partial counted fill still counts as a touch , the review only
   // speaks about habits that got NOTHING for two weeks.
   const staleHabits = useMemo(() => {
     if (loadedUserId !== userId || !userId) return [];
@@ -558,7 +558,7 @@ export default function HabitsPage() {
   const handleCreateHabit = async (data: {
     name: string;
     icon: string;
-    /** Only templates and goal tags carry a domain now — the picker is gone (owner instruction 2026-11-04). */
+    /** Only templates and goal tags carry a domain now , the picker is gone (owner instruction 2026-11-04). */
     category?: HabitCategory;
     frequency: number;
     targetDays: number[];
@@ -575,7 +575,7 @@ export default function HabitsPage() {
     targetValue?: number;
     color?: string;
   }, options?: {
-    /** B7 — the challenge this habit was started from, if any. */
+    /** B7 , the challenge this habit was started from, if any. */
     challenge?: { id: string; startedAt: string; durationDays: number };
     /** A challenge creates several habits at once: one toast, one refresh. */
     suppressFeedback?: boolean;
@@ -608,7 +608,7 @@ export default function HabitsPage() {
       challengeStartedAt: options?.challenge?.startedAt,
       challengeDurationDays: options?.challenge?.durationDays,
     });
-    // S19 — the first habit becomes the keystone (the empty state promises it);
+    // S19 , the first habit becomes the keystone (the empty state promises it);
     // later habits never steal the pin from a habit that already holds it.
     const mayAssignKeystone = options?.assignKeystone ?? true;
     if (mayAssignKeystone && !user.keystoneHabitId) {
@@ -627,7 +627,7 @@ export default function HabitsPage() {
     return created;
   };
 
-  // B7 — starting a challenge. Each habit walks the SAME creation path as a
+  // B7 , starting a challenge. Each habit walks the SAME creation path as a
   // hand-built one (same write, same rewards, same keystone rule), so a
   // challenge habit can never quietly differ from a crafted one. The difference
   // is only in the feedback: one toast and one refresh for the whole challenge
@@ -665,11 +665,11 @@ export default function HabitsPage() {
     await fetchHabits(user.id, selectedDate, { force: true });
     setIsCreateModalOpen(false);
     showToast(
-      `Challenge started — ${createdIds.length} habit${createdIds.length === 1 ? "" : "s"} added. Day 1 begins today.`
+      `Challenge started  -  ${createdIds.length} habit${createdIds.length === 1 ? "" : "s"} added. Day 1 begins today.`
     );
   };
 
-  // B1 — an imported habit walks the SAME creation path as a hand-built one
+  // B1 , an imported habit walks the SAME creation path as a hand-built one
   // (same write, same rewards, same keystone rule), so an imported habit can
   // never quietly differ from a crafted one. Unknown categories from old or
   // hand-built links land on the form's default rather than writing a tag the
@@ -726,7 +726,7 @@ export default function HabitsPage() {
       icon: updates.icon,
       // `category` is deliberately absent: the edit form no longer offers a
       // domain picker (owner instruction 2026-11-04), and a Dexie update with
-      // an undefined key WIPES the stored value — a save would silently strip
+      // an undefined key WIPES the stored value , a save would silently strip
       // every habit's domain (rule 19 / BUG-12 lesson).
       frequency: updates.frequency,
       targetDaysPerWeek: updates.targetDaysPerWeek,
@@ -756,18 +756,18 @@ export default function HabitsPage() {
     // force: the habit list itself just changed in the database.
     if (user) await fetchHabits(user.id, selectedDate, { force: true });
     showToast("Habit deleted.");
-    // A deleted habit can be the one under a session page — that page has
+    // A deleted habit can be the one under a session page , that page has
     // nothing to write into anymore, so it closes.
     setSessionHabit((prev) => (prev?.id === habitId ? null : prev));
   };
 
-  // B13 — pause / resume / let go / restore. Each one refetches with force
+  // B13 , pause / resume / let go / restore. Each one refetches with force
   // (the list itself changed in the database) and refreshes the archive read.
   const handlePauseHabit = useCallback(
     async (habitId: string, days: number) => {
       await pauseHabit(habitId, days);
       // The habit is off the expectations list; the review must not reactivate
-      // only because it resumed — its quiet stretch was already dismissed.
+      // only because it resumed , its quiet stretch was already dismissed.
       dismissStale([habitId]);
       if (userId) await fetchHabits(userId, selectedDate, { force: true });
       showToast(`Paused for ${days} day${days === 1 ? "" : "s"}.`);
@@ -791,13 +791,13 @@ export default function HabitsPage() {
       // in the database, restorable from the archive on the profile page.
       await deleteHabit(habit.id);
       if (userId) await fetchHabits(userId, selectedDate, { force: true });
-      showToast("Habit let go — bring it back anytime from your profile.");
+      showToast("Habit let go  -  bring it back anytime from your profile.");
       setSessionHabit((prev) => (prev?.id === habit.id ? null : prev));
     },
     [deleteHabit, userId, fetchHabits, selectedDate, showToast]
   );
 
-  // B13 — the pause state the edit sheet renders. Read from the LIVE store
+  // B13 , the pause state the edit sheet renders. Read from the LIVE store
   // habit so a pause made inside the sheet updates it immediately, kept as a
   // scalar so the modal's `habit` prop itself never changes identity (the
   // sheet's form-seed guard depends on stable identity; a replaced object
@@ -809,7 +809,7 @@ export default function HabitsPage() {
     return live.pausedUntil ? pauseDaysLeft(live.pausedUntil, todayStr) : null;
   }, [editingHabit, habits, todayStr]);
 
-  // S19 — designation only ever MOVES the pin (choosing another habit rewrites
+  // S19 , designation only ever MOVES the pin (choosing another habit rewrites
   // the id; archiving retires it), so there is no clear path and no toast on
   // success. A failed write is reported: the chip appears only if it landed.
   const handleSetKeystone = useCallback(
@@ -817,7 +817,7 @@ export default function HabitsPage() {
       try {
         await updateUser({ keystoneHabitId: habitId });
       } catch {
-        showToast("Couldn't save your keystone — try again.");
+        showToast("Couldn't save your keystone  -  try again.");
       }
     },
     [updateUser, showToast]
@@ -847,7 +847,7 @@ export default function HabitsPage() {
     [handleToggle]
   );
 
-  // B4 gesture handlers — consumed by `HabitGestureCard`, which replaces the
+  // B4 gesture handlers , consumed by `HabitGestureCard`, which replaces the
   // removed hold-to-edit plumbing above.
   //
   // Hold, or a committed swipe-right on a simple habit: mark the habit FULLY
@@ -855,7 +855,7 @@ export default function HabitsPage() {
   //
   // Hold on a COUNTED habit changed owner-side (2026-10-25): it now opens the
   // session page (timer for time units, counter otherwise) instead of
-  // completing — `onHold` in the gesture hook routes it here and `onComplete`
+  // completing , `onHold` in the gesture hook routes it here and `onComplete`
   // never fires for counted cards. Swipe-right still locks a counted card and
   // reveals its fill options, so nothing else about counted gestures moved.
   // Streaks, counters and confetti all move inside the store exactly as they
@@ -882,7 +882,7 @@ export default function HabitsPage() {
       }
       // Simple: read the store snapshot at call time (the `handleToggle`
       // pattern) so this callback stays referentially stable. Repeating the
-      // hold must not undo — a repeat is a no-op, undo lives on the ring tap.
+      // hold must not undo , a repeat is a no-op, undo lives on the ring tap.
       const before = useHabitStore.getState();
       const isAlreadyDone =
         selectedDate === todayStr
@@ -1093,7 +1093,7 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
         </div>
       </div>
 
-      {/* B13 — the 14-day quiet review. Ask-first: it offers Pause / Let go /
+      {/* B13  -  the 14-day quiet review. Ask-first: it offers Pause / Let go /
           Keep per quiet habit and never touches data by itself. It mounts only
           once habits are loaded AND the client marker has been read, so the
           server never paints it and a dismissed set is honored from frame 0. */}
@@ -1111,7 +1111,7 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
         </AnimatePresence>
       )}
 
-      {/* B1 — the share-link offer. Mounts only after the URL was read
+      {/* B1  -  the share-link offer. Mounts only after the URL was read
           (`undefined` until then), so the server never paints it and a
           refresh never re-offers a declined habit. Adding walks the same
           creation path as every other habit. */}
@@ -1150,7 +1150,7 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
               node, which leaves it on its initial state and never animates.
 
               With no habits at all there is no denominator, so printing
-              "0/0 (0%)" would be a confident false zero — the same class of
+              "0/0 (0%)" would be a confident false zero  -  the same class of
               lie the M9 header placeholder exists to avoid. Say so plainly
               instead. */}
           <span
@@ -1213,7 +1213,7 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
 
       {/* Main Content Area Based on View Mode. M25 skeleton-first: until the
           saved view preference is resolved AND the store has data (or the
-          empty verdict is certain) no card content mounts — so the screen
+          empty verdict is certain) no card content mounts  -  so the screen
           never paints the default heatmap, then the saved view, and never
           flashes the empty state before real habits arrive. Revisits with
           cached habits skip this entirely. */}
@@ -1292,7 +1292,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
             })}
             </AnimatePresence>
 
-            {/* B13 — paused habits: visible, at the bottom, no expectations.
+            {/* B13  -  paused habits: visible, at the bottom, no expectations.
                 A simple identity row with the days-left chip and Resume; not a
                 swipeable card, because nothing on it can be progressed. */}
             {pausedHabits.length > 0 && (
@@ -1404,7 +1404,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                   {/* Long-history matrix, windowed + paged (`B6`, `M25`).
                       Wrap it in a spacer that STOPS the legacy pointer events:
                       a touch on the matrix must never start (or commit) a
-                      card swipe or arm a card hold — the page itself stays
+                      card swipe or arm a card hold  -  the page itself stays
                       the scroll target, since the matrix has no inner
                       scroller (a swipe from the card's header area still
                       works, B4 round 2). */}
@@ -1412,7 +1412,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                     onMouseDown={(e) => e.stopPropagation()}
                     onTouchStart={(e) => e.stopPropagation()}
                     /* And the contextmenu the phone synthesizes on a
-                       long-press — a matrix cell's hold has ALWAYS been the
+                       long-press  -  a matrix cell's hold has ALWAYS been the
                        tap-to-toggle per-date function (owner 2026-10-26), so
                        without this the cell's long-press bubbled into the
                        card's own hold path and opened the edit sheet. */
@@ -1455,7 +1455,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
             })}
             </AnimatePresence>
 
-            {/* B13 — paused habits in the heatmap view get the same quiet rows. */}
+            {/* B13  -  paused habits in the heatmap view get the same quiet rows. */}
             {pausedHabits.length > 0 && (
               <div className="space-y-2.5 pt-1" aria-label="Paused habits">
                 <AnimatePresence mode="popLayout" initial={false}>

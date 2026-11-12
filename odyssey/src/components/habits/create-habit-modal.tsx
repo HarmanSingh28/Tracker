@@ -26,7 +26,7 @@ interface CreateHabitModalProps {
   onSave: (habitData: {
     name: string;
     icon: string;
-    /** Only templates and goal tags carry a domain now — the picker is gone (owner instruction 2026-11-04). */
+    /** Only templates and goal tags carry a domain now , the picker is gone (owner instruction 2026-11-04). */
     category?: HabitCategory;
     frequency: number;
     targetDays: number[];
@@ -45,7 +45,7 @@ interface CreateHabitModalProps {
   }) => void;
   existingHabitNames?: string[];
   /**
-   * B7 — challenges. All three are optional and forwarded untouched to the
+   * B7 , challenges. All three are optional and forwarded untouched to the
    * library, which renders no Challenges section without them.
    */
   habits?: Habit[];
@@ -56,7 +56,7 @@ interface CreateHabitModalProps {
    * Additive and optional: with no `defaults` the modal behaves exactly as it
    * did before, which is every existing call site.
    *
-   * Supplying `defaults` also opens the **custom** view rather than the template
+   * Supplying `defaults` also opens the custom view rather than the template
    * browser. That is not cosmetic: the name, icon and domain fields only exist in
    * the custom view, so a pre-filled form hidden behind a template grid is a tag
    * that appears to do nothing.
@@ -69,7 +69,7 @@ interface CreateHabitModalProps {
   };
 }
 
-// B2: the option lists moved to `habit-form-options.ts` — both forms import
+// B2: the option lists moved to `habit-form-options.ts` , both forms import
 // the same EMOJIS/DOMAINS/WEEKDAYS so they cannot drift again.
 
 export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames = [], defaults, habits, todayStr, onStartChallenge }: CreateHabitModalProps) {
@@ -98,7 +98,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
   const [unit, setUnit] = useState("");
   const [targetValue, setTargetValue] = useState("");
   const [color, setColor] = useState("");
-  // B2 — the single generic "Advanced" drawer became named groups. Defaults
+  // B2 , the single generic "Advanced" drawer became named groups. Defaults
   // keep the form calm: nothing optional is open until asked for.
   const [openMotivation, setOpenMotivation] = useState(false);
   const [openLook, setOpenLook] = useState(false);
@@ -360,7 +360,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
               </>
             )}
 
-            {/* Motivation — optional, folded. Cue does not exist for a quit
+            {/* Motivation  -  optional, folded. Cue does not exist for a quit
                 habit (there is nothing to trigger). */}
             <FormSection
               title="Motivation"
@@ -393,7 +393,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
               </div>
             </FormSection>
 
-            {/* Priority & colour — optional, folded. */}
+            {/* Priority & colour  -  optional, folded. */}
             <FormSection
               title="Look & priority"
               hint={color ? "Colour set" : priority !== "focus" ? `${prioritySummary(priority)} priority` : undefined}
@@ -404,7 +404,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
               <ColorPicker value={color} onChange={setColor} />
             </FormSection>
 
-            {/* Live preview — the row you are about to get, as you type it. */}
+            {/* Live preview  -  the row you are about to get, as you type it. */}
             <HabitFormPreview
               icon={icon}
               name={name}

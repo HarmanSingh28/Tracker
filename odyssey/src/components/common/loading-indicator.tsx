@@ -11,7 +11,7 @@
  * their real content so nothing shifts when data lands. This module consolidates
  * that, it does not fill a gap.
  *
- * **The three inline placeholders are deliberately NOT converted.** The planner
+ * The three inline placeholders are deliberately NOT converted. The planner
  * header's skeleton and the two date strips' grey bars exist to hold the content's
  * exact height; dropping a 32px ring into a 14px inline slot would reintroduce the
  * layout jump their comments say they are there to prevent. A ring is a *processing*
@@ -42,7 +42,7 @@ type Size = "sm" | "md";
 
 interface LoadingIndicatorProps {
   /**
-   * What is being loaded. **Rendered, not just announced** -- the spec asks to
+   * What is being loaded. Rendered, not just announced -- the spec asks to
    * "show what is happening", and a generic spinner says only that *something* is.
    */
   label?: string;

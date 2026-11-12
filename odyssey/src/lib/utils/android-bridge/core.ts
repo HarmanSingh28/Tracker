@@ -1,7 +1,7 @@
 import { logWarn } from "@/lib/utils/logger";
 
 /**
- * The native bridge resolver — P0-T6.
+ * The native bridge resolver , P0-T6.
  *
  * This is the ONLY module in `android-bridge/` permitted to touch
  * `window.OdysseyAndroid` / `window.Android` / `window.AndroidWallpaper`, and it

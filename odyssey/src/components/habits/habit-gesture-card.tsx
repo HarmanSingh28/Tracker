@@ -1,25 +1,25 @@
 "use client";
 
 /**
- * B4 — the gesture WRAPPER for habit cards (list view AND heatmap view). The
+ * B4 , the gesture WRAPPER for habit cards (list view AND heatmap view). The
  * press/swipe/hold engine lives in `use-habit-card-gestures.ts`; overlays are
  * extracted into `habit-gesture-overlays.tsx`. This file is only the locked
  * geometry + wiring.
  *
  * Three gestures: hold (~400 ms) marks the habit fully done (simple and
- * counted; quit habits untouched); swipe left opens the edit sheet — or closes
+ * counted; quit habits untouched); swipe left opens the edit sheet , or closes
  * the counted panel while it is locked; swipe right marks a simple habit done
  * / locks a counted card to the right, revealing its three option rectangles.
  *
  * Round 4 (owner: "don't resize the card, move it as it is, and put the
  * options right to the card outside the card"): the locked position is a plain
- * translateX — the card keeps its full size and slides over as one piece. The
+ * translateX , the card keeps its full size and slides over as one piece. The
  * option rectangles hang IMMEDIATELY OUTSIDE the card's left edge
  * (`right: 100%` on an absolutely positioned child of the transformed
  * surface), so they are flush against the moving card at all times and ride
  * every drag with zero extra choreography. Consequence: the translated card
  * extends past the row's right edge, so the view wrappers carry
- * `overflow-x-clip` — nothing can ever scroll the page horizontally, and the
+ * `overflow-x-clip` , nothing can ever scroll the page horizontally, and the
  * card's far side simply slides past the edge.
  *
  * Geometry: every drag preview and the locked state are inline `transform`
@@ -47,7 +47,7 @@ interface HabitGestureCardProps {
   onCardClick?: (habit: Habit, e: React.MouseEvent | React.TouchEvent) => void;
   onEdit: (habit: Habit) => void;
   onComplete: (habit: Habit) => void;
-  /** Hold on a counted habit — opens the session page. See the gesture hook. */
+  /** Hold on a counted habit , opens the session page. See the gesture hook. */
   onHold?: (habit: Habit) => void;
   onCountedAction: (habit: Habit, kind: CountedKind) => void;
   children: React.ReactNode;

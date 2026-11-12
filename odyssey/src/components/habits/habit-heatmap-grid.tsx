@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * PERF-19 — the render half of the 52-week heatmap: the pure, memoized cell
+ * PERF-19 , the render half of the 52-week heatmap: the pure, memoized cell
  * grid. It has NO hooks and NO store access: it re-renders only when the
  * actual data payload (`columns` identity, `monthHeaderByCol`, `habitColor`)
- * changes, so unrelated state anywhere else — another habit's logs, profile
- * updates, the shared minute clock — cannot cascade into a re-render of the
+ * changes, so unrelated state anywhere else , another habit's logs, profile
+ * updates, the shared minute clock , cannot cascade into a re-render of the
  * 365-cell tree. The wrapper (`habit-github-heatmap.tsx`) feeds it data
  * arrays rebuilt from per-habit store slices only.
  *
@@ -77,7 +77,7 @@ const ROW_LABELS = ["M", "", "W", "", "F", "", "S"];
 /**
  * The one style decision table, pure of `day` + `habitColor`. A plain
  * completed cell gets NO always-on glow (365 painted shadows was live
- * scroll-jank — PERF-7 round 2); emphasis is spent only on the opened day
+ * scroll-jank , PERF-7 round 2); emphasis is spent only on the opened day
  * ring and today.
  */
 function cellVisual(
@@ -214,7 +214,7 @@ export const HeatmapGrid = memo(function HeatmapGrid({
       <div className="flex items-center mb-1 h-6">
         <div className="shrink-0">{headerLeftSlot ?? null}</div>
         <div className={`flex items-center mx-auto ${GAP}`}>
-          {/* Mirror of the day-label column (same width) — keeps the slot
+          {/* Mirror of the day-label column (same width)  -  keeps the slot
               x-positions locked to the columns in every screen size. */}
           <div className="w-3 pr-1 shrink-0" aria-hidden="true" />
           {columns.map((_, colIdx) => {
@@ -245,13 +245,13 @@ export const HeatmapGrid = memo(function HeatmapGrid({
       {/* Body: the day-label column + the window's week columns, centered as
           ONE unit (M27) so a phone keeps last week near the card's middle and
           a wide screen splits the spare room evenly. One delegated click
-          handler on the wrapper resolves the day from data-* attrs — no
+          handler on the wrapper resolves the day from data-* attrs  -  no
           per-cell handler props. */}
       <div className="flex self-center">
         {/* Day-of-week labels moved INTO the grid (M27): they must travel
             with the centered matrix, and their column width is what the
             band's mirror spacer reproduces. The month band above the body
-            already offsets the body from the card top — the separate label
+            already offsets the body from the card top  -  the separate label
             column's old spacer double-counted it and pushed every label two
             rows down. */}
         <div className="flex flex-col shrink-0 pr-1 select-none">

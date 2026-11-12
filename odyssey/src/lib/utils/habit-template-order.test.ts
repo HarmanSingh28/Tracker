@@ -44,7 +44,7 @@ describe("goalDomainFor", () => {
   });
 
   it("is tolerant of case and padding, because the value round-trips through storage", () => {
-    // Normalisation is against the **id**, not the label: `getGoalTag("deep
+    // Normalisation is against the id, not the label: `getGoalTag("deep
     // focus")` is null because "deep focus" is a label, and there is a separate
     // `getGoalTagByLabel` for those. An earlier version of this test used the
     // label and failed, which is how the distinction got pinned down.

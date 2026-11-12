@@ -179,7 +179,7 @@ export function AnimatedBlockGroup({
       </div>
 
       {/* Category icon. For a Deep Focus (`work`) group the glyph opens the
-          focus session for the group's primary block (D1/ADR 0009) — a 2-hour
+          focus session for the group's primary block (D1/ADR 0009)  -  a 2-hour
           Deep Work card is exactly the case this feature exists for. */}
       <div className="relative shrink-0">
         {isCurrent && (
@@ -199,7 +199,7 @@ export function AnimatedBlockGroup({
             // onClick: stops this tap from bubbling into the card's handleClick,
             // which would otherwise open the block editor on top of the session.
             // Also the keyboard/AT activation path (Enter/Space fire click only,
-            // detail 0 — pointerdown + pointerup + click has detail ≥ 1).
+            // detail 0 , pointerdown + pointerup + click has detail ≥ 1).
             onClick={(e) => {
               e.stopPropagation();
               if (e.detail === 0) onOpenFocus(group.primaryBlock as ScheduleBlock);

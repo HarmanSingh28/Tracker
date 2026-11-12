@@ -424,7 +424,7 @@ export default function ProfilePage() {
       {/* M1 - Local-data trust badge. Named surface: Profile. */}
       <LocalDataTrustBadge />
 
-      {/* B13 — the archive lives here (owner instruction 2026-10-26: not on
+      {/* B13  -  the archive lives here (owner instruction 2026-10-26: not on
           the habits screen). Restored habits go straight back to the list. */}
       <ArchivedHabitsCard />
 

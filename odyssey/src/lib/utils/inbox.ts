@@ -1,5 +1,5 @@
 /**
- * B14 — quick-capture inbox helpers.
+ * B14 , quick-capture inbox helpers.
  *
  * The `inboxItems` table has existed in the schema since the start; B14 is the
  * first code that reads or writes it. These helpers are the pure half: title
@@ -37,7 +37,7 @@ export interface UpcomingDay {
 
 /**
  * The next `count` local days starting at `todayStr`, for the plan modal's day
- * strip. Parsed as a plain date (no `new Date(todayStr)` — that reads UTC).
+ * strip. Parsed as a plain date (no `new Date(todayStr)` , that reads UTC).
  */
 export function upcomingDays(count: number, todayStr: string): UpcomingDay[] {
   const [y, m, d] = todayStr.split("-").map(Number);
@@ -61,7 +61,7 @@ export function upcomingDays(count: number, todayStr: string): UpcomingDay[] {
 
 /**
  * The hour the plan modal pre-selects: the next full hour for today, 09:00 for
- * any later day. Deliberately NOT a free-hour scan — the user picks the final
+ * any later day. Deliberately NOT a free-hour scan , the user picks the final
  * hour either way; the suggestion only saves a tap.
  */
 export function suggestStartHour(todayStr: string, dateStr: string, now: Date): number {

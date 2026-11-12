@@ -7,7 +7,7 @@ import { suggestStartHour, upcomingDays } from "@/lib/utils/inbox";
 import { labelFromMinutes } from "@/lib/utils/block-resize";
 
 /**
- * B14 — "Add to plan": the picker that turns a captured thought into a real
+ * B14 , "Add to plan": the picker that turns a captured thought into a real
  * schedule block. The user picks the day and the starting hour (owner choice,
  * Option A); the block is one hour long, untitled beyond the capture itself,
  * and lands with no category so the schedule screens infer one for display
@@ -33,7 +33,7 @@ export function InboxPlanModal({ item, onClose, onConfirm }: InboxPlanModalProps
   const days = useMemo(() => upcomingDays(DAY_COUNT, todayStr), [todayStr]);
   const [dateStr, setDateStr] = useState(todayStr);
   // The initial hour is device-derived, but this modal only mounts after a
-  // user tap inside a client-only section — there is no SSR frame to mismatch.
+  // user tap inside a client-only section , there is no SSR frame to mismatch.
   const [startHour, setStartHour] = useState(() => suggestStartHour(todayStr, todayStr, new Date()));
   const [saving, setSaving] = useState(false);
 

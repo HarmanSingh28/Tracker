@@ -7,7 +7,7 @@ import {
 } from "./habit-units";
 
 describe("UNIT_PRESETS (counted-habit unit picker)", () => {
-  it("offers Time, Pages, Glasses and Reps — Custom is separate", () => {
+  it("offers Time, Pages, Glasses and Reps  -  Custom is separate", () => {
     expect(UNIT_PRESETS.map((p) => p.id)).toEqual(["minutes", "pages", "glasses", "reps"]);
     expect(UNIT_PRESETS.map((p) => p.label)).toEqual(["Time", "Pages", "Glasses", "Reps"]);
     expect(isUnitPresetId("custom")).toBe(false); // "custom" is a mode, never a stored id

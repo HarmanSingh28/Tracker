@@ -131,7 +131,7 @@ describe("computeResize", () => {
     expect(out.next.find((x) => x.id === "a")!.endTime).toBe("09:30");
   });
 
-  it("does NOT stretch a titled neighbour below — the stretch is freed", () => {
+  it("does NOT stretch a titled neighbour below  -  the stretch is freed", () => {
     const mine = b("a", "09:00", "10:00", "Deep work");
     const real = b("n", "10:00", "10:30", "Calls");
     const out = computeResize([mine, real], "a", 570);
@@ -300,7 +300,7 @@ describe("findAdjacentMergeMinutes", () => {
 
   it("merges two uncategorised blocks even when their hour defaults differ", () => {
     // Stubs carry no category. Their chips fall back to the hour default, which
-    // differs at 22:00 and 23:00 — but nothing was chosen on either side, so
+    // differs at 22:00 and 23:00 , but nothing was chosen on either side, so
     // there is no category disagreement to honour. Same text, same merge; the
     // type is preserved afterwards by `handleSaveRow` pinning the surviving row
     // to the category the saved card displayed (block-resize just does the join).
@@ -335,7 +335,7 @@ describe("findAdjacentMergeMinutes", () => {
     expect(upward!.endMin).toBe(1380);
     expect(upward!.absorbedIds).toEqual(["above"]);
 
-    // Downward: query at 22:00 ("work"), below at 23:00 ("sleep") — both
+    // Downward: query at 22:00 ("work"), below at 23:00 ("sleep") , both
     // blank, so it still joins.
     const below = b("below", "23:00", "24:00", "sleep", "");
     const downward = findAdjacentMergeMinutes({

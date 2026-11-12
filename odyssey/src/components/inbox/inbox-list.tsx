@@ -5,7 +5,7 @@ import { INBOX_HORIZONS, INBOX_HORIZON_LABELS, type InboxHorizon } from "@/lib/u
 import { InboxItemRow } from "./inbox-item-row";
 
 /**
- * B14 — the captured list, grouped into the three buckets in triage order.
+ * B14 , the captured list, grouped into the three buckets in triage order.
  * Buckets with nothing in them are omitted rather than rendered as empty
  * headers, so an early capture reads as one row, not a form.
  */

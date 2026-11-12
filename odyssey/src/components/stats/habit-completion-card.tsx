@@ -2,7 +2,7 @@ import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import type { WeekComparison } from "@/lib/utils/weekly-completion";
 
 /**
- * S23 — habit completion, this week against the same days last week.
+ * S23 , habit completion, this week against the same days last week.
  *
  * Deliberately NOT "Days Done" (schedule written + reviewed) and NOT the
  * hardcoded Adherence tile. The counts are printed so the percentage can be

@@ -14,12 +14,12 @@ import {
 } from "@/lib/utils/challenges";
 
 /**
- * B7 — the Challenges section inside the habit library.
+ * B7 , the Challenges section inside the habit library.
  *
  * Two rules shape this UI, both from the spec and both visible to the user:
  * tapping a challenge shows what it commits you to *before* anything is
  * created, and habits you already have are listed as skipped rather than
- * silently duplicated. Nothing here writes to the database itself — it hands a
+ * silently duplicated. Nothing here writes to the database itself , it hands a
  * plan to `onStart`, so the create path stays in one place.
  */
 
@@ -46,7 +46,7 @@ function ChallengeCard({
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`${challenge.title} — ${statusLabel}`}
+      aria-label={`${challenge.title}  -  ${statusLabel}`}
       className="shrink-0 w-[220px] text-left p-3 rounded-2xl bg-surface-container-low border border-outline/10 hover:border-primary/40 transition-colors active:scale-[0.99] cursor-pointer"
     >
       <div className="flex items-center justify-between gap-2">
@@ -170,7 +170,7 @@ export function ChallengeSection({
           </div>
 
           <p className="text-[11px] font-mono text-on-surface-variant">
-            {open.durationDays} days, starting today. No schedule changes — this only adds habits.
+            {open.durationDays} days, starting today. No schedule changes  -  this only adds habits.
           </p>
 
           {plan.toAdd.length === 0 ? (

@@ -3,7 +3,7 @@
  *
  * One function, and every caller uses it. That is the entire point of this file.
  *
- * `BUG-5` reported a streak of 0 as 1 **in nine places**. Nine call sites each deciding for
+ * `BUG-5` reported a streak of 0 as 1 in nine places. Nine call sites each deciding for
  * themselves is how that happened. A counted habit adds a second way to be "logged but not
  * complete" -- which is exactly the shape that bug had -- so the predicate lives in one
  * place and the test suite pins it.
@@ -66,7 +66,7 @@ export function isHabitComplete(
 }
 
 /**
- * Whether `habit` records a **slip** on the day `log` covers.
+ * Whether `habit` records a slip on the day `log` covers.
  *
  * A quit habit is "clean" when it is complete; a slip is the violation state that makes
  * the day red and ends the clean-day run. Only `avoid` can be slipped -- for every other
@@ -112,12 +112,12 @@ export function completionRatio(
 
 /**
  * The "water in the bucket" fill for a counted day partway to its target, as a
- * two-digit hex alpha suffix — so `${habitColor}${partialFillAlpha(ratio)}` is a
+ * two-digit hex alpha suffix , so `${habitColor}${partialFillAlpha(ratio)}` is a
  * valid 8-digit colour and the cell fills in proportion to progress.
  *
  * Returns `""` at ratio 0 (nothing to fill). The alpha is floored at ~15% so a
  * 1-of-20 day is still visible rather than indistinguishable from an empty day,
- * and it never reaches full opacity — reaching the target is a *different* state
+ * and it never reaches full opacity , reaching the target is a *different* state
  * (`isHabitComplete`), drawn solid. See `B17`.
  */
 export function partialFillAlpha(ratio: number): string {

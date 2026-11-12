@@ -16,9 +16,9 @@
  * §7 gives the XP rates.
  *
  * There is a genuine gap in the source material, resolved here rather than
- * papered over: §19 labels heavy as "8+ habits" while §21 says "8+ habits **or**
+ * papered over: §19 labels heavy as "8+ habits" while §21 says "8+ habits or
  * six planned hours". So 6 and 7 habits are neither light nor heavy by count
- * alone. They fall in **Balanced**, and a day is heavy on *either* signal. Both
+ * alone. They fall in Balanced, and a day is heavy on *either* signal. Both
  * signals are used because §21 L811 is explicit that a warning must "compare
  * total planned hours to the user's waking/available window, not just the habit
  * count" -- eight 5-minute habits is not a heavy day.
@@ -99,7 +99,7 @@ export function getDayCapacity(
    *
    * A first pass always showed the hours, which produced "Heavy Day · 0h
    * planned" for a day that was heavy purely because it had nine habits in it.
-   * That reads as a contradiction — heavy, but nothing planned — and sends the
+   * That reads as a contradiction , heavy, but nothing planned , and sends the
    * reader looking for a bug that is not there.
    */
   const label =

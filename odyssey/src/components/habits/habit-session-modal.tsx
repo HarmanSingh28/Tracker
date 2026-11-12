@@ -10,8 +10,8 @@
  * tap-to-type.
  *
  * D1/ADR 0009: the modal also opens from a planner block's category icon. In
- * that context `habit` may be null — a pure focus session with no target that
- * banks nothing — and `block` names the block, exposing the connect control so
+ * that context `habit` may be null , a pure focus session with no target that
+ * banks nothing , and `block` names the block, exposing the connect control so
  * the owner can attach (and later switch) the habit that focus time banks into.
  *
  * The timer snapshot lives HERE, not in the timer view: "Edit habit" stacks
@@ -60,7 +60,7 @@ interface HabitSessionModalProps {
   onSetValue: (value: number) => void;
   showToast: (msg: string) => void;
   /** Opens the edit sheet ABOVE this page. Absent in the block context, which
-   * hides the Edit button — habit editing stays on the Habits screen. */
+   * hides the Edit button , habit editing stays on the Habits screen. */
   onRequestEdit?: () => void;
   /** Opens the habit picker (planner entry only, block context only). */
   onOpenConnect?: () => void;
@@ -137,7 +137,7 @@ export function HabitSessionModal({
   // Session mode (simple timer vs Pomodoro).
   const [sessionMode, setSessionMode] = useState<SessionMode>("simple");
 
-  // Load persisted session on mount — survives page reloads and app closes.
+  // Load persisted session on mount , survives page reloads and app closes.
   // useLayoutEffect: the session must be restored before paint so the timer
   // resumes at the correct time, not at 00:00 for one frame.
   useLayoutEffect(() => {
@@ -167,7 +167,7 @@ export function HabitSessionModal({
   const elapsed = timerElapsedMs(timer, nowMs);
   const targetMs = factor !== null && target > 0 ? target * factor * 60000 : 0;
 
-  // Display tick — unified for simple timer and Pomodoro. Uses Date.now() at
+  // Display tick , unified for simple timer and Pomodoro. Uses Date.now() at
   // render time so backgrounding the tab has no cost beyond display updates.
   // 500ms is coarse enough to be cheap and fine enough for a session view.
   useEffect(() => {
@@ -187,9 +187,9 @@ export function HabitSessionModal({
           const writeValue = Math.max(currentValue, target);
           if (writeValue > currentValue) {
             onSetValue(writeValue);
-            showToast(`Target reached — ${target} ${habit?.unit ?? "units"} logged`);
+            showToast(`Target reached  -  ${target} ${habit?.unit ?? "units"} logged`);
           } else {
-            showToast("Target reached — earlier logged time already covers today");
+            showToast("Target reached  -  earlier logged time already covers today");
           }
         }
       }
@@ -214,7 +214,7 @@ export function HabitSessionModal({
   /**
    * Bank the elapsed focused minutes over whatever was already logged.
    *
-   * shortcut: the MAX model — timer banking is `max(already-logged, elapsed)`,
+   * shortcut: the MAX model , timer banking is `max(already-logged, elapsed)`,
    * never additive with other logged values, so minutes below an existing
    * banked total are not recorded. Chosen because the additive model would let
    * any over-write path *regress or inflate* a day the value input already
@@ -224,7 +224,7 @@ export function HabitSessionModal({
    */
   const bankElapsed = useCallback(
     (value?: number) => {
-      // A free session (block entry, no habit linked) banks nowhere — ADR 0009.
+      // A free session (block entry, no habit linked) banks nowhere , ADR 0009.
       // Deliberate no-op, not a dropped guard: the linked-habit path below is
       // the guard, and removing the whole branch would strand the habit model.
       if (!habit) return;
@@ -318,7 +318,7 @@ export function HabitSessionModal({
    */
   const handleEditPhaseDuration = (phase: "focus" | "relax", newMin: number) => {
     if (newMin <= 0) return;
-    // Decision reads the closure's settings — this handler is recreated on
+    // Decision reads the closure's settings , this handler is recreated on
     // every render, so the read is always fresh. Side effects (toast) stay
     // OUTSIDE the state updater, which React may call more than once.
     if (phase === "focus") {
@@ -400,7 +400,7 @@ export function HabitSessionModal({
           </div>
         </div>
 
-        {/* D1/ADR 0009 — block-entry connect control. The picker sheet itself
+        {/* D1/ADR 0009  -  block-entry connect control. The picker sheet itself
             lives with the planner (it owns the habit list); this only hands off. */}
         {block && onOpenConnect && (
           <button
@@ -412,7 +412,7 @@ export function HabitSessionModal({
             <Link2 className="w-4 h-4 text-primary shrink-0" />
             <span className="text-xs text-on-surface min-w-0 truncate">
               {isFree ? (
-                <>Connect to a habit — focus time will count toward it</>
+                <>Connect to a habit  -  focus time will count toward it</>
               ) : (
                 <>Connected: <span className="font-bold">{habit?.name}</span> · change</>
               )}
@@ -420,7 +420,7 @@ export function HabitSessionModal({
           </button>
         )}
 
-        {/* Mode toggle — for free sessions and time-unit habits with a target */}
+        {/* Mode toggle  -  for free sessions and time-unit habits with a target */}
         {(isFree || (factor !== null && target > 0)) && (
           <div className="flex items-center justify-center">
             <div className="inline-flex rounded-xl bg-surface-container-low border border-outline/10 p-1">
@@ -453,7 +453,7 @@ export function HabitSessionModal({
         )}
 
         {isFree ? (
-          /* Free block session (no habit linked): pure focus time — a count-up
+          /* Free block session (no habit linked): pure focus time , a count-up
              stopwatch or a Pomodoro. Nothing is written anywhere on stop/close. */
           sessionMode === "pomodoro" ? (
             <HabitSessionPomodoro

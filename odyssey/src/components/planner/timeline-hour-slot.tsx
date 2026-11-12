@@ -576,7 +576,7 @@ export function TimelineHourSlot({
     );
   }
 
-  // Open / Unscheduled Slot — no swipe gestures, only tap to schedule
+  // Open / Unscheduled Slot , no swipe gestures, only tap to schedule
   return (
     <div
       ref={rootRef}

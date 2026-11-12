@@ -8,16 +8,16 @@
  *
  * ## The one rule that matters here
  *
- * **A level-up dialog must never claim a level-up that did not happen.** Three
+ * A level-up dialog must never claim a level-up that did not happen. Three
  * ways that happens in practice, all of which this module refuses:
  *
- * 1. **First launch.** A brand-new user opens the app holding the rank they
+ * 1. First launch. A brand-new user opens the app holding the rank they
  *    were always going to have. Nothing was earned. `rankAdvanced` returns
  *    false for an unknown previous rank, so no dialog appears.
- * 2. **A broken streak.** Losing days moves a user *down* the ladder. That is a
+ * 2. A broken streak. Losing days moves a user *down* the ladder. That is a
  *    demotion, and dressing one up as "you reached Master!" would be the worst
- *    possible lie in the app. Only a move to a **higher** index counts.
- * 3. **The same rank twice.** A re-render, a refresh, a second device. Strict
+ *    possible lie in the app. Only a move to a higher index counts.
+ * 3. The same rank twice. A re-render, a refresh, a second device. Strict
  *    inequality, so the dialog cannot be shown twice for one promotion.
  *
  * ## Lore vs. description
@@ -38,7 +38,7 @@ export const RANK_LORE: Record<string, string> = {
   Beginner:
     "Every legend was once the person who showed up on day one. Nothing is expected of you yet except that you came.",
   Novice:
-    "You found the rhythm. Seven days running is no longer an accident — it is starting to hold its own shape.",
+    "You found the rhythm. Seven days running is no longer an accident  -  it is starting to hold its own shape.",
   Builder:
     "Two weeks of foundations. You are not chasing intensity any more; you are laying stone.",
   Consistent:
@@ -46,11 +46,11 @@ export const RANK_LORE: Record<string, string> = {
   Specialist:
     "Two months of aim. You have stopped asking whether you can do this and started getting specific about how.",
   Expert:
-    "A full quarter. What began as effort has become competence — and competence is far harder to lose than motivation.",
+    "A full quarter. What began as effort has become competence  -  and competence is far harder to lose than motivation.",
   Pro: "Half a year. Six months of showing up is no longer something you decide to do; it is something you are.",
   Master: "Nine months of self-command. The discipline now runs deeper than the days that test it.",
   Legend:
-    "A full year. Not one perfect year — a real one, with the missed days included and the showing up anyway. That is the whole legend.",
+    "A full year. Not one perfect year  -  a real one, with the missed days included and the showing up anyway. That is the whole legend.",
 };
 
 /** The lore for a rank, or `null` for an unknown/absent rank. */

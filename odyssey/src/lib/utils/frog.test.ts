@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { isFrogBonusWindow, todaysFrogHabit } from "./frog";
 
 /**
- * S21 — who is today's frog, and when does finishing it pay?
+ * S21 , who is today's frog, and when does finishing it pay?
  *
  * The frog is the highest-priority habit DUE that day, fixed by the habit list
  * (not by what is already done), so ticking it never makes the frog jump to a

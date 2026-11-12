@@ -84,7 +84,7 @@ const setCachedBlocks = (dateStr: string, blocksList: ScheduleBlock[]) => {
   } catch (e) { logWarn("page", "could not write to storage", e); }
 };
 
-// D5 — Focus Guard nudge: opt-in, remembers choice; dismissals are per-block per-day.
+// D5 , Focus Guard nudge: opt-in, remembers choice; dismissals are per-block per-day.
 type FocusGuardPref = "unset" | "on" | "off";
 const FOCUS_GUARD_PREF_KEY = "odyssey_focus_guard_pref";
 const focusGuardDismissedKey = (date: string) => `odyssey_focus_guard_dismissed_${date}`;
@@ -133,8 +133,8 @@ export function PlannerContent() {
 
   // The planner reads `db` directly rather than going through the schedule store
   // (debt D5), so it has no store-provided `loading` flag to borrow. Without one,
-  // `blocks` is `[]` on first paint for EVERY day — including days that have
-  // blocks — and the M3 clean-slate state would flash "Your day is a clean slate"
+  // `blocks` is `[]` on first paint for EVERY day , including days that have
+  // blocks , and the M3 clean-slate state would flash "Your day is a clean slate"
   // at a full schedule before the read resolves. That is the same confident-false-
   // zero class the habit-progress null percent and the M2 readout both avoid.
   const [blocksLoading, setBlocksLoading] = useState(true);
@@ -144,12 +144,12 @@ export function PlannerContent() {
   const [editingBlock, setEditingBlock] = useState<ScheduleBlock | null>(null);
   const [editingHour, setEditingHour] = useState<number>(9);
   const [editingEndHour, setEditingEndHour] = useState<number>(10);
-  // D1/ADR 0009 — focus session opened from a Deep Focus block's category icon.
+  // D1/ADR 0009 , focus session opened from a Deep Focus block's category icon.
   const [focusBlock, setFocusBlock] = useState<ScheduleBlock | null>(null);
   const [focusConnectOpen, setFocusConnectOpen] = useState(false);
   // Post-session "Mark done?" prompt; never writes without the owner's tap.
   const [markDonePrompt, setMarkDonePrompt] = useState<ScheduleBlock | null>(null);
-  // D5 — Focus Guard nudge (opt-in). "unset" = show one-time enable prompt when eligible.
+  // D5 , Focus Guard nudge (opt-in). "unset" = show one-time enable prompt when eligible.
   const [focusGuardPref, setFocusGuardPref] = useState<FocusGuardPref>(() => {
     if (typeof window === "undefined") return "unset";
     const v = readString(FOCUS_GUARD_PREF_KEY, "unset");
@@ -173,7 +173,7 @@ export function PlannerContent() {
   // Evening reflection flow (20:00 shutdown). Reflection is stored on the day's
   // ScheduleBlock rows, keyed by date: a user edits the text box below and the
   // last row of the day is updated with the saved string; loading reads the most
-  // recent row for the selected date. Optional — never required to close a day.
+  // recent row for the selected date. Optional , never required to close a day.
   const [reflection, setReflection] = useState<string>("");
 
   const longPressTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -192,9 +192,9 @@ export function PlannerContent() {
     }, 2000);
   };
 
-  /** Save the reflection for the selected date — written to every block of the
+  /** Save the reflection for the selected date , written to every block of the
    * day so it survives even if a single row is later deleted; the reader takes
-   * the newest block's value. Auto-saved on blur — no button needed. */
+   * the newest block's value. Auto-saved on blur , no button needed. */
   const handleSaveReflection = useCallback(async () => {
     if (!blocks.length) return;
     try {
@@ -210,7 +210,7 @@ export function PlannerContent() {
 
   // Load reflection for the selected date. Runs whenever the date changes.
   // Reflection is stored on every block of the day; the reader takes the newest
-  // block's value. Auto-saved on every blur — no button needed.
+  // block's value. Auto-saved on every blur , no button needed.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -348,7 +348,7 @@ export function PlannerContent() {
   }, [markFocusGuardAddressed, setFocusBlock, setFocusConnectOpen]);
 
   // A missing/deleted/archived habit resolves to "no habit" (ADR 0009): the
-  // stored id is left alone — no silent cleanup mutation — and the session
+  // stored id is left alone , no silent cleanup mutation , and the session
   // simply runs unlinked until the owner reconnects one.
   const focusLinkedHabit = useMemo(() => {
     if (!focusBlock?.habitId) return null;
@@ -380,7 +380,7 @@ export function PlannerContent() {
     return vals;
   }, [habits, selectedDate, todayStr, todayLogs, historyLogs, historyValues]);
 
-  // D5 — the active Deep Focus block eligible for a Focus Guard nudge (today only).
+  // D5 , the active Deep Focus block eligible for a Focus Guard nudge (today only).
   const focusGuardTarget = useMemo(() => {
     if (selectedDate !== todayStr) return null;
     if (focusBlock) return null; // already in a focus session
@@ -425,7 +425,7 @@ export function PlannerContent() {
     setFocusConnectOpen(false);
     await loadBlocks(selectedDate);
     syncCurrentScheduleToNative(selectedDate);
-    showHint("Connected — focus time now counts toward this habit");
+    showHint("Connected  -  focus time now counts toward this habit");
   };
 
   const handleFocusClose = () => {
@@ -433,7 +433,7 @@ export function PlannerContent() {
     setFocusBlock(null);
     // A still-pending block asks ONCE, and the owner's tap does the write
     // (rule 19: never a silent status change). Deliberately NOT gated on the
-    // block having ended — the status pills' canReview rule stays untouched;
+    // block having ended , the status pills' canReview rule stays untouched;
     // this prompt only appears after a focus session actually ran (ADR 0009).
     if (block && block.status === "pending") {
       setMarkDonePrompt(block);
@@ -452,7 +452,7 @@ export function PlannerContent() {
     });
     await loadBlocks(selectedDate);
     syncCurrentScheduleToNative(selectedDate);
-    // Completing a block can complete the day (ADR 0005) — the same re-read
+    // Completing a block can complete the day (ADR 0005) , the same re-read
     // the review toggle does, so the header and banner move on the same tick.
     await fetchUser();
   };
@@ -639,7 +639,7 @@ export function PlannerContent() {
         endTime: matching ? matching.endTime : eTime,
         block: matching || null,
         title: matching ? matching.title : "", // KEEP EMPTY IF NOT WRITTEN BY USER!
-        // A saved block with no stored category is painted as its HOUR default —
+        // A saved block with no stored category is painted as its HOUR default , 
         // the same table `/day-schedule` paints it with. Without this fold the
         // planner fell through to the "Open Slot" clock badge, so every block
         // the user typed without picking a category showed a clock instead of
@@ -1204,9 +1204,9 @@ export function PlannerContent() {
           the day's shape is reached by tapping the OPENED date in the date
           strip, which opens the Distribution pop-up for that day instead of
           the bar duplicating it here. Tapping a different date selects it and
-          shows its schedule — it does not open a breakdown. */}
+          shows its schedule  -  it does not open a breakdown. */}
 
-      {/* D5 — Focus Guard nudge (opt-in, planner-only). Shows only for an active
+      {/* D5  -  Focus Guard nudge (opt-in, planner-only). Shows only for an active
           Deep Focus block happening now that hasn't been started or dismissed. */}
       {focusGuardPref !== "off" && focusGuardTarget && (
         focusGuardPref === "unset" ? (
@@ -1319,7 +1319,7 @@ export function PlannerContent() {
         </div>
       )}
 
-      {/* Evening reflection — optional write-up at the bottom of the day.
+      {/* Evening reflection  -  optional write-up at the bottom of the day.
           Hidden before 12:00 local time and for future days (the owner asked for it
           to appear only from midday onward, and never on a day that hasn't happened). */}
       {selectedDate <= todayStr && now.getHours() >= 12 && (
@@ -1358,7 +1358,7 @@ export function PlannerContent() {
         blocks={blocks}
       />
 
-      {/* D1/ADR 0009 — the focus session opened from a Deep Focus block's
+      {/* D1/ADR 0009  -  the focus session opened from a Deep Focus block's
           category icon. Free (unlinked) when the block has no resolvable
           habit; the connect sheet attaches one without restarting a run. */}
       {focusBlock && (
@@ -1378,7 +1378,7 @@ export function PlannerContent() {
         />
       )}
 
-      {/* D1/ADR 0009 — the habit picker behind the connect control. */}
+      {/* D1/ADR 0009  -  the habit picker behind the connect control. */}
       <HabitSessionConnectSheet
         open={focusConnectOpen && focusBlock !== null}
         habits={habits}
@@ -1388,7 +1388,7 @@ export function PlannerContent() {
         onClose={() => setFocusConnectOpen(false)}
       />
 
-      {/* D1/ADR 0009 — the once-only "mark done?" prompt after a session. */}
+      {/* D1/ADR 0009  -  the once-only "mark done?" prompt after a session. */}
       {markDonePrompt && (
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-4 bg-surface-container-lowest/85 animate-in fade-in duration-200">
           <div className="w-full max-w-sm bg-surface-container rounded-[24px] border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300">

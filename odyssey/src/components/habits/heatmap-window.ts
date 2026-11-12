@@ -1,11 +1,11 @@
 /**
- * M25 — the heatmap's visible window, as pure helpers. The wrapper keeps the
+ * M25 , the heatmap's visible window, as pure helpers. The wrapper keeps the
  * full-year data memo (the edit sheet's year totals depend on it) and slices
  * a 16-week window out of it for rendering; the numbers live here because
  * they are the only unit-testable surface.
  *
  * Similar-apps pattern (Loop/Streaks): a compact recent window plus paging
- * controls instead of a giant inner scroller — 16 weeks fit the card without
+ * controls instead of a giant inner scroller , 16 weeks fit the card without
  * any horizontal scroll container, which is also what returns vertical page
  * swipes to the page (a nested scroller captures the pan).
  */

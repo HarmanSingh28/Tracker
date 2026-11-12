@@ -34,7 +34,7 @@ export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr, 
     : "";
 
   // Ascending counted days feed the milestone dates positionally, so this list
-  // must stay in date order — `daysDoneDates` sorts.
+  // must stay in date order , `daysDoneDates` sorts.
   const earned = useMemo(
     () => earnedMilestones(daysDoneDates(habit, completedByDate, valueByDate)),
     [habit, completedByDate, valueByDate]
@@ -56,7 +56,7 @@ export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr, 
         </div>
       </div>
 
-      {/* A challenge habit renders exactly as it does on the habits page — its
+      {/* A challenge habit renders exactly as it does on the habits page  -  its
           Day 1..N strip in the challenge's own units, never the year grid.
           Archived habits get a frozen, read-only strip. */}
       {habit.challengeId ? (

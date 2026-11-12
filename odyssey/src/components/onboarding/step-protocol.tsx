@@ -3,13 +3,13 @@
 /**
  * Step 6 -- the Day 1 Protocol: the hold state machine and the step around it.
  *
- * **There is no progress bar.** The owner's instruction: while the user holds, a
+ * There is no progress bar. The owner's instruction: while the user holds, a
  * circle spreads from the button until it covers the screen, then one second later
  * the app opens. The spread *is* the progress indicator, and it doubles as the
  * transition, so there is nothing to draw a bar about.
  *
  * Behaviour, all of it deliberate:
- *   - **The circle is centred on the BUTTON, not on the viewport.** It used to be
+ *   - The circle is centred on the BUTTON, not on the viewport. It used to be
  *     pinned to `50% 50%`, which is only correct on a layout that happens to put
  *     the button there. It does not: the button's centre sits 103px (360x780) to
  *     180px (430x932) above the middle of the screen, so the spread began up to
@@ -91,10 +91,10 @@ export function StepProtocol({ onCommit, onSkip }: StepProtocolProps) {
   // One effect for both: they are the same resize event, and two listeners that
   // both write layout-derived state are two chances to disagree.
   //
-  // **The ResizeObserver is load-bearing.** `A5`'s identity line reads its text from
+  // The ResizeObserver is load-bearing. `A5`'s identity line reads its text from
   // storage in an effect, so it fills in a moment after mount and moves the button
   // UP by 45px. The viewport never changes, so `resize` never fires and the circle
-  // keeps a stale origin — measured 45px off at 430x932. Observing the SECTION
+  // keeps a stale origin , measured 45px off at 430x932. Observing the SECTION
   // catches any shift. `setOrigin` cannot loop: origin feeds only `clip-path`,
   // which changes no layout.
   useEffect(() => {

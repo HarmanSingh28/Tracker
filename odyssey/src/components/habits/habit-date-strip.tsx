@@ -242,7 +242,7 @@ export function HabitDateStrip({
   // minute to observe one boundary, and the shared clock serves it to every screen
   // at once.
   //
-  // **Derived, not mirrored into state.** A first attempt kept
+  // Derived, not mirrored into state. A first attempt kept
   // `useState(getLocalTodayStr)` and refreshed it from an effect, which is exactly
   // what `react-hooks/set-state-in-effect` objects to: a second copy of a value the
   // clock already owns, one render behind and free to drift. Reading it through the

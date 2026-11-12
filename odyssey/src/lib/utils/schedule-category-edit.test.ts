@@ -11,14 +11,14 @@ import {
 /**
  * `ScheduleBlock.category` is typed `ScheduleCategory | (string & {})`.
  *
- * The escape hatch is **load-bearing, and the type it sits on is fiction.**
+ * The escape hatch is load-bearing, and the type it sits on is fiction.
  * Narrowing it is the task; this file is the evidence for why that is a
  * product decision rather than a patch, and it records what is known-broken so
  * the breakage stays visible instead of being discovered again.
  */
 
 /** The 5 ids both category pickers offer (`day-schedule` CATEGORY_OPTIONS and
- *  `edit-hour-modal` CATEGORIES — identical ids, two different labels). */
+ *  `edit-hour-modal` CATEGORIES , identical ids, two different labels). */
 const PICKER_IDS = ["work", "vitality", "sync", "renewal", "sleep"] as const;
 
 /**
@@ -146,7 +146,7 @@ describe("toJourneyBucket (display only, no production caller)", () => {
 
 // =========================================================================
 // The closed type itself. `BUG-12`'s escape hatch is gone, so this list is now
-// the *only* thing that constrains the field — which makes it worth pinning.
+// the *only* thing that constrains the field , which makes it worth pinning.
 // It must cover everything reachable and admit nothing that is not.
 // =========================================================================
 describe("STORED_SCHEDULE_CATEGORIES", () => {

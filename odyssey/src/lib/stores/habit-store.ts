@@ -124,7 +124,7 @@ interface HabitState {
    */
   lastCompletedAt: Record<string, string>;
   /**
-   * `habitId` -> **days done**: the number of days the habit was scheduled for
+   * `habitId` -> days done: the number of days the habit was scheduled for
    * and was completed on. Derived from `historyLogs`/`historyValues` on every
    * write, never incremented (ADR 0005), so it replaces `currentStreak` for
    * every web surface and cannot drift the way `BUG-15` did.
@@ -157,13 +157,13 @@ interface HabitState {
   /** Record (or clear) a slip for an `avoid` habit on `date`. No-op for other types. */
   markHabitSlip: (userId: string, habitId: string, date: string, slipped: boolean) => Promise<void>;
   deleteHabit: (id: string) => Promise<void>;
-  /** B13: dated-window pause; `days` is validated (int 1..30) — invalid input is a no-op. */
+  /** B13: dated-window pause; `days` is validated (int 1..30) , invalid input is a no-op. */
   pauseHabit: (id: string, days: number) => Promise<void>;
   /** B13: end a pause now; the window is CLAMPED to yesterday so past paused days stay exempt in history (ADR 0006). */
   resumeHabit: (id: string) => Promise<void>;
   /** B13: bring an archived habit back; the caller refetches with force afterwards. */
   restoreHabit: (id: string) => Promise<void>;
-  /** B13: true delete — removes the habit AND its logs (the only destructive path). */
+  /** B13: true delete , removes the habit AND its logs (the only destructive path). */
   destroyHabit: (id: string) => Promise<void>;
   /** B13: archived rows, newest first. Read-only for the UI; never mutates `habits`. */
   fetchArchivedHabits: (userId: string) => Promise<Habit[]>;
@@ -978,7 +978,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
     await db.habits.update(id, { archivedAt: undefined });
     // No in-memory insert: the caller refetches with force so the store, the
     // order and the logs come back from the db in one authoritative read.
-    // The mirror is dropped too — restore now happens OFF the habits page
+    // The mirror is dropped too , restore now happens OFF the habits page
     // (profile), so on top of it the next cold load could paint the habit as
     // still archived (the cache is not date-validated for the habits list).
     if (row?.userId) clearHabitCache(row.userId);

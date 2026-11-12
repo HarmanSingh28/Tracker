@@ -9,8 +9,8 @@ import {
 /**
  * The quote on the commitment step (`A5`).
  *
- * **Deliberately not editable in the UI.** The owner asked for the quote to be
- * changed in code and for the edit affordance to go, so there is no button here —
+ * Deliberately not editable in the UI. The owner asked for the quote to be
+ * changed in code and for the edit affordance to go, so there is no button here , 
  * which retired the inline editor that stood in this file yesterday (textarea,
  * auto-sizing, focus/select-on-open, Escape/blur, and its persistence), along with
  * the storage key and its tests. The cost of that version was real: the app was
@@ -37,7 +37,7 @@ export function IdentityLine() {
       </p>
       {IDENTITY_ATTRIBUTION && (
         <p className="text-center text-[10px] font-mono text-on-surface-variant/70">
-          — {IDENTITY_ATTRIBUTION}
+           -  {IDENTITY_ATTRIBUTION}
         </p>
       )}
     </motion.div>

@@ -45,7 +45,7 @@ const sampleHabit: Habit = {
   icon: "book",
   // P0-T3: was the pre-migration "Learning". Both fixtures deliberately use a
   // canonical domain now, and the legacy mapping is covered directly in
-  // `categories.test.ts` — a fixture that quietly keeps testing a legacy value
+  // `categories.test.ts` , a fixture that quietly keeps testing a legacy value
   // stops testing the thing users actually have.
   category: "Craft & Skill",
   frequency: "daily",

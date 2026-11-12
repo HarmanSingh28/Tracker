@@ -10,7 +10,7 @@ import { getLocalTodayStr } from "@/lib/utils/habit-colors";
 
 /**
  * B13 (owner instruction 2026-10-26): the archive lives HERE, on the profile
- * page — not on the habits screen. Restore is followed by a FORCE habits
+ * page , not on the habits screen. Restore is followed by a FORCE habits
  * refetch, because the habits store is a session-long singleton and its
  * non-force read early-returns, so the restored habit would otherwise not
  * appear until the day changed.
@@ -21,7 +21,7 @@ export function ArchivedHabitsCard() {
   const { user } = useUserStore();
   // `loadedUserId` covers a visit after the habits screen; the profile's own
   // `user.id` covers a COLD visit to /profile, where the habits store was
-  // never loaded — the archive must not depend on which page was seen first.
+  // never loaded , the archive must not depend on which page was seen first.
   const archiveUserId = loadedUserId || user?.id || "";
   const [archived, setArchived] = useState<Habit[]>([]);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -42,7 +42,7 @@ export function ArchivedHabitsCard() {
   }, [archiveUserId, fetchArchivedHabits]);
 
   useEffect(() => {
-    // queueMicrotask: the same post-hydration pattern the habits page uses —
+    // queueMicrotask: the same post-hydration pattern the habits page uses , 
     // avoid a synchronous setState inside the effect body.
     let alive = true;
     queueMicrotask(() => {
@@ -91,7 +91,7 @@ export function ArchivedHabitsCard() {
 
       {archived.length === 0 ? (
         <p className="text-[11px] font-mono text-on-surface-variant/80 leading-relaxed">
-          Nothing archived yet. Habits you let go come here with all their history — a
+          Nothing archived yet. Habits you let go come here with all their history  -  a
           restored habit goes straight back exactly as it was.
         </p>
       ) : (

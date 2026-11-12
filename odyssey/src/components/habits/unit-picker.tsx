@@ -4,13 +4,13 @@
  * The counted-habit target/amount picker (2026-10-25, owner instruction).
  *
  * Sits inside BOTH habit forms (create + edit) so the two pages cannot drift:
- * preset units — Time, Pages, Glasses, Reps — and a Custom option that splits
+ * preset units , Time, Pages, Glasses, Reps , and a Custom option that splits
  * the amount field into two columns (amount left, unit right).
  *
  * The preset writes its id straight into `Habit.unit`, which doubles as the
  * display label everywhere the card prints value + unit ("0 / 20 pages").
- * A unit that is not a preset id — including an empty field, and including
- * any string a legacy habit was given — renders the custom columns, so
+ * A unit that is not a preset id , including an empty field, and including
+ * any string a legacy habit was given , renders the custom columns, so
  * editing an existing habit never silently renames its unit.
  */
 
@@ -32,7 +32,7 @@ const chipBase =
 export function UnitPicker({ unit, targetValue, onUnitChange, onTargetChange }: UnitPickerProps) {
   const isCustom = !isUnitPresetId(unit);
   // The session behavior hint is derivable from whatever the unit currently
-  // holds — a custom "min" or "hours" gets the timer same as the Time preset.
+  // holds , a custom "min" or "hours" gets the timer same as the Time preset.
   const isTimer = useMemo(() => timeUnitMinuteFactor(unit) !== null, [unit]);
   const hint = isTimer
     ? "Hold this habit to open the timer"

@@ -8,7 +8,7 @@ import {
 
 const pct = (v: string) => Number.parseFloat(v);
 
-/** A planned 00:00–07:00 sleep block and nothing else — the shape in the brief. */
+/** A planned 00:00–07:00 sleep block and nothing else , the shape in the brief. */
 const sevenHoursOfSleep = (filled?: boolean[]) =>
   buildAllocationSlices(filled ?? Array.from({ length: 24 }, (_, h) => h < 7));
 

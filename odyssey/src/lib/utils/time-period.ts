@@ -3,12 +3,12 @@
  *
  * A habit may declare when it belongs: morning, afternoon or evening. That
  * field (`Habit.period`) has existed in the schema since the beginning and been
- * written by the create flow ever since, but until now **nothing ever read it**
+ * written by the create flow ever since, but until now nothing ever read it
  * -- dead data on every habit in the app. This gives it a purpose.
  *
  * ## Three periods, not four
  *
- * The spec asks for Morning / Afternoon / Evening / **Night**. The schema's
+ * The spec asks for Morning / Afternoon / Evening / Night. The schema's
  * union is `'morning' | 'afternoon' | 'evening'` and the create flow offers no
  * night option, so a night value has nothing to attach to and no way to be set.
  * Rather than ship a token nothing can select, or silently invent a fourth
@@ -82,7 +82,7 @@ export function getTimePeriodAccent(
 /**
  * Derives the period from a wall-clock time the user typed ("HH:MM", the
  * `Habit.timeOfDay` shape). The form no longer asks for a period bucket
- * (owner instruction 2026-11-04) — the accent chip keeps working by deriving
+ * (owner instruction 2026-11-04) , the accent chip keeps working by deriving
  * it: before noon is morning, noon to 16:59 is afternoon, from 17:00 is
  * evening. Empty or malformed input means no period, never a guess.
  */

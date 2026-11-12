@@ -3,7 +3,7 @@
  * (B2, 2026-10-25).
  *
  * Pure: no React, no db. Every line the preview prints is decided here so the
- * same wording cannot drift between the create and edit forms — the two forms
+ * same wording cannot drift between the create and edit forms , the two forms
  * render this card, and a duplicated template literal is how the copy diverged
  * everywhere else before the shared modules were built.
  */
@@ -24,7 +24,7 @@ export function scheduleSummary(days?: number[]): string {
 
 /**
  * The when-on-the-day line. Takes the wall-clock time the user typed
- * ("HH:MM"); empty or malformed is "Anytime" by definition — the form no
+ * ("HH:MM"); empty or malformed is "Anytime" by definition , the form no
  * longer offers period buckets (owner instruction 2026-11-04).
  */
 export function periodSummary(timeOfDay?: string): string {
@@ -41,18 +41,18 @@ export interface GoalSummaryInput {
 
 /** The what-completes-a-day line, in the wording the card hooks already use. */
 export function goalSummary({ type, unit, targetValue }: GoalSummaryInput): string {
-  if (type === "avoid") return "Quit habit — a clean day is the win";
+  if (type === "avoid") return "Quit habit  -  a clean day is the win";
   if (type === "counted") {
     const n = typeof targetValue === "number"
       ? targetValue
       : typeof targetValue === "string" ? Number(targetValue.trim()) : NaN;
     if (Number.isFinite(n) && n > 0) return `${n} ${unit?.trim() || "units"} a day`;
-    return "Counted — no daily target set";
+    return "Counted  -  no daily target set";
   }
-  return "Simple — tap or hold to complete";
+  return "Simple  -  tap or hold to complete";
 }
 
-/** Priority chip text. Absent is Focus — the form's own default. */
+/** Priority chip text. Absent is Focus , the form's own default. */
 export function prioritySummary(priority?: string): string {
   if (priority === "critical") return "Critical";
   if (priority === "optional") return "Optional";

@@ -6,14 +6,14 @@ import { pxPerMinuteToDelta, PX_PER_MINUTE } from "@/lib/utils/block-resize";
 /**
  * The bottom-border drag handle for a quick schedule card (`C2` follow-up).
  *
- * Desktop (mouse): press the strip and drag — resize starts immediately in
+ * Desktop (mouse): press the strip and drag , resize starts immediately in
  * 5-minute steps, live preview in `dragPreview`, store written on release.
  *
  * Mobile (touch): TAP AND HOLD (~250 ms, grip lights up + a small buzz) to arm
  * the resize, then drag. Scrolling is prevented from that point on: the
  * non-passive `touchmove` listener is installed INSIDE the hold-timer callback
  * so it lands before the first browser scroll frame can fire. A quick swipe over
- * the strip is a normal page scroll (`touch-action: pan-y`) and never resizes —
+ * the strip is a normal page scroll (`touch-action: pan-y`) and never resizes , 
  * if the finger moves more than ~10 px before the hold completes the press is
  * abandoned.
  *
@@ -41,7 +41,7 @@ export function BlockDragHandle({
 }: {
   /** Cumulative minutes since press (can exceed the block's own duration). */
   onResize: (deltaMinutes: number) => void;
-  /** Pointer released or lost — commit or roll back happens in the caller. */
+  /** Pointer released or lost , commit or roll back happens in the caller. */
   onEnd: () => void;
   disabled?: boolean;
   /** px → minutes factor; tests pass a huge one to skip pixel math. */
@@ -124,7 +124,7 @@ export function BlockDragHandle({
         }
 
         // Touch / pen: start the hold timer. Do NOT capture or preventDefault
-        // yet — a quick swipe must remain a page scroll.
+        // yet , a quick swipe must remain a page scroll.
         const timer = window.setTimeout(() => {
           const p = pressRef.current;
           if (!p) return;
@@ -155,7 +155,7 @@ export function BlockDragHandle({
         const p = pressRef.current;
         if (!p) return;
         if (!p.armed) {
-          // Moved before the hold completed — this is a scroll, not a resize.
+          // Moved before the hold completed , this is a scroll, not a resize.
           if (
             Math.abs(e.clientY - p.startY) > HOLD_TOLERANCE_PX ||
             Math.abs(e.clientX - p.startX) > HOLD_TOLERANCE_PX

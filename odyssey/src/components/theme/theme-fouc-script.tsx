@@ -7,12 +7,12 @@
  * painted, or the app flashes the wrong theme on every cold load. That is why
  * it is an inline script in <head> and not, say, `next/script` with
  * `strategy="beforeInteractive"`: in the App Router that strategy queues the
- * body into `self.__next_s` and only executes it from `appBootstrap` — after
+ * body into `self.__next_s` and only executes it from `appBootstrap` , after
  * the Next runtime has loaded, i.e. AFTER first paint. FOUC would return.
  *
  * React 19 (16.2+ dev overlay) flags every <script> rendered inside a
  * component with "Scripts inside React components are never executed when
- * rendering on the client" — a false positive here: the browser executes this
+ * rendering on the client" , a false positive here: the browser executes this
  * script from the SSR HTML during parse, and React's client render never
  * needs to run it. The fix is the one next-themes shipped (PR #386): render
  * the script ONLY on the server. On the client this component returns null,

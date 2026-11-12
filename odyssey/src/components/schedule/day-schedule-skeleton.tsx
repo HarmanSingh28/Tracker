@@ -12,19 +12,19 @@ import { calculateBlockHeight } from "@/lib/utils/planner-block-time";
  * The route reads `?date=` through `useSearchParams`, so Next prerenders the
  * `Suspense` fallback as the whole page's HTML. That fallback used to be a
  * centred spinner: the screen painted *empty*, then a header with a short
- * "Loading schedule blocks" block, then the rail — three different heights in
+ * "Loading schedule blocks" block, then the rail , three different heights in
  * a row, and the scroll-to-top that followed each one read as the page
  * "snapping" several times before it settled.
  *
  * So both loading states now paint the SAME frame: the header bar, the
- * allocation card, and the rail **including its vertical line** and one
+ * allocation card, and the rail including its vertical line and one
  * placeholder per hour, each as tall as a one-hour card. Data then fills that
  * frame in place instead of replacing it, and nothing above the fold moves.
  *
  * ## The line is the point
  *
  * The rail line is a `before:` pseudo-element on the list wrapper. Rendering
- * the wrapper here — with the real classes, copied verbatim — is what makes the
+ * the wrapper here , with the real classes, copied verbatim , is what makes the
  * line appear with the rows rather than a frame later, which is the "days
  * without line, then the line" half of the report.
  *
@@ -73,7 +73,7 @@ export function DayScheduleRailSkeleton() {
 }
 
 /**
- * The whole page's loading frame — the `Suspense` fallback, and therefore the
+ * The whole page's loading frame , the `Suspense` fallback, and therefore the
  * HTML Next prerenders for this route. It carries no date: the header prints
  * placeholder bars where the title and date land, at the same heights.
  */

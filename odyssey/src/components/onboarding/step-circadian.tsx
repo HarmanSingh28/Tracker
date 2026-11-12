@@ -194,7 +194,7 @@ export function StepCircadian() {
       </div>
 
       <p className="text-center text-[11px] font-mono text-on-surface-variant/70">
-        {isAutoPlaying ? "Auto-advancing — tap a time to take control" : "Tap a time to keep exploring"}
+        {isAutoPlaying ? "Auto-advancing  -  tap a time to take control" : "Tap a time to keep exploring"}
       </p>
     </section>
   );

@@ -13,7 +13,7 @@ import { InboxList } from "./inbox-list";
 import { InboxPlanModal } from "./inbox-plan-modal";
 
 /**
- * B14 — the quick-capture inbox, mounted on the Journey page (owner choice).
+ * B14 , the quick-capture inbox, mounted on the Journey page (owner choice).
  * Owns the item list end to end: capture, triage buckets, and the two exits
  * (plan into a day, or dismiss). Renders nothing until the user identity is
  * known, so the section never flashes empty on a fresh load.

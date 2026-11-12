@@ -4,10 +4,10 @@
  * Stored category values are looser than the five ids the pickers offer: older
  * builds and imported backups wrote `rest`, `health`, `admin`, `buffer`,
  * `meetings`. Comparing those strings raw made "same category" depend on
- * spelling — which is why identical-text sleep rows stored as `sleep` and
+ * spelling , which is why identical-text sleep rows stored as `sleep` and
  * `rest` never merged while two unrelated tasks in the same category did.
  *
- * This is the fold for **deciding** (merging, grouping), not for painting:
+ * This is the fold for deciding (merging, grouping), not for painting:
  * `getPlannerCatStyle` still owns colours and labels.
  */
 export const SCHEDULE_CATEGORY_KEYS = [
@@ -45,7 +45,7 @@ export const canonicalCategoryKey = (
  *
  * This is a DISPLAY default, never a value to save (owner rule: the app must
  * not assume a category). It lives here so the quick schedule's painter and
- * its merge read the same table — a blank block at 22:00 shows "Rest & Sleep",
+ * its merge read the same table , a blank block at 22:00 shows "Rest & Sleep",
  * and the merge has to agree with what the user can see.
  */
 export const defaultCategoryForHour = (hour: number): ScheduleCategoryKey => {

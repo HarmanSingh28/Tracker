@@ -9,7 +9,7 @@ import {
 } from "./challenges";
 
 /**
- * B7 — challenges that create habits.
+ * B7 , challenges that create habits.
  *
  * The contract these tests pin is deliberately narrow, because it is the whole
  * promise the preview screen makes to the user: (1) a challenge never adds a

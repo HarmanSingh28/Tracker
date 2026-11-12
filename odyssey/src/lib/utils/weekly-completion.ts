@@ -2,7 +2,7 @@ import { isHabitScheduledOnDate } from "./habit-colors";
 import { isHabitComplete } from "./habit-completion";
 
 /**
- * S23 — habit completion, this week against the same days last week.
+ * S23 , habit completion, this week against the same days last week.
  *
  * This is deliberately NOT the stats page's "Days Done": that counts schedule
  * blocks that were written and reviewed. This counts habit-days.

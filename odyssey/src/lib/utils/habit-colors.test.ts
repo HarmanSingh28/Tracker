@@ -19,7 +19,7 @@ describe("getLocalDateStr", () => {
   it("uses the date's LOCAL calendar day, never its UTC date", () => {
     // Built from the local getters of the same instant, so the assertion holds
     // in every timezone: 23:30 UTC is Nov 6 local east of Greenwich and Nov 5
-    // at or west of it — either way the local day, not the UTC date.
+    // at or west of it , either way the local day, not the UTC date.
     const instant = new Date(Date.UTC(2026, 10, 5, 23, 30));
     const localDay = `${instant.getFullYear()}-${String(instant.getMonth() + 1).padStart(2, "0")}-${String(instant.getDate()).padStart(2, "0")}`;
     expect(getLocalDateStr(instant)).toBe(localDay);

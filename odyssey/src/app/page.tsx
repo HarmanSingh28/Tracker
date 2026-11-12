@@ -6,18 +6,18 @@
  * This replaces a 710-line single-page marketing pitch with a step flow.
  * Three things changed beyond structure, and all three matter:
  *
- *   1. **One way in.** The old page had a "Launch App" header button, an
+ *   1. One way in. The old page had a "Launch App" header button, an
  *      "Explore Habit Studio" hero button and five footer links, and every one
  *      of them called `enterApp()` -- which marked onboarding complete. Four
  *      buttons could skip the entire introduction. Those are gone; the only way
  *      to reach the app is to finish the flow.
  *
- *   2. **Habits created here are real.** Step 2 uses the same
+ *   2. Habits created here are real. Step 2 uses the same
  *      `CreateHabitModal` the Habits tab uses and writes through the same store
  *      action, so nothing has to be copied or synced afterwards -- the habits are
  *      already on the Habits tab when the flow ends.
  *
- *   3. **The profile must exist before a habit can save.** `addHabit` needs a
+ *   3. The profile must exist before a habit can save. `addHabit` needs a
  *      `userId`, so the flow awaits `getOrCreateUser()` on mount. Without it the
  *      first habit silently fails to write, and the user reaches a "your habits"
  *      step that is empty for no visible reason.

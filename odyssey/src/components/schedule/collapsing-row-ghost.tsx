@@ -5,7 +5,7 @@ import { calculateBlockHeight } from "@/lib/utils/planner-block-time";
 
 /** The data a vanished row leaves behind for its collapse animation. */
 export interface CollapsingRowGhostData {
-  /** The vanished block's id — also the ghost's identity for removal. */
+  /** The vanished block's id , also the ghost's identity for removal. */
   key: string;
   startMin: number;
   endMin: number;
@@ -21,7 +21,7 @@ interface CollapsingRowGhostProps {
 /**
  * Exit animation for a schedule row that was swallowed (drag absorb or a
  * save-time merge): the card shell keeps its shape and collapses away, so the
- * space it occupied closes smoothly instead of snapping shut. Purely visual —
+ * space it occupied closes smoothly instead of snapping shut. Purely visual , 
  * not interactive, hidden from assistive tech, removed when its animation ends.
  * Under reduced motion the CSS hides it outright and the parent's fallback
  * timeout clears the state.

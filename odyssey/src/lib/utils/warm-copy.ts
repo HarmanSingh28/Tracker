@@ -5,18 +5,18 @@
  * alternative is the specific failure this repo keeps auditing for: **a
  * confident line of copy that is not true.**
  *
- * 1. **Warmth never outruns the event.** Completing a habit that was *not*
+ * 1. Warmth never outruns the event. Completing a habit that was *not*
  *    scheduled for today is a nice surprise, not a completed routine, and the
  *    toast says so. Reverting a completion is not an achievement and is not
  *    dressed up as one.
- * 2. **"Pending" survives.** The XP figures are still in flight until the day's
+ * 2. "Pending" survives. The XP figures are still in flight until the day's
  *    rewards settle (`reward-rules.ts`). An earlier pass at warm copy turned
  *    those into "XP earned", which is a nicer sentence about money the user does
  *    not have yet. The word stays.
  *
  * ## On the empty states
  *
- * M13's brief also names empty states. They were audited and **left alone**:
+ * M13's brief also names empty states. They were audited and left alone:
  * the Habits keystone ("Your journey begins with one keystone habit"), the
  * Planner clean slate, the template library and the vault all already read like
  * a person wrote them. Rewriting copy that is already warm would be churn done
@@ -48,7 +48,7 @@ export function getCompletionToast(
 ): string {
   switch (kind) {
     case "perfect-day":
-      return `Perfect day — every scheduled habit done. +${xp(perfectDayBonus)} bonus pending, pays at midnight`;
+      return `Perfect day  -  every scheduled habit done. +${xp(perfectDayBonus)} bonus pending, pays at midnight`;
     case "scheduled":
       return `That's one in the bank. +${xp(xpPerCompletion)} XP pending`;
     case "rest-day":
@@ -63,12 +63,12 @@ export function getCompletionToast(
 /**
  * The days-done counter's label.
  *
- * **`compact`** is for the habit card rows and grid tiles, where a bare `3d`
- * sits beside the category and a Rest chip. **`long`** is for the profile sheet
+ * `compact` is for the habit card rows and grid tiles, where a bare `3d`
+ * sits beside the category and a Rest chip. `long` is for the profile sheet
  * and the journey banner, where there is room for a phrase.
  *
  * This replaced a streak label (ADR 0005). The habit cards used to render
- * `{h.currentStreak || 1}d`, which printed **1d** for a habit with no streak at
+ * `{h.currentStreak || 1}d`, which printed 1d for a habit with no streak at
  * all -- a fabricated day, on the app's own habit card, next to a completion
  * count. A real zero now renders nothing rather than a made-up one.
  */

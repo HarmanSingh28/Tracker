@@ -5,7 +5,7 @@ import type { ScheduleBlock } from "@/lib/db";
 
 /**
  * The XX:57 reminder (native) reads this payload. Owner 2026-10-29: one
- * notification per upcoming hour — a task longer than one hour must NOT ping
+ * notification per upcoming hour , a task longer than one hour must NOT ping
  * again on its continuation hour. The native worker can only know that if the
  * payload carries the ORIGINAL block's span (`blockStartHour`/`blockEndHour`)
  * next to the hourly slice it already gets from `startTime`/`endTime`.
@@ -55,7 +55,7 @@ const parsedBlocks = (blocks: ScheduleBlock[]) =>
     blockEndHour: number;
   }>;
 
-describe("buildNativeSchedulePayload — the XX:57 reminder's block spans", () => {
+describe("buildNativeSchedulePayload  -  the XX:57 reminder's block spans", () => {
   it("gives both hours of a 2-hour task the same original span", () => {
     const blocks = parsedBlocks([block("14:00", "16:00", { title: "Deep Work" })]);
     const at14 = blocks.find((b) => b.startTime === "14:00")!;

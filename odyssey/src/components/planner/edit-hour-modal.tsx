@@ -46,10 +46,10 @@ interface EditHourModalProps {
  * The five categories this picker offers.
  *
  * `satisfies` rather than a bare type annotation (`BUG-12`): it checks each id is a
- * real stored category **while still inferring the narrow literal union**, so
+ * real stored category while still inferring the narrow literal union, so
  * `isSelected`'s comparison stays exhaustive and an id can never drift out of the
  * schema without a type error here. This is the same move `P0-T3` made on the
- * habit side, for the same reason — a rename should break at the source rather
+ * habit side, for the same reason , a rename should break at the source rather
  * than produce an unwritable category.
  */
 const CATEGORIES = [
@@ -214,7 +214,7 @@ export function EditHourModal({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="What will you conquer this hour?"
+              placeholder="What will you use this hour?"
               className="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline-variant/60 rounded-xl py-2.5 px-3.5 border border-outline/15 focus:border-primary focus:ring-1 focus:ring-primary shadow-sm text-sm font-medium transition-all"
               autoFocus
             />

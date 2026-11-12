@@ -6,13 +6,13 @@ import { getHabitColor } from "@/lib/utils/habit-colors";
 import { HabitChallengeHeatmap } from "@/components/habits/habit-challenge-heatmap";
 
 /**
- * B7 — the challenge progress view. The sub-view is CONTROLLED by the parent:
+ * B7 , the challenge progress view. The sub-view is CONTROLLED by the parent:
  * the page-level view mode decides what a challenge card shows (owner
- * instruction 2026-11-04 — the card's own heatmap/list toggle was removed, so
+ * instruction 2026-11-04 , the card's own heatmap/list toggle was removed, so
  * challenge cards change with the view they are in, like every other habit):
  *  - heatmap: a horizontal strip of the challenge's days (Day 1..N).
  *  - calendar: the same days laid out as a grid (max 10 per row), showing
- *    only the challenge's days — no month padding, no full month.
+ *    only the challenge's days , no month padding, no full month.
  */
 
 interface HabitChallengeViewProps {

@@ -1,27 +1,27 @@
 import { type Profile } from "@/lib/db";
 
 /**
- * The reward economy — ADR 0001 §7, extracted.
+ * The reward economy , ADR 0001 §7, extracted.
  *
- * **Why this is not in the store.** `buyItem` used to live inside
- * `useUserStore` and had **no tests at all**: the insufficient-funds branch,
+ * Why this is not in the store. `buyItem` used to live inside
+ * `useUserStore` and had no tests at all: the insufficient-funds branch,
  * the streak-freeze branch and the instant-XP branch were each a handful of
  * lines that nothing ever executed except a real purchase. A diamond balance
  * bug would have shipped silently.
  *
- * The rules are pure — they read a snapshot of the profile and return a
- * proposed patch — so they belong here where they can be tested directly.
+ * The rules are pure , they read a snapshot of the profile and return a
+ * proposed patch , so they belong here where they can be tested directly.
  * The store keeps owning the single `profiles` row; see `main_plan.md` D2 for
  * why splitting that row across stores would be actively worse.
  *
- * **Every rate is a named constant**, per ADR 0001 §7. The level curve was
+ * Every rate is a named constant, per ADR 0001 §7. The level curve was
  * written out as `Math.floor(xp / 500) + 1` in five places and the `/ 500`
  * progress divisor in two more, so changing the curve meant finding them all
  * by hand.
  */
 
 /** XP required per level. The researched `100 x L^1.5` curve is DEFERRED to
- *  v2.0 (ECON-2, contradiction C3) — this is the flat placeholder it replaced,
+ *  v2.0 (ECON-2, contradiction C3) , this is the flat placeholder it replaced,
  *  and it is a placeholder on purpose, not an oversight. */
 export const XP_PER_LEVEL = 500;
 
@@ -37,7 +37,7 @@ export function levelFromXp(xp: number): number {
 /**
  * Progress through the current level, 0-100.
  *
- * A level boundary reads **100**, not 0: at exactly one level's worth of XP
+ * A level boundary reads 100, not 0: at exactly one level's worth of XP
  * you have finished that level, and reporting 0 there would make a full bar
  * look empty.
  */
@@ -76,14 +76,14 @@ export function snapshotOf(user: Profile): PurchaseSnapshot {
  * Quotes a shop purchase.
  *
  * `itemIdOrName` is whatever the caller passes, and the shop passes the item
- * **`id`** (`"streak-freeze"`, `"xp-boost"`, `"instant-xp"`, `"titan-crest"`),
+ * `id` (`"streak-freeze"`, `"xp-boost"`, `"instant-xp"`, `"titan-crest"`),
  * not the display name.
  *
  * Branch order matters and is the whole point of this function:
  *
- * - **freeze / shield** -> arms a streak freeze
- * - **instant** -> grants XP now
- * - **boost** -> equips a multiplier and grants nothing
+ * - freeze / shield -> arms a streak freeze
+ * - instant -> grants XP now
+ * - boost -> equips a multiplier and grants nothing
  * - otherwise -> cosmetic; charges diamonds and equips only
  *
  * **The original checked `includes("xp")` before distinguishing a boost, so

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * E2 — the milestone list inside a habit's graph card.
+ * E2 , the milestone list inside a habit's graph card.
  *
  * Collapsed by default to ONE row (newest rung + how far to the next), because
  * a habit with a year of history has a dozen rows and the card's job is the
@@ -9,7 +9,7 @@
  * as a recent-history log rather than a ladder to climb.
  *
  * Every date comes from `earnedMilestones`, which derives it positionally from
- * the counted days — nothing here stores or caches a milestone date, so
+ * the counted days , nothing here stores or caches a milestone date, so
  * unticking an old day moves or removes a rung instead of leaving a stale claim.
  */
 
@@ -37,8 +37,8 @@ export function HabitMilestoneList({ earned, daysDone, accentColor }: Props) {
     return (
       <p className="text-[11px] font-mono text-on-surface-variant">
         {next
-          ? `First milestone: ${next.threshold} days done — ${next.threshold - daysDone} to go`
-          : "No milestones yet — 3 days done starts the ladder"}
+          ? `First milestone: ${next.threshold} days done  -  ${next.threshold - daysDone} to go`
+          : "No milestones yet  -  3 days done starts the ladder"}
       </p>
     );
   }
@@ -115,7 +115,7 @@ export function HabitMilestoneList({ earned, daysDone, accentColor }: Props) {
           })}
           {next && (
             <li className="px-1.5 pt-1 text-[10px] font-mono text-on-surface-variant/70">
-              Next: {next.title} — {toNext} to go
+              Next: {next.title}  -  {toNext} to go
             </li>
           )}
         </ul>

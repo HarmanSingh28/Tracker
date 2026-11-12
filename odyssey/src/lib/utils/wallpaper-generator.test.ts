@@ -83,7 +83,7 @@ describe("build24HourlyBlocks", () => {
     expect(blocks[10].title).toBe("First");
   });
 
-  // B — the XX:57 reminder's one-ping-per-task rule (owner 2026-10-29). It can
+  // B , the XX:57 reminder's one-ping-per-task rule (owner 2026-10-29). It can
   // only tell a task's first hour from its continuation if the hourly payload
   // says where the ORIGINAL block started and ended.
   it("tags every hour of a multi-hour task with the task's own start and end hour", () => {
@@ -109,7 +109,7 @@ describe("build24HourlyBlocks", () => {
     // the wallpaper legend renders.
     //
     // This used to use `"Health"`, which is the interesting part: it is a member
-    // of the **old declared union but one no screen can ever write** (`BUG-12`),
+    // of the old declared union but one no screen can ever write (`BUG-12`),
     // so the suite was exercising a category that could only exist in a test.
     // `vitality` is what both pickers actually produce -- and what `Health` folds
     // to for display anyway -- so the assertion is unchanged and now describes

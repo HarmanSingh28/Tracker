@@ -6,7 +6,7 @@ import { Suspense } from "react";
 /**
  * BUG-23. Same defect and same cure as the journey screen (see that wrapper):
  * the body read the persisted profile / localStorage during its first render
- * (the journey day number and, render-phase, the stored custom day name —
+ * (the journey day number and, render-phase, the stored custom day name , 
  * the server could not read storage, so the two sides disagreed). Mounts
  * client-side only; the old SSR skeleton's real-HTML fallback is replaced by
  * the null Suspense fallback.

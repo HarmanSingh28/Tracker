@@ -10,7 +10,7 @@ const b = (id: string, start: string, end: string, category = "work"): MinBlockL
   endTime: end,
 });
 
-describe("rememberedCategoryForRange (owner rule 2026-11-04: don't assume — remember yesterday)", () => {
+describe("rememberedCategoryForRange (owner rule 2026-11-04: don't assume  -  remember yesterday)", () => {
   it("returns yesterday's category for the block covering the slot", () => {
     const prev = [b("y", "09:00", "10:00", "vitality")];
     expect(rememberedCategoryForRange(prev, 540, 600)).toBe("vitality");

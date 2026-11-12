@@ -4,7 +4,7 @@ import { useState } from "react";
 import { PAUSE_PRESETS, normalizePauseDays } from "@/lib/utils/habit-lifecycle";
 
 /**
- * B13 (owner option C): the pause length chooser — preset chips 3/7/30 plus a
+ * B13 (owner option C): the pause length chooser , preset chips 3/7/30 plus a
  * custom 1–30 stepper. Validation lives in `normalizePauseDays`; an out-of-range
  * or non-integer custom value is shown honestly (confirm disabled) instead of
  * being silently clamped.
@@ -51,7 +51,7 @@ export function PauseLengthPicker({
             max={30}
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
-            placeholder="—"
+            placeholder=" - "
             aria-label="Custom pause days"
             className={`w-9 bg-transparent text-center text-[11px] font-mono font-bold text-on-surface outline-none ${
               outOfRange ? "text-error" : ""

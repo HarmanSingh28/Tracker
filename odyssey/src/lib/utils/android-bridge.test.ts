@@ -5,7 +5,7 @@ import type { WallpaperData } from "./wallpaper-generator";
 /**
  * BUG-5 regression guard.
  *
- * `buildNativeSchedulePayload` had **no tests at all**, which is how
+ * `buildNativeSchedulePayload` had no tests at all, which is how
  * `currentStreak || 1` survived: a `|| 1` against a zero streak is invisible
  * to `tsc`, invisible to lint, and invisible to any suite that did not
  * construct the payload. It reached the lock screen, where the native side
@@ -40,7 +40,7 @@ function habit(over: Record<string, unknown> = {}) {
   };
 }
 
-describe("buildNativeSchedulePayload — streak honesty (BUG-5)", () => {
+describe("buildNativeSchedulePayload  -  streak honesty (BUG-5)", () => {
   it("reports a genuine zero streak as 0, not 1", () => {
     const p = payload({ habits: [habit({ currentStreak: 0 })] as never });
     expect(p.habits[0].currentStreak).toBe(0);

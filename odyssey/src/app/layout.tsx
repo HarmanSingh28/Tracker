@@ -47,7 +47,7 @@ export default function RootLayout({
             Removing this is not a subsetting exercise. The font was dead, and the network
             cost was being paid anyway. */}
         {/* Anti-FOUC Theme Script: executes synchronously before DOM paint.
-            Rendered server-side only (BUG-22) — see theme-fouc-script.tsx for
+            Rendered server-side only (BUG-22)  -  see theme-fouc-script.tsx for
             why the client branch returns null. */}
         <ThemeFoucScript />
       </head>

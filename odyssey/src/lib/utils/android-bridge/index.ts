@@ -1,8 +1,8 @@
 /**
- * Native bridge barrel — P0-T6.
+ * Native bridge barrel , P0-T6.
  *
  * `@/lib/utils/android-bridge` used to be a single 829-line file holding all 34
- * native methods (debt **D1**, a "god-node"). It is now split by concern:
+ * native methods (debt D1, a "god-node"). It is now split by concern:
  *
  * | Module         | Concern                                        |
  * |----------------|------------------------------------------------|
@@ -13,7 +13,7 @@
  * | `app-update`   | APK version check and in-place install         |
  *
  * This barrel re-exports all of them, so **every existing import path is
- * unchanged** — the split is behaviour-preserving by construction, and no
+ * unchanged** , the split is behaviour-preserving by construction, and no
  * consumer had to be edited to accommodate it. That is the point of keeping
  * the public surface flat: a refactor that requires 8 files to change in step
  * is a refactor that can be half-applied.

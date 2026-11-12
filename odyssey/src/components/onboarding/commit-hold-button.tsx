@@ -49,12 +49,12 @@ export function CommitHoldButton({
    * Measured, not theorised: without it the browser fires `pointerout` /
    * `pointerleave` on this button in the SAME TICK as `pointerdown` (it decides
    * mid-gesture that it wants the pointer), so the old `onPointerLeave={cancel}`
-   * cancelled the hold instantly. The circle never appeared to spread at all —
+   * cancelled the hold instantly. The circle never appeared to spread at all , 
    * and because `page.evaluate(el.click())` bypasses pointer routing entirely,
    * every DOM-driven check passed while the feature was dead for a real finger.
    *
    * Capturing pins the pointer to this element for the whole gesture, so the hold
-   * is about **holding**, not about keeping a finger perfectly still.
+   * is about holding, not about keeping a finger perfectly still.
    */
   const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);

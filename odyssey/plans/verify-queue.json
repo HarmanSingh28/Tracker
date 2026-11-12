@@ -53,6 +53,12 @@
       "brief": "Focus Guard nudge for active Deep Focus blocks",
       "status": "SHIPPED",
       "added": "2026-11-12"
+    },
+    {
+      "id": "P0-T8",
+      "brief": "plain-language copy and comments, no em dashes or hype phrases",
+      "status": "SHIPPED",
+      "added": "2026-11-12"
     }
   ]
 }

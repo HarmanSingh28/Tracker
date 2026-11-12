@@ -9,12 +9,12 @@ import { getHabitColor } from "@/lib/utils/habit-colors";
 import { motion, AnimatePresence } from "framer-motion";
 
 /**
- * B13 (owner option 1A): the 14-day quiet review — a quiet card at the top of
+ * B13 (owner option 1A): the 14-day quiet review , a quiet card at the top of
  * the habits screen that asks, per untouched habit: Pause, Let go, or Keep.
  * It is ask-first: nothing is archived or paused automatically, and dismissing
  * the card (Keep / the small ×) stores WHICH habits were dismissed so the card
  * only returns when a NEW habit crosses the 14 quiet days. The card computes
- * from the loaded store — the page renders it only after habits exist.
+ * from the loaded store , the page renders it only after habits exist.
  */
 interface HabitReviewCardProps {
   staleHabits: Habit[];
@@ -46,18 +46,18 @@ export function HabitReviewCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
       transition={spring}
-      aria-label="Habits gone quiet — what should happen to each?"
+      aria-label="Habits gone quiet  -  what should happen to each?"
       className="rounded-2xl bg-surface-container-high/70 border border-outline/15 p-3 space-y-1.5"
     >
       <div className="flex items-center justify-between gap-2 pb-1">
         <p className="text-[11px] font-mono font-bold text-on-surface-variant uppercase tracking-wider">
-          Gone quiet — 14+ days
+          Gone quiet  -  14+ days
         </p>
         <button
           type="button"
           onClick={onDismissAll}
           title="Keep all for now"
-          aria-label="Dismiss review — keep all listed habits"
+          aria-label="Dismiss review  -  keep all listed habits"
           className="w-6 h-6 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors cursor-pointer"
         >
           <X className="w-3.5 h-3.5" />
@@ -104,7 +104,7 @@ export function HabitReviewCard({
                     <button
                       type="button"
                       onClick={() => onLetGo(h)}
-                      title="Let go — recoverable from your profile's archive"
+                      title="Let go  -  recoverable from your profile's archive"
                       className="h-7 px-2 rounded-lg bg-surface-container-high text-on-surface-variant text-[10px] font-mono font-bold border border-outline/15 hover:text-error hover:border-error/30 active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
                     >
                       <Archive className="w-3 h-3" />

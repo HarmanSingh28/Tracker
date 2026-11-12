@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { Suspense } from "react";
 
 /**
- * BUG-23. This screen reads client-only state during its first render — the
+ * BUG-23. This screen reads client-only state during its first render , the
  * persisted profile / localStorage (journey day number), so the server HTML
  * always described "Day 1" while the hydrated client read the real stored
  * journey start ("Day 60") and React threw a hydration error on the banner.

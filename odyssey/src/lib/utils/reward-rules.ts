@@ -31,7 +31,7 @@ export const DIAMONDS_PER_COMPLETION = 1;
 export const XP_PERFECT_DAY_BONUS = 50;
 
 /**
- * S19 — the keystone multiplier.
+ * S19 , the keystone multiplier.
  *
  * Completing the keystone habit pays 1.5x the live per-completion rate. It is a
  * MULTIPLIER on the base constant rather than a second frozen number, so
@@ -40,7 +40,7 @@ export const XP_PERFECT_DAY_BONUS = 50;
 export const KEYSTONE_XP_MULTIPLIER = 1.5;
 
 /**
- * S21 — the frog multiplier.
+ * S21 , the frog multiplier.
  *
  * Finishing the day's frog inside the morning window pays 2x the live base.
  * Same reason as the keystone: one base, one multiplier, no duplicate number.
@@ -81,7 +81,7 @@ export const XP_CREATION_DIAMONDS = 5;
  * schedule block is not a habit completion. Crediting these from the wallet
  * would double-pay them.
  *
- * **Known inconsistency, deliberately not resolved here.** Three screens credit
+ * Known inconsistency, deliberately not resolved here. Three screens credit
  * a block completion at different rates -- the planner at 10, the day-schedule
  * at 10, and the journey view at 25. So the same block pays 10 or 25 depending
  * on which screen it was ticked from. That is a reward-correctness bug and it
@@ -172,7 +172,7 @@ function daysBetween(a: string, b: string): number {
  * at the most recent one. Three days skipped then one completed day advances the
  * streak by 1, not by 4.
  *
- * **Known limitation, deliberately not solved here.** This counts runs within
+ * Known limitation, deliberately not solved here. This counts runs within
  * the settled set only. It cannot know whether a settled day continued a streak
  * that was already on the profile, so the first settled day after a long
  * absence advances the streak by its own run length rather than by 1. Deciding

@@ -72,7 +72,7 @@ export default function ShopPage() {
       },
       {
         id: "instant-xp",
-        name: "100 Instant Mastery XP",
+        name: "Instant XP",
         category: "boost",
         price: 20,
         icon: "✨",
@@ -80,7 +80,7 @@ export default function ShopPage() {
       },
       {
         id: "titan-crest",
-        name: "Titan Mindset Golden Crest",
+        name: "Titan Crest",
         category: "custom",
         price: 50,
         icon: "👑",
@@ -229,7 +229,7 @@ export default function ShopPage() {
               <div className="flex flex-col min-w-0">
                 {/* No `truncate`: the badge used to sit INSIDE this title row and
                     took its width, so a 21-character name was cut to
-                    "Titan Mindset Golden...". The badge now sits below the copy
+                    "Titan Crest Golden...". The badge now sits below the copy
                     (owner instruction), which gives the name the full column, and
                     the name wraps rather than being hidden if it ever runs out of
                     room. `min-w-0` above is what lets a flex child shrink enough

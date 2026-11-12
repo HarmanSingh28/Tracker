@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * B4 round 4 — the overlays of the gesture shell, extracted to keep the shell
+ * B4 round 4 , the overlays of the gesture shell, extracted to keep the shell
  * under the repo's component-size limit.
  *
  * `CountedSwipeOptions` is the option rectangles revealed beside a counted
  * card. They hang IMMEDIATELY OUTSIDE the card's left edge (`right: 100%` on
- * an absolutely positioned child of the card's transformed surface) — flush
+ * an absolutely positioned child of the card's transformed surface) , flush
  * against the card, never on top of it, and they ride every drag with the card
  * for free, exactly as the owner asked ("put the options right to the card,
  * outside the card"). The column is mounted for every counted card and fades
@@ -28,7 +28,7 @@ type CountedKind = "all" | "half" | "one";
 interface CountedSwipeOptionsProps {
   half: number;
   habitColor: string;
-  /** 0..1 — how far the card has travelled toward / is at its locked spot. */
+  /** 0..1 , how far the card has travelled toward / is at its locked spot. */
   progress: number;
   /** Clickable only once the card is locked; during the drag they are a ghost. */
   interactive: boolean;
@@ -97,7 +97,7 @@ export function CountedSwipeOptions({
 
 interface GestureHintBadgesProps {
   habitColor: string;
-  /** Swipe in progress to the left (edit) — never shown while locked. */
+  /** Swipe in progress to the left (edit) , never shown while locked. */
   editVisible: boolean;
   /** Swipe in progress to the right on a SIMPLE habit (done). */
   doneVisible: boolean;

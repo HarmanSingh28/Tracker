@@ -9,7 +9,7 @@ import {
 } from "./reward-rules";
 
 /**
- * S19 (keystone) + S21 (frog) — the bonuses, pinned before they are wired in.
+ * S19 (keystone) + S21 (frog) , the bonuses, pinned before they are wired in.
  *
  * The rules that matter for trust:
  *   - both are ADD-ONS to the base reward, never a multiplier applied to it;

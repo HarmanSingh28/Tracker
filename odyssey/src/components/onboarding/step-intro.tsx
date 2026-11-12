@@ -29,8 +29,8 @@ export function StepIntro({ onBegin, addedCount }: StepIntroProps) {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] text-on-surface"
       >
-        Master Every Hour. <br />
-        Transform Every Habit.
+        Make every hour count. <br />
+        Build habits that stick.
       </motion.h1>
 
       <motion.p

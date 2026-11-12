@@ -4,7 +4,7 @@ import { encodeShareLink, decodeShareLink } from "./habit-share";
 /**
  * B1 share-link contract (owner scope 2026-10-28: add-all + preview + sharing).
  *
- * The habit rides INSIDE the link — this app is local-first with no accounts
+ * The habit rides INSIDE the link , this app is local-first with no accounts
  * and no server, so the link is the only transport. The codec must therefore
  * be round-trip stable, tolerant of junk without ever throwing, and must never
  * resurrect a habit that was not actually encoded.
@@ -92,7 +92,7 @@ describe("decodeShareLink sanitises hostile input", () => {
     expect(decodeShareLink(mangled)).toBeNull();
   });
 
-  it("keeps a habit whose json is valid but fields are junk — sanitised", () => {
+  it("keeps a habit whose json is valid but fields are junk  -  sanitised", () => {
     const link = encodeShareLink(
       { name: "*", targetDays: [9, -3], timeOfDay: "brunch" as never, unit: "  " },
       "https://x.test"

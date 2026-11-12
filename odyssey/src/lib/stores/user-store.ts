@@ -8,7 +8,7 @@ interface UserState {
   user: Profile | null;
   loading: boolean;
   /**
-   * The app-wide **days done** counter: days whose schedule was fully written
+   * The app-wide days done counter: days whose schedule was fully written
    * (>=18h) and fully reviewed (ADR 0005). Derived from `scheduleBlocks` on every
    * `fetchUser` and never stored, so it cannot drift or need a migration.
    */

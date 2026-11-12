@@ -14,7 +14,7 @@ import { readString, writeString } from "./logger";
  * cross-reference `HD25` (L1048) asks for profession-driven **paywall copy and
  * discount codes**.
  *
- * **That half is dropped, not deferred.** `HD25` is exactly the
+ * That half is dropped, not deferred. `HD25` is exactly the
  * profession-based price discrimination the same sentence forbids, and this app
  * cannot build it anyway: it is local-first with no accounts and no payments, so
  * there is nothing to charge, and a paywall would be the first thing to break
@@ -32,7 +32,7 @@ import { readString, writeString } from "./logger";
  * to `Habit.category`; `category` is dead metadata, already documented as such in
  * `habit-template-library.tsx`.
  *
- * **This module reads `domainLabel` and nothing else.** The obvious alternative
+ * This module reads `domainLabel` and nothing else. The obvious alternative
  * was to add a `goalIds: GoalTagId[]` to each of the 14 templates, which would
  * have been more *accurate* -- see the limitation below -- but it would make two
  * things able to disagree about the same habit, which is the exact class of bug
@@ -44,9 +44,9 @@ import { readString, writeString } from "./logger";
  * `Mindful Focus` domain, because four domains cannot cover five goals
  * distinctly -- a collision `goal-tags.ts` already documents. So:
  *
- *   - **Deep Focus and Mindfulness produce the SAME order.** Nothing here can
+ *   - Deep Focus and Mindfulness produce the SAME order. Nothing here can
  *     tell them apart without a second field.
- *   - **Mindfulness surfaces the deep-work habits.** The genuinely
+ *   - Mindfulness surfaces the deep-work habits. The genuinely
  *     mindfulness-flavoured templates (Zero Blue Light, Brain Dump, Nature Walk)
  *     carry `domainLabel: "Renewal & Health"`, which is `detox`'s domain.
  *
@@ -69,7 +69,7 @@ export interface OrderableTemplate {
 
 /**
  * Stable partition: templates matching the goal's domain first, everything else
- * after, **relative order preserved within each group**.
+ * after, relative order preserved within each group.
  *
  * Stable is the requirement, not a nicety. An unstable sort would reshuffle the
  * other 13 habits every time a goal is applied, so the library would look
@@ -96,7 +96,7 @@ export function orderTemplatesForGoal<T extends OrderableTemplate>(
 /**
  * The stored goal, or `null`.
  *
- * **Validated through `getGoalTag`, never trusted.** The key is writable by any
+ * Validated through `getGoalTag`, never trusted. The key is writable by any
  * code in the app and by anything with devtools, so an unrecognised value would
  * otherwise silently reorder the library for a goal that does not exist.
  */

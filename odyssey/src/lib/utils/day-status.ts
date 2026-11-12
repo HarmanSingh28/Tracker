@@ -1,7 +1,7 @@
 import { type ScheduleBlock } from "@/lib/db";
 
 /**
- * The "full day" bar, in planned hours — the single number that decides whether
+ * The "full day" bar, in planned hours , the single number that decides whether
  * a schedule day can ever count anywhere: `isCompletelyDone` here, and the
  * app-wide days-done counter in `compliance.ts`, which derives from this file.
  * One definition only, so the counter and the heatmap cannot disagree.
@@ -33,14 +33,14 @@ export interface DayCompletionStats {
 
 /**
  * The clock-hour span [start, end) one block covers, in 0..24 semantics.
- * One definition — the stats popup grid and the day-review counters must
+ * One definition , the stats popup grid and the day-review counters must
  * parse spans identically or the pixels and the numbers disagree.
  *
  * End parsing matches every writer in this app:
  * - "24:00" means the block covers hour 23 too;
  * - an end equal to or before the start ("00:00" written by the day-schedule
  *   editor for an hour-23 block) is treated as one hour;
- * - an unparseable start is anchored at hour 0 rather than left invisible —
+ * - an unparseable start is anchored at hour 0 rather than left invisible , 
  *   a mis-parsed block a user typed must stay reviewable, not vanish.
  * The end is clamped to 24 so a stray "25:00" cannot exceed the day.
  */
@@ -57,7 +57,7 @@ export function blockHourSpan(b: ScheduleBlock): [number, number] {
  * Which block "shows" in each of the 24 clock hours, honouring overlaps:
  * a reviewed block (completed/missed) beats a pending one for the same hour,
  * ties order by list position. BUG-17: a heatmap that renders only this
- * winner must count the winner too — that is the "24/33h" bug's other half.
+ * winner must count the winner too , that is the "24/33h" bug's other half.
  */
 export function resolveHourOwners(blocks: ScheduleBlock[]): (ScheduleBlock | null)[] {
   const owners: (ScheduleBlock | null)[] = Array(24).fill(null);
@@ -85,7 +85,7 @@ export function resolveHourOwners(blocks: ScheduleBlock[]): (ScheduleBlock | nul
  *
  * BUG-17 (2026-10-19): hours are counted on the clock, not per record. An
  * overlapping duplicate block (e.g. a sleep slot autofilled under a
- * multi-hour user block) used to inflate plannedHours past 24 — the stats
+ * multi-hour user block) used to inflate plannedHours past 24 , the stats
  * popup then said "24/33h" on a 24-hour day, with unreviewed hours that the
  * heatmap could not show because a rendering block already covered them.
  */
@@ -161,7 +161,7 @@ export interface AdherenceSummary {
  *
  * Only days strictly before `todayStr` count. A day still in progress has
  * pending hours that are not misses yet, so including it would report a low
- * number every morning that rises as the day is reviewed — a figure the user
+ * number every morning that rises as the day is reviewed , a figure the user
  * cannot trust. Future-dated plans are excluded for the same reason.
  *
  * `percent` is null when no finished day had planned hours, so the caller can

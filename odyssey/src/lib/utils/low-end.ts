@@ -1,5 +1,5 @@
 /**
- * PERF-7e — should this device get flat translucent backgrounds instead of
+ * PERF-7e , should this device get flat translucent backgrounds instead of
  * live `backdrop-filter` passes?
  *
  * The heuristics the plan names: `navigator.deviceMemory` (GB, capped by the

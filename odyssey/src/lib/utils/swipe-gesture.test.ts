@@ -17,7 +17,7 @@ describe("decideGestureAxis (B4 round 2: the axis is decided once, early)", () =
     expect(decideGestureAxis(12, 0)).toBe("x");
   });
 
-  it("locks vertical when the first travel is vertical — that is a scroll", () => {
+  it("locks vertical when the first travel is vertical  -  that is a scroll", () => {
     expect(decideGestureAxis(9, 10)).toBe("y");
     expect(decideGestureAxis(0, 12)).toBe("y");
   });
@@ -42,7 +42,7 @@ describe("swipeDirection (B4 round 2: commits directly on the locked axis)", () 
     expect(swipeDirection("x", -39)).toBeNull();
   });
 
-  it("never commits when the axis locked vertical — that gesture is a scroll", () => {
+  it("never commits when the axis locked vertical  -  that gesture is a scroll", () => {
     expect(swipeDirection("y", -500)).toBeNull();
     expect(swipeDirection("y", 120)).toBeNull();
   });
@@ -51,7 +51,7 @@ describe("swipeDirection (B4 round 2: commits directly on the locked axis)", () 
     expect(swipeDirection(null, -120)).toBeNull();
   });
 
-  it("commits a swipe whose finger drifted vertically mid-gesture — no hold needed", () => {
+  it("commits a swipe whose finger drifted vertically mid-gesture  -  no hold needed", () => {
     // This is the owner case: a casual swipe drifts up/down as the list
     // scrolls; the lock already decided "x", so only the final dx counts.
     expect(swipeDirection("x", -60)).toBe("left");
@@ -66,7 +66,7 @@ describe("halfTargetFloor (owner decision: round DOWN)", () => {
     expect(halfTargetFloor(2)).toBe(1);
   });
 
-  it("reaches 0 for a target of 1 — the card hides the +X rectangle then", () => {
+  it("reaches 0 for a target of 1  -  the card hides the +X rectangle then", () => {
     expect(halfTargetFloor(1)).toBe(0);
   });
 

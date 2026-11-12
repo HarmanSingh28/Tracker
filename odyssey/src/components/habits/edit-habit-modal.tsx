@@ -68,21 +68,21 @@ interface EditHabitModalProps {
      }
   ) => void;
   onDelete: (habitId: string) => void;
-  /** S19 — this habit is the user's one keystone habit. */
+  /** S19 , this habit is the user's one keystone habit. */
   isKeystone?: boolean;
   /** Omitted where designation is not offered; the row hides itself then. */
   onSetKeystone?: (habitId: string) => void;
   /** The CURRENT keystone's name, so a replacement can ask first. */
   keystoneHabitName?: string;
-  /** B13 — pause this habit for `days` whole days (dated window, ADR 0006). */
+  /** B13 , pause this habit for `days` whole days (dated window, ADR 0006). */
   onPause?: (days: number) => void;
-  /** B13 — end the active pause now (the window is clamped, not erased). */
+  /** B13 , end the active pause now (the window is clamped, not erased). */
   onResume?: () => void;
-  /** B13 — whole days left, or null when the habit is not paused. */
+  /** B13 , whole days left, or null when the habit is not paused. */
   pausedDaysLeft?: number | null;
 }
 
-// B2: the option lists moved to `habit-form-options.ts` — both forms import
+// B2: the option lists moved to `habit-form-options.ts` , both forms import
 // the same EMOJIS/DOMAINS/WEEKDAYS so they cannot drift again.
 
 export function EditHabitModal({
@@ -121,7 +121,7 @@ export function EditHabitModal({
   const [targetValue, setTargetValue] = useState("");
   const [color, setColor] = useState("");
   const [confirmKeystone, setConfirmKeystone] = useState(false);
-  // B2 — the single generic "Advanced" drawer became named groups, including a
+  // B2 , the single generic "Advanced" drawer became named groups, including a
   // dedicated keystone group. Defaults keep the form calm: nothing optional is
   // open until asked for.
   const [openMotivation, setOpenMotivation] = useState(false);
@@ -129,11 +129,11 @@ export function EditHabitModal({
   const [openKeystone, setOpenKeystone] = useState(false);
 
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
-  // B13 — the sheet's pause picker is folded by default.
+  // B13 , the sheet's pause picker is folded by default.
   const [showPausePicker, setShowPausePicker] = useState(false);
-  // B1 — the share link, built on tap (a click is always client-side, so
+  // B1 , the share link, built on tap (a click is always client-side, so
   // `window` is safe there but never at render). It shares the SAVED habit,
-  // not the unsaved draft — the link always matches what the list shows.
+  // not the unsaved draft , the link always matches what the list shows.
   const [shareLink, setShareLink] = useState<string | null>(null);
   const [shareCopyFailed, setShareCopyFailed] = useState(false);
 
@@ -155,7 +155,7 @@ export function EditHabitModal({
     setPrevHabit(habit);
     if (habit) {
       setActiveTab(initialTab);
-      // B1 — one link per habit view: switching habits (or reopening) must not
+      // B1 , one link per habit view: switching habits (or reopening) must not
       // show the previous habit's link as if it belonged here.
       setShareLink(null);
       setShareCopyFailed(false);
@@ -244,7 +244,7 @@ export function EditHabitModal({
     onClose();
   };
 
-  // B13 — the destructive-looking button is the SOFT path: letting go keeps the
+  // B13 , the destructive-looking button is the SOFT path: letting go keeps the
   // habit and its whole history in the database, restorable from the archive.
   const handleDeleteClick = () => {
     if (!isConfirmingDelete) {
@@ -255,7 +255,7 @@ export function EditHabitModal({
     }
   };
 
-  // B1 — share this habit as a self-contained link (no account, no server;
+  // B1 , share this habit as a self-contained link (no account, no server;
   // the habit rides inside the link itself, ADR-free by design). The link is
   // built from the SAVED habit, so a receiver gets exactly what the sender's
   // list shows, not the open draft. If the clipboard is unavailable the link
@@ -556,7 +556,7 @@ export function EditHabitModal({
 
             {/* Keystone designation (S19, now its own folded group). Owner
                 decision 2026-10-23 stands: replacing an existing keystone asks
-                first, and deliberately there is no "clear" — choosing another
+                first, and deliberately there is no "clear"  -  choosing another
                 habit moves the pin, so it cannot be left empty by accident. */}
             {onSetKeystone && (
               <FormSection
@@ -618,7 +618,7 @@ export function EditHabitModal({
               </FormSection>
             )}
 
-            {/* Motivation — optional, folded. */}
+            {/* Motivation  -  optional, folded. */}
             <FormSection
               title="Motivation"
               hint={cue || reward ? (cue ? "Triggered · rewarded" : "Reward set") : "Trigger & reward, optional"}
@@ -650,7 +650,7 @@ export function EditHabitModal({
               </div>
             </FormSection>
 
-            {/* Priority & colour — optional, folded. */}
+            {/* Priority & colour  -  optional, folded. */}
             <FormSection
               title="Look & priority"
               hint={color ? "Colour set" : priority !== "focus" ? `${prioritySummary(priority)} priority` : undefined}
@@ -661,7 +661,7 @@ export function EditHabitModal({
               <ColorPicker value={color} onChange={setColor} />
             </FormSection>
 
-            {/* Live preview — the row you are about to save, as edited. */}
+            {/* Live preview  -  the row you are about to save, as edited. */}
             <HabitFormPreview
               icon={icon}
               name={name}
@@ -674,7 +674,7 @@ export function EditHabitModal({
               type={type}
             />
 
-            {/* B13 — pause controls. A pause is a dated window: nothing runs
+            {/* B13  -  pause controls. A pause is a dated window: nothing runs
                 while the app is closed, the habit simply carries no
                 expectations until the window is over. */}
             {(onPause || onResume) && (
@@ -719,7 +719,7 @@ export function EditHabitModal({
               </div>
             )}
 
-            {/* B1 — share link: the habit rides inside the link, so nothing
+            {/* B1  -  share link: the habit rides inside the link, so nothing
                 leaves the device and no account is needed on either end. */}
             <button
               type="button"
@@ -731,13 +731,13 @@ export function EditHabitModal({
             </button>
             {shareLink && !shareCopyFailed && (
               <p className="text-[10px] font-mono text-on-surface-variant/80 text-center leading-relaxed">
-                Anyone opening the link in this app sees a preview and can add it — no account needed.
+                Anyone opening the link in this app sees a preview and can add it  -  no account needed.
               </p>
             )}
             {shareLink && shareCopyFailed && (
               <>
                 <p className="text-[10px] font-mono text-error text-center">
-                  Copying is blocked here — select the link and copy it by hand:
+                  Copying is blocked here  -  select the link and copy it by hand:
                 </p>
                 <textarea
                   readOnly

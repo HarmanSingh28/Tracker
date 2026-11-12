@@ -4,7 +4,7 @@ import { isPauseActive, isPauseWindowOn } from "./habit-lifecycle";
 import { withKeystoneOnWallpaper } from "./keystone";
 
 /**
- * S22 — how the wallpaper chooses its rotating four habits.
+ * S22 , how the wallpaper chooses its rotating four habits.
  *
  * This module is pure: no canvas, no React, no database. Both wallpaper surfaces
  * (the on-screen preview and the generated canvas) call `selectWallpaperHabits`,
@@ -18,7 +18,7 @@ import { withKeystoneOnWallpaper } from "./keystone";
  * The time-of-day score used before S22.
  *
  * Kept byte-for-byte (and moved here from wallpaper-generator) so that callers
- * without completion information — including the native payload — behave exactly
+ * without completion information , including the native payload , behave exactly
  * as they did. A habit "belongs" to the hour nearest the current one.
  */
 function parseHabitHour(h: Habit): number {
@@ -101,9 +101,9 @@ export interface WallpaperHabitOptions {
  * time-of-day choice, with the keystone pinned first. That keeps the native
  * payload and any legacy caller untouched.
  *
- * With them, the pool is ordered in three groups — due today and unlogged, due
+ * With them, the pool is ordered in three groups , due today and unlogged, due
  * today and done, then everything else (a weekly habit that is not due today has
- * no business leading a "what is left today" row) — each group keeping the
+ * no business leading a "what is left today" row) , each group keeping the
  * existing time-of-day order. The keystone is applied last so it keeps the first
  * slot even when it is already done: it is an anchor, not a to-do.
  */

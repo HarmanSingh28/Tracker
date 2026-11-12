@@ -1,7 +1,7 @@
 import { nativeBridge, callNative, callNativeBool, hasNative } from "./core";
 
 /**
- * APK version checking and in-place updates — P0-T6.
+ * APK version checking and in-place updates , P0-T6.
  *
  * Isolated because it is the only part of the bridge that reaches the network
  * (`/api/app-version`) and the only part that mutates the installed app. It had

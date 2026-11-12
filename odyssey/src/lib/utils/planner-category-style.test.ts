@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { getPlannerCatStyle } from "./planner-category-style";
 
 /**
- * B5 / BUG-1 (in-app half) — the drift-proof colour test.
+ * B5 / BUG-1 (in-app half) , the drift-proof colour test.
  *
  * BUG-1's record: the planner and the day-schedule kept TWO private palettes
  * for schedule categories, and they had already drifted (day-schedule folded
@@ -46,7 +46,7 @@ const STORABLE_INPUTS: Array<[string, keyof typeof RESOLVED_HUES]> = [
   ["SLEEP", "sleep"], // matching is case-insensitive on both screens
 ];
 
-describe("getPlannerCatStyle — the one schedule-category colour source", () => {
+describe("getPlannerCatStyle  -  the one schedule-category colour source", () => {
   it("resolves every storable category to one hue across dot, glow and border", () => {
     for (const [input, resolved] of STORABLE_INPUTS) {
       const cat = getPlannerCatStyle(input, true);
@@ -90,7 +90,7 @@ describe("getPlannerCatStyle — the one schedule-category colour source", () =>
     }
     // The reconciled work label: the planner's picker and hour cards already
     // said "Deep Focus"; day-schedule's cards, picker and the allocation
-    // legend's "Deep Work" follow it (display-only — the stored id is `work`).
+    // legend's "Deep Work" follow it (display-only , the stored id is `work`).
     expect(getPlannerCatStyle("work", true).label).toBe("Deep Focus");
     expect(getPlannerCatStyle("work", true).shortLabel).toBe("Focus");
     expect(getPlannerCatStyle("sleep", true).label).toBe("Rest & Sleep");

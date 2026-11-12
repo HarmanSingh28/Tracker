@@ -3,25 +3,25 @@
 /**
  * Step 4 -- the two things a new user cannot guess (`A2`).
  *
- * **Scope is deliberately tiny.** The researched `A2` asked for a scene each on
+ * Scope is deliberately tiny. The researched `A2` asked for a scene each on
  * wallpaper, habits, schedule and rewards. That was cut on owner instruction to
  * "only what is required to use the app for basic tasks", which leaves exactly
  * two actions a first-time user cannot discover by looking:
  *
- *   1. **Plan your day** -- tap an empty hour and type what you are doing.
- *   2. **Mark it done** -- tap the habit each day.
+ *   1. Plan your day -- tap an empty hour and type what you are doing.
+ *   2. Mark it done -- tap the habit each day.
  *
  * Everything else is excluded, and each exclusion has a reason rather than a
  * preference:
  *
- *   - **Habits are already taught by doing them.** Steps 2 and 3 create a real
+ *   - Habits are already taught by doing them. Steps 2 and 3 create a real
  *     habit and review it, so a third explanation repeats two working screens.
- *   - **Rewards need no action.** XP and diamonds arrive on their own; a scene
+ *   - Rewards need no action. XP and diamonds arrive on their own; a scene
  *     selling them would be describing something the user never operates.
- *   - **The wallpaper is off by default and costs battery** (`P8-E1`). Walking
+ *   - The wallpaper is off by default and costs battery (`P8-E1`). Walking
  *     someone through an opt-in they have not opted into is the wrong first
  *     impression, and it is exactly what this step exists to avoid.
- *   - **Journey and stats** are reflection, not a basic task.
+ *   - Journey and stats are reflection, not a basic task.
  *
  * One scene, not two. The research behind this app found people bounce off long
  * walkthroughs, and `A1` promises a usable plan quickly -- so the two actions
@@ -122,14 +122,14 @@ function PlanCard() {
 /**
  * One habit row going from unticked to ticked.
  *
- * **The habit shown is the one this user just created**, passed down from the
+ * The habit shown is the one this user just created, passed down from the
  * flow. An invented "Drink water" was the first version of this card, and it is
  * a confident display of a fact the user does not have -- the same failure mode
  * this repo keeps auditing for, committed in the very step meant to teach trust
  * in local data. Falling back to a neutral "Your habit" is honest when the user
  * skipped the habits step, which the flow explicitly allows.
  *
- * **No streak number is shown,** for the same reason: it would be a number about
+ * No streak number is shown, for the same reason: it would be a number about
  * a life the user has not started yet. The tick alone carries the meaning.
  */
 function TickCard({ habit }: { habit?: BasicsHabit }) {

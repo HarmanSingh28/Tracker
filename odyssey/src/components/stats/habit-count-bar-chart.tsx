@@ -1,18 +1,18 @@
 "use client";
 
 /**
- * E2 — the counted-habit bar chart, paged like the heatmap.
+ * E2 , the counted-habit bar chart, paged like the heatmap.
  *
  * Two behaviours the owner asked for specifically:
  *
- * 1. **Horizontal paging, not a scroll container.** A visible window of 14 bars
+ * 1. Horizontal paging, not a scroll container. A visible window of 14 bars
  *    with a chevron on each side, one arrow tap = `BAR_WINDOW_STEP` bars. A nested
  *    scroller would capture vertical page swipes (the same reason the heatmap
- *    pages instead of scrolling — see `heatmap-window.ts`).
+ *    pages instead of scrolling , see `heatmap-window.ts`).
  *    The chevrons are always rendered and disabled at the ends. They used to be
  *    conditional on there being more than one window, which made a short history
  *    look like paging had not been built at all.
- * 2. **The cursor stays the ordinary arrow.** The container used to carry
+ * 2. The cursor stays the ordinary arrow. The container used to carry
  *    `cursor-crosshair`, which read as "click to inspect"; the value card now
  *    appears by itself as the pointer moves, so there is nothing to click and the
  *    crosshair promised an interaction that does not exist.
@@ -59,7 +59,7 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
   );
 
   const maxStart = Math.max(0, allPoints.length - BAR_VISIBLE_DAYS);
-  // Opens on the newest window — the recent data is what the card is for.
+  // Opens on the newest window , the recent data is what the card is for.
   const [windowStart, setWindowStart] = useState(maxStart);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 

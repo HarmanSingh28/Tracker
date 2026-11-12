@@ -1,7 +1,7 @@
 import type { Habit, HabitCategory } from "@/lib/db";
 
 /**
- * B7 — challenges.
+ * B7 , challenges.
  *
  * A challenge is a named commitment: one of the existing habit packs, a stated
  * goal, and a length in days. Joining one creates habits; it never edits or
@@ -12,7 +12,7 @@ import type { Habit, HabitCategory } from "@/lib/db";
 
 export interface Challenge {
   id: string;
-  /** The explicit, curated set of habits this challenge writes — no others. */
+  /** The explicit, curated set of habits this challenge writes , no others. */
   templateIds: string[];
   title: string;
   goal: string;
@@ -66,7 +66,7 @@ const normalize = (name: string) => name.trim().toLowerCase();
 
 export interface ChallengeStartPlan<T> {
   toAdd: T[];
-  /** Already in the user's list — reported, never overwritten. */
+  /** Already in the user's list , reported, never overwritten. */
   skipped: T[];
 }
 
@@ -180,8 +180,8 @@ export interface ChallengeHabitInput {
 
 /**
  * Turns the templates a challenge will add into creation inputs. Kept pure and
- * separate from the component so the stamp — the part that makes "Day 6 of 21"
- * work — is covered by a test rather than by reading JSX.
+ * separate from the component so the stamp , the part that makes "Day 6 of 21"
+ * work , is covered by a test rather than by reading JSX.
  */
 export function toChallengeInputs(
   challenge: Challenge,

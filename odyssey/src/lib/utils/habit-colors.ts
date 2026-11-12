@@ -4,9 +4,9 @@ import { isPauseWindowOn } from "@/lib/utils/habit-lifecycle";
 /**
  * Canonical habit colour, keyed on the four domains (P0-T3).
  *
- * This map used to carry **70 keys for 44 distinct values**. `getHabitColor`
+ * This map used to carry 70 keys for 44 distinct values. `getHabitColor`
  * compared `key.toLowerCase() === category.toLowerCase()`, so **26 of those keys
- * could never match** — every lowercase duplicate sat behind a Title Case twin
+ * could never match** , every lowercase duplicate sat behind a Title Case twin
  * that matched first. They read as coverage and provided none.
  *
  * All four colours are unchanged from before, so no habit changes colour by
@@ -76,8 +76,8 @@ export function getHabitColor(
 /**
  * The category text to show for a habit.
  *
- * CONS-1. Three surfaces each had their own fallback — `"Routine"` twice and
- * `"General"` once — and **none of those are canonical domains**. They are
+ * CONS-1. Three surfaces each had their own fallback , `"Routine"` twice and
+ * `"General"` once , and none of those are canonical domains. They are
  * leftovers from the retired six-category vocabulary, and because they are
  * *labels* rather than values they did not fail to typecheck: the app could
  * display a category that exists nowhere in the schema while painting the
@@ -149,7 +149,7 @@ export function getLocalTodayStr(): string {
 /**
  * Checks whether a habit is scheduled / eligible on a given date string (YYYY-MM-DD).
  *
- * B13: a day inside the habit's pause window is NOT scheduled — this is the
+ * B13: a day inside the habit's pause window is NOT scheduled , this is the
  * ROOT-CAUSE exemption (rule 17): every consumer of "is this habit expected
  * today" (frog, S22 hero, planner counts, week reports, the habits page's
  * done/total) runs through this one function, so a pause de-expects every

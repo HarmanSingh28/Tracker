@@ -10,13 +10,13 @@ export interface Achievement {
 }
 
 /**
- * Per-habit milestones, now counted in **days done** rather than consecutive
+ * Per-habit milestones, now counted in days done rather than consecutive
  * days (ADR 0005). Reaching them is permanent -- undoing an old day no longer
  * walks a user back below a milestone they already crossed. The rungs are
  * 3, 7, 14, 21, 30, 50, 75, 100, 125, 150, 175, 200, 225, 250, 300, 325, 365
  * days done.
  *
- * **The ladder changed on 2026-11-11 by owner instruction:** 60 days was
+ * The ladder changed on 2026-11-11 by owner instruction: 60 days was
  * retired and ten rungs were added from 50 upward, so the long middle of the
  * journey is no longer eight silent weeks between 30 and 100. `streak-60`
  * stays out of the list; any already-celebrated flag for it is inert, because
@@ -66,9 +66,9 @@ export interface EarnedMilestone {
 /**
  * The rungs a habit has earned and the day each was reached, newest first.
  *
- * `doneDates` must be the habit's counted days in **ascending date order**
+ * `doneDates` must be the habit's counted days in ascending date order
  * (`daysDoneDates`): the nth entry is the day the counter reached n, so a rung
- * at threshold T was reached on `doneDates[T - 1]`. Nothing is stored — a date
+ * at threshold T was reached on `doneDates[T - 1]`. Nothing is stored , a date
  * that can drift from the logs that justify it is worse than one recomputed
  * from them, and unticking an old day moves a rung back instead of leaving a
  * stale claim on screen.

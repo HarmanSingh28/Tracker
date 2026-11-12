@@ -2,8 +2,8 @@
 
 /**
  * The live preview card on the habit forms (B2, 2026-10-25, approved with
- * preview). A faithful miniature of the habit-list card — same tokens, same
- * icon chip, same colour rule (`getHabitColor`) — so "Save & Start" shows the
+ * preview). A faithful miniature of the habit-list card , same tokens, same
+ * icon chip, same colour rule (`getHabitColor`) , so "Save & Start" shows the
  * row you are about to get exactly as you typed it.
  *
  * Presentational: the caller owns the form state and feeds in the four ready
@@ -17,7 +17,7 @@ import { getHabitColor } from "@/lib/utils/habit-colors";
 interface HabitFormPreviewProps {
   icon: string;
   name: string;
-  /** Optional: only templates and goal tags carry a domain now — the picker is gone (owner instruction 2026-11-04). */
+  /** Optional: only templates and goal tags carry a domain now , the picker is gone (owner instruction 2026-11-04). */
   domain?: string;
   /** Optional explicit colour choice from the swatches. */
   color: string;

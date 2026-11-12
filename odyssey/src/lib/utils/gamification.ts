@@ -20,7 +20,7 @@ export const RANKS: RankInfo[] = [
 ];
 
 /**
- * The rank a user has earned after `daysDone` days done (ADR 0005 — the field
+ * The rank a user has earned after `daysDone` days done (ADR 0005 , the field
  * `RankInfo.streak` is the threshold in days, kept under its old name because it
  * is read as `rank.streak` in several places).
  *

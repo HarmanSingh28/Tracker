@@ -10,11 +10,11 @@ import { BatteryMedium, BellRing, Moon } from "lucide-react";
  * `A7` asks to *"explain notification/focus-block permissions just-in-time with an
  * animated phone preview, reason, step count, and 'Not now'"*.
  *
- * **The focus-block half is deferred.** The app never requests it -- app blocking is
+ * The focus-block half is deferred. The app never requests it -- app blocking is
  * `D6`, Phase 6 -- so there is no permission to explain. Education for a permission
  * nobody is asked for is a screen that can never be reached.
  *
- * **The animated phone preview is deliberately omitted**, though the spec asks for
+ * The animated phone preview is deliberately omitted, though the spec asks for
  * it. The research behind this app records users disliking pre-setup UI, and this is
  * a screen whose entire job is to be read fast and then get out of the way; a mock
  * phone graphic costs the vertical room the *reason* needs. That is a judgement, and
@@ -22,14 +22,14 @@ import { BatteryMedium, BellRing, Moon } from "lucide-react";
  *
  * ## The cost is the most valuable thing here
  *
- * A notification is a **device wake-up**. This repo has logged wasted wake-ups as a
+ * A notification is a device wake-up. This repo has logged wasted wake-ups as a
  * first-class performance concern, so the screen leads with what granting actually
  * costs rather than with a feature list. Saying that plainly is the whole point --
  * an education screen that oversells the permission is worse than no screen.
  *
  * ## "Not now" is genuinely not now
  *
- * It dismisses without requesting, and **nothing re-nags**: the decision to ask is
+ * It dismisses without requesting, and nothing re-nags: the decision to ask is
  * the user's every time, not a one-time flag. A "don't ask again" after two soft
  * refusals would be the dark pattern this repo flags elsewhere.
  */
@@ -76,7 +76,7 @@ export function PermissionEducation({ onProceed, onDismiss }: PermissionEducatio
         </div>
 
         <p className="text-xs leading-relaxed text-on-surface-variant">
-          Heads-up alerts are how Odyssey reaches you when the app is closed — your
+          Heads-up alerts are how Odyssey reaches you when the app is closed  -  your
           evening plan, and anything due in the next hour.
         </p>
 
@@ -87,7 +87,7 @@ export function PermissionEducation({ onProceed, onDismiss }: PermissionEducatio
             <p className="text-[11px] leading-relaxed text-on-surface-variant">
               Each alert <strong className="text-on-surface">wakes your phone</strong>.
               On a device that is asleep, that costs a little battery. Odyssey never
-              sends them while you are asleep on purpose — that is switched off from
+              sends them while you are asleep on purpose  -  that is switched off from
               23:00 to 06:00.
             </p>
           </div>

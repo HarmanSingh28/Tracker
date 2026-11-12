@@ -294,9 +294,9 @@ export function HabitTemplateLibrary({
   const [exitingIds, setExitingIds] = useState<Record<string, boolean>>({});
   const [permanentlyRemovedIds, setPermanentlyRemovedIds] = useState<Record<string, boolean>>({});
   const [scrollTop, setScrollTop] = useState(0);
-  // B1 — add-all arms with a two-tap confirm so a whole pack is never swept
-  // in by one tap. (Owner instruction 2026-10-28: tapping a template — card
-  // or its Add button — opens the EDIT PAGE directly; no preview screen in
+  // B1 , add-all arms with a two-tap confirm so a whole pack is never swept
+  // in by one tap. (Owner instruction 2026-10-28: tapping a template , card
+  // or its Add button , opens the EDIT PAGE directly; no preview screen in
   // between. The preview panel survives only for share-link imports.)
   const [armAddAll, setArmAddAll] = useState(false);
 
@@ -369,7 +369,7 @@ export function HabitTemplateLibrary({
   }, [unaddedTemplates, searchQuery, selectedPack]);
 
   /**
-   * B1 — add-all's single-add chain: the same guards, write path and
+   * B1 , add-all's single-add chain: the same guards, write path and
    * 150/450ms exit timings the original inline quick-add body had, reused
    * per template with a 90ms stagger so a pack sweeps in as a cascade.
    * Single templates no longer quick-add at all (owner 2026-10-28: card or
@@ -394,7 +394,7 @@ export function HabitTemplateLibrary({
   };
 
   /**
-   * B1 — add-all: every template CURRENTLY LISTED (search + pack filter
+   * B1 , add-all: every template CURRENTLY LISTED (search + pack filter
    * respected), added with a small per-card stagger so they cascade in
    * rather than appearing at once. Each goes through the same single-add
    * chain, so the guards, the write path and the animations are identical
@@ -416,7 +416,7 @@ export function HabitTemplateLibrary({
 
   const handleAddClick = (tpl: HabitTemplate, e: React.MouseEvent) => {
     e.stopPropagation();
-    // Owner 2026-10-28: the +Add button opens the edit page pre-filled —
+    // Owner 2026-10-28: the +Add button opens the edit page pre-filled , 
     // the habit is added when the user presses Save & Start Habit there.
     onSelectTemplate(tpl);
   };
@@ -507,7 +507,7 @@ export function HabitTemplateLibrary({
         </div>
       )}
 
-      {/* B7 — challenges sit above the template grid, and step out of the way
+      {/* B7  -  challenges sit above the template grid, and step out of the way
           the moment the user starts searching, because at that point they are
           looking for one specific habit. */}
       {!searchQuery && habits && todayStr && onStartChallenge && (
@@ -616,7 +616,7 @@ export function HabitTemplateLibrary({
             );
           })}
 
-          {/* B1 — add the whole (searched) pack in one confirmed go. Hidden
+          {/* B1  -  add the whole (searched) pack in one confirmed go. Hidden
               for "All Templates" so nobody sweeps in twenty habits by
               accident; hidden while the count is zero. Two-tap arm matches
               the app's confirm pattern. */}
@@ -627,7 +627,7 @@ export function HabitTemplateLibrary({
               title={
                 armAddAll
                   ? "Adds every template currently listed below"
-                  : `Add all ${filteredTemplates.length} listed template${filteredTemplates.length === 1 ? "" : "s"} — confirmed with a second tap`
+                  : `Add all ${filteredTemplates.length} listed template${filteredTemplates.length === 1 ? "" : "s"}  -  confirmed with a second tap`
               }
               className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-mono font-bold whitespace-nowrap transition-all cursor-pointer border ${
                 armAddAll
@@ -732,7 +732,7 @@ export function HabitTemplateLibrary({
                           ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/30 scale-105"
                           : "bg-primary hover:bg-primary/90 text-on-primary shadow-xs"
                       }`}
-                      title="Open it in the editor — saved from there"
+                      title="Open it in the editor  -  saved from there"
                     >
                       {isJustAdded ? (
                         <>

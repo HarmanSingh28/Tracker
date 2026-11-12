@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** The category a block resolves to once folded — never a legacy or empty spelling. */
+/** The category a block resolves to once folded , never a legacy or empty spelling. */
 export type ResolvedScheduleCategory = Exclude<
   StoredScheduleCategory,
   "" | "habits" | "buffer"
@@ -34,7 +34,7 @@ export interface CategoryStyle {
 }
 
 /**
- * Category styling for one schedule hour block — the ONE source for both
+ * Category styling for one schedule hour block , the ONE source for both
  * screens that paint schedule categories: the planner and the day-schedule.
  *
  * This used to be two private maps that had already drifted: day-schedule
@@ -43,7 +43,7 @@ export interface CategoryStyle {
  * reconciliation choices are pinned by `planner-category-style.test.ts`:
  * `admin` matches Sync (the day-schedule's existing, twice-written behaviour),
  * and the work label is "Deep Focus" (what the planner's picker and hour cards
- * already said — the allocation legend's comment says its names exist to match
+ * already said , the allocation legend's comment says its names exist to match
  * the hour cards, so the cards win).
  *
  * Every value carries an explicit light and dark pair. Light mode uses

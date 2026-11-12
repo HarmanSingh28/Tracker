@@ -11,7 +11,7 @@ import {
 import type { Profile } from "@/lib/db";
 
 /**
- * These rules had **no tests** while they lived inside `useUserStore`. They ran
+ * These rules had no tests while they lived inside `useUserStore`. They ran
  * only when a real purchase happened, so an insufficient-funds or
  * streak-freeze bug would have shipped silently and been discovered by a user
  * with a diamond balance.
@@ -59,7 +59,7 @@ describe("xpProgressPercent", () => {
   });
 });
 
-describe("quotePurchase — funds", () => {
+describe("quotePurchase  -  funds", () => {
   it("refuses when the balance is short, and says by how much", () => {
     const q = quotePurchase({ ...rich, diamonds: 10 }, "Streak Freeze", 25);
     expect(q.ok).toBe(false);
@@ -84,7 +84,7 @@ describe("quotePurchase — funds", () => {
   });
 });
 
-describe("quotePurchase — streak freeze", () => {
+describe("quotePurchase  -  streak freeze", () => {
   it("activates the freeze and counts it", () => {
     const q = quotePurchase(rich, "Streak Freeze", 25);
     expect(q.updates.streakFreezeActive).toBe(true);
@@ -103,9 +103,9 @@ describe("quotePurchase — streak freeze", () => {
   });
 });
 
-describe("quotePurchase — instant XP", () => {
+describe("quotePurchase  -  instant XP", () => {
   it("grants the instant XP and recomputes the level", () => {
-    const q = quotePurchase(rich, "100 Instant Mastery XP", 20);
+    const q = quotePurchase(rich, "100 Instant XP", 20);
     expect(q.updates.xp).toBe(INSTANT_XP_PURCHASE);
     expect(q.updates.level).toBe(levelFromXp(INSTANT_XP_PURCHASE));
   });
@@ -124,7 +124,7 @@ describe("quotePurchase — instant XP", () => {
   });
 
   it("grants nothing for a multiplier boost, whose id also contains 'xp'", () => {
-    // THE BUG. `buyItem` is called with the item **id**, and the 2x XP
+    // THE BUG. `buyItem` is called with the item id, and the 2x XP
     // Chrono Boost's id is "xp-boost" -- so the original `includes("xp")` test
     // matched it and every boost purchase also paid out 100 instant XP.
     // Confirmed in-browser: a boost took 600 XP to 700.
@@ -136,7 +136,7 @@ describe("quotePurchase — instant XP", () => {
   });
 });
 
-describe("quotePurchase — the real shop ids each land in their own branch", () => {
+describe("quotePurchase  -  the real shop ids each land in their own branch", () => {
   // src/app/shop/page.tsx passes item.id. If an id is renamed, one of these
   // fails instead of the item quietly changing behaviour.
   it.each([
@@ -167,7 +167,7 @@ describe("quotePurchase — the real shop ids each land in their own branch", ()
   });
 });
 
-describe("quotePurchase — equipped list", () => {
+describe("quotePurchase  -  equipped list", () => {
   it("adds the item", () => {
     const q = quotePurchase(rich, "Golden Crest", 50);
     expect(q.updates.equippedItems).toEqual(["Golden Crest"]);

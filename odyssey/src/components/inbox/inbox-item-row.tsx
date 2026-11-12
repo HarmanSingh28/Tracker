@@ -6,14 +6,14 @@ import { INBOX_HORIZON_LABELS, type InboxHorizon } from "@/lib/utils/inbox";
 import type { InboxItem } from "@/lib/db";
 
 /**
- * B14 — one captured thought. Two exits, per the owner's scope: plan it into
+ * B14 , one captured thought. Two exits, per the owner's scope: plan it into
  * a day (the block picker opens) or dismiss it. The two-tap confirm on the
  * dismiss follows the repo's destructive-action pattern (B13's delete).
  */
 
 interface InboxItemRowProps {
   item: InboxItem;
-  /** Only offered for today/this-week rows — "Someday" is not a day yet. */
+  /** Only offered for today/this-week rows , "Someday" is not a day yet. */
   onPlan: (item: InboxItem) => void;
   onDismiss: (item: InboxItem) => void;
   /** True while this row's plan modal is confirming (row shows as in-flight). */

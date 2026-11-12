@@ -13,7 +13,7 @@ import {
  *
  * The 14-day review offers pause/archive/keep; pause hides a habit and lifts
  * its expectations without touching any number (all counters are derived from
- * `habitLogs`, B25 — a pause bends nothing). Pause end-date arithmetic and the
+ * `habitLogs`, B25 , a pause bends nothing). Pause end-date arithmetic and the
  * 14-day staleness threshold live in ONE pure module so the store, the cards
  * and the review card cannot drift, mirroring `compliance.ts`.
  *
@@ -63,7 +63,7 @@ describe("pause end-date arithmetic", () => {
 
 describe("the 14-day staleness threshold", () => {
   it("is stale from the LAST TOUCHED day, not the creation date, once any day was logged", () => {
-    // Any logged day counts as touch — a partial counted fill (B16's crisis
+    // Any logged day counts as touch , a partial counted fill (B16's crisis
     // minimum included) keeps a habit active in the review's eyes.
     expect(isHabitStale("2026-10-01", "2026-01-01", TODAY)).toBe(true); // 25d quiet
     expect(isHabitStale("2026-10-12", "2026-01-01", TODAY)).toBe(true); // exactly 14 quiet days

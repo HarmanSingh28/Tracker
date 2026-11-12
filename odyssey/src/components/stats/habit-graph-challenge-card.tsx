@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * The challenge habit's strip on the stats graphs page — the SAME view the
+ * The challenge habit's strip on the stats graphs page , the SAME view the
  * habits page shows for a challenge habit (its Day 1..N horizontal heatmap),
  * so a challenge habit reads the same in both places instead of borrowing the
  * year-long calendar grid it never had.
  *
  * The strip is the one part of a graph card that WRITES: tapping a past day
  * toggles that day's completion, which goes through the habit store's
- * `toggleHabitLog` — the same path the habits page's strip uses, so the
+ * `toggleHabitLog` , the same path the habits page's strip uses, so the
  * completion rules, the rewards and the wallet all behave identically.
  * A future day is refused with a message, exactly as the habits page does
  * (rule 19: never accept-and-ignore a user action).
@@ -31,7 +31,7 @@ interface Props {
   todayStr: string;
   /** Re-read the page's rows after a write, so the card shows the truth. */
   onChanged: () => void;
-  /** An archived habit's record is finished — the strip shows, taps never write. */
+  /** An archived habit's record is finished , the strip shows, taps never write. */
   readOnly?: boolean;
 }
 

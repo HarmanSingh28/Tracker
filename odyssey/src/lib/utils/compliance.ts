@@ -1,22 +1,22 @@
 /**
- * Days done — the cumulative counters that replaced the streak (ADR 0005).
+ * Days done , the cumulative counters that replaced the streak (ADR 0005).
  *
  * `BUG-15` recorded that the streak was `+1 / -1` arithmetic on a toggle, so
  * un-ticking an *old* day moved the *current* streak. Both counters here are
- * **derived from the rows that already exist** and are never incremented. A
+ * derived from the rows that already exist and are never incremented. A
  * derived count cannot drift, and editing a past day simply lowers the count
- * rather than corrupting a running number — which closes `BUG-15` by
+ * rather than corrupting a running number , which closes `BUG-15` by
  * construction, on the web.
  *
  * Two counters, defined by the owner (ADR 0005):
  *
- * - **Per habit (`days done`)** — a day counts for a habit only when that habit
+ * - Per habit (`days done`) , a day counts for a habit only when that habit
  *   was *scheduled* for the day AND the day is genuinely complete
- *   (`isHabitComplete`, so a counted habit at 3 of 20 does not count — the
+ *   (`isHabitComplete`, so a counted habit at 3 of 20 does not count , the
  *   `BUG-5` class of defect). A counted habit that fell short of its target but
- *   reached its **emergency minimum** also counts; see `emergencyMinimum`.
- * - **Schedule (`days done`, app-wide)** — a day counts only when the user
- *   **wrote all the hours and reviewed all of them**: at least 18 planned hours
+ *   reached its emergency minimum also counts; see `emergencyMinimum`.
+ * - Schedule (`days done`, app-wide) , a day counts only when the user
+ *   wrote all the hours and reviewed all of them: at least 18 planned hours
  *   and every block reviewed to `completed`/`missed` (`isCompletelyDone`).
  *
  * Pure: no IndexedDB, no stores.
@@ -30,7 +30,7 @@ import { evaluateDayCompletion } from "./day-status";
 /**
  * The "full day" bar (`compliance.ts` historically exported its own
  * `FULL_DAY_HOURS = 18`) now lives only in `day-status.ts`, which this module
- * already depends on for `evaluateDayCompletion`. Import it from there —
+ * already depends on for `evaluateDayCompletion`. Import it from there , 
  * one definition, so the counter and the heatmap cannot disagree.
  */
 
@@ -73,19 +73,19 @@ export type CompletedByDate = Record<string, boolean>;
 export type ValueByDate = Record<string, number>;
 
 /**
- * The minimum a **counted** habit must reach for a day to still count toward its
- * days-done total — the habit's emergency version, as a number.
+ * The minimum a counted habit must reach for a day to still count toward its
+ * days-done total , the habit's emergency version, as a number.
  *
  * Owner rule, 2026-10-19: the emergency version is the floor. Doing only the
  * two-minute version of a counted habit still earns the day, instead of losing
  * it for falling short of `targetValue`.
  *
  * Stored as a string but entered as a number for counted habits; anything that
- * does not parse as a positive number means **no floor**, so a legacy free-text
+ * does not parse as a positive number means no floor, so a legacy free-text
  * value like "Read 1 page" changes nothing. Returns 0 for every non-counted type.
  *
  * Deliberately read by the counter ONLY. A day at the floor is *not* "complete"
- * for the heatmap, the date strip, the confetti or the reward vault — those all
+ * for the heatmap, the date strip, the confetti or the reward vault , those all
  * keep `isHabitComplete`, so they can disagree with this counter by intent.
  */
 export function emergencyMinimum(habit: Habit): number {
@@ -123,7 +123,7 @@ export function isDayDone(
  * The dates this habit earned a day, ascending.
  *
  * The scheduling filter is the point (ADR 0005): a once-a-week habit ticked on
- * all seven days accrues one day, not seven — the same schedule-aware rule the
+ * all seven days accrues one day, not seven , the same schedule-aware rule the
  * reward vault applies (ADR 0001 section 6.2).
  *
  * Ascending order is load-bearing for milestone dates: the nth entry is the day

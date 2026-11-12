@@ -21,8 +21,8 @@ interface PlannerEmptyStateProps {
  * interpreted. The empty state is shown ONLY when there are no blocks scheduled,
  * and it's clickable to open the quick scheduling window.
  *
- * The illustration is the planner's own rail — a spine with ticks and one
- * highlighted hour — so it reads as "this surface, empty" rather than as a
+ * The illustration is the planner's own rail , a spine with ticks and one
+ * highlighted hour , so it reads as "this surface, empty" rather than as a
  * generic empty-box glyph. The highlighted hour is the only (+) on screen; an
  * earlier pass floated a second pulsing (+) badge over it, which just read as a
  * duplicate control. The pulse is now on that one hour.
@@ -62,7 +62,7 @@ export function PlannerEmptyState({ isPastDay, onClick }: PlannerEmptyStateProps
           strokeLinecap="round"
         />
 
-        {/* Unwritten hours: real ticks, no titles — the same honesty the timeline
+        {/* Unwritten hours: real ticks, no titles  -  the same honesty the timeline
             itself keeps when an hour is empty. */}
         {[16, 40, 88, 106].map((y) => (
           <g key={`idle-${y}`}>

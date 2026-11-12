@@ -45,7 +45,7 @@ describe("periodSummary (the preview's when line)", () => {
 
 describe("goalSummary (the preview's what-success-looks-like line)", () => {
   it("a quit habit describes a clean run", () => {
-    expect(goalSummary({ type: "avoid" })).toBe("Quit habit — a clean day is the win");
+    expect(goalSummary({ type: "avoid" })).toBe("Quit habit  -  a clean day is the win");
   });
 
   it("counted habits show the number the day completes at", () => {
@@ -56,10 +56,10 @@ describe("goalSummary (the preview's what-success-looks-like line)", () => {
   });
 
   it("a counted habit with no parsable number shows no invented target", () => {
-    expect(goalSummary({ type: "counted", unit: "pages", targetValue: "" })).toBe("Counted — no daily target set");
-    expect(goalSummary({ type: "counted", unit: "pages", targetValue: "abc" })).toBe("Counted — no daily target set");
-    expect(goalSummary({ type: "counted", unit: "pages", targetValue: "-3" })).toBe("Counted — no daily target set");
-    expect(goalSummary({ type: "counted" })).toBe("Counted — no daily target set");
+    expect(goalSummary({ type: "counted", unit: "pages", targetValue: "" })).toBe("Counted  -  no daily target set");
+    expect(goalSummary({ type: "counted", unit: "pages", targetValue: "abc" })).toBe("Counted  -  no daily target set");
+    expect(goalSummary({ type: "counted", unit: "pages", targetValue: "-3" })).toBe("Counted  -  no daily target set");
+    expect(goalSummary({ type: "counted" })).toBe("Counted  -  no daily target set");
   });
 
   it("sans unit the sentence stays readable", () => {
@@ -67,8 +67,8 @@ describe("goalSummary (the preview's what-success-looks-like line)", () => {
   });
 
   it("simple habits describe the tap", () => {
-    expect(goalSummary({})).toBe("Simple — tap or hold to complete");
-    expect(goalSummary({ type: "simple" })).toBe("Simple — tap or hold to complete");
+    expect(goalSummary({})).toBe("Simple  -  tap or hold to complete");
+    expect(goalSummary({ type: "simple" })).toBe("Simple  -  tap or hold to complete");
   });
 });
 

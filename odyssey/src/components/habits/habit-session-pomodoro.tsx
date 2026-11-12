@@ -5,7 +5,7 @@
  *
  * Counts DOWN through a repeating focus → relax → focus cycle. Each focus
  * completion banks the elapsed minutes through the same store path the simple
- * timer uses. The relax phase is a break — it does not bank time.
+ * timer uses. The relax phase is a break , it does not bank time.
  *
  * When the timer is stopped, the remaining time display becomes clickable:
  * tapping it opens an inline editor to change the current phase's duration.
@@ -87,11 +87,11 @@ export function HabitSessionPomodoro({
 
   return (
     <div className="flex flex-col items-center gap-4 py-2">
-      {/* Ring + clock — entire area is clickable when stopped */}
+      {/* Ring + clock  -  entire area is clickable when stopped */}
       <div
         className="relative w-[200px] h-[200px] flex items-center justify-center"
         onClick={running ? undefined : openEditor}
-        aria-label={running ? "Timer running — stop to change duration" : "Tap to change the duration"}
+        aria-label={running ? "Timer running  -  stop to change duration" : "Tap to change the duration"}
         role={running ? undefined : "button"}
         tabIndex={running ? undefined : 0}
         onKeyDown={(e) => { if (!running && (e.key === "Enter" || e.key === " ")) openEditor(); }}
@@ -154,7 +154,7 @@ export function HabitSessionPomodoro({
           <Check className="w-5 h-5 text-primary shrink-0" />
           <p className="text-xs text-on-surface">
             <span className="font-bold">{bankedMinutes} focus min banked.</span>
-            {" "}Keep going — the break is earned.
+            {" "}Keep going  -  the break is earned.
           </p>
         </div>
       )}

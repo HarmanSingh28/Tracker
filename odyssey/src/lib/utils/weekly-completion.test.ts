@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getWeekComparison, type WeekHabit } from "./weekly-completion";
 
 /**
- * S23 — this week against last week, day for day.
+ * S23 , this week against last week, day for day.
  *
  * The comparison is about HABIT COMPLETION, not the stats page's "Days Done"
  * (which counts schedule blocks that were written and reviewed). A Wednesday
@@ -30,7 +30,7 @@ function log(habitId: string, date: string, over: Record<string, unknown> = {}) 
   return { habitId, date, completed: true, ...over };
 }
 
-describe("getWeekComparison — ranges", () => {
+describe("getWeekComparison  -  ranges", () => {
   it("starts weeks on Monday and compares the same weekdays last week", () => {
     // 2026-10-21 is a Wednesday.
     const withData = getWeekComparison(
@@ -68,7 +68,7 @@ describe("getWeekComparison — ranges", () => {
   });
 });
 
-describe("getWeekComparison — counting", () => {
+describe("getWeekComparison  -  counting", () => {
   it("counts due habit-days and completed habit-days for each week", () => {
     const result = getWeekComparison(
       [habit()],
@@ -140,7 +140,7 @@ describe("getWeekComparison — counting", () => {
   });
 });
 
-describe("getWeekComparison — when there is nothing to compare", () => {
+describe("getWeekComparison  -  when there is nothing to compare", () => {
   it("returns null when the habit did not exist last week", () => {
     const createdThisWeek = habit({ createdAt: "2026-10-20T08:00:00.000Z" });
     const result = getWeekComparison(

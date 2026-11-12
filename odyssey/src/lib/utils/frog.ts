@@ -2,7 +2,7 @@ import { isHabitScheduledOnDate } from "./habit-colors";
 import { habitPriorityRank } from "./habit-priority";
 
 /**
- * S21 — the frog.
+ * S21 , the frog.
  *
  * The frog is the highest-priority habit due that day. It is derived from the
  * habit list, never from what is already done, so ticking a habit cannot make

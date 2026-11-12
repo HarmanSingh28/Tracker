@@ -10,7 +10,7 @@ import { pauseDaysLeft } from "@/lib/utils/habit-lifecycle";
  * B13 (owner rule): a paused habit stays VISIBLE, at the bottom of the normal
  * habit list, with a "Paused · N days left" chip and a Resume action.
  * It is deliberately NOT a full habit card: a paused habit carries no
- * expectations, so it shows no rings, no counters — just identity, the time
+ * expectations, so it shows no rings, no counters , just identity, the time
  * left, and the way back.
  */
 interface PausedHabitRowProps {

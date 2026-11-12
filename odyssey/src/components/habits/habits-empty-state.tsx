@@ -47,7 +47,7 @@ export function HabitsEmptyState({ onAddFirst }: HabitsEmptyStateProps) {
           />
         </svg>
 
-        {/* Pulsing (+) — sits on the keystone's shoulder. */}
+        {/* Pulsing (+)  -  sits on the keystone's shoulder. */}
         <span className="keystone-pulse absolute bottom-3 flex items-center justify-center w-9 h-9 rounded-full bg-surface text-primary shadow-sm">
           <Plus className="w-5 h-5" strokeWidth={3} />
         </span>

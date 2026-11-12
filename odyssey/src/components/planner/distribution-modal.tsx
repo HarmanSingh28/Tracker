@@ -199,12 +199,12 @@ export function DistributionModal({
           </div>
         </div>
 
-        {/* Overview Banner Card — colour strip only. Everything else around
+        {/* Overview Banner Card  -  colour strip only. Everything else around
             it (labels, "% Planned" pill, planned/free row, and now the clock
-            icon + count) was removed on owner instruction — the strip is the
+            icon + count) was removed on owner instruction  -  the strip is the
             information; every other element restated it. */}
         <div className="relative overflow-hidden rounded-2xl bg-surface-container-low p-4 border border-outline/10">
-          {/* Color Breakdown Strip — segments abut with no gap: the day is a
+          {/* Color Breakdown Strip  -  segments abut with no gap: the day is a
               continuous run of hours, and the gaps used to read as unscheduled
               time ON the day rather than as separation between segments. */}
           <div className="h-2.5 w-full bg-surface-container-highest rounded-full overflow-hidden flex">

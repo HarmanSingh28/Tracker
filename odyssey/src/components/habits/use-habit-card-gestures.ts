@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * B4 — the gesture engine behind `HabitGestureCard`: press, hold-to-complete,
+ * B4 , the gesture engine behind `HabitGestureCard`: press, hold-to-complete,
  * axis-locked swipe, and the locked-panel open/close state for counted cards.
  * Extracted from the shell so the shell stays render-only (the repo's
  * component-size rule); the *numbers* stay in `swipe-gesture.ts` because they
@@ -12,8 +12,8 @@
  * completion ring, the counted progress bar, the avoid control) already stops
  * those events, which is what keeps a press on them from starting a card hold.
  * Pointer Events would bubble past those child guards and reintroduce the
- * problem. The hook never calls `preventDefault` — the list scroll must keep
- * working — and locks the drag's axis ONCE from the first slop of travel so a
+ * problem. The hook never calls `preventDefault` , the list scroll must keep
+ * working , and locks the drag's axis ONCE from the first slop of travel so a
  * casual swipe commits without a deliberate hold-then-drag (round 2).
  *
  * The tracking uses refs alongside state: the release handler must read the
@@ -45,7 +45,7 @@ interface HabitCardGestureOptions {
    *  instruction) instead of completing. Absent, or a simple/avoid habit,
    *  hold keeps its original meaning. */
   onHold?: (habit: Habit) => void;
-  /** Body tap. Heatmap rows pass nothing — only the matrix cells react there. */
+  /** Body tap. Heatmap rows pass nothing , only the matrix cells react there. */
   onCardClick?: (habit: Habit, e: React.MouseEvent | React.TouchEvent) => void;
 }
 
@@ -123,7 +123,7 @@ export function useHabitCardGestures(
     (e: React.MouseEvent | React.TouchEvent) => {
       if ("button" in e && e.button !== 0) return;
       // A click that a previous gesture was suppressing has fired (or never
-      // will — a travelled touch releases no click); drop the stale flag here
+      // will , a travelled touch releases no click); drop the stale flag here
       // or the NEXT tap would be silently swallowed.
       suppressClickRef.current = false;
       startPosRef.current = pointOf(e);
@@ -182,13 +182,13 @@ export function useHabitCardGestures(
     if (!dir) return;
     suppressClickRef.current = true;
     if (dir === "left") {
-      // While a counted card is locked, leftward is the CLOSE gesture — the
+      // While a counted card is locked, leftward is the CLOSE gesture , the
       // card returns to rest, the edit sheet is NOT opened.
       if (locked) {
         setLocked(false);
         return;
       }
-      // A counted card's leftward swipe from neutral is a cancel — spring
+      // A counted card's leftward swipe from neutral is a cancel , spring
       // back to centre instead of opening the edit sheet (owner 2026-11-10).
       // Simple/avoid habits keep swipe-left-to-edit.
       if (habitType === "counted") return;
@@ -199,7 +199,7 @@ export function useHabitCardGestures(
       // Locked stays locked (an extra rightward push re-commits harmlessly).
       setLocked(true);
     }
-    // `avoid`: swipes deliberately do nothing — completion there is the
+    // `avoid`: swipes deliberately do nothing , completion there is the
     // clean/slip pair, not a "done" state.
   }, [habit, habitType, locked, onComplete, onEdit, clearHold]);
 

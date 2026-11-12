@@ -1,13 +1,13 @@
 /**
- * B4 — pure decision helpers for the habit-card gestures. Extracted so the
+ * B4 , pure decision helpers for the habit-card gestures. Extracted so the
  * thresholds are testable: this repo has no component-test harness, so every
  * number the gesture shell depends on lives here instead of in the component.
  *
  * Owner feedback (2026-10-20, second round): swipes must work DIRECTLY, not
  * via a deliberate hold-then-drag. A casual touch swipe always drifts
  * vertically in its first few pixels, so the horizontal-vs-vertical decision
- * is made ONCE — from the earliest travel past the slop, the C2 grab-to-drag
- * lesson — and is never revisited. After the lock, a horizontally-locked
+ * is made ONCE , from the earliest travel past the slop, the C2 grab-to-drag
+ * lesson , and is never revisited. After the lock, a horizontally-locked
  * gesture commits at a shorter distance even if the finger wanders up or
  * down (the list may even scroll underneath); a vertically-locked gesture is
  * a scroll and stays inert to the end.
@@ -51,7 +51,7 @@ export function decideGestureAxis(dx: number, dy: number): GestureAxis | null {
 /**
  * Commit decision for a drag on a LOCKED axis. Only "x" can commit; a locked
  * vertical gesture is a scroll and never commits. Returns null when the swipe
- * is too short to have committed — the card then falls through to its tap
+ * is too short to have committed , the card then falls through to its tap
  * handler (which the browser itself suppresses for anything beyond a small
  * travel, so a dead zone does not arise in practice on touch).
  */

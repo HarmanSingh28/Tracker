@@ -38,7 +38,7 @@ const PILLARS = [
 interface StepWelcomeHabitsProps {
   /**
    * Opens the shared create-habit modal. M16 passes the tapped tag's suggestion;
-   * `A3` also needs the tag **id**, which is what gets persisted so the starter
+   * `A3` also needs the tag id, which is what gets persisted so the starter
    * library can be ordered for this user later. Passing the whole tag rather
    * than adding a second positional argument keeps the two impossible to swap.
    */
@@ -85,7 +85,7 @@ export function StepWelcomeHabits({ onOpenCreate, addedCount }: StepWelcomeHabit
         <div className="space-y-1">
           <h2 className="text-sm font-bold text-on-surface">Add your first habit</h2>
           <p className="text-xs leading-relaxed text-on-surface-variant">
-            Pick what you are aiming at, or start from scratch — it goes straight into
+            Pick what you are aiming at, or start from scratch  -  it goes straight into
             your app and will be waiting on the Habits tab when you get there.
           </p>
         </div>

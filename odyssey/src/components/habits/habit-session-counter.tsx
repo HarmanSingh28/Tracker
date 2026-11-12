@@ -110,7 +110,7 @@ export function HabitSessionCounter({
         >
           <Check className="w-5 h-5 text-primary shrink-0" />
           <p className="text-xs text-on-surface">
-            <span className="font-bold">Target reached.</span> You can keep counting past it — today is already done.
+            <span className="font-bold">Target reached.</span> You can keep counting past it  -  today is already done.
           </p>
         </div>
       )}

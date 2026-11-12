@@ -3,7 +3,7 @@
 /**
  * Step 3 -- the habits this user just created.
  *
- * **Only the habits added during the flow**, never "everything in the database".
+ * Only the habits added during the flow, never "everything in the database".
  * A returning user who cleared the onboarding flag already has habits, and
  * listing those as "the ones you just added" would be a straight lie. The flow
  * therefore tracks the ids it created and renders exactly those.
@@ -50,7 +50,7 @@ export function StepYourHabits({ habits, onRemove, onAddMore }: StepYourHabitsPr
         <div className="p-6 rounded-2xl border border-outline/10 bg-surface-container-low space-y-3 text-center">
           <p className="text-sm font-semibold text-on-surface">No habits yet</p>
           <p className="text-xs leading-relaxed text-on-surface-variant">
-            That&apos;s fine — you can add them whenever you like, and the Habits tab
+            That&apos;s fine  -  you can add them whenever you like, and the Habits tab
             will walk you through it.
           </p>
           <button

@@ -79,7 +79,7 @@ export function WallpaperContent() {
   const [homeWallpaper, setHomeWallpaper] = useState<string | null>(() => getNativeAlternateWallpaper("home"));
   const [isProcessing, setIsProcessing] = useState(false);
 
-  // S22 — the wallpaper marks a habit done only when that day's log says so.
+  // S22 , the wallpaper marks a habit done only when that day's log says so.
   // Read straight from IndexedDB, keyed by user+date: the habit store's
   // `todayLogs` slice is rebuilt without values after a day rollover, which
   // would make a counted habit that was finished today read as still open.
@@ -237,9 +237,9 @@ export function WallpaperContent() {
       // Was `user?.streak || 1`, which fed the native header a fabricated
       // streak: a brand-new user with a real streak of 0 was rendered "1".
       userStreak: user?.streak ?? 0,
-      // S19 — the wallpaper row keeps a permanent place for the keystone.
+      // S19 , the wallpaper row keeps a permanent place for the keystone.
       keystoneHabitId: user?.keystoneHabitId,
-      // S22 — leads the row with what is still open today and marks what is done.
+      // S22 , leads the row with what is still open today and marks what is done.
       completedHabitIds,
     };
   }, [activeDay, rankInfo, user, blocks, habits, selectedDateStr, selectedFormattedDate, simMode, completedHabitIds]);
@@ -248,8 +248,8 @@ export function WallpaperContent() {
     setActiveEngine(engine);
     showToast(
       engine === "live"
-        ? "Dynamic Live Wallpaper Engine selected (60 FPS breathing pulse)."
-        : "Static Auto-Updating Engine selected (hourly system lockscreen swap)."
+        ? "Dynamic live wallpaper selected (60 FPS breathing pulse)."
+        : "Static auto-updating wallpaper selected (hourly system lockscreen swap)."
     );
   };
 
@@ -460,7 +460,7 @@ export function WallpaperContent() {
         <div className="space-y-2">
           <label className="text-sm font-semibold text-on-surface flex items-center gap-2">
             <Zap className="w-4 h-4 text-primary" />
-            <span>Lockscreen Architecture Engine</span>
+            <span>Lockscreen layout</span>
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 bg-surface-container-low rounded-2xl border border-outline/10">
             <button

@@ -13,7 +13,7 @@ import {
   msUntilNextEvaluation,
   shouldOpenReminder,
   // Aliased: the component has a state variable of the same name, and an
-  // un-aliased import is shadowed by it — `tomorrowDateStr(now)` below would
+  // un-aliased import is shadowed by it , `tomorrowDateStr(now)` below would
   // have resolved to the `string` state and thrown at runtime.
   tomorrowDateStr as getTomorrowDateStr,
 } from "@/lib/utils/evening-reminder";
@@ -31,9 +31,9 @@ export function EveningReminderModal() {
 
     const now = new Date();
 
-    // **Cheapest guard first.** Before the hour the modal cannot appear, so there
+    // Cheapest guard first. Before the hour the modal cannot appear, so there
     // is no reason to touch the database, set state, or re-render at all. The old
-    // version read tomorrow's blocks and only then decided not to open anything —
+    // version read tomorrow's blocks and only then decided not to open anything , 
     // twenty wasted hours a day.
     if (!isPastReminderHour(now)) return;
 
@@ -51,7 +51,7 @@ export function EveningReminderModal() {
     const hoursCount = countPlannedHours(tomorrowBlocks);
 
     // State is written ONLY when the modal will actually open. Previously all
-    // three setters ran every minute regardless — a re-render a minute for values
+    // three setters ran every minute regardless , a re-render a minute for values
     // nobody was looking at.
     if (!shouldOpenReminder(hoursCount, now)) return;
 
@@ -84,17 +84,17 @@ export function EveningReminderModal() {
    * Self-rescheduling timeout at the next moment the answer could change, plus a
    * `visibilitychange` re-check.
    *
-   * **This replaces a 60-second `setInterval` that ran for the life of the app** —
+   * This replaces a 60-second `setInterval` that ran for the life of the app , 
    * roughly 1,440 database reads a day while it was open, plus four `setState`
    * calls a minute (`AGENTS.md` rule 16, timer sprawl). Now: before 20:00 it is
-   * **one** timer for the whole afternoon; after 20:00 it is per-minute but only
+   * one timer for the whole afternoon; after 20:00 it is per-minute but only
    * inside the window where it can matter; and not at all while the modal is open
    * or the tab is hidden.
    */
   useEffect(() => {
     // No user, nothing to check. Modal open, nothing to gain: the user cannot
     // edit the schedule behind an overlay, so the timer does not merely stop
-    // re-checking — it is not created at all.
+    // re-checking , it is not created at all.
     if (!user || isOpen) return;
 
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -112,7 +112,7 @@ export function EveningReminderModal() {
       });
     };
 
-    // A suspended tab can miss its boundary entirely — the 20:00 timeout would
+    // A suspended tab can miss its boundary entirely , the 20:00 timeout would
     // fire hours late, or the tab may have been throttled past it. Re-evaluating
     // on wake is both cheaper than a short timer firing into a hidden document
     // and more correct than trusting a timer that may never have run.
@@ -135,7 +135,7 @@ export function EveningReminderModal() {
   const handleDismiss = () => {
     setIsOpen(false);
     if (typeof window !== "undefined") {
-      // **Local** day, not `toISOString()`. The key used to be the UTC date while
+      // Local day, not `toISOString()`. The key used to be the UTC date while
       // the trigger used the local hour, so for most timezones "dismissed" was
       // written under the wrong day and the modal reappeared the next evening.
       sessionStorage.setItem(dismissalKeyFor(new Date()), "true");

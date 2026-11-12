@@ -1,7 +1,7 @@
 import { callNativeBool } from "./core";
 
 /**
- * Notifications — P0-T6.
+ * Notifications , P0-T6.
  *
  * The XX:57 cadence reminder and its browser fallback. Split from the wallpaper
  * block above because the two concerns have opposite battery behaviour: the
@@ -66,8 +66,8 @@ export function getNotificationPermissionState(): NotificationPermissionState {
 /**
  * What actually happened when we tried to send a test notification.
  *
- * **This exists because the old boolean lied.** It returned `true` the moment
- * `requestPermission()` was *called* — before the user had answered anything — so
+ * This exists because the old boolean lied. It returned `true` the moment
+ * `requestPermission()` was *called* , before the user had answered anything , so
  * the caller toasted *"Sent XX:57 heads-up test alert"* for a notification that
  * might have been denied outright. That is the same class as the false "0/0"
  * readouts and the false "clean slate": a confident claim about something that has
@@ -80,13 +80,13 @@ export type TestNotificationOutcome =
   | "needs-permission"
   /** Blocked at the OS level. Asking again will not help. */
   | "denied"
-  /** Could not send and did not ask — no bridge and no Notification API. */
+  /** Could not send and did not ask , no bridge and no Notification API. */
   | "unavailable";
 
 /**
  * Sends a test cadence notification on native Android, or via the browser.
  *
- * **Async now, and the result is an outcome rather than a boolean.** Callers must
+ * Async now, and the result is an outcome rather than a boolean. Callers must
  * report only what actually happened.
  */
 export async function sendTestNotificationToAndroid(
@@ -118,7 +118,7 @@ export async function sendTestNotificationToAndroid(
     }
   }
 
-  // "default" — not asked yet. Ask, and await the real answer.
+  // "default" , not asked yet. Ask, and await the real answer.
   const perm = await Notification.requestPermission();
   if (perm !== "granted") return "denied";
   try {

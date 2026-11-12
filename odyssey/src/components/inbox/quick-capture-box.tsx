@@ -10,7 +10,7 @@ import {
 } from "@/lib/utils/inbox";
 
 /**
- * B14 — the one-line capture box. A thought goes in with a single tap; the
+ * B14 , the one-line capture box. A thought goes in with a single tap; the
  * only decision it asks for is which bucket to park it in, and that has a
  * default. Everything else (plan it, dismiss it) happens later, on the row.
  */

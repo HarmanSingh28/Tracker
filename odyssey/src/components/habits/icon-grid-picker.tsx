@@ -3,7 +3,7 @@
 /**
  * The emoji icon grid both habit forms use (B2). Extracted from
  * byte-identical duplicates (the create form's tiles were h-11, the edit
- * form's h-12 — the drift proof); both now render this one grid.
+ * form's h-12 , the drift proof); both now render this one grid.
  */
 
 import { EMOJIS } from "./habit-form-options";

@@ -114,13 +114,13 @@ describe("canAdvance", () => {
 describe("coverRadiusFromPx", () => {
   it("reduces to the half-diagonal when the origin IS the viewport centre", () => {
     expect(coverRadiusFromPx(195, 422, 390, 844)).toBeCloseTo(
-      Math.sqrt(195 ** 2 + 422 ** 2),
+      Math.sqrt(195 * 195 + 422 * 422),
       5
     );
   });
 
   it("handles a square viewport centred", () => {
-    expect(coverRadiusFromPx(400, 400, 800, 800)).toBeCloseTo(Math.sqrt(400 ** 2 + 400 ** 2), 5);
+    expect(coverRadiusFromPx(400, 400, 800, 800)).toBeCloseTo(Math.sqrt(400 * 400 + 400 * 400), 5);
   });
 
   // The regression this function exists for: the hold button sits well ABOVE the

@@ -82,7 +82,7 @@ export function ThemeSwitcher({ className = "" }: { className?: string }) {
                 <span className="text-[10px] font-mono text-on-surface-variant/70 block leading-tight mt-0.5">
                   {opt.sublabel}
                   {/* When "System" is active, surface which theme it resolved
-                      to — otherwise the active theme is invisible. */}
+                      to  -  otherwise the active theme is invisible. */}
                   {isSelected && opt.mode === "system" && (
                     <span className="block font-bold text-primary mt-0.5">
                       Showing {resolvedTheme}

@@ -3,7 +3,7 @@ import { getLocalTodayStr } from "./habit-colors";
 import { isPauseActive } from "./habit-lifecycle";
 
 /**
- * S19 — the keystone habit: ONE habit per user, stored as a profile reference.
+ * S19 , the keystone habit: ONE habit per user, stored as a profile reference.
  *
  * All three rules live here so every surface (habits list, heatmap, wallpaper
  * preview, generated wallpaper) reads the same pin instead of re-deriving it.
@@ -15,7 +15,7 @@ import { isPauseActive } from "./habit-lifecycle";
  * An archived keystone resolves to nothing: archiving retires the pin without
  * rewriting the profile, and a vanished reference is never trusted.
  *
- * B13: a PAUSED keystone also resolves to nothing for "today" surfaces — a
+ * B13: a PAUSED keystone also resolves to nothing for "today" surfaces , a
  * paused habit is not expected of the user, so it must not lead the list or
  * hold a wallpaper slot. Its archivedAt/pause fields are untouched; resume
  * brings the pin straight back.
@@ -43,7 +43,7 @@ export function resolveKeystoneHabit(
  * before any display ordering runs.
  *
  * No keystone, or one that is stale/archived, leaves the incoming order alone
- * within its own group — so the page needs no branch of its own.
+ * within its own group , so the page needs no branch of its own.
  */
 export function orderHabitsForDisplay(
   habits: Habit[],

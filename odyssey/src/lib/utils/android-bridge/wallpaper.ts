@@ -4,7 +4,7 @@ import { callNative, callNativeBool, type NativeWallpaperResult } from "./core";
 import { syncScheduleDataToNative } from "./schedule";
 
 /**
- * Wallpaper application and storage — P0-T6.
+ * Wallpaper application and storage , P0-T6.
  *
  * Everything that puts an image on a screen: applying the generated canvas,
  * the live-wallpaper picker, the hourly auto-update worker, and the user's own

@@ -11,7 +11,7 @@ import {
 } from "./core";
 
 /**
- * Schedule synchronisation — P0-T6.
+ * Schedule synchronisation , P0-T6.
  *
  * Everything that turns IndexedDB state into the JSON payload the native
  * wallpaper reads, and pushes it across the bridge. Grouped here because these

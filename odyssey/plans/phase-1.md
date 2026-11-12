@@ -13,7 +13,7 @@ first: cheap, de-risks later phases, and several are correctness bugs.
 
 ### 3.1 Stabilise tasks (carry-over from the old Phase 0)
 
-- [ ] **P0-T8** — De-AI the app's voice: rewrite marketing-speak user-facing copy and storytelling comments in plain language. `NOT BUILT` — owner-approved 2026-11-12. Scope: onboarding intro headline, shop item names/descriptions, wallpaper engine labels, exclamation toasts, planner prompt, template names; plus code comments that perform (em dashes, bold emphasis, pull-quote endings) rewritten to plain statements in the same commit. Excludes: behavior, layout, identity-line quote, milestone/rank meanings. Tests that pin shop-item ids (`economy.test.ts` L142-167) updated in step.
+- [x] **P0-T8** — De-AI the app's voice: rewrite marketing-speak user-facing copy and storytelling comments in plain language. `SHIPPED` — owner-approved 2026-11-12. Scope: onboarding intro headline, shop item names/descriptions, wallpaper engine labels, exclamation toasts, planner prompt, template names; plus code comments that perform (em dashes, bold emphasis, pull-quote endings) rewritten to plain statements in the same commit. Excludes: behavior, layout, identity-line quote, milestone/rank meanings. Tests that pin shop-item ids (`economy.test.ts` L142-167) updated in step. · done 2026-11-12: De-AI'd app voice across src: removed em dashes, bold-in-comment emphasis, and banned hype phrases; rewrote UI/comment copy in plain language; voice-guard green and verify passed
 
 src for all: owner direction 2026-11-12 ("make the app stop sounding like an AI wrote it")
 

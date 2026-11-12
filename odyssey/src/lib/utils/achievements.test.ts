@@ -64,7 +64,7 @@ describe("consumeNewAchievements", () => {
     expect(getAchievement("nope")).toBeUndefined();
   });
   it("catalogue is the 17-rung ladder (60 retired, ten rungs added 2026-11-11 by owner instruction)", () => {
-    // S24: the ladder users see is per-habit DAYS DONE (ADR 0005) — the
+    // S24: the ladder users see is per-habit DAYS DONE (ADR 0005) , the
     // `streak-*` ids are internal keys only, kept so celebrated flags survive.
     expect(DAYS_MILESTONES.map((a) => a.threshold)).toEqual([
       3, 7, 14, 21, 30, 50, 75, 100, 125, 150, 175, 200, 225, 250, 300, 325, 365,

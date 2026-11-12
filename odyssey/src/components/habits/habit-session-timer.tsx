@@ -9,7 +9,7 @@
  * child ref.
  *
  * Counts DOWN until the target, then flips to counting UP ("keep the timer
- * going" — the overshoot is real focused time and is written on pause/close).
+ * going" , the overshoot is real focused time and is written on pause/close).
  */
 
 import { type Habit } from "@/lib/db";
@@ -19,7 +19,7 @@ import { Check, Pause, Play, RotateCcw } from "lucide-react";
 
 interface HabitSessionTimerProps {
   /** Null = the block-entry free session (D1/ADR 0009): no habit, so the
-   * clock is a pure count-up and the ring stays empty — nothing to reach. */
+   * clock is a pure count-up and the ring stays empty , nothing to reach. */
   habit: Habit | null;
   /** The target in ms of running time. 0 = no target: count up instead. */
   targetMs: number;
@@ -81,7 +81,7 @@ export function HabitSessionTimer({
             {formatStopwatch(clock)}
           </span>
           <span className="text-[10px] font-mono text-on-surface-variant uppercase tracking-wide">
-            {reached ? "Focused — target reached" : targetMs === 0 ? "Focused time" : "Remaining"}
+            {reached ? "Focused  -  target reached" : targetMs === 0 ? "Focused time" : "Remaining"}
           </span>
         </div>
       </div>
@@ -97,14 +97,14 @@ export function HabitSessionTimer({
           <Check className="w-5 h-5 text-primary shrink-0" />
           <p className="text-xs text-on-surface">
             <span className="font-bold">Target reached.</span>{" "}
-            {formatStopwatch(Math.max(0, elapsedMs - targetMs))} past it and counting — press stop when you stop.
+            {formatStopwatch(Math.max(0, elapsedMs - targetMs))} past it and counting  -  press stop when you stop.
           </p>
         </div>
       )}
 
       <p className="text-xs font-mono text-on-surface-variant">
         {targetMs === 0
-          ? "Free focus — nothing is logged"
+          ? "Free focus  -  nothing is logged"
           : `${loggedValue} of ${targetMs / 60000} ${habit?.unit ?? "units"} logged today`}
       </p>
 

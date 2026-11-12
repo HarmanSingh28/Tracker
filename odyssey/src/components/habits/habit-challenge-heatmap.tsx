@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * B7 — the heatmap half of the challenge progress view.
+ * B7 , the heatmap half of the challenge progress view.
  *
  * Challenge habits never show the monthly calendar. Days are laid out as a
- * horizontal heatmap strip — Day 1, Day 2, …, Day N flowing left-to-right and
- * wrapping — so progress reads in the challenge's own units instead of borrowing
+ * horizontal heatmap strip , Day 1, Day 2, …, Day N flowing left-to-right and
+ * wrapping , so progress reads in the challenge's own units instead of borrowing
  * the calendar's weekday rows (which stacked the days vertically).
  */
 
@@ -20,13 +20,13 @@ export interface HabitChallengeHeatmapProps {
   history: Record<string, boolean>;
   todayStr: string;
   selectedDate: string;
-  /** The habit's accent colour — completed cells paint with it, as in the main heatmap. */
+  /** The habit's accent colour , completed cells paint with it, as in the main heatmap. */
   color: string;
   onSelectDate: (date: string) => void;
   onToggle: (habitId: string, date: string) => void;
   /**
    * A read-only strip (an ARCHIVED habit's history on the stats graphs page):
-   * the days are shown, but tapping one must not write a completion — an
+   * the days are shown, but tapping one must not write a completion , an
    * archived habit's record is finished, and its graph is frozen.
    */
   readOnly?: boolean;

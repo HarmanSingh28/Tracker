@@ -60,7 +60,7 @@ function formatClockTime(instant: Date): string {
  * The subtitle text, or `null` when there is nothing true to say.
  *
  * `null` rather than a placeholder because a habit that has never been completed
- * must show **no line at all**. Printing "Last done: never" is worse than
+ * must show no line at all. Printing "Last done: never" is worse than
  * absence -- it puts a word on screen where the honest answer is that we do not
  * know, and it costs vertical space on every card for every new habit.
  *

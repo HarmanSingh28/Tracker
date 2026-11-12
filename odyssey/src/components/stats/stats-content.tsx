@@ -3,12 +3,12 @@
 /**
  * BUG-21: this screen CANNOT be server-rendered. It reads three things that
  * only exist on the client, all during the first render: the persisted user
- * store (journey start month), IndexedDB, and the device clock — the same
+ * store (journey start month), IndexedDB, and the device clock , the same
  * failure class as the planner's BUG-9. Server-rendered HTML from the build
  * machine ("November 2026", no user) desynced from the hydrated client
  * ("September 2026", real user) and React threw a hydration error on the
  * month picker. Per AGENTS rule 15, a client-only screen reading local cache
- * on frame 0 is mounted with `next/dynamic { ssr: false }` — which
+ * on frame 0 is mounted with `next/dynamic { ssr: false }` , which
  * `src/app/stats/page.tsx` now does; this component must stay the ONLY thing
  * that file renders.
  */
@@ -336,7 +336,7 @@ export function StatsContent() {
 
   // 24-Hour hourly breakdown (0..23) for popup date in a 4x6 grid.
   // BUG-17: this used to be its own "first block that covers the hour" scan,
-  // which disagreed with the day-review counters whenever blocks overlapped —
+  // which disagreed with the day-review counters whenever blocks overlapped , 
   // the grid hid a pending duplicate while the chip demanded its review,
   // freezing progress below 100% with every cell already colored. Both sides
   // now share resolveHourOwners, so one hour has exactly one winner here and
@@ -692,7 +692,7 @@ export function StatsContent() {
           <div>
             <div className="flex items-baseline gap-1">
               <span className="text-2xl font-bold font-mono text-on-surface">
-                {adherence.percent === null ? "—" : `${adherence.percent}%`}
+                {adherence.percent === null ? " - " : `${adherence.percent}%`}
               </span>
             </div>
             <p className="text-[11px] font-mono text-on-surface-variant mt-0.5 truncate">

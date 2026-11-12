@@ -29,7 +29,7 @@ export const minuteOfLabel = (t: string): number | null => {
  * Minutes a block covers, for sizing its planner card.
  * Unparsable labels fall back to the slot's own boundaries; a block that wraps
  * past midnight (22:00 → 06:00) counts as its two segments (480 min), never a
- * negative number — a raw `end − start` would give −960 and floor the longest
+ * negative number , a raw `end − start` would give −960 and floor the longest
  * block to the shortest card.
  */
 export const blockDurationMinutes = (
@@ -205,9 +205,9 @@ export const findOccupantAtHour = <T extends { id?: string; startTime: string; e
  *
  * Calibration anchors (owner-chosen, reinstated 2026-11-04 after both a
  * linear clamp and this curve were compared live):
- * - t = 5     min → 45px (75%  of the 60px baseline — minimum floor)
+ * - t = 5     min → 45px (75%  of the 60px baseline , minimum floor)
  * - t = 60    min → 60px (100% baseline)
- * - t = 1440  min → 90px (150% baseline — cap; anything ≥ 24h stays there)
+ * - t = 1440  min → 90px (150% baseline , cap; anything ≥ 24h stays there)
  * Growth is deliberately gradual: a 3h block is only ~11px taller than a 1h
  * block. That is the chosen trade-off, not a bug.
  */

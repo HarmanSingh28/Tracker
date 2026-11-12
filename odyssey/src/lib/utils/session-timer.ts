@@ -4,7 +4,7 @@
  * The elapsed time is computed from `Date.now()` at read time, never from a
  * counting interval: the session view ticks only to *display* the value, and a
  * page hidden for an hour answers with the true hour on the next tick. This is
- * the same correctness the app's day-rollover handling relies on — a timer
+ * the same correctness the app's day-rollover handling relies on , a timer
  * that accrues by interval goes wrong the moment the tab is backgrounded.
  *
  * Pure: every function takes its `now`, so the test suite pins the accounting
@@ -18,7 +18,7 @@ export interface TimerSnapshot {
   accumulatedMs: number;
 }
 
-/** A paused timer at zero — the state the session view opens on. */
+/** A paused timer at zero , the state the session view opens on. */
 export function freshTimer(): TimerSnapshot {
   return { startedAt: null, accumulatedMs: 0 };
 }
@@ -52,7 +52,7 @@ export function timerElapsedMs(snapshot: TimerSnapshot, now: number): number {
 }
 
 /** mm:ss below the hour, h:mm:ss after; garbage clamps to 00:00 (the value is
- *  a display of running time — a negative "remaining" must render as debt). */
+ *  a display of running time , a negative "remaining" must render as debt). */
 export function formatStopwatch(ms: number): string {
   const total = Number.isFinite(ms) && ms > 0 ? Math.floor(ms / 1000) : 0;
   const s = total % 60;
@@ -158,7 +158,7 @@ export function advancePomodoro(
   settings: PomodoroSettings,
   now: number,
 ): PomodoroSnapshot {
-  if (s.startedAt === null) return s; // paused — nothing to advance
+  if (s.startedAt === null) return s; // paused  -  nothing to advance
   const elapsed = Math.max(0, now - s.startedAt);
   let banked = s.bankedMinutes;
   let cycles = s.completedCycles;
@@ -168,7 +168,7 @@ export function advancePomodoro(
     banked += Math.floor(elapsed / 60000);
     nextPhase = "relax";
   } else {
-    // Relax finished — one full cycle done, start next focus
+    // Relax finished , one full cycle done, start next focus
     cycles += 1;
     nextPhase = "focus";
   }

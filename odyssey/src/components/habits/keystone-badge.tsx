@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * S19 — the keystone marker.
+ * S19 , the keystone marker.
  *
  * One component for the list card and the heatmap card: the two used to carry
  * separate copies of this pill and drifted in size.

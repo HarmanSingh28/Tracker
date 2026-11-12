@@ -49,7 +49,7 @@ function block(status: ScheduleBlock["status"], date = "2026-10-05", i = 0): Sch
 const fullDay = (status: ScheduleBlock["status"], date = "2026-10-05"): ScheduleBlock[] =>
   Array.from({ length: FULL_DAY_HOURS }, (_, i) => block(status, date, i));
 
-describe("countScheduleCompliedDays — the app-wide counter", () => {
+describe("countScheduleCompliedDays  -  the app-wide counter", () => {
   it("counts nothing with no blocks", () => {
     expect(countScheduleCompliedDays([])).toBe(0);
     expect(isScheduleCompliedDay([])).toBe(false);
@@ -93,7 +93,7 @@ describe("countScheduleCompliedDays — the app-wide counter", () => {
   });
 });
 
-describe("emergencyMinimum — the counted-habit floor", () => {
+describe("emergencyMinimum  -  the counted-habit floor", () => {
   it("reads a positive number out of the emergency version", () => {
     expect(emergencyMinimum(habit({ type: "counted", emergencyVersion: " 3 " }))).toBe(3);
   });
@@ -111,7 +111,7 @@ describe("emergencyMinimum — the counted-habit floor", () => {
   });
 });
 
-describe("countDaysDoneForHabit — the per-habit counter", () => {
+describe("countDaysDoneForHabit  -  the per-habit counter", () => {
   it("counts a completed scheduled day", () => {
     expect(countDaysDoneForHabit(habit(), { "2026-10-05": true })).toBe(1);
   });
@@ -161,7 +161,7 @@ describe("countDaysDoneForHabit — the per-habit counter", () => {
   });
 
   it("ignores an emergency version that is not a positive number", () => {
-    // Legacy free text for a counted habit — no floor, so the strict rule holds.
+    // Legacy free text for a counted habit , no floor, so the strict rule holds.
     const counted = habit({ type: "counted", targetValue: 20, emergencyVersion: "Read 1 page" });
     expect(countDaysDoneForHabit(counted, { "2026-10-05": true }, { "2026-10-05": 1 })).toBe(0);
   });

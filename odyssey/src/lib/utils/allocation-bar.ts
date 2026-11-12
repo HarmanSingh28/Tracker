@@ -1,13 +1,13 @@
 /**
- * Geometry for the "Daily Allocation" bar — the thin horizontal strip that
+ * Geometry for the "Daily Allocation" bar , the thin horizontal strip that
  * summarises a day as a 24-hour capsule.
  *
  * It used to be five flex children sized as a share of 24 (all Focus, then all
  * Vitality, then Sync, Renewal, Rest). That layout could not be read as a day: a
  * day running Sleep → Vitality → Sleep → Work → Sleep rendered as one indigo
  * block beside one violet block, with the order of the day thrown away. The bar
- * is now 24 one-hour slices laid out left to right in time order — 00:00
- * first, 23:00 last — so it reads as the day it summarises. Adjacent hours of
+ * is now 24 one-hour slices laid out left to right in time order , 00:00
+ * first, 23:00 last , so it reads as the day it summarises. Adjacent hours of
  * the same category still merge into one band, because that is what the shape
  * of the day actually looks like.
  *
@@ -18,7 +18,7 @@
  *    exactly 1/24 wide, so there is no seam and nothing over-constrains the
  *    row. The old flex version added a 2px `gap` between every child on top of
  *    widths that already summed to 100%, so flexbox silently shrank all 24 to
- *    make room — 23 gaps ate roughly 15% of every slice.
+ *    make room , 23 gaps ate roughly 15% of every slice.
  * 2. The FIRST and LAST slice reach both rounded ends. The track is
  *    `rounded-full overflow-hidden`, so slice 0 (0 → 4.167%) fills the left
  *    semicircular cap and slice 23 (95.833% → 100%) fills the right one.
@@ -37,10 +37,10 @@ export const ALLOCATION_SLOT_COUNT = 24;
  * and fourth spelling of the same five colours. One map, both screens.
  *
  * The names match the hour cards on purpose, so hovering a slice says the same
- * word the card says. No raw hex — these are the palette classes already in use.
+ * word the card says. No raw hex , these are the palette classes already in use.
  */
 const ALLOCATION_CATEGORIES: Record<string, { fill: string; label: string }> = {
-  // B5: "Deep Focus" — the legend's names exist to match the hour cards
+  // B5: "Deep Focus" , the legend's names exist to match the hour cards
   // (see the comment above), and the cards say Deep Focus since the two
   // screens' palettes merged into one source.
   work: { fill: "bg-primary", label: "Deep Focus" },

@@ -2,7 +2,7 @@
  * Counted-habit unit presets and the one rule that decides behavior from a
  * unit string (D1/D2 session work, 2026-10-25).
  *
- * `Habit.unit` is a free-form display string — always has been — so the
+ * `Habit.unit` is a free-form display string , always has been , so the
  * timer-or-counter decision must be derivable from that string alone. A preset
  * writes a canonical id ("minutes", "pages", ...), a custom unit writes
  * whatever the user typed, and legacy habits keep whatever they already had.
@@ -14,7 +14,7 @@
  */
 
 export interface UnitPreset {
-  /** Stored in `Habit.unit` verbatim — it doubles as the display label. */
+  /** Stored in `Habit.unit` verbatim , it doubles as the display label. */
   id: string;
   /** What the picker chip shows. */
   label: string;
@@ -33,7 +33,7 @@ export const UNIT_PRESETS: UnitPreset[] = [
 /**
  * True when `unit` is one of the picker's preset ids. Legacy free-text units
  * (anything the user typed before this picker existed) are custom by
- * definition — the custom column must pre-fill with them or editing a habit
+ * definition , the custom column must pre-fill with them or editing a habit
  * silently renames its unit.
  */
 export function isUnitPresetId(unit: string | null | undefined): boolean {
@@ -61,7 +61,7 @@ export function timeUnitMinuteFactor(unit: string | null | undefined): number | 
 }
 
 /**
- * One logged count from any input the counter view accepts — typed text, a
+ * One logged count from any input the counter view accepts , typed text, a
  * stepper calculation, an API of stray `Number` results. Integer, >= 0, never
  * NaN/Infinity, garbage clamps to 0 rather than throwing (a missing habit
  * target must not turn a log write into a crash).

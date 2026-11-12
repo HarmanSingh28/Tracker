@@ -3,7 +3,7 @@
 /**
  * The XX:57 Heads-Up Alert card, plus `A7`'s permission education.
  *
- * **Extracted from `profile-settings-sheet.tsx`**, which was already 419 lines
+ * Extracted from `profile-settings-sheet.tsx`, which was already 419 lines
  * before `A7` and would have been grown further by this feature. The block is a
  * clean seam: one concern, its own state, its own storage key, and the only place
  * in the app that asks for a permission.
@@ -34,21 +34,21 @@ export function HeadsUpAlertsCard({ isOpen, onToast }: HeadsUpAlertsCardProps) {
   /**
  * ⚠️ Three things were wrong here, all found by reading rather than by a gate.
  *
- * 1. `readString` returns `fallback` (`""`) when a key is unset — **never null** —
+ * 1. `readString` returns `fallback` (`""`) when a key is unset , never null , 
  *    so the original `if (saved !== null)` was always true, and an unset key
- *    evaluated `"" === "true"` → **false**. The switch could display "off" for
+ *    evaluated `"" === "true"` → false. The switch could display "off" for
  *    alerts the native scheduler still fired. The guard is now `has()`.
  * 2. The read was in an effect, which trips `react-hooks/set-state-in-effect`.
- * 3. **Moving this card out of the sheet broke the render-phase trick.** The
+ * 3. Moving this card out of the sheet broke the render-phase trick. The
  *    `prevIsOpen` pattern only works in a component that stays mounted across
- *    the close/open transition — but this card lives inside the sheet's JSX, so
+ *    the close/open transition , but this card lives inside the sheet's JSX, so
  *    it MOUNTS when the sheet opens, and `prevIsOpen` was initialised to `true`,
  *    making the transition undetectable. The read never fired and an explicit
  *    stored `"false"` was silently ignored. Caught by re-running the browser check
  *    after the extraction; the first assertion passed only because the default
  *    happens to be `true`.
  *
- * A **lazy `useState` initialiser** is the correct shape now: the card mounts at
+ * A lazy `useState` initialiser is the correct shape now: the card mounts at
  * open, so reading once on mount is exactly the right moment, and there is no
  * effect and no transition to miss.
  */

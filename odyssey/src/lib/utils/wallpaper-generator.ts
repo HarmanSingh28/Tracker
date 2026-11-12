@@ -18,10 +18,10 @@ export interface WallpaperData {
   activeHour?: number;
   topClockOffset?: number;
   userStreak?: number;
-  /** S19 — the user's keystone habit, held in the rotating row. */
+  /** S19 , the user's keystone habit, held in the rotating row. */
   keystoneHabitId?: string;
   /**
-   * S22 — habit ids completed on `dateStr`. Optional: when absent the row keeps
+   * S22 , habit ids completed on `dateStr`. Optional: when absent the row keeps
    * the old time-of-day-only order, so an older native caller is unaffected.
    */
   completedHabitIds?: string[];
@@ -41,7 +41,7 @@ export interface HourlyBlock {
    *
    * Only the XX:57 reminder uses this: it must announce a task once, at the
    * task's first hour, and stay silent on its continuation hours (owner
-   * 2026-10-29). The wallpaper ignores it — it derives its own spans from
+   * 2026-10-29). The wallpaper ignores it , it derives its own spans from
    * `startTime`/`endTime`.
    */
   blockStartHour?: number;
@@ -60,7 +60,7 @@ export function build24HourlyBlocks(userBlocks: ScheduleBlock[] = []): HourlyBlo
   const result: HourlyBlock[] = [];
 
   // Spans are computed ONCE and used for both matching and the emitted
-  // `blockStartHour`/`blockEndHour` — the reminder's "is this the task's first
+  // `blockStartHour`/`blockEndHour` , the reminder's "is this the task's first
   // hour?" question and the wallpaper's "which task covers this hour?" must
   // never derive the same block differently.
   const spans = userBlocks.map((b) => ({ block: b, span: blockHourSpan(b) }));
@@ -686,7 +686,7 @@ export async function generateWallpaperCanvas(data: WallpaperData): Promise<HTML
       ctx.fillText(emoji, iconX + iconSize / 2, iconY + iconSize * 0.68);
       ctx.textAlign = "left";
 
-      // Right State Pill — a habit already done today says so instead of showing
+      // Right State Pill , a habit already done today says so instead of showing
       // a streak it has already earned. Same geometry either way, so the row
       // never shifts when completion changes.
       const done = data.completedHabitIds?.includes(h.id) ?? false;

@@ -1,21 +1,21 @@
 import type { Habit } from "@/lib/db";
 
 /**
- * B13 — pause / retire thresholds, in ONE pure module so the store, the cards
+ * B13 , pause / retire thresholds, in ONE pure module so the store, the cards
  * and the 14-day review card cannot drift (the same reason `compliance.ts`
  * owns the counter definitions).
  *
  * Pause is a DATED WINDOW, not a flag: `pausedFrom`..`pausedUntil` are local
  * `YYYY-MM-DD` strings, and every expectation check derives the state against
  * the date it is asking about (see `isHabitScheduledOnDate`). There is no
- * timer and nothing runs while the app is closed — a pause "ends itself"
+ * timer and nothing runs while the app is closed , a pause "ends itself"
  * because `today` simply moves past `pausedUntil`. On resume the window is
  * clamped to the day before today instead of being erased, so past days that
  * were deliberately exempted stay exempt in every historical report (a
- * re-derived counter never has to repair itself — `B25`).
+ * re-derived counter never has to repair itself , `B25`).
  *
  * Date discipline: every function here is pure string arithmetic over the
- * civil calendar (Hinnant's days-from-civil), never `Date` timezone parsing —
+ * civil calendar (Hinnant's days-from-civil), never `Date` timezone parsing , 
  * the BUG-11 family taught this the hard way.
  */
 
@@ -60,7 +60,7 @@ function parseYmd(dateStr: string): Ymd {
   return { y, m, d };
 }
 
-/** Howard Hinnant's `days_from_civil` — pure integer civil-calendar math. */
+/** Howard Hinnant's `days_from_civil` , pure integer civil-calendar math. */
 function civilDays({ y, m, d }: Ymd): number {
   const yy = m <= 2 ? y - 1 : y;
   const era = Math.floor((yy >= 0 ? yy : yy - 399) / 400);
@@ -98,7 +98,7 @@ export function isPauseActive(pausedUntil: string | undefined, today: string): b
 }
 
 /**
- * True when `dateStr` sits anywhere inside the habit's pause window — the form
+ * True when `dateStr` sits anywhere inside the habit's pause window , the form
  * the shared scheduling predicate needs, because it answers for a DATE, not
  * for "now" (historical reports must keep the exemption after a resume).
  */
@@ -110,7 +110,7 @@ export function isPauseWindowOn(habit: Pick<Habit, "pausedFrom" | "pausedUntil">
 }
 
 /**
- * Any logged day counts as a touch — a partial counted fill (B16's emergency
+ * Any logged day counts as a touch , a partial counted fill (B16's emergency
  * minimum included) keeps a habit active in the review's eyes. `historyLogs`
  * carries every logged day, completed or not.
  */

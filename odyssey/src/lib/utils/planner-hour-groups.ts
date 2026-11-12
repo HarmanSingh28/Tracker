@@ -42,7 +42,7 @@ const entryKey = (title: string) => (title || "").trim().toLowerCase();
  * same category family.** Grouping on category alone was the bug: unrelated
  * tasks in one category became a single card, and a day planned end to end in
  * one category collapsed into one `00:00 → 24:00` card. Category still has to
- * match (owner rule: same text AND same category) — it just can no longer
+ * match (owner rule: same text AND same category) , it just can no longer
  * create a group by itself.
  *
  * An unwritten hour never joins anything: it is its own empty slot.

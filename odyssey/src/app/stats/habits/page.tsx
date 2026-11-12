@@ -47,7 +47,7 @@ export default function HabitGraphsPage() {
 
   const userId = user?.id;
   // A challenge strip's tap toggles a day through the habit store, which writes
-  // the log row — but this page reads its rows straight from IndexedDB, not the
+  // the log row , but this page reads its rows straight from IndexedDB, not the
   // store, so it must re-read or the tapped day would not show until reload.
   const refreshLogs = useCallback(() => {
     if (!userId) return;
@@ -60,7 +60,7 @@ export default function HabitGraphsPage() {
       });
   }, [userId]);
 
-  // One pass over the logs groups every habit's history at once (rule 17) —
+  // One pass over the logs groups every habit's history at once (rule 17) , 
   // the per-habit builder here scanned the full log set once PER habit.
   const historyByHabit = useMemo(
     () => buildHistoryMaps(logs, habits.map((h) => h.id)),

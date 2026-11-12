@@ -1,5 +1,5 @@
 /**
- * Shared clock — single source of "now" for the whole app.
+ * Shared clock , single source of "now" for the whole app.
  *
  * Replaces the 7+ independent `setInterval` timers that used to tick at
  * 1 s / 3 s / 4 s / 5 s / 15 s / 30 ms / 4.2 s. One timer, minute-boundary

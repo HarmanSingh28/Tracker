@@ -3,7 +3,7 @@
 import { ArrowLeft, Check, Plus, Sparkles } from "lucide-react";
 
 /**
- * B1 — the full look-before-adding panel. One presentation, two mounts:
+ * B1 , the full look-before-adding panel. One presentation, two mounts:
  * - the template library's detail view (preview of a curated template)
  * - the habits screen's import offer (preview of a habit that arrived by
  *   share link), which passes no back control and no template copy
@@ -74,7 +74,7 @@ export function TemplateDetailPreview({
           </div>
         </div>
 
-        {/* What a day on this habit looks like — the same lines the create
+        {/* What a day on this habit looks like  -  the same lines the create
             form's live preview prints, so previews cannot drift apart. */}
         <div className="grid grid-cols-2 gap-2 text-[10.5px] font-mono">
           <div className="p-2 rounded-xl bg-surface-container-low border border-outline/10">

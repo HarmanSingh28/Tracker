@@ -78,18 +78,18 @@ export type ScheduleCategory = (typeof SCHEDULE_CATEGORIES)[number];
  * ## What was wrong
  *
  * The field was typed `ScheduleCategory | (string & {})`. A union with
- * `(string & {})` accepts **any** string, so it constrained nothing at all --
+ * `(string & {})` accepts any string, so it constrained nothing at all --
  * and it *read* like validation, which is worse than having no type, because
  * nothing prompted anyone to check. The reason it existed is that the declared
- * list and the pickers **share no spelling at all**:
+ * list and the pickers share no spelling at all:
  *
- * - **both pickers** (`day-schedule` `CATEGORY_OPTIONS`, `edit-hour-modal`
- *   `CATEGORIES`) write **5 lowercase ids**: `work`, `vitality`, `sync`,
+ * - both pickers (`day-schedule` `CATEGORY_OPTIONS`, `edit-hour-modal`
+ *   `CATEGORIES`) write 5 lowercase ids: `work`, `vitality`, `sync`,
  *   `renewal`, `sleep`
- * - **4 of the 8 declared values can never be written by any screen**, and 3
+ * - 4 of the 8 declared values can never be written by any screen, and 3
  *   of the 5 that can be written are undeclared
  *
- * So this list is **not** a claim about which vocabulary should win -- that is
+ * So this list is not a claim about which vocabulary should win -- that is
  * an open product decision needing an ADR. It is the honest union of what the
  * write paths can produce, which is what a type is for.
  *
@@ -98,10 +98,10 @@ export type ScheduleCategory = (typeof SCHEDULE_CATEGORIES)[number];
  * | group | why it is here |
  * |---|---|
  * | `""` | a block with no category; both screens treat empty as "Deep Work" for display (`allocation-bar`) |
- * | the **5 picker ids** | every category a user can actually choose, from either picker |
- * | `habits`, `buffer` | **legacy rows already in real databases.** Written by the now-deleted `journey-day-schedule` / `day-schedule-modal`, and by older builds. Rows stored `habits` fold to `vitality` and `buffer` to `renewal` for *display*, which is how a title edit once recategorised them (`BUG-12`) |
+ * | the 5 picker ids | every category a user can actually choose, from either picker |
+ * | `habits`, `buffer` | legacy rows already in real databases. Written by the now-deleted `journey-day-schedule` / `day-schedule-modal`, and by older builds. Rows stored `habits` fold to `vitality` and `buffer` to `renewal` for *display*, which is how a title edit once recategorised them (`BUG-12`) |
  *
- * `habits` and `buffer` are **not** offered by any current picker. They are
+ * `habits` and `buffer` are not offered by any current picker. They are
  * listed because deleting them from the type would be a lie about data already
  * on users' phones, and because narrowing the vocabulary to remove them is the
  * ADR, not this commit.
@@ -121,7 +121,7 @@ export type ScheduleCategory = (typeof SCHEDULE_CATEGORIES)[number];
  * The categories a picker can currently produce -- the five ids shared by
  * `day-schedule`'s `CATEGORY_OPTIONS` and `edit-hour-modal`'s `CATEGORIES`.
  *
- * These are the only values a **user** can choose, which is the same reasoning
+ * These are the only values a user can choose, which is the same reasoning
  * `P0-T3` used to make the habit form's four domains canonical.
  */
 export const SELECTABLE_SCHEDULE_CATEGORIES = [
@@ -133,7 +133,7 @@ export const SELECTABLE_SCHEDULE_CATEGORIES = [
 ] as const;
 
 /**
- * Values that can be **read** from a real database but are no longer offered by
+ * Values that can be read from a real database but are no longer offered by
  * any picker. Written by the deleted journey grouping and by older builds, and
  * still `bulkAdd`ed from imported backup JSON.
  */
@@ -147,7 +147,7 @@ export const STORED_SCHEDULE_CATEGORIES = [
 
 export type StoredScheduleCategory = (typeof STORED_SCHEDULE_CATEGORIES)[number];
 
-/** True only for a value a picker can currently **offer**. */
+/** True only for a value a picker can currently offer. */
 export function isSelectableScheduleCategory(
   value: string
 ): value is (typeof SELECTABLE_SCHEDULE_CATEGORIES)[number] {
@@ -164,12 +164,12 @@ export function isLegacyScheduleCategory(value: string): boolean {
 }
 
 /**
- * Canonical habit categories — P0-T3.
+ * Canonical habit categories , P0-T3.
  *
  * These used to be Health / Mindfulness / Learning / Productivity / Social /
- * Growth, which **no screen ever offered**. The create and edit habit forms
- * present `DOMAINS` in `create-habit-modal.tsx` — Mindful Focus, Vitality &
- * Fitness, Renewal & Health, Craft & Skill — and the onboarding goal tags write
+ * Growth, which no screen ever offered. The create and edit habit forms
+ * present `DOMAINS` in `create-habit-modal.tsx` , Mindful Focus, Vitality &
+ * Fitness, Renewal & Health, Craft & Skill , and the onboarding goal tags write
  * those same four. So every habit the app actually created carried a category
  * the schema did not declare.
  *
@@ -193,9 +193,9 @@ export type HabitCategory = (typeof HABIT_CATEGORIES)[number];
 /**
  * Legacy habit categories -> canonical domain.
  *
- * **There is no live write path for any of these.** `create-habit-modal.tsx`
+ * There is no live write path for any of these. `create-habit-modal.tsx`
  * writes `tpl.domainLabel`, never `tpl.category`, and the habit store never
- * touches `category` — so the old six could only reach the database from a build
+ * touches `category` , so the old six could only reach the database from a build
  * that predates the four-domain form, or not at all. This table is a safety
  * net for rows that already exist, not a conversion the app performs on
  * everyday use.
@@ -239,7 +239,7 @@ export const LEGACY_HABIT_CATEGORY_MAP: Readonly<Record<string, HabitCategory>> 
 };
 
 /**
- * Maps a **schedule** category onto its canonical Title Case spelling.
+ * Maps a schedule category onto its canonical Title Case spelling.
  *
  * Case-insensitive, and preserves anything unrecognised rather than discarding
  * it -- a user's data must never be dropped because it did not match a list.
@@ -258,7 +258,7 @@ export function normalizeCategory(value: string): string {
 }
 
 /**
- * Maps a **habit** category onto one of the four canonical domains.
+ * Maps a habit category onto one of the four canonical domains.
  *
  * Same contract as {@link normalizeCategory}: case-insensitive, idempotent, and
  * an unrecognised value is returned unchanged rather than discarded. A habit
@@ -276,7 +276,7 @@ export function normalizeHabitCategory(value: string): string {
 
 /**
  * Normalises a habit priority onto the canonical three-level set. Unknown or
- * empty values yield `undefined` rather than a fabricated priority — the honest
+ * empty values yield `undefined` rather than a fabricated priority , the honest
  * answer is "none set", matching the `percent: null` convention.
  */
 export function normalizeHabitPriority(value: unknown): 'critical' | 'focus' | 'optional' | undefined {
@@ -388,7 +388,7 @@ export interface Habit {
   /**
    * B13 pause, as a DATED WINDOW of local `YYYY-MM-DD` strings (`pauseUntil` is
    * derived, never typed). Every expectation check derives the pause from the
-   * date it asks about via `isPauseWindowOn` — no timer, nothing runs while the
+   * date it asks about via `isPauseWindowOn` , no timer, nothing runs while the
    * app is closed, and resume clamps the window to the day before today so
    * deliberately-exempted past days stay exempt in every report. ADR 0006.
    */
@@ -399,7 +399,7 @@ export interface Habit {
    * optional, so every habit the user created themselves reads exactly as
    * before with no migration (ADR 0007). `challengeStartedAt` is the local
    * `YYYY-MM-DD` of day one; `challengeDurationDays` is the length the user
-   * agreed to in the preview. When the challenge ends **nothing is written** —
+   * agreed to in the preview. When the challenge ends nothing is written , 
    * the habits simply stop being labelled as part of it, because archiving or
    * deleting a habit someone still wants would be a silent data loss.
    */

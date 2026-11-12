@@ -1,5 +1,5 @@
 /**
- * Local date/time formatting — no React, no hooks.
+ * Local date/time formatting , no React, no hooks.
  * Safe to import in both Server and Client components.
  */
 

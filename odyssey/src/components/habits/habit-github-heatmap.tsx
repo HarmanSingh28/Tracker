@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * PERF-19 — the wrapper of `HeatmapGrid` (which holds the render half). This
+ * PERF-19 , the wrapper of `HeatmapGrid` (which holds the render half). This
  * file is where the re-render isolation happens:
  *
- * - State is read through **per-habit zustand slices** —
- *   `s.historyLogs[habitId]` / `s.historyValues[habitId]` — not the whole
+ * - State is read through per-habit zustand slices , 
+ *   `s.historyLogs[habitId]` / `s.historyValues[habitId]` , not the whole
  *   store. The store replaces a habit's map object only when THAT habit is
  *   written, so a log on one habit no longer re-renders every matrix on the
  *   page, and profile/wallet/clock updates do not either.
@@ -47,7 +47,7 @@ const EMPTY_VALUES: Record<string, number> = {};
 
 /**
  * PERF-8b round 2: `toLocaleDateString` is an Intl.Format call per invocation,
- * and the data loop ran it twice per day (month + weekday) — ~730 formatter
+ * and the data loop ran it twice per day (month + weekday) , ~730 formatter
  * invocations per habit per rebuild, which dominated the rebuild's profile.
  * The labels depend only on the month/weekday index, not the year, so two
  * 12/7-element arrays resolve them exactly and cost an index lookup.
@@ -103,7 +103,7 @@ export function HabitGitHubHeatmap({
   showStats = true,
   className = "",
 }: HabitGitHubHeatmapProps) {
-  // PERF-19: per-habit slices only — the matrix re-renders when THIS habit's
+  // PERF-19: per-habit slices only , the matrix re-renders when THIS habit's
   // logs/values change or the payload shifts; nothing else re-renders it.
   const ownLogs = useHabitStore((s) => s.historyLogs[habitId]);
   const ownValues = useHabitStore((s) => s.historyValues?.[habitId]);
@@ -130,7 +130,7 @@ export function HabitGitHubHeatmap({
   }, [targetDays, targetDaysPerWeek]);
 
   // ONE pass builds every day object (all flags + the counted partial-fill
-  // ratio) and the month-header lookup — the grid just renders its output.
+  // ratio) and the month-header lookup , the grid just renders its output.
   const { columns, headerByCol, totalCompletions, percentage } = useMemo(() => {
     const [ty, tm, td] = today.split("-").map(Number);
     const todayDate = new Date(ty, tm - 1, td);
@@ -253,7 +253,7 @@ export function HabitGitHubHeatmap({
   ]);
 
   // M25: the matrix renders a WINDOW (newest 16 weeks by default) out of the
-  // full-year data above — that is what keeps N cards at ~112 cells instead of
+  // full-year data above , that is what keeps N cards at ~112 cells instead of
   // ~365, and what lets the inner scroller disappear (a nested scroll
   // container captured vertical pans). `windowStart` slides in 4-week pages.
   const windowMaxStart = maxWindowStart(weeksCount, HEATMAP_VISIBLE_WEEKS);
@@ -322,7 +322,7 @@ export function HabitGitHubHeatmap({
 
   // The delegated handlers: one `mousedown`/`touchstart` stop so the card's
   // gesture shell never arms from a touch inside the matrix (its spacer in
-  // the habits page does this too — belt and braces for the other callers),
+  // the habits page does this too , belt and braces for the other callers),
   // and ONE click resolution through `data-*` attributes.
   const onMatrixMouse = useCallback(
     (e: React.MouseEvent | React.TouchEvent) => e.stopPropagation(),
@@ -339,7 +339,7 @@ export function HabitGitHubHeatmap({
       e.stopPropagation();
       const dateStr = cell.dataset.date as string;
       if (dateStr !== activeSelectedDate) {
-        // A different day is being opened, not toggled (future included —
+        // A different day is being opened, not toggled (future included , 
         // selecting a future day was always allowed; completing it is not).
         onSelectDate?.(dateStr);
         return;

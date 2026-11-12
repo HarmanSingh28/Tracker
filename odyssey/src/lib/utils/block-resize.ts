@@ -2,14 +2,14 @@
  * Minute-level resizing for the quick schedule page (`C2` follow-up).
  *
  * On `/day-schedule` the owner's rule is: press the bottom border of a block
- * card and drag — the block's end moves in 5-minute steps, live. Pulling DOWN
+ * card and drag , the block's end moves in 5-minute steps, live. Pulling DOWN
  * extends the block and eats the minutes out of whatever starts next (that
  * neighbour shrinks in real time; anything covered whole is absorbed until the
  * drag is committed). Pulling UP shortens it, and the freed stretch becomes a
  * new empty block the user can edit afterwards.
  *
  * Started from `planner-block-time.ts` (its hour-level merge and occupancy
- * logic) but that file reasons in whole hours on purpose — the planner rail,
+ * logic) but that file reasons in whole hours on purpose , the planner rail,
  * the drop hit-testing and the review counters are all hour-scaled. This page
  * now writes `HH:MM` times with minute parts, so the arithmetic is re-derived
  * here in minutes rather than stretched. Cross-reference both files when
@@ -76,7 +76,7 @@ export const quantizeEndMinutes = (raw: number): number =>
 export const isWholeDayRange = (startMin: number, endMin: number): boolean =>
   startMin === 0 && endMin === DAY_END_MINUTES;
 
-/** Rows of a day that cover it whole — the repair candidates. */
+/** Rows of a day that cover it whole , the repair candidates. */
 export const findWholeDayBlocks = <T extends MinBlockLike>(
   blocks: readonly T[]
 ): T[] =>
@@ -119,7 +119,7 @@ export const blockRangeMinutes = (b: {
 export interface ResizeOutcome<T> {
   /** The day with the drag applied; persistence is the caller's job. */
   next: T[];
-  /** Blocks fully covered by the new range — the caller deletes these on commit. */
+  /** Blocks fully covered by the new range , the caller deletes these on commit. */
   absorbed: T[];
   /** Blocks trimmed to keep the day non-overlapping (start or end moved). */
   edited: T[];
@@ -132,7 +132,7 @@ export interface ResizeOutcome<T> {
 /**
  * One drag step applied to the day. The dragged block keeps its start and takes
  * `newEndRaw` (quantised); every block it now covers is absorbed; every block
- * it now partially covers is trimmed back to the boundary —
+ * it now partially covers is trimmed back to the boundary , 
  * a neighbour whose top the block reached gets its start moved to the new end,
  * a straddler (imported data can overlap) gets its end pulled back to the
  * dragged start. Deliberately NOT over-midnight-aware: this page does not
@@ -157,9 +157,9 @@ export const computeResize = <T extends MinBlockLike>(
 
   // Shrink into an adjacent EMPTY block: instead of freeing the stretch as a
   // brand-new block, the empty block that starts exactly at the dragged
-  // block's old end is stretched upward to cover it (edited in place — its
+  // block's old end is stretched upward to cover it (edited in place , its
   // identity, title and category survive). Owner rule (2026-11-04): "make
-  // changes to the existing block only" — increase-then-decrease must not
+  // changes to the existing block only" , increase-then-decrease must not
   // pile up duplicate empty blocks. The test is an empty TITLE: every block
   // the user typed into has text, so only the app's own leftovers qualify.
   let freed: { start: number; end: number } | null = null;
@@ -215,7 +215,7 @@ export const computeResize = <T extends MinBlockLike>(
  * Divide a freed stretch (a shrink that freed `[start, end)`) at every
  * whole-hour boundary strictly inside it. Owner rule (2026-11-04): new blocks
  * are never longer than an hour, and hour-aligned pieces land as proper
- * `xx:00–xx+1:00` blocks — 70 freed minutes become a proper hour plus a
+ * `xx:00–xx+1:00` blocks , 70 freed minutes become a proper hour plus a
  * 10-minute block; 40 freed minutes stay one block (`xx:20–xx+1:00`).
  */
 export const splitFreedStretch = (
@@ -242,7 +242,7 @@ export interface MergeMinutesResult {
 /**
  * The quick schedule's save-time merge, in minutes: the same rule as the
  * planner's `findMerge` (same title case-insensitively, same category family,
- * touching — never overlapping) but over minute ranges so a 10:35–11:00 half
+ * touching , never overlapping) but over minute ranges so a 10:35–11:00 half
  * block can join its `11:00` neighbour. Over-midnight candidates are skipped
  * for the same reason as there: no reliable adjacency.
  */
@@ -261,7 +261,7 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
    * Category equality for merging: the category each block DISPLAYS.
    *
    * A blank stored category is painted as the hour default (`Rest & Sleep` at
-   * 23:00, `Deep Focus` at 10:00), so it must merge as that family — otherwise
+   * 23:00, `Deep Focus` at 10:00), so it must merge as that family , otherwise
    * two cards reading "Rest & Sleep" refused to join, which is exactly the bug
    * the owner reported. Two UNCategorised blocks are the same group whatever
    * their hour (nothing was chosen, so there is nothing to disagree about).
@@ -294,7 +294,7 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
       //
       // Two rows with NO stored category merge whatever their hour paints them
       // as: nothing was chosen on either side, so there is no category
-      // disagreement to honour — a 22:00 and a 23:00 stub must still join. The
+      // disagreement to honour , a 22:00 and a 23:00 stub must still join. The
       // type the user was looking at is preserved afterwards by the caller
       // (`handleSaveRow`), which pins the surviving row to the category the
       // saved card displayed instead of letting the union's new start hour
@@ -329,8 +329,8 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
  * - With nothing stored on either side the merge used the `bothUncategorised`
  *   rule to join two blanks; the surviving row is then pinned to the display
  *   type its own start hour painted BEFORE the merge. Without this the union's
- *   new start hour repaints the card — a 23:00 `Rest & Sleep` stub absorbed
- *   upward becomes `Deep Focus` at 22:00 — which is the bug the owner reported.
+ *   new start hour repaints the card , a 23:00 `Rest & Sleep` stub absorbed
+ *   upward becomes `Deep Focus` at 22:00 , which is the bug the owner reported.
  *
  * Returns `null` when nothing should be written (the saved row already carries
  * a stored category of its own, or it is blank and no pin can be derived).
@@ -378,8 +378,8 @@ export const rowKey = <T extends { id: string }>(
 /**
  * The day as renderable rows: blocks in time order, empty stretches between
  * them. Rows tile 0 → 24:00 exactly when the data does; overlapping or
- * corrupted rows (backup imports) still render — every block keeps its own
- * card, clamped to where the cursor reached — because silently hiding a block
+ * corrupted rows (backup imports) still render , every block keeps its own
+ * card, clamped to where the cursor reached , because silently hiding a block
  * is how a save path starts losing user data.
  */
 export const buildDayRows = <T extends MinBlockLike>(
