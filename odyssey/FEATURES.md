@@ -40,7 +40,7 @@ against the research corpus when it is available, but the register never *requir
 |---|---|---|---|
 | 1 | **XL14** | Interactive onboarding (P1) | ~~Next feature.~~ **SHIPPED as `A1`** — `/` is the first-run flow (**six** steps after `A2` added `basics`); there is still no separate `/onboarding` route and does not need one. |
 | 2 | M1–M3, M6 | Empty states, trust badge, welcome banner (P1) | **All `BUILT`.** M6 was relocated into the onboarding flow. |
-| 3 | HD13–HD15 | Pomodoro, soundscapes, breathing pacer (P2) | There is no focus timer at all. |
+| 3 | HD13, D2/D1 | Pomodoro/focus timer (P2); soundscapes & breathing pacer moved to last phase (HD14, HD15 in Phase 7, 2026-11-12) | Timer/pomodoro exist in the habit focus session (D1/D2); soundscapes & breathing pacer deferred to Phase 7. |
 
 ---
 
@@ -125,7 +125,8 @@ Verified by building, compiling, and (where possible) running it.
 | **XL14** | Interactive onboarding flow | P1 | Highest-ROI polish. No route exists. |
 | **M1–M3, M6** | Local-first trust badge, empty states, welcome banner | P1 | Zero matches in code today |
 | **M4–M5** | All-done celebration, creation-confirmation toast | P1 | Small, high delight |
-| **HD13–HD15** | Pomodoro, soundscapes, breathing pacer | P2 | **There is no focus timer at all** |
+| **HD13** | Contextual Pomodoro engine | P2 | Pomodoro exists in the habit focus session (D2); contextual engine not built | 
+| **HD14–HD15** | Soundscapes, breathing pacer | Phase 7 (moved 2026-11-12) | Deferred to last phase per owner decision |
 | **HD21–HD24** | 52-week heatmap, deep-work accumulator, time-of-day graph, best/worst day | P2 | Analytics depth |
 | **HD11–HD12** | Morning planning / evening shutdown rituals | P2 | Evening nudge exists; ritual does not |
 

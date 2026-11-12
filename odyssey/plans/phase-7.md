@@ -50,6 +50,13 @@ src: `MASTER_TODO_REVISED.md §19 L1108–1116`
 - [ ] **AI-23** — Dynamic conversational personality profiler. `NOT BUILT` · also: `I19`
 - [ ] **I21** — Wallpaper theme suggestion (never change silently). `NOT BUILT` · also: `G8`
 
+### 9.4 Focus atmosphere (deferred, owner-moved 2026-11-12)
+
+Moved here from Phase 2/D5 by owner decision — sound and breathing ship last.
+
+- [ ] **HD14** — Focus audio soundscapes. `NOT BUILT` — optional background audio during a focus session: rain, forest, lofi, white noise, cafe ambience, or silence (default). Independent control; assets must ship offline (no runtime fetch). · was: Phase 2 D5/HD14
+- [ ] **HD15** — Breathing pacer widget (4-7-8 / Box). `NOT BUILT` — guided Box breathing / 4-7-8 with expanding-circle animation and optional gentle haptics for pre-study grounding. Independent control. · was: Phase 2 D5/HD15
+
 **Non-negotiable AI rules** (`§5 I L374`): require sufficient history, explain the
 evidence, and let users dismiss or correct. Never auto-change a habit, never block
 saving, never diagnose, describe correlation rather than causation. If chat claims
