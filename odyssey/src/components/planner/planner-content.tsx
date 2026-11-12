@@ -1319,9 +1319,12 @@ export function PlannerContent() {
         </div>
       )}
 
-      {/* Evening reflection — optional write-up at the bottom of the day. */}
-      <div className="mt-2 space-y-3">
-        <textarea
+      {/* Evening reflection — optional write-up at the bottom of the day.
+          Hidden before 12:00 local time and for future days (the owner asked for it
+          to appear only from midday onward, and never on a day that hasn't happened). */}
+      {selectedDate <= todayStr && now.getHours() >= 12 && (
+        <div className="mt-2 space-y-3">
+          <textarea
             value={reflection}
             onChange={(e) => setReflection(e.target.value)}
             onBlur={() => {
@@ -1331,7 +1334,8 @@ export function PlannerContent() {
             rows={3}
             className="w-full resize-none rounded-2xl border border-outline/30 bg-surface-container-low p-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
-      </div>
+        </div>
+      )}
 
       {/* Edit Hour Modal Sheet */}
       <EditHourModal
