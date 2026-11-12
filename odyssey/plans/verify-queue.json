@@ -47,6 +47,12 @@
       "brief": "the app background is now a code-drawn glowing light beam - violet in light mode, mint at night, breathing gently, with reduced-motion and low-end fallbacks",
       "status": "SHIPPED",
       "added": "2026-11-12"
+    },
+    {
+      "id": "D5",
+      "brief": "Focus Guard nudge for active Deep Focus blocks",
+      "status": "SHIPPED",
+      "added": "2026-11-12"
     }
   ]
 }
