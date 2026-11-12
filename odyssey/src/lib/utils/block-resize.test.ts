@@ -297,23 +297,9 @@ describe("findAdjacentMergeMinutes", () => {
     expect(out).toBeNull();
   });
 
-  it("merges two uncategorised blocks even when their hour defaults differ", () => {
-    // Stubs carry no category. Their chips fall back to the hour default, which
-    // differs at 22:00 and 23:00 — but nothing was chosen on either side, so
-    // there is no category disagreement to honour.
-    const out = findAdjacentMergeMinutes({
-      title: "Sleep",
-      category: "",
-      startMin: 1320,
-      endMin: 1380,
-      candidates: [b("c", "23:00", "24:00", "sleep", "")],
-    });
-    expect(out).not.toBeNull();
-    expect(out!.startMin).toBe(1320);
-    expect(out!.endMin).toBe(1440);
-  });
-
-  it("merges two blank-category blocks with the same title", () => {
+  it("merges two blank-category blocks whose hour defaults agree", () => {
+    // Both at 11:00 and 12:00 fall to "work".  Nothing chosen means nothing
+    // conflicts, so they still join.
     const out = findAdjacentMergeMinutes({
       title: "Deep work",
       category: "",
@@ -322,13 +308,15 @@ describe("findAdjacentMergeMinutes", () => {
       candidates: [b("c", "11:00", "12:00", "deep work", "")],
     });
     expect(out).not.toBeNull();
+    expect(out!.startMin).toBe(600);
+    expect(out!.endMin).toBe(720);
     expect(out!.absorbedIds).toEqual(["c"]);
   });
 
-  it("never absorbs the block above when noUpwardMerge is set", () => {
-    // A blank block is painted as its HOUR default, so growing the union upward
-    // moves the start hour and repaints it. /day-schedule sets this for a block
-    // it is creating right now and for blank rows.
+  it("blocks upward candidates; downward merging uses normal category rules", () => {
+    // noUpwardMerge is a belt-and-suspenders guard (primary protection is the
+    // display-category comparison).  Downward merging is unaffected by the flag
+    // and still requires the displayed categories to match.
     const above = b("above", "21:00", "22:00", "sleep", "");
     const below = b("below", "23:00", "24:00", "sleep", "");
 
@@ -340,10 +328,10 @@ describe("findAdjacentMergeMinutes", () => {
       candidates: [above],
       noUpwardMerge: true,
     });
-    expect(upward).toBeNull();
+    expect(upward).toBeNull(); // blocked by noUpwardMerge AND category mismatch
 
-    // Joining a LATER neighbour keeps the start hour (and the painted
-    // category) where the user left it.
+    // Below at 23:00 shows "sleep"; query at 22:00 shows "work" — different
+    // display categories, so no merge even without noUpwardMerge.
     const downward = findAdjacentMergeMinutes({
       title: "sleep",
       category: "",
@@ -352,10 +340,38 @@ describe("findAdjacentMergeMinutes", () => {
       candidates: [below],
       noUpwardMerge: true,
     });
-    expect(downward).not.toBeNull();
-    expect(downward!.startMin).toBe(1320);
-    expect(downward!.endMin).toBe(1440);
-    expect(downward!.absorbedIds).toEqual(["below"]);
+    expect(downward).toBeNull(); // category mismatch (23:00 shows "sleep")
+  });
+
+  it("two blank blocks with matching displayed categories DO merge downward", () => {
+    // When both show the same category they merge; when they show different
+    // categories they do not — even when both are blank.  This is the fix for
+    // the owner bug: a 22:00 "Rest & Sleep" stub and a 23:00 "Deep Focus"
+    // stub (both blank) must not absorb each other.
+    // Query at 23:00-24:00 (shows "sleep"); below at 22:00-23:00 (shows "work")
+    // — different, no merge.
+    const below2 = b("below2", "22:00", "23:00", "sleep", "");
+    const diffHour = findAdjacentMergeMinutes({
+      title: "sleep",
+      category: "",
+      startMin: 1380, // 23:00
+      endMin: 1440,
+      candidates: [below2],
+    });
+    expect(diffHour).toBeNull(); // 22:00 shows "work" ≠ 23:00 "sleep"
+
+    // Query at 22:00-23:00 (shows "work"); below at 21:00-22:00 (also "work")
+    // — same display, merge downward.
+    const below3 = b("below3", "21:00", "22:00", "sleep", "");
+    const sameHour = findAdjacentMergeMinutes({
+      title: "sleep",
+      category: "",
+      startMin: 1320,
+      endMin: 1380,
+      candidates: [below3],
+    });
+    expect(sameHour).not.toBeNull();
+    expect(sameHour!.absorbedIds).toEqual(["below3"]);
   });
 
   it("refuses a union that would cover the whole day", () => {

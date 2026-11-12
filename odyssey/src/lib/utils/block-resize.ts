@@ -275,11 +275,9 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
    * their hour (nothing was chosen, so there is nothing to disagree about).
    * Stored spellings still fold through the family key (`rest` ≡ `sleep`).
    */
-  const isBlank = (c: string | undefined | null) => !(c || "").trim();
   const mergeCatKey = (category: string | undefined | null, startMin: number) =>
     effectiveCategoryKey(category, Math.floor(startMin / 60));
   const wantedCategory = mergeCatKey(q.category, q.startMin);
-  const queryBlank = isBlank(q.category);
 
   let start = q.startMin;
   let end = q.endMin;
@@ -296,12 +294,13 @@ export const findAdjacentMergeMinutes = <T extends MinBlockLike & { category: st
       const [cs, ce] = range;
       if ((c.title || "").trim().toLowerCase() !== title) continue;
       if (q.noUpwardMerge && cs < q.startMin) continue;
-      // The entry text alone is not enough (owner rule: same text AND same
-      // category), but the category has to be compared as a FAMILY, not as a
-      // spelling: identical-text sleep rows stored `sleep` and `rest` displayed
-      // as one category and never merged while raw strings were compared.
-      const bothUncategorised = queryBlank && isBlank(c.category);
-      if (!bothUncategorised && mergeCatKey(c.category, cs) !== wantedCategory) {
+      // Category must match as a family — not just as a stored spelling:
+      // identical-text sleep rows stored `sleep` and `rest` displayed as one
+      // category and never merged while raw strings were compared.  Unlike the
+      // planner's `findMerge` (which uses `""` for blank), blanks here pass
+      // `effectiveCategoryKey` so a 22:00 blank and 23:00 blank correctly
+      // produce DIFFERENT families and do NOT merge.
+      if (mergeCatKey(c.category, cs) !== wantedCategory) {
         continue;
       }
       if (cs !== end && ce !== start) continue;
