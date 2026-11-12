@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countedBarSeriesAll } from "./habit-stats";
+import { buildHistoryMaps, buildHistoryMapsForHabit, countedBarSeriesAll } from "./habit-stats";
 import type { Habit } from "@/lib/db";
 
 function mkHabit(over: Partial<Habit> = {}): Habit {
@@ -87,5 +87,48 @@ describe("countedBarSeriesAll", () => {
     expect(d12?.complete).toBe(true);
     expect(d14?.value).toBe(3);
     expect(d14?.complete).toBe(false);
+  });
+});
+
+describe("buildHistoryMaps", () => {
+  const logs = [
+    { habitId: "h1", date: "2026-01-01", completed: true, value: 4 },
+    { habitId: "h2", date: "2026-01-01", completed: false },
+    { habitId: "h1", date: "2026-01-02", completed: false, value: 1 },
+  ];
+
+  it("groups every habit's history in one pass", () => {
+    const byHabit = buildHistoryMaps(logs);
+    expect(Object.keys(byHabit).sort()).toEqual(["h1", "h2"]);
+    expect(byHabit.h1.completedByDate).toEqual({
+      "2026-01-01": true,
+      "2026-01-02": false,
+    });
+    expect(byHabit.h1.valueByDate).toEqual({
+      "2026-01-01": 4,
+      "2026-01-02": 1,
+    });
+    expect(byHabit.h2.completedByDate).toEqual({ "2026-01-01": false });
+    // A log with no value contributes no value entry — the counted chart reads
+    // "no entry" from a missing key, not from a zero.
+    expect(byHabit.h2.valueByDate).toEqual({});
+  });
+
+  it("skips habits that were not asked for", () => {
+    const byHabit = buildHistoryMaps(logs, ["h1"]);
+    expect(Object.keys(byHabit)).toEqual(["h1"]);
+  });
+
+  it("matches the per-habit builder for every habit", () => {
+    const byHabit = buildHistoryMaps(logs);
+    for (const id of ["h1", "h2"]) {
+      const single = buildHistoryMapsForHabit(logs, id);
+      expect(byHabit[id].completedByDate).toEqual(single.completedByDate);
+      expect(byHabit[id].valueByDate).toEqual(single.valueByDate);
+    }
+  });
+
+  it("returns an empty map for logs with no rows", () => {
+    expect(buildHistoryMaps([])).toEqual({});
   });
 });

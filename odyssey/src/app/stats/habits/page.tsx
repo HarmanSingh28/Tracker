@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useUserStore } from "@/lib/stores/user-store";
 import { db, type Habit, type HabitLog } from "@/lib/db";
 import { getLocalTodayStr } from "@/lib/utils/habit-colors";
-import { buildHistoryMapsForHabit } from "@/lib/utils/habit-stats";
+import { buildHistoryMaps } from "@/lib/utils/habit-stats";
 import { HabitGraphCards } from "@/components/stats/habit-graph-cards";
 import { Archive } from "lucide-react";
 
@@ -45,11 +45,27 @@ export default function HabitGraphsPage() {
     .filter((h) => h.archivedAt)
     .sort((a, b) => (b.archivedAt ?? "").localeCompare(a.archivedAt ?? ""));
 
-  const historyByHabit = useMemo(() => {
-    const map: Record<string, ReturnType<typeof buildHistoryMapsForHabit>> = {};
-    for (const h of habits) map[h.id] = buildHistoryMapsForHabit(logs, h.id);
-    return map;
-  }, [habits, logs]);
+  const userId = user?.id;
+  // A challenge strip's tap toggles a day through the habit store, which writes
+  // the log row — but this page reads its rows straight from IndexedDB, not the
+  // store, so it must re-read or the tapped day would not show until reload.
+  const refreshLogs = useCallback(() => {
+    if (!userId) return;
+    db.habitLogs
+      .where("userId")
+      .equals(userId)
+      .toArray()
+      .then((l) => {
+        setData((prev) => (prev && prev.userId === userId ? { ...prev, logs: l } : prev));
+      });
+  }, [userId]);
+
+  // One pass over the logs groups every habit's history at once (rule 17) —
+  // the per-habit builder here scanned the full log set once PER habit.
+  const historyByHabit = useMemo(
+    () => buildHistoryMaps(logs, habits.map((h) => h.id)),
+    [habits, logs]
+  );
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-4">
@@ -79,7 +95,7 @@ export default function HabitGraphsPage() {
           <p className="text-[11px] font-mono text-on-surface-variant">Create a habit to see its heatmap or progress chart here.</p>
         </div>
       ) : (
-        <HabitGraphCards habits={activeHabits} historyByHabit={historyByHabit} todayStr={todayStr} />
+        <HabitGraphCards habits={activeHabits} historyByHabit={historyByHabit} todayStr={todayStr} onChanged={refreshLogs} />
       )}
 
       {/* Archived habits keep their full graphs, frozen at the archive date.
@@ -92,7 +108,7 @@ export default function HabitGraphsPage() {
               Archived ({archivedHabits.length})
             </h3>
           </div>
-          <HabitGraphCards habits={archivedHabits} historyByHabit={historyByHabit} todayStr={todayStr} />
+          <HabitGraphCards habits={archivedHabits} historyByHabit={historyByHabit} todayStr={todayStr} onChanged={refreshLogs} />
         </>
       )}
     </div>

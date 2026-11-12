@@ -23,6 +23,8 @@ interface HabitChallengeViewProps {
   onSelectDate: (date: string) => void;
   onToggle: (habitId: string, date: string) => void;
   view: "heatmap" | "calendar";
+  /** Read-only strip (archived habit on the stats graphs page): taps never write. */
+  readOnly?: boolean;
 }
 
 export function HabitChallengeView({
@@ -33,6 +35,7 @@ export function HabitChallengeView({
   onSelectDate,
   onToggle,
   view,
+  readOnly = false,
 }: HabitChallengeViewProps) {
   const startedAt = habit.challengeStartedAt;
   const duration = habit.challengeDurationDays ?? CHALLENGES.find((c) => c.id === habit.challengeId)?.durationDays ?? 0;
@@ -67,6 +70,7 @@ export function HabitChallengeView({
           color={habitColor}
           onSelectDate={onSelectDate}
           onToggle={onToggle}
+          readOnly={readOnly}
         />
       ) : (
         <div className="grid grid-cols-10 gap-1 sm:gap-1.5 w-full">
@@ -81,7 +85,7 @@ export function HabitChallengeView({
                 type="button"
                 onClick={() => {
                   onSelectDate(date);
-                  if (!upcoming) onToggle(habit.id, date);
+                  if (!upcoming && !readOnly) onToggle(habit.id, date);
                 }}
                 aria-label={`Day ${i + 1}, ${date}${done ? ", done" : upcoming ? ", upcoming" : ", missed"}`}
                 className={`aspect-square rounded-md flex items-center justify-center text-[10px] font-mono font-bold transition-colors cursor-pointer border ${

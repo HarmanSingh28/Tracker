@@ -44,6 +44,22 @@ import {
 
 const EMPTY_LOGS: Record<string, boolean> = {};
 const EMPTY_VALUES: Record<string, number> = {};
+
+/**
+ * PERF-8b round 2: `toLocaleDateString` is an Intl.Format call per invocation,
+ * and the data loop ran it twice per day (month + weekday) — ~730 formatter
+ * invocations per habit per rebuild, which dominated the rebuild's profile.
+ * The labels depend only on the month/weekday index, not the year, so two
+ * 12/7-element arrays resolve them exactly and cost an index lookup.
+ */
+const MONTH_SHORTS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+] as const;
+/** Index 0 = Sunday, matching `Date.getDay()`. */
+const WEEKDAY_SHORTS = [
+  "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+] as const;
 export interface HabitGitHubHeatmapProps {
   habitId: string;
   name?: string;
@@ -186,17 +202,17 @@ export function HabitGitHubHeatmap({
         // Detect if this column contains the start of a new month
         if (monthIndex !== lastMonthIndex && dayNumber <= 7) {
           colHasMonthStart = true;
-          colNewMonthName = d.toLocaleDateString("en-US", { month: "short" });
+          colNewMonthName = MONTH_SHORTS[monthIndex];
           lastMonthIndex = monthIndex;
         }
 
         colDays.push({
           dateStr,
           dayNumber,
-          monthShort: d.toLocaleDateString("en-US", { month: "short" }),
+          monthShort: MONTH_SHORTS[monthIndex],
           monthIndex,
           year,
-          weekday: d.toLocaleDateString("en-US", { weekday: "short" }),
+          weekday: WEEKDAY_SHORTS[d.getDay()],
           dayOfWeek,
           rowIndex: r,
           colIndex: c,

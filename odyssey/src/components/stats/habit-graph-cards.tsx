@@ -9,6 +9,8 @@ interface Props {
   habits: Habit[];
   historyByHabit: Record<string, HabitHistoryMaps>;
   todayStr: string;
+  /** Called after a challenge strip writes a day — the page re-reads its rows. */
+  onChanged: () => void;
 }
 
 /**
@@ -18,7 +20,7 @@ interface Props {
  * summary and its milestone ladder freeze there instead of reading the
  * post-archive days as ones it missed.
  */
-export function HabitGraphCards({ habits, historyByHabit, todayStr }: Props) {
+export function HabitGraphCards({ habits, historyByHabit, todayStr, onChanged }: Props) {
   return (
     <>
       {habits.map((habit) => {
@@ -31,6 +33,7 @@ export function HabitGraphCards({ habits, historyByHabit, todayStr }: Props) {
             completedByDate={hist.completedByDate}
             valueByDate={hist.valueByDate}
             todayStr={endStr}
+            onChanged={onChanged}
           />
         );
       })}

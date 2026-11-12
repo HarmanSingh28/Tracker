@@ -15,6 +15,22 @@ import {
 } from "@/components/habits/heatmap-window";
 import type { CompletedByDate, ValueByDate } from "@/lib/utils/compliance";
 
+/**
+ * PERF-8b round 2 (with `habit-github-heatmap.tsx`): `toLocaleDateString` is an
+ * Intl.Format call per invocation; the data loop ran it twice per day. Labels
+ * depend only on the month/weekday index, so two constant arrays resolve them
+ * exactly and cost an index lookup. Same source of truth as the challenge
+ * heatmap's formatter.
+ */
+const MONTH_SHORTS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+] as const;
+/** Index 0 = Sunday, matching `Date.getDay()`. */
+const WEEKDAY_SHORTS = [
+  "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+] as const;
+
 interface Props {
   habit: Habit;
   completedByDate: CompletedByDate;
@@ -78,12 +94,12 @@ export function HabitGraphHeatmap({
           : 0;
         if (monthIndex !== lastMonthIndex && d.getDate() <= 7) {
           colHasMonthStart = true;
-          colNewMonthName = d.toLocaleDateString("en-US", { month: "short" });
+          colNewMonthName = MONTH_SHORTS[monthIndex];
           lastMonthIndex = monthIndex;
         }
         colDays.push({
-          dateStr, dayNumber: d.getDate(), monthShort: colNewMonthName || d.toLocaleDateString("en-US", { month: "short" }),
-          monthIndex, year, weekday: d.toLocaleDateString("en-US", { weekday: "short" }), dayOfWeek, rowIndex: r, colIndex: c,
+          dateStr, dayNumber: d.getDate(), monthShort: colNewMonthName || MONTH_SHORTS[monthIndex],
+          monthIndex, year, weekday: WEEKDAY_SHORTS[d.getDay()], dayOfWeek, rowIndex: r, colIndex: c,
           isScheduled, isToday, isOpened: selected === dateStr, isFuture, isCompleted, partialRatio,
         });
       }

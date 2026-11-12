@@ -29,6 +29,35 @@ export function buildHistoryMapsForHabit(
   return { completedByDate, valueByDate };
 }
 
+/**
+ * Every habit's history in ONE pass over the logs (rule 17): the per-habit
+ * builder above scans the whole array once per habit — O(habits × logs) — which
+ * on the stats screens multiplied a full log scan by the habit count. This
+ * builder groups each log into its habit's maps as it goes and skips logs for
+ * habits nobody asked for, so the cost is one scan regardless of habit count.
+ *
+ * `habitIds` is optional: undefined means "group everything" (the stats pages
+ * render archived habits too, so they cannot filter by the active list).
+ */
+export function buildHistoryMaps(
+  logs: readonly HabitLogLike[],
+  habitIds?: readonly string[]
+): Record<string, HabitHistoryMaps> {
+  const wanted = habitIds ? new Set(habitIds) : null;
+  const byHabit: Record<string, HabitHistoryMaps> = {};
+  for (const log of logs) {
+    if (wanted && !wanted.has(log.habitId)) continue;
+    let maps = byHabit[log.habitId];
+    if (!maps) {
+      maps = { completedByDate: {}, valueByDate: {} };
+      byHabit[log.habitId] = maps;
+    }
+    maps.completedByDate[log.date] = Boolean(log.completed);
+    if (typeof log.value === "number") maps.valueByDate[log.date] = log.value;
+  }
+  return byHabit;
+}
+
 export function isActiveHabit(habit: Habit): boolean {
   return !habit.archivedAt;
 }

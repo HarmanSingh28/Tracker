@@ -9,6 +9,7 @@ import { earnedMilestones } from "@/lib/utils/achievements";
 import { HabitGraphHeatmap } from "./habit-graph-heatmap";
 import { HabitCountBarChart } from "./habit-count-bar-chart";
 import { HabitMilestoneList } from "./habit-milestone-list";
+import { HabitGraphChallengeCard } from "./habit-graph-challenge-card";
 import { useMemo } from "react";
 
 interface Props {
@@ -16,9 +17,11 @@ interface Props {
   completedByDate: CompletedByDate;
   valueByDate: ValueByDate;
   todayStr: string;
+  /** Called after the challenge strip writes a day, so the page re-reads the rows. */
+  onChanged: () => void;
 }
 
-export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr }: Props) {
+export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr, onChanged }: Props) {
   const color = getHabitColor(habit);
   const type = habit.type ?? "simple";
   const daysDone = daysDoneForHabit(habit, completedByDate, valueByDate);
@@ -53,7 +56,18 @@ export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr }
         </div>
       </div>
 
-      {type === "counted" ? (
+      {/* A challenge habit renders exactly as it does on the habits page — its
+          Day 1..N strip in the challenge's own units, never the year grid.
+          Archived habits get a frozen, read-only strip. */}
+      {habit.challengeId ? (
+        <HabitGraphChallengeCard
+          habit={habit}
+          completedByDate={completedByDate}
+          todayStr={todayStr}
+          onChanged={onChanged}
+          readOnly={Boolean(habit.archivedAt)}
+        />
+      ) : type === "counted" ? (
         <HabitCountBarChart habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} todayStr={todayStr} />
       ) : (
         <HabitGraphHeatmap habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} weeksCount={52} todayStr={todayStr} />

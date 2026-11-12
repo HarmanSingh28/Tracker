@@ -345,7 +345,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 83 lines, 2 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 40 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 39 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 21 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 25 lines, 25 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
@@ -495,7 +495,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **D1** -- Full-screen Focus Session with Why, countdown, Mark Complete. `SHIPPED` · spec: `plans/phase-2.md L70`
 - [x] **D2** -- Timer choices: stopwatch / countdown / Pomodoro layouts. `SHIPPED` · spec: `plans/phase-2.md L71`
 - [ ] **D3** -- Subject/category analytics for sessions. `NOT BUILT` · spec: `plans/phase-2.md L72`
-- [ ] **D5** -- Focus Guard nudge. `NOT BUILT` · spec: `plans/phase-2.md L73`
+- [x] **D5** -- Focus Guard nudge. `SHIPPED` · spec: `plans/phase-2.md L73`
 - [ ] **D8** -- Focus start animation (radar/ripple). `NOT BUILT` · spec: `plans/phase-2.md L74`
 - [ ] **D4** -- Focus rooms/presence. `NOT BUILT` · spec: `plans/phase-2.md L75`
 - [ ] **D6** -- App/site blocking + Study Mode (allow-list YouTube). `NOT BUILT` · spec: `plans/phase-2.md L76`
@@ -622,7 +622,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **PERF-5** -- Route-level code splitting and bundle diet. `SHIPPED 2026-10-19` · spec: `plans/phase-performance.md L129`
 - [ ] **PERF-6** -- JS ↔ Kotlin bridge and wallpaper sync efficiency. `NOT BUILT` · spec: `plans/phase-performance.md L131`
 - [x] **PERF-7** -- Reduce heavy `backdrop-filter` blur. `SHIPPED 2026-10-19` · spec: `plans/phase-performance.md L133`
-- [x] **PERF-8** -- React render efficiency in the heavy screens. `SHIPPED 2026-10-19` · spec: `plans/phase-performance.md L135`
+- [x] **PERF-8** -- React render efficiency in the heavy screens. `SHIPPED` · spec: `plans/phase-performance.md L135`
 - [x] **PERF-19** -- 52-week heatmap re-render isolation + event delegation. `SHIPPED 2026-10-20` · spec: `plans/phase-performance.md L136`
 - [ ] **PERF-9** -- Animation and compositing hygiene. `PARTIAL` · spec: `plans/phase-performance.md L138`
 - [ ] **PERF-10** -- Fonts, images and static assets. `PARTIAL` · spec: `plans/phase-performance.md L140`

@@ -20,7 +20,7 @@ import { useUserStore } from "@/lib/stores/user-store";
 import { db, type Habit, type HabitLog, type ScheduleBlock } from "@/lib/db";
 import { HabitsStatsSection } from "@/components/stats/habits-stats-section";
 import { getWeekComparison } from "@/lib/utils/weekly-completion";
-import { buildHistoryMapsForHabit, logsByHabitDateMap } from "@/lib/utils/habit-stats";
+import { buildHistoryMaps, logsByHabitDateMap } from "@/lib/utils/habit-stats";
 import { calculateRank, getRankInfo, getNextRank } from "@/lib/utils/gamification";
 import { getJourneyStartDate, getJourneyDayNumberForDate } from "@/lib/utils/journey";
 import { useWallpaperToggle } from "@/lib/stores/wallpaper-toggle-store";
@@ -135,11 +135,10 @@ export function StatsContent() {
   );
 
   const logsByHabitDate = useMemo(() => logsByHabitDateMap(habitLogs), [habitLogs]);
-  const historyByHabit = useMemo(() => {
-    const map: Record<string, ReturnType<typeof buildHistoryMapsForHabit>> = {};
-    for (const h of habits) map[h.id] = buildHistoryMapsForHabit(habitLogs, h.id);
-    return map;
-  }, [habits, habitLogs]);
+  const historyByHabit = useMemo(
+    () => buildHistoryMaps(habitLogs, habits.map((h) => h.id)),
+    [habits, habitLogs]
+  );
 
   // Resolve native state separately, and only reveal the studio once it has
   // actually answered -- see wallpaperResolved above.

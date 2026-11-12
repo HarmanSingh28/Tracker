@@ -24,6 +24,12 @@ export interface HabitChallengeHeatmapProps {
   color: string;
   onSelectDate: (date: string) => void;
   onToggle: (habitId: string, date: string) => void;
+  /**
+   * A read-only strip (an ARCHIVED habit's history on the stats graphs page):
+   * the days are shown, but tapping one must not write a completion — an
+   * archived habit's record is finished, and its graph is frozen.
+   */
+  readOnly?: boolean;
 }
 
 function monthShort(dateStr: string): string {
@@ -46,6 +52,7 @@ export function HabitChallengeHeatmap({
   color,
   onSelectDate,
   onToggle,
+  readOnly = false,
 }: HabitChallengeHeatmapProps) {
   if (dates.length === 0) return null;
 
@@ -69,7 +76,7 @@ export function HabitChallengeHeatmap({
             type="button"
             onClick={() => {
               onSelectDate(date);
-              if (!upcoming) onToggle(habitId, date);
+              if (!upcoming && !readOnly) onToggle(habitId, date);
             }}
             aria-label={`Day ${i + 1}, ${formatDay(date)}${done ? ", done" : upcoming ? ", upcoming" : ", missed"}`}
             aria-pressed={done}
