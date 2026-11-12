@@ -976,6 +976,26 @@ export function DayScheduleContent() {
       const value = el.value;
       const nextStartMin = dayRows[index + 1]?.startMin ?? null;
       suppressBlurSaveRef.current = { key: rowKey(row, dateStr), value };
+      /**
+       * Move the caret to the next row FIRST, synchronously inside the
+       * keypress task (owner report 2026-11-12: Enter "snapped shut" the
+       * keyboard, then reopened it on the next block). The old order focused
+       * the next row only after `handleSaveRow` resolved — but saving an empty
+       * row re-keys it from the `e…` empty key to the block's id, so the
+       * textarea the user was typing in unmounted mid-save and took focus
+       * with it: keyboard closed, then reopened when the rAF below fired.
+       * A focus transfer inside the same user-gesture task keeps a mobile
+       * keyboard up. The blur this causes is the Enter echo and is skipped
+       * above (same key, same text), so nothing is saved twice.
+       */
+      if (nextStartMin !== null) {
+        const nextKey = rowKey(dayRows[index + 1], dateStr);
+        const nextEl = inputRefs.current[nextKey];
+        if (nextEl) {
+          focusedKeyRef.current = nextKey;
+          nextEl.focus();
+        }
+      }
       void handleSaveRow(row, value).then(() => {
         if (nextStartMin === null) {
           // Last row: there is nowhere to move the cursor, so leave writing
@@ -984,8 +1004,10 @@ export function DayScheduleContent() {
           el.blur();
           return;
         }
-        // Armed only now: `handleSaveRow` has finished its merge, so `dayRows`
-        // already holds the merged shape.
+        // Re-assert after the merge has settled: the row focused above may
+        // have been re-keyed or absorbed by the merge; the surviving row at
+        // or after this minute is where the cursor belongs. If it already
+        // has focus, `.focus()` is a no-op and the keyboard does not flap.
         pendingFocusMinRef.current = nextStartMin;
         setFocusTick((t) => t + 1);
       });
@@ -1186,8 +1208,17 @@ export function DayScheduleContent() {
     const isRecentlySaved = recentlySavedKey === key;
     const block = row.kind === "block" ? row.block : null;
     const isDraggedRow = isDragging && !!block && block.id === draggedId;
-    const isCustom = !!block;
     const inputValue = editingValues[key] ?? block?.title ?? "";
+    /**
+     * A row counts as "custom" once it carries content — a saved block, or
+     * text the user is typing right now. Before this, `isCustom` was
+     * `!!block` only, so a row being typed into stayed on the dim "Open Slot"
+     * style until Enter/blur saved it: the owner saw no icon on the first
+     * letter (owner report 2026-11-12). The category it resolves to while
+     * typing is the same one the card shows after saving, so showing it
+     * early is honest.
+     */
+    const isCustom = !!block || inputValue.trim().length > 0;
     /**
      * Remembered-category suggestion (owner rule 2026-11-04): while the user
      * types into an EMPTY block — first letter onward — the card shows
