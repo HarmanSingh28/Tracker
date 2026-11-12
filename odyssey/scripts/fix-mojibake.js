@@ -19,7 +19,6 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const FILES = [
   path.join(ROOT, 'Market Research', 'context.md'),
-  path.join(ROOT, 'Market Research', 'context-log.md'),
 ];
 
 // Characters that can result from decoding UTF-8 bytes as cp1252/latin1.

@@ -363,8 +363,10 @@
      below every content node, so opaque cards keep their contrast in both
      themes. z-index: -1 joins the root stacking context's negative layer,
      which paints after the canvas background and before content. The mask
-     fades the band out near the top and bottom app chrome so no edge/strip is
-     visible at the bars. */
+     fades the band's brightness down as it approaches the top and bottom app
+     chrome: the band is fully transparent under the bars and ramps back to
+     full strength over a long, even distance, so no bright edge/strip forms
+     at the bar boundary. */
   body::before {
     content: "";
     position: fixed;
@@ -375,19 +377,19 @@
     -webkit-mask-image: linear-gradient(
       to bottom,
       transparent 0,
-      transparent calc(env(safe-area-inset-top, 0px) + 2rem),
-      black calc(env(safe-area-inset-top, 0px) + 5.5rem),
-      black calc(100% - env(safe-area-inset-bottom, 0px) - var(--app-nav-h) - 1.5rem),
-      transparent calc(100% - env(safe-area-inset-bottom, 0px) - 0.75rem),
+      transparent calc(env(safe-area-inset-top, 0px) + 3.5rem),
+      black calc(env(safe-area-inset-top, 0px) + 10.5rem),
+      black calc(100% - env(safe-area-inset-bottom, 0px) - var(--app-nav-h) - 6rem),
+      transparent calc(100% - env(safe-area-inset-bottom, 0px) - var(--app-nav-h)),
       transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
       transparent 0,
-      transparent calc(env(safe-area-inset-top, 0px) + 2rem),
-      black calc(env(safe-area-inset-top, 0px) + 5.5rem),
-      black calc(100% - env(safe-area-inset-bottom, 0px) - var(--app-nav-h) - 1.5rem),
-      transparent calc(100% - env(safe-area-inset-bottom, 0px) - 0.75rem),
+      transparent calc(env(safe-area-inset-top, 0px) + 3.5rem),
+      black calc(env(safe-area-inset-top, 0px) + 10.5rem),
+      black calc(100% - env(safe-area-inset-bottom, 0px) - var(--app-nav-h) - 6rem),
+      transparent calc(100% - env(safe-area-inset-bottom, 0px) - var(--app-nav-h)),
       transparent 100%
     );
   }

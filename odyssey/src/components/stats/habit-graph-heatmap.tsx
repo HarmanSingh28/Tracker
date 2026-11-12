@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Habit } from "@/lib/db";
 import { getHabitColor, getLocalTodayStr } from "@/lib/utils/habit-colors";
@@ -37,6 +37,12 @@ interface Props {
   valueByDate: ValueByDate;
   weeksCount?: number;
   todayStr?: string;
+  /** Start of the recent window already in memory (older days load in background). */
+  recentStart?: string;
+  /** True once this habit's full history is available. */
+  isFullyLoaded?: boolean;
+  /** Ask the page to load this habit's older history ahead of the queue. */
+  onNeedFullHistory?: () => void;
 }
 
 export function HabitGraphHeatmap({
@@ -45,6 +51,9 @@ export function HabitGraphHeatmap({
   valueByDate,
   weeksCount = 52,
   todayStr: propTodayStr,
+  recentStart,
+  isFullyLoaded = true,
+  onNeedFullHistory,
 }: Props) {
   const today = propTodayStr || getLocalTodayStr();
   const habitColor = useMemo(() => getHabitColor(habit), [habit]);
@@ -118,6 +127,15 @@ export function HabitGraphHeatmap({
     () => sliceHeatmapWindow(columns, headerByCol, windowStart, HEATMAP_VISIBLE_WEEKS),
     [columns, headerByCol, windowStart]
   );
+
+  // When the visible window reaches dates we haven't loaded yet, ask for this
+  // habit's full history and show a small loading state until it arrives.
+  const windowEarliest = windowedColumns[0]?.[0]?.dateStr ?? today;
+  const showingUnloaded = !isFullyLoaded && Boolean(recentStart) && windowEarliest < (recentStart as string);
+  useEffect(() => {
+    if (showingUnloaded) onNeedFullHistory?.();
+  }, [showingUnloaded, onNeedFullHistory]);
+
   const pageWindow = useCallback((dir: -1 | 1) => setWindowStart((s) => clampWindowStart(s + dir * HEATMAP_WINDOW_STEP, windowMaxStart)), [windowMaxStart]);
   const atOldest = windowStart === 0;
   const atNewest = windowStart === windowMaxStart;
@@ -153,6 +171,11 @@ export function HabitGraphHeatmap({
       <div style={{ touchAction: "pan-y" }} onClick={onClick} className="min-w-0">
         <HeatmapGrid columns={windowedColumns} monthHeaderByCol={windowedHeaderByCol} habitColor={habitColor} headerLeftSlot={headerLeft} headerRightSlot={headerRight} />
       </div>
+      {showingUnloaded && (
+        <p className="text-[11px] font-mono text-on-surface-variant/80" role="status">
+          Loading older history…
+        </p>
+      )}
       {detail && (
         <div className="rounded-xl bg-surface-container-high/70 border border-outline/[0.08] px-3 py-2 text-[11px] font-mono text-on-surface-variant">
           <span className="font-bold text-on-surface">{detail.label}</span>

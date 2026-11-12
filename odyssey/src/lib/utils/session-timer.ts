@@ -100,6 +100,9 @@ export interface PomodoroSnapshot {
   completedCycles: number;
   /** Which phase is currently running (focus or relax). */
   phase: PomodoroPhase;
+  /** Phase time already accumulated while paused, so Stop freezes the
+   *  countdown at that instant and Resume continues from it. */
+  phaseElapsedMs: number;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -109,6 +112,7 @@ export function freshPomodoro(_focusMin: number, _relaxMin: number): PomodoroSna
     bankedMinutes: 0,
     completedCycles: 0,
     phase: "focus" as PomodoroPhase,
+    phaseElapsedMs: 0,
   };
 }
 
@@ -123,8 +127,9 @@ export function startPomodoro(s: PomodoroSnapshot, now: number): PomodoroSnapsho
 }
 
 /**
- * Pause, banking the running focus span if in focus phase.
- * Relax minutes are never banked (they are breaks, not work).
+ * Pause, banking any newly-completed focus minutes from the span that just
+ * ended. Relax minutes are never banked (they are breaks, not work). The
+ * phase clock is frozen so Resume continues from this instant.
  */
 export function pausePomodoro(
   s: PomodoroSnapshot,
@@ -132,16 +137,25 @@ export function pausePomodoro(
   now: number,
 ): PomodoroSnapshot {
   if (s.startedAt === null) return s;
-  const elapsed = Math.max(0, now - s.startedAt);
-  const banked =
-    s.phase === "focus" ? s.bankedMinutes + Math.floor(elapsed / 60000) : s.bankedMinutes;
-  return { ...s, startedAt: null, bankedMinutes: banked };
+  const spanMs = Math.max(0, now - s.startedAt);
+  const prevElapsed = s.phaseElapsedMs;
+  const elapsed = prevElapsed + spanMs;
+  const deltaBanked =
+    s.phase === "focus"
+      ? Math.floor(elapsed / 60000) - Math.floor(prevElapsed / 60000)
+      : 0;
+  return {
+    ...s,
+    startedAt: null,
+    phaseElapsedMs: elapsed,
+    bankedMinutes: s.bankedMinutes + deltaBanked,
+  };
 }
 
-/** Total elapsed ms in the current phase as of `now`. */
+/** Total elapsed ms in the current phase as of `now`; paused time survives. */
 export function pomodoroPhaseElapsedMs(s: PomodoroSnapshot, now: number): number {
-  if (s.startedAt === null) return 0;
-  return Math.max(0, now - s.startedAt);
+  const running = s.startedAt !== null ? Math.max(0, now - s.startedAt) : 0;
+  return s.phaseElapsedMs + running;
 }
 
 /** Duration of the current phase in ms. */
@@ -159,18 +173,21 @@ export function advancePomodoro(
   now: number,
 ): PomodoroSnapshot {
   if (s.startedAt === null) return s; // paused  -  nothing to advance
-  const elapsed = Math.max(0, now - s.startedAt);
+  const elapsed = s.phaseElapsedMs + Math.max(0, now - s.startedAt);
   let banked = s.bankedMinutes;
   let cycles = s.completedCycles;
   let nextPhase: PomodoroPhase;
   if (s.phase === "focus") {
-    // Bank this focus session and start relax
-    banked += Math.floor(elapsed / 60000);
+    // Bank any focus minutes completed in this phase (including minutes not
+    // yet crossed at the last pause, so phase transitions don't lose them).
+    const deltaBanked = Math.floor(elapsed / 60000) - Math.floor(s.phaseElapsedMs / 60000);
+    banked += deltaBanked;
     nextPhase = "relax";
   } else {
     // Relax finished , one full cycle done, start next focus
     cycles += 1;
     nextPhase = "focus";
   }
-  return { startedAt: now, bankedMinutes: banked, completedCycles: cycles, phase: nextPhase };
+  // The new phase starts clean: nothing of the finished phase carries over.
+  return { startedAt: now, bankedMinutes: banked, completedCycles: cycles, phase: nextPhase, phaseElapsedMs: 0 };
 }

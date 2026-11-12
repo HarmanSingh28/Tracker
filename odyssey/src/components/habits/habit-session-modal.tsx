@@ -77,6 +77,9 @@ interface StoredPomodoroSession {
   bankedMinutes: number;
   completedCycles: number;
   phase: "focus" | "relax";
+  /** Optional: sessions written before pause/resume existed had no clock
+   * position, so they restore to the phase start (0 elapsed). */
+  phaseElapsedMs?: number;
   settings: PomodoroSettings;
 }
 
@@ -90,6 +93,7 @@ function savePomodoroSession(pom: PomodoroSnapshot, settings: PomodoroSettings) 
     bankedMinutes: pom.bankedMinutes,
     completedCycles: pom.completedCycles,
     phase: pom.phase,
+    phaseElapsedMs: pom.phaseElapsedMs,
     settings,
   } satisfies StoredPomodoroSession);
 }
@@ -148,6 +152,7 @@ export function HabitSessionModal({
       bankedMinutes: stored.bankedMinutes,
       completedCycles: stored.completedCycles,
       phase: stored.phase,
+      phaseElapsedMs: stored.phaseElapsedMs ?? 0,
     };
     pomodoroRef.current = restored;
     /* eslint-disable-next-line react-hooks/set-state-in-effect -- mount-only init, never re-runs */
@@ -253,12 +258,14 @@ export function HabitSessionModal({
     if (sessionMode === "pomodoro") {
       if (pomRunning) {
         const now = Date.now();
-        // Compute banked minutes BEFORE resetting the pomodoro state.
+        // Pause banks the elapsed focus minutes and freezes the countdown at
+        // this instant. The snapshot is KEPT (startedAt null, phaseElapsedMs
+        // banked), so Resume continues from exactly where Stop was hit.
         const paused = pausePomodoro(pomodoro, pomodoroSettings, now);
         const bankedMs = paused.bankedMinutes * 60000;
-        // Save session to localStorage so progress survives app close.
+        // Save session to localStorage so a paused clock survives app close.
         savePomodoroSession(paused, pomodoroSettings);
-        setPomodoro(freshPomodoro(pomodoroSettings.focusMin, pomodoroSettings.relaxMin));
+        setPomodoro(paused);
         bankElapsed(bankedMs);
       } else {
         const next = startPomodoro(pomodoro, Date.now());
@@ -295,16 +302,17 @@ export function HabitSessionModal({
 
   const handleClose = () => {
     // Closing mid-run is not a discard: what ran this session gets logged.
-    if (sessionMode === "pomodoro" && pomRunning) {
-      const now = Date.now();
-      const paused = pausePomodoro(pomodoro, pomodoroSettings, now);
-      const bankedMs = paused.bankedMinutes * 60000;
-      setPomodoro(freshPomodoro(pomodoroSettings.focusMin, pomodoroSettings.relaxMin));
-      bankElapsed(bankedMs);
+    if (sessionMode === "pomodoro") {
+      if (pomRunning) {
+        const now = Date.now();
+        const paused = pausePomodoro(pomodoro, pomodoroSettings, now);
+        const bankedMs = paused.bankedMinutes * 60000;
+        bankElapsed(bankedMs);
+        setPomodoro(paused);
+      }
       clearPomodoroSession();
     } else {
       bankElapsed(elapsed);
-      if (sessionMode === "pomodoro") clearPomodoroSession();
     }
     onClose();
   };
@@ -459,9 +467,10 @@ export function HabitSessionModal({
             <HabitSessionPomodoro
               habit={null}
               settings={pomodoroSettings}
-              phaseElapsedMs={pomRunning ? pomodoroPhaseElapsedMs(pomodoro, nowMs) : 0}
+              phaseElapsedMs={pomodoroPhaseElapsedMs(pomodoro, nowMs)}
               phase={pomodoro.phase}
               running={pomRunning}
+              paused={!pomRunning && pomodoro.phaseElapsedMs > 0}
               bankedMinutes={pomodoro.bankedMinutes}
               targetMinutes={0}
               onToggle={handleToggle}
@@ -474,6 +483,7 @@ export function HabitSessionModal({
               targetMs={0}
               elapsedMs={elapsed}
               running={running}
+              paused={!running && timer.accumulatedMs > 0}
               loggedValue={0}
               onToggle={handleToggle}
               onRestart={handleRestart}
@@ -494,9 +504,10 @@ export function HabitSessionModal({
             <HabitSessionPomodoro
               habit={habit}
               settings={pomodoroSettings}
-              phaseElapsedMs={pomRunning ? pomodoroPhaseElapsedMs(pomodoro, nowMs) : 0}
+              phaseElapsedMs={pomodoroPhaseElapsedMs(pomodoro, nowMs)}
               phase={pomodoro.phase}
               running={pomRunning}
+              paused={!pomRunning && pomodoro.phaseElapsedMs > 0}
               bankedMinutes={pomodoro.bankedMinutes}
               targetMinutes={targetMinutes}
               onToggle={handleToggle}
@@ -509,6 +520,7 @@ export function HabitSessionModal({
               targetMs={targetMs}
               elapsedMs={elapsed}
               running={running}
+              paused={!running && timer.accumulatedMs > 0}
               loggedValue={currentValue}
               onToggle={handleToggle}
               onRestart={handleRestart}

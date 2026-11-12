@@ -349,7 +349,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 21 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 25 lines, 25 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
-| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 21 open |
+| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 24 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 40 lines, 38 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 26 lines, 26 open |
 
@@ -383,11 +383,11 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **BUG-18** -- Dev console threw **"The result of getServerSnapshot should be cached to avoid an infinite loop"** from `us.... `SHIPPED` · spec: `plans/phase-1.md L51`
 - [x] **BUG-20** -- The stats screen's **Adherence** tile showed a hardcoded `93%`. `SHIPPED` · spec: `plans/phase-1.md L52`
 - [x] **BUG-21** -- The stats screen threw a **hydration error** on the month picker: the server's month list and the client's.... `SHIPPED` · spec: `plans/phase-1.md L53`
-- [x] **BUG-22** -- The dev overlay threw **"Encountered a script tag while rendering React component"** on every load, pointin.... `UNKNOWN` · spec: `plans/phase-1.md L54`
+- [x] **BUG-22** -- The dev overlay threw **"Encountered a script tag while rendering React component"** on every load, pointin.... `SHIPPED` · spec: `plans/phase-1.md L54`
 - [x] **BUG-23** -- The journey screen threw a **hydration error** on the "Day N Active" banner: the server rendered Day 1, the.... `SHIPPED` · spec: `plans/phase-1.md L55`
 - [ ] **BUG-19** -- The XX:57 reminder announced the upcoming hour **and the hour after it**: a 2-hour task (e.g. `PARTIAL` · spec: `plans/phase-1.md L56`
 - [x] **BUG-6** -- `getOrCreateUser()` returned `users[0]` from an unordered `toArray()`. `SHIPPED` · spec: `plans/phase-1.md L57`
-- [x] **BUG-11 (3/4 sites)** -- Three UTC-date keys converted to local date: `app/api/app-version/route.ts` (releaseDate fallback), `app/wa.... `UNKNOWN` · spec: `plans/phase-1.md L58`
+- [x] **BUG-11 (3/4 sites)** -- Three UTC-date keys converted to local date: `app/api/app-version/route.ts` (releaseDate fallback), `app/wa.... `SHIPPED` · spec: `plans/phase-1.md L58`
 **3.3 Micro polish — Tier 1 (30 min – 2 hrs each)**
 - [x] **M1** -- Local-data trust badge. `BUILT` · spec: `plans/phase-1.md L65`
 - [x] **M2** -- Habits page empty state. `BUILT` · spec: `plans/phase-1.md L66`
@@ -415,7 +415,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **M25** -- Heatmap shows a 16-week window with arrows; vertical page swipes work from the matrix; the habits screen op.... `SHIPPED` · spec: `plans/phase-1.md L90`
 - [x] **M26** -- Heatmap cards: the week pager moves into the month-label band, flanking it left and right. `SHIPPED` · spec: `plans/phase-1.md L91`
 - [x] **M27** -- Wide screens: the heatmap unit centers in the card, arrows stay at the edges. `SHIPPED` · spec: `plans/phase-1.md L92`
-- [x] **M28** -- Challenge heatmap: horizontal heatmap strip of exactly the challenge days. `UNKNOWN` · spec: `plans/phase-1.md L93`
+- [x] **M28** -- Challenge heatmap: horizontal heatmap strip of exactly the challenge days. `SHIPPED` · spec: `plans/phase-1.md L93`
 **3.4 Small enhancements — Tier 2 (2–4 hrs each)**
 - [x] **S1** -- Per-habit streak flames. `SHIPPED` · spec: `plans/phase-1.md L100`
 - [x] **S2** -- Habit priority tags. `BUILT` · spec: `plans/phase-1.md L101`
@@ -655,8 +655,8 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **G13** -- Wallpaper-exclusive cues, user-controlled and readable. `NOT BUILT` · spec: `plans/phase-5.md L28`
 **7.2 Wallpaper correctness — do these **first** in this phase**
 - [ ] **BUG-7** -- Turning the wallpaper master switch off did not survive an app restart; the switch showed ON again while th.... `PARTIAL` · spec: `plans/phase-5.md L43`
-- [ ] **BUG-1** -- Category colour defined **4× independently**, and the four disagree. `UNKNOWN` · spec: `plans/phase-5.md L45`
-- [ ] **BUG-2** -- 24-hour spectrum contradiction: generator draws it (`wallpaper-generator.ts:386`),. `UNKNOWN` · spec: `plans/phase-5.md L63`
+- [ ] **BUG-1** -- Category colour defined **4× independently**, and the four disagree. `PARTIAL` · spec: `plans/phase-5.md L45`
+- [ ] **BUG-2** -- 24-hour spectrum contradiction: generator draws it (`wallpaper-generator.ts:386`),. `PARTIAL` · spec: `plans/phase-5.md L63`
 **7.3 Wallpaper state items (relocated from the gamification phase)**
 - [ ] **FD15** -- Wallpaper dynamic state transitions (Pre-Warning → Active Glow → Completed Dim). `NOT BUILT` · spec: `plans/phase-5.md L71`
 - [ ] **FD16** -- Live identity statement on lock screen. `NOT BUILT` · spec: `plans/phase-5.md L72`
@@ -669,8 +669,8 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **XL15** -- Daily schedule replay video generator. `NOT BUILT` · spec: `plans/phase-5.md L81`
 - [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `BLOCKED` · spec: `plans/phase-5.md L82`
 **7.5 Wallpaper items relocated from Phases 1–2**
-- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and. `UNKNOWN` · spec: `plans/phase-5.md L95`
-- [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L98`
+- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `PARTIAL` · spec: `plans/phase-5.md L95`
+- [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L97`
 
 ### phase-6
 

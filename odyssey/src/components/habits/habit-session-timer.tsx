@@ -25,6 +25,9 @@ interface HabitSessionTimerProps {
   targetMs: number;
   elapsedMs: number;
   running: boolean;
+  /** True when the clock is stopped with time already on it (Stop pressed
+   *  mid-session): the button becomes Resume, not Start. */
+  paused: boolean;
   /** Running minutes already logged for the day (the overshoot caption). */
   loggedValue: number;
   onToggle: () => void;
@@ -39,6 +42,7 @@ export function HabitSessionTimer({
   targetMs,
   elapsedMs,
   running,
+  paused,
   loggedValue,
   onToggle,
   onRestart,
@@ -128,7 +132,7 @@ export function HabitSessionTimer({
           }`}
         >
           {running ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-          {running ? "Stop" : "Start"}
+          {running ? "Stop" : paused ? "Resume" : "Start"}
         </button>
       </div>
     </div>

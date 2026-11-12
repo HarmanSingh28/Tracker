@@ -22,7 +22,7 @@
  * pointer leaves the chart.
  */
 
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Habit } from "@/lib/db";
 import { getHabitColor } from "@/lib/utils/habit-colors";
@@ -41,6 +41,12 @@ interface Props {
   completedByDate: CompletedByDate;
   valueByDate: ValueByDate;
   todayStr: string;
+  /** Start of the recent window already in memory (older days load in background). */
+  recentStart?: string;
+  /** True once this habit's full history is available. */
+  isFullyLoaded?: boolean;
+  /** Ask the page to load this habit's older history ahead of the queue. */
+  onNeedFullHistory?: () => void;
 }
 
 function detailText(habit: Habit, p: CountedBarPoint): string {
@@ -51,7 +57,15 @@ function detailText(habit: Habit, p: CountedBarPoint): string {
   return `${p.complete ? "Done" : "In progress"} · target ${p.target}${unit}`;
 }
 
-export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayStr }: Props) {
+export function HabitCountBarChart({
+  habit,
+  completedByDate,
+  valueByDate,
+  todayStr,
+  recentStart,
+  isFullyLoaded = true,
+  onNeedFullHistory,
+}: Props) {
   const color = useMemo(() => getHabitColor(habit), [habit]);
   const allPoints = useMemo(
     () => countedBarSeriesAll(habit, completedByDate, valueByDate, todayStr, BAR_VISIBLE_DAYS),
@@ -82,6 +96,14 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
   const active = activeIdx != null ? points[activeIdx] : null;
   const atOldest = start === 0;
   const atNewest = start >= maxStart;
+
+  // When the visible window reaches days not yet loaded, ask for this habit's
+  // full history and show a loading state instead of empty-looking bars.
+  const windowEarliest = points[0]?.date ?? todayStr;
+  const showingUnloaded = !isFullyLoaded && Boolean(recentStart) && windowEarliest < (recentStart as string);
+  useEffect(() => {
+    if (showingUnloaded) onNeedFullHistory?.();
+  }, [showingUnloaded, onNeedFullHistory]);
 
   const page = useCallback(
     (dir: -1 | 1) => {
@@ -135,7 +157,8 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
     "w-6 h-6 shrink-0 rounded-full flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
-    <div className="flex items-center gap-1 min-w-0">
+    <div className="space-y-1">
+      <div className="flex items-center gap-1 min-w-0">
       <button
         type="button"
         onClick={() => page(-1)}
@@ -233,6 +256,12 @@ export function HabitCountBarChart({ habit, completedByDate, valueByDate, todayS
       >
         <ChevronRight className="w-4 h-4" />
       </button>
+      </div>
+      {showingUnloaded && (
+        <p className="text-[11px] font-mono text-on-surface-variant/80" role="status">
+          Loading older history…
+        </p>
+      )}
     </div>
   );
 }

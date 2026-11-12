@@ -267,7 +267,7 @@ function cmdRefs(argv) {
   const { execSync } = require('child_process');
   try {
     const out = execSync(
-      `git grep -n -i -- "${id}" -- "odyssey/main_plan.md" "odyssey/plans" "odyssey/Market Research/context.md" "odyssey/Market Research/context-log.md"`,
+      `git grep -n -i -- "${id}" -- "odyssey/main_plan.md" "odyssey/plans" "odyssey/Market Research/context.md"`,
       { cwd: path.resolve(ROOT, '..'), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }
     );
     console.log(out);
@@ -302,11 +302,10 @@ function cmdCheck() {
   }
 
   // Mojibake guard: check phase files + context.md for the double-encoding signature.
-  // context.md and context-log.md are mandatory reads; corrupted text costs attention tokens.
+  // context.md is a mandatory read; corrupted text costs attention tokens.
   const DOC_FILES = [
     PLAN_MD,
     path.join(ROOT, 'Market Research', 'context.md'),
-    path.join(ROOT, 'Market Research', 'context-log.md'),
     ...PHASE_ORDER.map((f) => path.join(PLANS_DIR, f)),
   ];
   for (const doc of DOC_FILES) {

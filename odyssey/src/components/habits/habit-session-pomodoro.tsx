@@ -28,6 +28,9 @@ interface HabitSessionPomodoroProps {
   phaseElapsedMs: number;
   phase: "focus" | "relax";
   running: boolean;
+  /** True when the countdown is stopped with time still in the phase left to
+   *  finish (Stop pressed mid-phase): the button becomes Resume, not Start. */
+  paused: boolean;
   /** Total focus minutes banked this session (from the snapshot). */
   bankedMinutes: number;
   /** How many focus minutes are needed to mark the habit done for the day. */
@@ -47,6 +50,7 @@ export function HabitSessionPomodoro({
   phaseElapsedMs,
   phase,
   running,
+  paused,
   bankedMinutes,
   targetMinutes,
   onToggle,
@@ -189,7 +193,7 @@ export function HabitSessionPomodoro({
           }`}
         >
           {running ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-          {running ? "Stop" : "Start"}
+          {running ? "Stop" : paused ? "Resume" : "Start"}
         </button>
       </div>
     </div>

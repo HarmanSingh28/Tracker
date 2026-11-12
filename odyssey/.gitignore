@@ -72,3 +72,6 @@ graphify-out/*
 !graphify-out/GRAPH_REPORT.md
 transcripts.zip
 UI_GUIDE.md
+.kilo
+.playwright-mcp
+.fleet

@@ -17,11 +17,26 @@ interface Props {
   completedByDate: CompletedByDate;
   valueByDate: ValueByDate;
   todayStr: string;
-  /** Called after the challenge strip writes a day, so the page re-reads the rows. */
-  onChanged: () => void;
+  /** Start (inclusive) of the recent window already in memory. */
+  recentStart: string;
+  /** True once this habit's full history has been loaded. */
+  isFullyLoaded: boolean;
+  /** Called after the challenge strip writes a day (optionally for that habit). */
+  onChanged: (habitId?: string) => void;
+  /** Request this habit's full history ahead of the background queue. */
+  onNeedFullHistory: () => void;
 }
 
-export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr, onChanged }: Props) {
+export function HabitGraphCard({
+  habit,
+  completedByDate,
+  valueByDate,
+  todayStr,
+  recentStart,
+  isFullyLoaded,
+  onChanged,
+  onNeedFullHistory,
+}: Props) {
   const color = getHabitColor(habit);
   const type = habit.type ?? "simple";
   const daysDone = daysDoneForHabit(habit, completedByDate, valueByDate);
@@ -64,13 +79,30 @@ export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr, 
           habit={habit}
           completedByDate={completedByDate}
           todayStr={todayStr}
-          onChanged={onChanged}
+          onChanged={() => onChanged(habit.id)}
           readOnly={Boolean(habit.archivedAt)}
         />
       ) : type === "counted" ? (
-        <HabitCountBarChart habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} todayStr={todayStr} />
+        <HabitCountBarChart
+          habit={habit}
+          completedByDate={completedByDate}
+          valueByDate={valueByDate}
+          todayStr={todayStr}
+          recentStart={recentStart}
+          isFullyLoaded={isFullyLoaded}
+          onNeedFullHistory={onNeedFullHistory}
+        />
       ) : (
-        <HabitGraphHeatmap habit={habit} completedByDate={completedByDate} valueByDate={valueByDate} weeksCount={52} todayStr={todayStr} />
+        <HabitGraphHeatmap
+          habit={habit}
+          completedByDate={completedByDate}
+          valueByDate={valueByDate}
+          weeksCount={52}
+          todayStr={todayStr}
+          recentStart={recentStart}
+          isFullyLoaded={isFullyLoaded}
+          onNeedFullHistory={onNeedFullHistory}
+        />
       )}
 
       <div className="pt-2 border-t border-outline/[0.06]">
