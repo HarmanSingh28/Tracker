@@ -3,7 +3,7 @@
 
 :root, .light {
   --background: #F8F5FB;
-  --body-bg: linear-gradient(180deg, #ffffff 0%, #fff9f6 48%, #f4efff 100%);
+  --body-bg: #F8F5FB;
   /* HD31 -- the radiant-glow layer (body::before). Owner spec (2026-11-12, v3):
      a SUBTLE VERTICAL CENTER-BAND gradient -- brightness varies ONLY
      horizontally, uniform from top to bottom, center slightly brighter with a
