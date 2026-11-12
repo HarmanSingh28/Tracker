@@ -32,6 +32,9 @@ import {
   isBlockEntirelyPast,
   startHourLabel,
   endHourLabel,
+  minuteOfLabel,
+  blockDurationMinutes,
+  calculateBlockHeight,
 } from "@/lib/utils/planner-block-time";
 import { useSharedClock, localDateStr } from "@/lib/utils/shared-clock";
 import { TimelineHourSlot } from "@/components/planner/timeline-hour-slot";
@@ -42,11 +45,6 @@ import { getPlannerCatStyle } from "@/lib/utils/planner-category-style";
 import { groupPlannerHours } from "@/lib/utils/planner-hour-groups";
 import type { PlannerHourSlotLike } from "@/lib/utils/planner-hour-groups";
 import { effectiveCategoryKey } from "@/lib/utils/schedule-category-key";
-import {
-  minuteOfLabel,
-  blockDurationMinutes,
-  calculateBlockHeight,
-} from "@/lib/utils/planner-block-time";
 import {
   Clock,
   Brain,
