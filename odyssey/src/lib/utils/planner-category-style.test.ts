@@ -98,8 +98,17 @@ describe("getPlannerCatStyle — the one schedule-category colour source", () =>
 });
 
 describe("the day-schedule screen reads the one source (BUG-1 guard)", () => {
+  // BUG-23: the screen's body moved to `day-schedule-content.tsx` (mounted
+  // client-only via `ssr: false`, so it can no longer disagree with the
+  // server about stored state); the colour source moved with it.
   const pageSrc = readFileSync(
-    join(process.cwd(), "src", "app", "day-schedule", "page.tsx"),
+    join(
+      process.cwd(),
+      "src",
+      "components",
+      "schedule",
+      "day-schedule-content.tsx",
+    ),
     "utf8",
   );
 
