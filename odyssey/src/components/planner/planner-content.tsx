@@ -48,7 +48,6 @@ import {
 } from "@/lib/utils/planner-block-time";
 import {
   Clock,
-  CheckCircle2,
   Brain,
   Heart,
   MessageSquare,
@@ -180,12 +179,6 @@ export function PlannerContent() {
       setHintToast((curr) => (curr === msg ? null : curr));
     }, 2000);
   };
-
-  /** Whether today has any hour slot still unreviewed (status = "pending"). */
-  const unreviewedHoursToday = useMemo(() => {
-    if (selectedDate !== todayStr) return 0;
-    return blocks.filter((b) => b.status === "pending").length;
-  }, [blocks, selectedDate, todayStr]);
 
   /** Save the reflection for the selected date — written to every block of the
    * day so it survives even if a single row is later deleted; the reader takes
@@ -1202,31 +1195,8 @@ export function PlannerContent() {
         </div>
       )}
 
-      {/* Evening reflection — optional write-up at the bottom of the day,
-           plus a nudge to review today's hours if any are still unreviewed. */}
+      {/* Evening reflection — optional write-up at the bottom of the day. */}
       <div className="mt-2 space-y-3">
-        {isSelectedToday && unreviewedHoursToday > 0 && (
-          <button
-            type="button"
-            onClick={() => {
-              const firstUnreviewed = full24Hours.findIndex(
-                (h) => h.status === "pending"
-              );
-              if (firstUnreviewed >= 0) {
-                const el = document.querySelector(`[data-hour="${firstUnreviewed}"]`);
-                el?.scrollIntoView({ behavior: "smooth", block: "center" });
-              }
-            }}
-            className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-surface-container-low border border-primary/30 hover:bg-primary/5 text-on-surface transition-all"
-          >
-            <CheckCircle2 className="w-4 h-4 text-primary" />
-            <span className="text-sm font-semibold">Review Today</span>
-            <span className="text-xs text-on-surface-variant">
-              {unreviewedHoursToday} hour{unreviewedHoursToday > 1 ? "s" : ""} left
-            </span>
-          </button>
-        )}
-
         <textarea
             value={reflection}
             onChange={(e) => setReflection(e.target.value)}

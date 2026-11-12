@@ -185,7 +185,7 @@ export function AnimatedBlockGroup({
         {isCurrent && (
           <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
         )}
-        {group.category === "work" && group.primaryBlock && onOpenFocus ? (
+        {cat.key === "work" && group.primaryBlock && onOpenFocus ? (
           <button
             type="button"
             // onPointerDown: touch/pen/mouse entry + keeps the card's gesture

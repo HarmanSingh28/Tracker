@@ -466,7 +466,7 @@ export function TimelineHourSlot({
           {isCurrent && (
             <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
           )}
-          {slot.block && slot.block.category === "work" && onOpenFocus ? (
+          {slot.block && cat.key === "work" && onOpenFocus ? (
             <button
               type="button"
               // onPointerDown handles touch + pen + mouse: opens focus, stops
@@ -484,6 +484,7 @@ export function TimelineHourSlot({
               // pointerdown, so that is the one case that must open the session here.
               onClick={(e) => {
                 e.stopPropagation();
+                console.log('[SLOT FOCUS BTN] click on slot block, detail=', e.detail);
                 if (e.detail === 0) onOpenFocus(slot.block as ScheduleBlock);
               }}
               onKeyDown={(e) => e.stopPropagation()}
