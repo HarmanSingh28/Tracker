@@ -3,11 +3,28 @@ import {
   getHabitScheduledDays,
   isHabitScheduledOnDate,
   getHabitColor,
+  getLocalDateStr,
   BOLD_CATEGORY_COLORS,
   BOLD_HABIT_PALETTE,
   habitCategoryLabel,
 } from "./habit-colors";
 import { HABIT_CATEGORIES, LEGACY_HABIT_CATEGORY_MAP } from "@/lib/db";
+
+describe("getLocalDateStr", () => {
+  it("formats a local date as YYYY-MM-DD with zero padding", () => {
+    expect(getLocalDateStr(new Date(2026, 10, 5))).toBe("2026-11-05");
+    expect(getLocalDateStr(new Date(2026, 0, 9))).toBe("2026-01-09");
+  });
+
+  it("uses the date's LOCAL calendar day, never its UTC date", () => {
+    // Built from the local getters of the same instant, so the assertion holds
+    // in every timezone: 23:30 UTC is Nov 6 local east of Greenwich and Nov 5
+    // at or west of it — either way the local day, not the UTC date.
+    const instant = new Date(Date.UTC(2026, 10, 5, 23, 30));
+    const localDay = `${instant.getFullYear()}-${String(instant.getMonth() + 1).padStart(2, "0")}-${String(instant.getDate()).padStart(2, "0")}`;
+    expect(getLocalDateStr(instant)).toBe(localDay);
+  });
+});
 
 describe("getHabitScheduledDays", () => {
   it("prefers explicit targetDays over targetDaysPerWeek", () => {

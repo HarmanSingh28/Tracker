@@ -24,6 +24,11 @@ export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr }
   const daysDone = daysDoneForHabit(habit, completedByDate, valueByDate);
   const recent = recentScheduledPerformance(habit, completedByDate, valueByDate, todayStr, 14);
   const recentPct = recent.due > 0 ? Math.round((recent.done / recent.due) * 100) : null;
+  // The graph already ends at the archive date (the page freezes `todayStr`
+  // there); this note is so the card itself says why it stopped.
+  const archivedNote = habit.archivedAt
+    ? ` · archived ${new Date(habit.archivedAt).toLocaleDateString()}`
+    : "";
 
   // Ascending counted days feed the milestone dates positionally, so this list
   // must stay in date order — `daysDoneDates` sorts.
@@ -43,6 +48,7 @@ export function HabitGraphCard({ habit, completedByDate, valueByDate, todayStr }
           <p className="text-[11px] font-mono text-on-surface-variant mt-0.5">
             {habitTypeLabel(habit)} · {daysDone} days done
             {recentPct !== null ? ` · last 14 days: ${recent.done}/${recent.due} (${recentPct}%)` : ""}
+            {archivedNote}
           </p>
         </div>
       </div>

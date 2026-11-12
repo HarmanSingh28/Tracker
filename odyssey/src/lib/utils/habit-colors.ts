@@ -128,14 +128,22 @@ export function getHabitScheduledDays(habit: {
 }
 
 /**
+ * Returns a Date's local calendar date string formatted as YYYY-MM-DD.
+ * The one formatter every "local day" consumer should share, so a UTC instant
+ * read as local time never drifts between call sites (rule 17).
+ */
+export function getLocalDateStr(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/**
  * Returns the current local calendar date string formatted as YYYY-MM-DD.
  */
 export function getLocalTodayStr(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  return getLocalDateStr(new Date());
 }
 
 /**
