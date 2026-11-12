@@ -4,23 +4,24 @@
 :root, .light {
   --background: #F8F5FB;
   --body-bg: #F8F5FB;
-  /* HD31 -- the radiant-glow layer (body::before). Owner spec (2026-11-12, v3):
+  /* HD31 -- the radiant-glow layer (body::before). Owner spec (2026-11-12, v3+):
      a SUBTLE VERTICAL CENTER-BAND gradient -- brightness varies ONLY
-     horizontally, uniform from top to bottom, center slightly brighter with a
-     smooth symmetric falloff to both edges. No beams, no strong glow, no
-     harsh transitions: seven bell-shaped stops give an S-curve falloff with no
-     visible shoulder, and the peak alpha is a whisper (light) / a lift (dark).
-     Stops are color-mix over --primary, so the tint tracks each theme's own
-     accent from the design system and follows a theme switch automatically
-     (the token lives inside the theme block). */
+     horizontally, with a smooth symmetric falloff to both edges. No beams, no
+     strong glow, no harsh transitions: seven bell-shaped stops give an S-curve
+     falloff with no visible shoulder, and the peak alpha is a whisper (light) /
+     a lift (dark). Stops are color-mix over --primary, so the tint tracks each
+     theme's own accent from the design system and follows a theme switch
+     automatically (the token lives inside the theme block). The layer is static
+     (no movement/breathing) and is masked to fade away above the top and bottom
+     bars so it never forms an edge at the app chrome. */
   --body-glow: linear-gradient(
     to right,
     color-mix(in srgb, var(--primary) 0%, transparent) 0%,
-    color-mix(in srgb, var(--primary) 3%, transparent) 20%,
-    color-mix(in srgb, var(--primary) 8%, transparent) 38%,
+    color-mix(in srgb, var(--primary) 4%, transparent) 15%,
+    color-mix(in srgb, var(--primary) 10%, transparent) 32%,
     color-mix(in srgb, var(--primary) 14%, transparent) 50%,
-    color-mix(in srgb, var(--primary) 8%, transparent) 62%,
-    color-mix(in srgb, var(--primary) 3%, transparent) 80%,
+    color-mix(in srgb, var(--primary) 10%, transparent) 68%,
+    color-mix(in srgb, var(--primary) 4%, transparent) 85%,
     color-mix(in srgb, var(--primary) 0%, transparent) 100%
   );
   --surface: #FFFDFF;
@@ -138,11 +139,11 @@
   --body-glow: linear-gradient(
     to right,
     color-mix(in srgb, var(--primary) 0%, transparent) 0%,
-    color-mix(in srgb, var(--primary) 4%, transparent) 20%,
-    color-mix(in srgb, var(--primary) 13%, transparent) 38%,
+    color-mix(in srgb, var(--primary) 6%, transparent) 15%,
+    color-mix(in srgb, var(--primary) 15%, transparent) 32%,
     color-mix(in srgb, var(--primary) 22%, transparent) 50%,
-    color-mix(in srgb, var(--primary) 13%, transparent) 62%,
-    color-mix(in srgb, var(--primary) 4%, transparent) 80%,
+    color-mix(in srgb, var(--primary) 15%, transparent) 68%,
+    color-mix(in srgb, var(--primary) 6%, transparent) 85%,
     color-mix(in srgb, var(--primary) 0%, transparent) 100%
   );
   --surface: #0b1326;
@@ -354,14 +355,16 @@
     color: var(--on-surface);
   }
 
-  /* HD31 -- the center-band background, code-drawn (owner spec v3 above).
+  /* HD31 -- the center-band background, code-drawn (owner spec v3+ above).
      A separate fixed layer rather than background-attachment:
      fixed: the fixed element is its own compositor layer, so scrolling
      repaints nothing (the jank rule the comment above protects) while the
-     band still holds still behind content. It paints above the body canvas
-     but below every content node, so opaque cards keep their contrast in both
+     band stays static behind content. It paints above the body canvas but
+     below every content node, so opaque cards keep their contrast in both
      themes. z-index: -1 joins the root stacking context's negative layer,
-     which paints after the canvas background and before content. */
+     which paints after the canvas background and before content. The mask
+     fades the band out near the top and bottom app chrome so no edge/strip is
+     visible at the bars. */
   body::before {
     content: "";
     position: fixed;
@@ -369,21 +372,24 @@
     z-index: -1;
     pointer-events: none;
     background: var(--body-glow);
-  }
-
-  /* The breathing is opacity-only, so it never triggers repaint: the layer is
-     already its own compositor surface. Keyframes live inside the
-     no-preference gate per the house convention (PERF-9a); under
-     `prefers-reduced-motion: reduce` the shorthand never applies, so no
-     separate reduce rule is needed. */
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes body-glow-breathe {
-      0%, 100% { opacity: 0.72; }
-      50% { opacity: 1; }
-    }
-    body::before {
-      animation: body-glow-breathe 9s ease-in-out infinite;
-    }
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(env(safe-area-inset-top, 0px) + 2rem),
+      black calc(env(safe-area-inset-top, 0px) + 5.5rem),
+      black calc(100% - env(safe-area-inset-bottom, 0px) - var(--app-nav-h) - 1.5rem),
+      transparent calc(100% - env(safe-area-inset-bottom, 0px) - 0.75rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(env(safe-area-inset-top, 0px) + 2rem),
+      black calc(env(safe-area-inset-top, 0px) + 5.5rem),
+      black calc(100% - env(safe-area-inset-bottom, 0px) - var(--app-nav-h) - 1.5rem),
+      transparent calc(100% - env(safe-area-inset-bottom, 0px) - 0.75rem),
+      transparent 100%
+    );
   }
 
   h1, h2 {
@@ -1051,18 +1057,8 @@ html[data-lowend] [class*="backdrop-blur"]:not([data-blur-essential]) {
   backdrop-filter: none;
 }
 
-/* HD31 -- the background glow's low-end fallback, driven by the same two
-   switches as PERF-7e. The static gradient STAYS (it is one pre-composited
-   layer, far cheaper than the blur passes above strip); only the continuous
-   breathing stops. Both rules come after the animation declaration in file
-   order, so plain `animation: none` wins the cascade without !important. */
-@media (prefers-reduced-transparency: reduce) {
-  body::before {
-    animation: none;
-  }
-}
-
-html[data-lowend] body::before {
-  animation: none;
-}
+/* HD31 -- the background glow is fully static (no breathing/movement). The
+   single pre-composited layer remains under the same low-end and
+   reduced-transparency switches as PERF-7e because it is cheaper than the blur
+   passes those switches already strip. */
 

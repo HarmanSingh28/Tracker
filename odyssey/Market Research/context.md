@@ -907,106 +907,16 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 
 **Verification:** `npm run verify` EXIT 0 (tsc, lint 0 errors, 53 suites / 756 tests, `next build` with `/stats/habits` prerendered). No visual device pass at 390px in light/dark was run from the agent environment.
 
-### 2026-11-10 - D2 Pomodoro timer shipped (click-to-edit, persisted)
 
-**What shipped:** Pomodoro layout inside the habit focus session for time-unit habits — default 25 min focus / 5 min relax repeating, each focus phase banks minutes via the existing max-model log path. Duration edited by tapping the clock while stopped (inline number input, Enter/blur commits, Escape cancels); validation `focus > relax > 0` with toast on reject. Cycle counter, phase tag, and settings gear removed per owner instruction. Session persists across page/app close via `logger` `readJson`/`writeJson` (restored on mount in `useLayoutEffect`), cleared on restart/close.
+### 2026-11-12 - HD31 background refined: static, brighter flanks, faded near bars, edge removed
 
-**Durable fix:** the ring SVG sat `absolute` above the clock button and swallowed clicks on desktop and mobile — `pointer-events-none` on the SVG (and `relative` on the button) made tap-to-edit work.
+**Owner request (follow-up to shipped HD31):** slightly increase brightness to the left and right of the center line; make the background fully static (no movement while using the app, remove breathing); fade the vertical band a little above the top and bottom bars; eliminate the top/bottom edge artifact.
 
-**Verification:** `tsc --noEmit` clean for touched files, eslint 0 errors on touched files, `npm run test` 53 suites / 756 tests passed, `npm run verify` EXIT 0.
+**What changed:** `src/app/globals.css` only. The `--body-glow` center-band stops were widened/brightened on the flanks in both themes (light 0/4/10/14/10/4/0 at 0/15/32/50/68/85/100; dark 0/6/15/22/15/6/0 at the same positions) while keeping the same peak and smooth symmetric falloff over each theme's `--primary`. The `body::before` layer is now static: the breathing keyframes/animation and low-end/transparency `animation: none` overrides were removed. A vertical `mask-image` fades the layer to transparent near the top and bottom chrome (using `env(safe-area-inset-*)` and `--app-nav-h`) so the band never forms a hard strip at the bars.
 
-### 2026-11-10 - DS-1 Astryx compatibility spike SHIPPED (no app UI changed)
+**Durable note:** the band remains a single fixed compositor layer behind content (no scroll-jank/background-attachment), brightness varies horizontally and stays uniform through the visible middle, and theme colors still come from `--primary` tokens so light/dark switches follow automatically.
 
-**Verdict: GO** for `DS-2`/`DS-3`, ADR 0008 §Findings carries all measured facts. `@astryxdesign/core@0.7.11` + `@stylexjs/stylex@0.19.1` (required peer — dist still imports the stylex runtime) installed; **production bundle of installed-but-unused deps: zero** (502.6 KB JS / 23.2 KB CSS vs 502.3/23.2 baseline). Scratch route (`/astryx-spike`) built, verified live in production + dev servers, then deleted.
-
-**Durable findings:** (1) **barrel import = +626 KB gzip / one 406 KB chunk — subpath imports (`@astryxdesign/core/<Component>`) are mandatory**, they cost +51 KB JS +38 KB CSS per importing route only; (2) `astryx.css` 269 KB raw/42 KB gzip, zero network imports — offline-clean; (3) SSR/hydration zero-reported-error under Next 16.3.5 Turbopack incl. `next dev`; React ARIA-quality components (required `label`, `isDisabled`, aria-busy loading); (4) **dark mode is NOT driven by bare `data-theme` on `<html>`, nor by our `.dark` class** — needs their `Theme` component or token-var mapping wired to `theme-store` (DS-2's mechanism), and carries **65 CSS-level `prefers-reduced-motion` rules**; (5) palette renders Meta blue, not Odyssey violet — DS-2 maps `globals.css` vars onto Astryx token names; (6) the `npx astryx` CLI prints exact live prop tables and caught every wrong call in my first draft; (7) first-paint vs post-hydration primary shade differs slightly (0,100,224 → 1,113,227) — re-check in DS-2 screenshots; (8) postinstall (an `astryx init` nudge, no network/writes) left blocked by allowScripts policy.
-
-**Verification:** `npm run verify` clean (tsc, lint, 53 suites/756 tests, build) after the scratch route's deletion; `measure-bundle` re-baselined; light + dark screenshots at root (`astryx-spike-*.png`); servers killed via script (`down` free-freed 3000/3001/3100 — first spike render 404'd because a **stale server** kept answering with the pre-rebuild build).
-
-### 2026-11-10 - Astryx adopted as UI primitive source (ADR 0008, plan only, no code)
-
-**Owner decision:** after a project analysis + web research on Meta Astryx (Meta's open-source React design system — MIT, React 19+, pre-compiled CSS with `className` support, CSS-var theming, agent-facing CLI), the owner said "use it as much as we can" and update the docs. Registered as **ADR 0008** (`docs/adr/0008-astryx-design-system.md`) + three features in `plans/phase-2.md` §4.8: `DS-1` compatibility spike (NOT BUILT — SSR/hydration, Tailwind v4 cascade, dark/light on Odyssey tokens, bundle `measure-bundle`, reduced-motion/lowend, offline; appends findings to the ADR), `DS-2` token-alignment layer (BLOCKED on DS-1), `DS-3` progressive primitive adoption ladder (BLOCKED on DS-2). **Wholesale adoption was explicitly rejected in the ADR** (beta status, second token system, bundle/perf/identity risk) — "as much as we can" means maximising use *within* repo constraints once DS-1 clears.
-
-**Durable constraints for whoever builds it:** `globals.css` stays the only token source (Astryx styled through its vars, never instead of them; no Astryx theme packages); every adopted component satisfies the full DoD; per-adoption bundle comparison recorded; a runtime-fetching Astryx surface is a blocker, not debt; Base UI primitives (`button`/`dialog`/`switch`) migrate only on a concrete defect.
-
-**No code, no schema, no gates run** — docs-only change (`plan.js check` clean, index regenerated; 5 pre-existing no-status-token warnings unchanged).
-
-### 2026-11-09 - B series closed: B11 and B12 marked DECLINED by owner decision
-- B11 (habit stacking "After A, do B" + temptation bundles): changed from DEFERRED to DECLINED — by owner decision 2026-11-09, need not to work on. Do not re-open without a fresh owner instruction.
-- B12 (flexible habits, rollover, hardening window): changed from NOT BUILT to DECLINED — by owner decision 2026-11-09, need not to work on. Do not re-open without a fresh owner instruction.
-- All other B series items are already SHIPPED, DECLINED, or PARTIAL with prior owner decisions.
-
-### 2026-11-09 - plan: XL16 reels/Shorts tally on the home-screen widget (plan only, no code)
-
-**What was added:** `XL16` in `main_plan.md` §7.4 (Phase 5, Wallpaper and widgets) - the BrainPal reels/Shorts count (`BP-1`, Phase 2 §4.7) displayed on the `XL12` Glance widget. Status is `BLOCKED`, not `NOT BUILT`: it waits on two named dependencies that do not exist yet (`XL12`'s widget surface, and `BP-1`'s counter, which is itself `GATED` on a Play Accessibility-policy decision + ADR).
-
-**Durable constraint for whoever builds it:** a Glance widget is native and cannot read IndexedDB, and the web layer is only a WebView of the deployed site - so the tally must be stored natively by the counter service and mirrored **read-only** through `android-bridge.ts`. The widget must not create a wake loop (Glance's own `updatePeriodMillis`; Android floors it at 30 min, and the midnight reset is derived, not alarmed), must default off with a defined frozen "counting off" state, and must say **minutes** rather than a count if `BP-1` ships the `UsageStatsManager` fallback.
-
-**No code, no schema, no gates run** - docs-only change.
-
-### 2026-11-09 - workflow restructure: plan CLI, phase spec files, /verify batch audit (SHIPPED)
-
-**Owner-requested change to how agents work, not to the app.** The mandatory session read was ~160K tokens (main_plan 343KB + context.md 202KB read whole before any code). It is now ~15K.
-
-- **`main_plan.md` phase sections moved verbatim** into `plans/phase-1.md` ... `plans/phase-7.md` + `plans/phase-performance.md` by `scripts/split-mainplan.ps1` (line-range extraction, nothing rewritten). `main_plan.md` keeps §0-§2, gains a **generated §2.5 index** (one line per feature, built by `node scripts/plan.js reindex` between `PHASE-INDEX` markers), then §10-§12 unchanged.
-- **`scripts/plan.js`** owns all status reads/writes: `list / next / show / done / status / refs / reindex / check / queue`. `done` and `status` edit the phase-file line AND regenerate the index in one step, so they cannot drift. `refs` automates the cross-reference sweep. `check` fails on status conflicts and a stale index (it is a dry run - it never writes).
-- **Pre-commit hook** `.githooks/pre-commit` (repo root; `npm run postinstall` sets `core.hooksPath .githooks`): runs `plan.js check` when plan files are staged, and **blocks commits that touch app code but neither the plan nor `context.md`**. Bypass only with `--no-verify` for genuinely docs-exempt changes.
-- **`npm run verify`** = typecheck → lint → tests → build, cheapest that can fail first.
-- **`scripts/dev-server.ps1 up|down|status`** replaces the raw `Start-Process` incantation (start on 3100 + assert `Ready`, kill 3001/3100 by port PID). **Port 3000 is the owner's server and is never stopped by an agent** — `down` skips it by design.
-- **`context.md` §9 is a rolling window** (~6 newest entries). 16 older entries archived to `Market Research/context-log.md` by `scripts/split-context.ps1` (1417 → 814 lines). Durable learnings should be stored in Hindsight; recall instead of re-reading archives. Two session entries that had been pasted inside §0.2 were relocated (the 11-09 one back into §9, the 11-01 one to the archive).
-- **`/verify`** (new OpenCode command, `.opencode/commands/verify.md`): models queue each shipped feature via `plan.js queue add <ID> "<brief>"`; at 5 the queue is full and the owner runs `/verify`, which runs `npm run verify` once and audits all five (status honest, cross-refs swept, session log recorded), reports anything wrong in app terms, then clears the queue.
-- **Root `AGENTS.md`** slimmed to a 60-second orientation + pointer; **`odyssey/AGENTS.md`** is the canonical rulebook (rules 7/11/12 and the commit sequence now reference the tooling; a new "The plan CLI and the /verify queue" section carries the wise-use instructions). `FEATURE_WORKFLOW.md` Stage 3 and `DEVELOPMENT_PLAN.md` §6.5 updated to match.
-
-**Verified:** `plan.js check` parses 332 feature lines / 318 ids, 0 conflicts, index fresh; `done`/`status` round-trip exercised (HD15 DECLINED → back to NOT BUILT); queue fill to 5/5 and clear exercised. Gates for the tooling commit itself: `npm run verify` (tsc, lint, 53 suites / 756 tests, build) — see §10.
-
-**Durable lesson:** Windows PowerShell 5.1 reads BOM-less `.ps1` files as ANSI — an em-dash in a script string breaks the whole file at parse time. Keep `.ps1` scripts ASCII-only; the repo's own encoding guard test caught the class in `src/`, but scripts/ is outside its walk.
-
-### 2026-11-05 - C2 quick schedule: one-settle load (skeleton in the prerendered fallback) (SHIPPED)
-
-**The report:** opening the quick schedule on any day "snaps many times to settle": an empty screen, then the days without the rail line, then the line, then a jump to the top.
-
-**Why it happened:** the route reads `?date=` with `useSearchParams`, so Next prerenders the `Suspense` fallback as the route's **entire HTML**. That fallback was a centred spinner, so the first paint was a blank screen. The real page then painted a short "Loading schedule blocks" block and only then the rail — three different page heights in a row. Two separate `scrollTo({ top: 0 })` effects (one on `[dateStr]`, one on `[loading]`) then fired after the height changes, which is the visible jump to the top.
-
-**Fix:** one loading frame for both states. `src/components/schedule/day-schedule-skeleton.tsx` exports `DayScheduleRailSkeleton` (the rail wrapper with the **real** `before:` line classes, plus 24 placeholder rows sized by `calculateBlockHeight(60)` — the same curve the real cards use) and `DayScheduleSkeleton` (header bar + allocation card + that rail), which is now the `Suspense` fallback and therefore the prerendered HTML. The in-page `loading` branch renders the same rail. Data fills the frame in place, so nothing above the fold changes height. The two scroll effects collapse into one `useIsomorphicLayoutEffect` keyed on `[dateStr]` that also sets `history.scrollRestoration = "manual"`; it runs before paint, so the reset cannot be seen. The skeleton is `aria-hidden`, with `LoadingIndicator` rendered `sr-only` inside it so the busy state is still announced (and A6's indicator keeps its one caller).
-
-**Proof, not assumption:** `.next/server/app/day-schedule.html` now contains the rail-line class, a `00:00` label and the allocation skeleton, and contains no spinner. Before the change the same file held only the spinner.
-
-**Verification:** `tsc --noEmit` 0; `npm run lint` 0 errors (81 warnings); 53 suites / **756 tests**; `next build` compiled. No browser run (no display) and no background server.
-
-### 2026-11-05 - C2 quick schedule: merge compares the DISPLAYED category; Enter leaves the last row (SHIPPED)
-
-**The report:** two adjacent blocks both showing "Rest & Sleep", typed `sleep`, Enter — no merge. The merge was comparing raw stored values. A block with **no stored category** is painted from its hour (`Rest & Sleep` at 23:00, `Deep Focus` at 10:00), so a blank block and a block stored `sleep` could show identical chips and still refuse to join. The blank-vs-nonblank rule added earlier in the day made that visible.
-
-**Fix:** `schedule-category-key.ts` now owns `defaultCategoryForHour` and `effectiveCategoryKey` (the hour-default table moved out of `day-schedule/page.tsx`, whose `normalizeCategory` reads it). `findAdjacentMergeMinutes` compares `effectiveCategoryKey(category, hour)` on both sides, and treats two uncategorised blocks as one group at any hour — nothing was chosen, so nothing can disagree. A merge also never loses a category: when the survivor is blank and the swallowed block carried one, the survivor inherits it. The planner's `findMerge` deliberately keeps blank as its own group because the planner paints blank as "Open Slot", not an hour default.
-
-**Enter on the last row** now leaves writing mode: the textarea blurs instead of silently keeping focus with nowhere to move. The resulting blur is the Enter echo and is skipped by the value-aware suppression, so nothing is saved twice.
-
-**Verification:** `tsc --noEmit` 0; `npm run lint` 0 errors (81 warnings); 53 suites / **756 tests** (2 more merge-rule tests: blank-at-23:00 joins a `sleep` block; two uncategorised blocks join across differing hour defaults); `next build` compiled. No browser run (no display) and no background server.
-
-### 2026-11-05 - C2 quick schedule: Enter cursor, row keys, and merge rules (SHIPPED)
-
-**Three defects, one root cause.** The row renderer and `handleSaveRow` built their key as `rowKey(row)` (no date), while `rememberedByRowKey`, `pickedCats` and the focus lookup used `rowKey(row, dateStr)`. For empty rows those differ (`g${startMin}` vs `e${dateStr}__${startMin}`), so: the remembered category never resolved on an empty row and every newly named block saved with an EMPTY category; the cursor could never be focused into an empty row; and two days' empty rows at the same hour still shared one `editingValues` slot. Every call site in the page now passes `dateStr`.
-
-**The cursor is now moved after the merge, by minute.** The old effect fired on the first store write (the title update), before the merge deleted neighbours — it focused a row that was about to vanish, which is the "cursor disappears when blocks merge" report. `handleKeyDown` now awaits `handleSaveRow` and only then arms `pendingFocusMinRef` (the next row's `startMin`); the effect focuses the first surviving row at or after that minute. Index was also wrong because a merge shifts indices.
-
-**Enter's echo blur is suppressed, value-aware.** Enter saves, then focus moves (or the textarea unmounts) and fires blur, which saved the same row again — a duplicate block for empty rows and a race against the merge for block rows. Blur is skipped only when the key AND the text match the Enter save, so text typed after Enter is still saved.
-
-**Merge category rules.** A BLANK category is now its own group in both `findAdjacentMergeMinutes` and the planner's `findMerge`: `canonicalCategoryKey("")` folds to "work", which is how an uncategorised block merged into an unrelated work block and came out wearing its category. A merge that would produce a 00:00–24:00 union is refused — the page trims whole-day rows to their first hour on load, so that merge would lose 23 hours on reload. Draft text is cleared when a save consumes it, so a deleted block cannot be resurrected from a stale `editingValues` entry.
-
-**Verification:** `tsc --noEmit` 0; `npm run lint` 0 errors (81 warnings); 53 suites / 754 tests (4 new); `next build` compiled. No background server was left running.
-
-**SESSION 2026-11-07 — HD12 evening reflection + frog removal:**
-- `db.ts`: `ScheduleBlock.reflection?: string` added (additive, no migration needed).
-- `completion-fraction-header.tsx`: removed `nextHabit` display from habits slide. Header now shows `Habits X/Y · All done ✓` or `Habits X/Y · Next: —`. `selectNextUnloggedHabit`/`habit-priority.ts` kept — wallpaper still uses it. `isHabitCompletedOnDate` import removed (was unused after change).
-- `planner-content.tsx`: added reflection box at bottom of day-blocks listing (`textarea "How would you make tomorrow better?"`), "Review Today" button appears when today has pending hours, tapping it scrolls to first unreviewed hour. Reflection loads from newest block's `reflection` field; saves to all blocks of the day. Optional — never blocks closing. No tomorrow carryover.
-- `main_plan.md`: HD12 updated to reflect built scope; HD11 marked on hold.
-- NOT done (left for owner decision): evening 20:00 reminder should navigate to planner or stay as modal; HD8 (evening defence alert) unchanged.
-
-**SESSION 2026-11-09 — B/C/HD series plan clean-up:**
-- `main_plan.md` updated: C3 + C4 marked DECLINED 2026-11-09 (remaining scope closed); A8 marked CLOSED (all halves accounted for); B8 marked CLOSED (cue/reward shipped, note/Why/identity/2-min DECLINED 2026-11-04); B11 + B12 marked DECLINED 2026-11-09 (habit stacking and flexible habits closed); HD16 + HD17 + HD20 marked DECLINED (dependents of declined B11/B12).
-- No code changes — docs-only update.
-- Open features still remaining: HD8–HD12 (evening alerts, morning flow, reflection partial), HD15 (breathing pacer), D3/D5 (category analytics, Focus Guard), D8 (focus animation), E2/E4/E5/E7–E13 and beyond. Phase 1 performance audit (PERF) remains the standing recommendation as next investigative work.
-
+**Verification:** `npm run verify` EXIT 0 — typecheck, lint (0 errors, pre-existing warnings only), 53 suites / 775 tests, `next build` clean. Dev server restarted on 3100 for checks and stopped before commit (`port 3000 left alone`). Verify queue was over-full (9/5) so HD31 was not re-queued; status updated via `plan.js`.
 
 ## §10 Git + task state (the ONE live entry — overwrite it, never append)
 
@@ -1015,8 +925,8 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-12 (planner reflection visibility + D5 import fix):** the "How would you make tomorrow better?" box on a Planner day is hidden before **12:00 local time** and on **future days**; it appears from noon onward for today and past days (saving unchanged). This sits on top of the D5 duplicate-import fix (`31d96b7`), which merged two `planner-block-time` import statements into one after an intermediate edit re-imported `minuteOfLabel` twice and broke the planner route at runtime. Earlier in session: D5 Focus Guard nudge (`061c5f7`), HD14/HD15 → Phase 7 (`27f976b`), D1 focus-icon tap fixes (`4cfbc96`, `34bacf4`, `707ebb4`), PERF-8 round 2 + E2 challenge strips on `/stats/habits` (`4a1f8b6`). `npm run verify` EXIT 0 (53 suites / 775 tests); `plan.js check` OK.
-- **Working tree at this write-back:** this commit carries the reflection-visibility change (`src/components/planner/planner-content.tsx`) and this context write-back. Unrelated modified/untracked files remain intentionally unstaged: `../docs/HINDSIGHT.md`, `.gitignore`, `Market Research/context-log.md` (deleted), `Market Research/ai-web-dev-toolkit.md`, `android/.idea/...`, `package.json`/`package-lock.json`, `scripts/fix-mojibake.js`, `scripts/plan.js`, `docs/AI-TOOLKIT.md`, `docs/skills/`, `src/components/habits/pomodoro-settings-modal.tsx`, `../scripts/`.
-- **Verify queue:** D5 added; queue is over-full — run `/verify` and `queue clear` when ready (owner).
-- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface the held `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2 items: `D8`, `E4` (weekly report half), `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`; `HD14`/`HD15` deferred to Phase 7.
-- **Hindsight quota cleared (2026-11-11):** earlier `429`/cap block cleared; pending payloads posted. §9 rolling window can be trimmed on a future pass.
+- **2026-11-12 (HD31 background refined — static, brighter flanks, faded near bars):** follow-up to shipped HD31 on top of recent planner/D5/E2/D1 commits (`063198c`, `31d96b7`, `061c5f7`, `4a1f8b6`, `27f976b`, `f9c5b0e`). `src/app/globals.css`: `--body-glow` flanks brightened/widened in light+dark, breathing removed so the band is fully static, and `body::before` masked to fade away above the top/bottom chrome (safe-area + nav-aware) to eliminate the top/bottom edge artifact. Band remains a fixed compositor layer behind content, uniform through the visible middle, tinted by each theme's `--primary`. `npm run verify` EXIT 0 (53 suites / 775 tests), build clean. HD31 status note updated via `plan.js`; verify queue over-full (9/5) so not re-queued.
+- **Working tree at this write-back:** this commit carries `src/app/globals.css`, `Market Research/context.md`, `plans/phase-2.md`, and `main_plan.md` (index). Unrelated modified/untracked files remain intentionally unstaged: `../docs/HINDSIGHT.md`, `.gitignore`, `Market Research/context-log.md` (deleted), `Market Research/ai-web-dev-toolkit.md`, `android/.idea/caches/deviceStreaming.xml`, `package.json`/`package-lock.json`, `scripts/fix-mojibake.js`, `scripts/plan.js`, `docs/AI-TOOLKIT.md`, `docs/skills/`, `src/components/habits/pomodoro-settings-modal.tsx`, `../scripts/`.
+- **Servers:** port 3000 left alone (owner). Dev server used on 3100 for checks was stopped before commit; 3001/3100 free.
+- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Run `/verify` and `queue clear` when ready (queue over-full). Open Phase 2 items include `D8`, `E4` (weekly report half), `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`; `HD14`/`HD15` deferred to Phase 7.
+
