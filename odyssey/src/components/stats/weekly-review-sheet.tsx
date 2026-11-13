@@ -9,18 +9,16 @@ import type { WeeklyReview } from "@/lib/utils/weekly-review";
 /**
  * E4 - the weekly review's half-page sheet, draggable.
  *
- * The height is CONTINUOUS, never a jump between two states: it follows the
- * finger or the wheel 1:1 between 60vh and 92vh and stays where it is let go.
- * Scrolling or dragging up grows it, down shrinks it, and an upward gesture
- * never closes it. Only the top bar drag (past the close threshold), the
- * backdrop and Escape close it.
+ * The height is CONTINUOUS and follows the scroll in real time: scrolling or
+ * dragging inside the sheet moves the top edge (header included) 1:1 with the
+ * gesture, between 60vh and 92vh, with no snap and no per-step animation. The
+ * rows take only the travel the height cannot absorb, so sheet and scroll read
+ * as one motion. An upward gesture never closes; only the top bar drag past
+ * the close threshold, the backdrop and Escape do.
  *
- * The body is one gesture doing two jobs: it scrolls the rows, and travel left
- * over at either end resizes the sheet, so the list and the sheet edge move as
- * one motion. The page behind is locked, so nothing underneath moves either.
- *
- * Rows arrive weakest first, so the sheet reads as a work list rather than a
- * report. Same bottom-sheet shape as the profile sheet.
+ * The page behind is locked while the sheet is open, so nothing underneath
+ * moves either. The gesture plumbing is the shared `useSheetDrag` hook, the
+ * same one the habit session modal uses. Rows arrive weakest first.
  */
 interface WeeklyReviewSheetProps {
   review: WeeklyReview;
@@ -30,7 +28,7 @@ interface WeeklyReviewSheetProps {
 /** Height bounds as a share of the viewport. */
 const MIN_VH = 60;
 const MAX_VH = 92;
-/** The top bar may be pulled this far while dragging, as close feedback. */
+/** The top bar may be pulled down to this height while dragging, as close feedback. */
 const PULL_VH = 18;
 
 function percent(rate: number): string {
@@ -42,21 +40,49 @@ function pxPerVh(): number {
 }
 
 export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
-  const [vh, setVh] = useState(MIN_VH);
+  const [vh, setVhState] = useState(MIN_VH);
+  // The gesture code reads the live height through this ref: the wheel listener
+  // is registered once, so it cannot close over a render-time value.
+  const vhRef = useRef(MIN_VH);
+  const setVh = (v: number) => {
+    vhRef.current = v;
+    setVhState(v);
+  };
+  // True only while settling the one case that deserves animation: a top-bar
+  // pull that went below the minimum and was released short of closing. Every
+  // gesture-driven change stays unanimated so the height tracks in real time.
+  const [settling, setSettling] = useState(false);
   const bodyRef = useRef<HTMLDivElement | null>(null);
-  /** Where the list sat when the gesture began; travel is measured from here. */
+  /** The sheet and list state the running gesture started from. */
   const fromRef = useRef({ vh: MIN_VH, scrollTop: 0, room: 0 });
   const drag = useSheetDrag();
 
-  // Recall the start of the gesture. The drag library reports total travel,
-  // so every height is computed from this snapshot rather than accumulated.
   const captureStart = () => {
     const body = bodyRef.current;
     fromRef.current = {
-      vh,
+      vh: vhRef.current,
       scrollTop: body ? body.scrollTop : 0,
       room: body ? Math.max(0, body.scrollHeight - body.clientHeight) : 0,
     };
+  };
+
+  // THE gesture mapping, shared by wheel, touch and mouse: travel changes the
+  // sheet height first (1:1, so the header moves the moment you scroll), and
+  // only what the height cannot absorb goes to the list scroll. Everything is
+  // computed absolutely from the start snapshot, so direction reversals and
+  // clamped bounds fall out without accumulation errors.
+  const applyTravel = (dy: number) => {
+    const { vh: startVh, scrollTop, room } = fromRef.current;
+    const unit = pxPerVh();
+    if (!unit) return;
+    const nextVh = Math.min(MAX_VH, Math.max(MIN_VH, startVh - dy / unit));
+    const absorbed = (startVh - nextVh) * unit;
+    const leftover = dy - absorbed;
+    const body = bodyRef.current;
+    if (body && leftover !== 0) {
+      body.scrollTop = Math.min(room, Math.max(0, scrollTop - leftover));
+    }
+    setVh(nextVh);
   };
 
   // Escape closes, matching every other sheet here.
@@ -84,18 +110,21 @@ export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
     };
   }, []);
 
-  // Wheel: the list scrolls normally, and travel past either end resizes the
-  // sheet instead of being swallowed, so the two read as one motion.
-  const onBodyWheel = (e: React.WheelEvent) => {
-    const body = bodyRef.current;
-    if (!body) return;
-    const unit = pxPerVh();
-    if (!unit) return;
-    const atTop = body.scrollTop <= 0;
-    const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 1;
-    if (e.deltaY > 0 && atBottom) setVh((v) => Math.min(MAX_VH, v + e.deltaY / unit));
-    else if (e.deltaY < 0 && atTop) setVh((v) => Math.max(MIN_VH, v + e.deltaY / unit));
-  };
+  // Wheel goes through the same mapping, but React's onWheel is passive, so a
+  // native non-passive listener is needed to stop the browser double-scrolling
+  // while the height is absorbing the travel.
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      captureStart();
+      applyTravel(-e.deltaY);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div
@@ -109,27 +138,31 @@ export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
         onClick={(e) => e.stopPropagation()}
         style={{ height: `${vh}vh` }}
         className={`relative flex w-full max-w-lg flex-col overflow-hidden rounded-t-[32px] bg-surface-container border border-outline/15 shadow-2xl p-5 ${
-          drag.dragging ? "select-none" : "transition-[height] duration-150 ease-out"
+          drag.dragging ? "select-none" : settling ? "transition-[height] duration-200 ease-out" : ""
         }`}
       >
-        {/* Top bar: the grab handle. Pulling it down lowers the sheet with the
-            finger; letting go springs back, or closes once it is past the
-            threshold, so the sheet is never stranded halfway. */}
+        {/* Top bar: the grab handle. The sheet follows the pull 1:1 and stays
+            where released; past the threshold it closes. No spring-back snap:
+            every resting height between the bounds is valid now. */}
         <div
           {...drag.dragProps(() => ({
             upClamp: 0,
             downClamp: 480,
             start: captureStart,
             move: (dy: number) => {
+              setSettling(false);
               const unit = pxPerVh();
               if (unit) setVh(Math.min(MAX_VH, Math.max(PULL_VH, fromRef.current.vh - dy / unit)));
               return 0;
             },
             end: (dy: number) => {
               if (dy > CLOSE_DRAG_PX) onClose();
-              // Only a pull that went below the resting height springs back;
-              // a grab at 92vh that barely moved stays where it was.
-              else setVh((v) => Math.max(MIN_VH, v));
+              // A pull that went below the resting height settles back to it;
+              // a grab higher up that barely moved stays where it was left.
+              else if (dy > 0 && vhRef.current < MIN_VH) {
+                setSettling(true);
+                setVh(MIN_VH);
+              }
             },
           }))}
           className="shrink-0 touch-none select-none space-y-2"
@@ -155,7 +188,8 @@ export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
           </div>
         </div>
 
-        {/* Body: the rows take the travel first, the sheet grows with the rest. */}
+        {/* Body: scroll here moves the header in real time - the height takes
+            the travel first, the rows take the rest. */}
         <div
           ref={bodyRef}
           {...drag.dragProps(() => ({
@@ -163,26 +197,11 @@ export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
             downClamp: 480,
             start: captureStart,
             move: (dy: number) => {
-              const { vh: startVh, scrollTop, room } = fromRef.current;
-              const body = bodyRef.current;
-              // Where the list should sit after this much travel, and how much
-              // of the travel that absorbed. Both come from the pointer, so
-              // the browser never pans underneath at the same time.
-              const wanted = Math.min(room, Math.max(0, scrollTop - dy));
-              const eaten = scrollTop - wanted;
-              if (body) body.scrollTop = wanted;
-              const rest = dy - eaten;
-              const unit = pxPerVh();
-              if (rest !== 0 && unit) {
-                setVh(Math.min(MAX_VH, Math.max(MIN_VH, startVh - rest / unit)));
-              } else if (unit) {
-                setVh(Math.min(MAX_VH, Math.max(MIN_VH, startVh)));
-              }
+              applyTravel(dy);
               return 0;
             },
             end: () => {},
           }))}
-          onWheel={onBodyWheel}
           className="mt-3 flex-1 touch-none overflow-y-auto overscroll-contain"
         >
           {review.habits.length === 0 ? (
