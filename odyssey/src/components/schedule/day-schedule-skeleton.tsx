@@ -83,7 +83,7 @@ export function DayScheduleSkeleton() {
       {/* The skeleton is decorative; this is what a screen reader hears. */}
       <LoadingIndicator label="Loading schedule blocks" className="sr-only" />
 
-      <header className="sticky top-0 z-40 bg-surface-container-lowest/97 px-4 py-2.5 border-b border-outline/10">
+      <header className="sticky top-0 z-40 bg-surface-container-lowest px-4 py-2.5 border-b border-outline/10">
         <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
           <div className="w-10 h-10 rounded-xl bg-surface-container-low border border-outline/10 shrink-0" />
           <div className="flex-1 min-w-0 space-y-1.5">

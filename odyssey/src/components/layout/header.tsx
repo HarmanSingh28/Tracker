@@ -52,10 +52,14 @@ export function Header() {
           part of every screen's first paint. The rank is now earned in days done
           (ADR 0005), not in consecutive days. */}
       {user && <RankUpDialog daysDone={daysComplied} />}
-      {/* No backdrop-blur: the fixed header re-samples the scrolling backdrop
-          every frame and was a live scroll-jank source on Android (PERF pass).
-          A near-opaque tint keeps the separation without the blur pass. */}
-      <header className="fixed top-0 w-full z-40 pt-safe bg-surface/97 border-b border-outline/10">
+      {/* Fully opaque bar (no /97 tint): the owner asked for the chrome to be
+          solid, not see-through. The blur is a NARROW strip hanging just below
+          the bar's bottom edge, not a full-header backdrop pass: the fixed
+          header re-sampled the whole scrolling backdrop every frame and was a
+          live scroll-jank source on Android (PERF pass), while a h-3 strip
+          samples a tiny area. PERF-7e's low-end / reduced-transparency
+          switches still strip the blur, leaving the plain opaque bar. */}
+      <header className="fixed top-0 w-full z-40 pt-safe bg-surface border-b border-outline/10">
         <div className="h-14 px-3 sm:px-4 max-w-xl sm:max-w-2xl mx-auto flex items-center justify-between gap-2">
           {/* Logo Title */}
           <div className="flex items-center">
@@ -114,6 +118,10 @@ export function Header() {
             </button>
           </div>
         </div>
+        {/* Frosted edge: blurs the page content sliding under the bar's
+            bottom edge so the boundary reads soft instead of a hard cut.
+            The mask fades the blur out downward so it has no visible edge. */}
+        <div aria-hidden="true" className="app-header-frost backdrop-blur-sm pointer-events-none absolute inset-x-0 -bottom-3 h-3" />
       </header>
 
       {/* Profile Settings Sheet -- mounted from the first open onwards (PERF-5). */}

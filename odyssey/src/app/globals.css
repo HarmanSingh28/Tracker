@@ -1037,6 +1037,23 @@ button, a, input, select {
   }
 }
 
+/* HD31 -- the frosted strip that hangs just under the fixed top bar. The owner
+   asked for the bar's bottom edge to be slightly blurred so the boundary reads
+   soft. It is a NARROW strip (h-3) instead of a full-header backdrop pass: the
+   fixed header re-sampling the whole scrolling backdrop every frame was a live
+   scroll-jank source on Android (PERF pass), while a 12px strip samples a tiny
+   area. The mask fades the frost out downward so the strip has no visible
+   edge of its own.
+
+   The blur itself is the `backdrop-blur-sm` utility on the element (both the
+   prefixed and unprefixed property): a hand-written `backdrop-filter` here is
+   dropped by the production CSS minifier, which keeps only the -webkit- form
+   that current Chrome no longer honours. */
+.app-header-frost {
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+
 /* PERF-7e -- the low-end fallback. A device the shell flags via
    `<html data-lowend>` (rule: src/lib/utils/low-end.ts) gets flat translucent
    surfaces instead of live backdrop-filter passes; `prefers-reduced-transparency`

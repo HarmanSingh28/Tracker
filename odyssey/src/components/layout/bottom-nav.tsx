@@ -16,8 +16,10 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    /* No backdrop-blur -- same scroll-jank reason as the fixed header. */
-    <nav className="fixed bottom-0 w-full z-40 pb-safe bg-surface-container-lowest/97 border-t border-outline/10">
+    /* Fully opaque bar (no /97 tint): the owner asked for the chrome to be
+       solid, not see-through. No backdrop-blur -- same scroll-jank reason as
+       the fixed header. */
+    <nav className="fixed bottom-0 w-full z-40 pb-safe bg-surface-container-lowest border-t border-outline/10">
       <div className="h-[var(--app-nav-h)] px-1 flex items-center justify-around max-w-xl sm:max-w-2xl mx-auto">
         {navItems.map((item) => {
           const isActive = pathname === item.path;
