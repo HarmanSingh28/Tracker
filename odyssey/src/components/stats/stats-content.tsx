@@ -19,7 +19,8 @@ import { useRouter } from "next/navigation";
 import { useUserStore } from "@/lib/stores/user-store";
 import { db, type Habit, type HabitLog, type ScheduleBlock } from "@/lib/db";
 import { HabitsStatsSection } from "@/components/stats/habits-stats-section";
-import { getWeekComparison } from "@/lib/utils/weekly-completion";
+import { getWeekComparison, type WeekComparison } from "@/lib/utils/weekly-completion";
+import { getWeeklyReview, type WeeklyReview } from "@/lib/utils/weekly-review";
 import { buildHistoryMaps, logsByHabitDateMap } from "@/lib/utils/habit-stats";
 import { calculateRank, getRankInfo, getNextRank } from "@/lib/utils/gamification";
 import { getJourneyStartDate, getJourneyDayNumberForDate } from "@/lib/utils/journey";
@@ -132,6 +133,11 @@ export function StatsContent() {
   const weekComparison = useMemo(
     () => getWeekComparison(habits, habitLogs, todayStr),
     [habits, habitLogs, todayStr]
+  );
+
+  const weeklyReview = useMemo(
+    () => getWeeklyReview(habits, habitLogs, weekComparison ? [weekComparison] : [], todayStr),
+    [habits, habitLogs, weekComparison, todayStr]
   );
 
   const logsByHabitDate = useMemo(() => logsByHabitDateMap(habitLogs), [habitLogs]);
@@ -593,6 +599,7 @@ export function StatsContent() {
         historyByHabit={historyByHabit}
         todayStr={todayStr}
         weekComparison={weekComparison}
+        weeklyReview={weeklyReview}
       />
 
       {/* WALLPAPER STUDIO GATEWAY CARD -- hidden entirely when the wallpaper

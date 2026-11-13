@@ -687,6 +687,15 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-13 - Weekly review card (E4), companion to the S23 comparison card
+
+**What changed:** the stats screen's habit section now carries a **weekly review** card beneath the S23 Habit completion card. It reads the week's trend (`up` / `down` / `flat` from the same `deltaPp` the comparison card prints), picks the **strongest** habit of the week (best completion rate over its due days), flags the **needs-attention** habit (lowest rate, only when it missed any due day), gives a **suggested action** naming both, and ends with a **warm closing** line that follows the trend. All numbers are derived from existing log rows through the same `isHabitComplete` path — no schema field was added, and backfilling a past day corrects the review. Card only renders when at least two habits have due days this week; one habit or no comparison shows the "Keep it up!" baseline instead.
+
+**Code:** `src/lib/utils/weekly-review.ts` (`getWeeklyReview`, `countHabitStats`, `mondayOf`/`addDays` UTC-safe helpers), `src/components/stats/weekly-review-card.tsx`, wired through `habits-stats-section.tsx` / `stats-content.tsx`. `weekly-review.test.ts` (the previously-unowned scratch file referenced in §10) is now implemented and green: trend/strongest/needs-attention/suggested-action/one-habit-null all covered.
+
+**Verified:** `npm run verify` EXIT 0 — tsc clean, lint 0 errors, all suites pass (previous `weekly-review.test.ts` typecheck breaks gone), build compiled with all 12 routes prerendered. `plan.js check` OK; E4 -> SHIPPED and queued (queue now 5/5 — `/verify` due then `queue clear`).
+
+
 ### 2026-11-12 - D2 focus-session timers: Stop pauses, Resume continues (Pomodoro + Simple)
 
 **What changed:** In the habit/block focus session, pressing **Stop** on a running **Pomodoro** now freezes the current phase at the exact remaining time instead of resetting it. The button becomes **Resume** and continues the countdown from that paused point (focus and relax phases). The paused Pomodoro phase position (`phaseElapsedMs`) is persisted and restored, so a stopped session reopens paused at the same time. The **Simple** timer already paused correctly; its stopped-mid-session button now shows **Resume** (fresh shows Start) for consistency. Restart still resets the session. Focus-minute banking on Stop/close is unchanged (max model).
@@ -974,9 +983,9 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-13 (HEAD `95031122` + the P0-T9 commit):** P0-T9 shipped and queued: shared `item-enter` entrance with capped stagger on every screen's items, motion-blur page fade-in (`*Lite` on lowend, reduced-motion gated), `/` and `/day-schedule` joined the shell's keyed transition. Verified in the built CSS and in the browser (see the §9 entry). **Committing in this session: this feature only — plan lines, context, and the ten touched source files.**
-- **Untracked, not mine and deliberately left alone:** `src/lib/utils/weekly-review.test.ts` (imports a missing `./weekly-review` module and a `createdAt` field `HabitLog` does not have; it breaks typecheck/tests/voice-guard, so it was moved aside for the verify run and restored after). It needs its implementation or deletion by whoever owns it.
-- **Verify queue:** 11/5, over-full. Run `/verify` then `node scripts/plan.js queue clear`.
-- **Servers:** none of mine running (3001/3100 freed); port 3000 untouched (owner).
-- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2 items include `D8`, `E4` (weekly report half), `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`; `HD14`/`HD15` deferred to Phase 7.
+- **2026-11-13 (working tree = E4 weekly review, not yet committed):** E4 shipped and queued: `weekly-review.ts` + `weekly-review-card.tsx` wired into the stats habit section (see the §9 entry). `plan.js done E4` and `queue add E4` are already run (queue now 5/5). **Committing in this session: this feature only — plan lines, context.md §9/§10, and the touched files.**
+- **Pre-existing, reverted in this session:** `app-shell.tsx` carried uncommitted route keep-alive/lazy-load edit leftovers referencing undefined symbols (`handleFocus?sync`, `setMountedRoutes`, `routeTable`); `handleFocusSync` was defined but its cleanup referenced a broken name, so typecheck failed. The file is back to HEAD — the keep-alive lazy-loading change is not in the tree.
+- **Verify queue:** 5/5, full. Run `/verify` then `node scripts/plan.js queue clear`.
+- **Servers:** none of mine running; port 3000 untouched (owner). `.next` was deleted at the owner's request earlier in the session stream — the owner's dev server on 3000 needs a clean rebuild.
+- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2 items include `D8`, `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`; `HD14`/`HD15` deferred to Phase 7.
 

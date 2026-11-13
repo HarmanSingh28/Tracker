@@ -65,6 +65,12 @@
       "brief": "entrance animation on every screen's items + motion-blur page fade-in",
       "status": "SHIPPED",
       "added": "2026-11-13"
+    },
+    {
+      "id": "E4",
+      "brief": "weekly review",
+      "status": "SHIPPED",
+      "added": "2026-11-13"
     }
   ]
 }
