@@ -73,10 +73,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // immediately, the rest follow one at a time in `warmOrder`.
   const [mountedRoutes, setMountedRoutes] = useState<string[]>(() => [pathname]);
 
-  // Warm-up chain. Started once, from the screen the user landed on; a route
-  // the user navigates to joins through the render below without waiting for
-  // the chain.
+  // Warm-up chain. Started once, from the screen the user landed on, and only
+  // AFTER that screen has rendered its own content; a route the user navigates
+  // to joins through the render below without waiting for the chain.
   const initialPathRef = useRef(pathname);
+  const chainFrameRef = useRef<number>(0);
+  const fallbackTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const pending = warmOrder.filter((route) => route !== initialPathRef.current);
@@ -112,10 +114,58 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       });
     };
 
-    const id = requestAnimationFrame(step);
+    // P0-T11: the chain used to start on a bare rAF from this effect, and later
+    // on requestIdleCallback. Both fire while React is still hydrating and the
+    // initial bundles are still executing -- the browser reports "idle" between
+    // React's slices -- and the first background screen's chunk fetch + parse +
+    // render then stole ~220 ms from the screen the user actually opened
+    // (content landed ~760 ms instead of ~540 ms, measured A/B, 3 runs each).
+    //
+    // The reliable signal is the landing screen itself: the warm-up starts only
+    // once the route the user opened has rendered real content (its wrapper has
+    // children with actual text, i.e. its lazy chunk has executed and painted).
+    // A 4 s fallback covers a landing screen that renders nothing (hard error),
+    // so the background warm-up can still proceed.
+    const beginChain = () => {
+      if (cancelled) return;
+      chainFrameRef.current = requestAnimationFrame(step);
+    };
+
+    let fallbackTimer: number | null = window.setTimeout(beginChain, 4000);
+    fallbackTimerRef.current = fallbackTimer;
+    let armed = false;
+    const arm = () => {
+      if (armed || cancelled) return;
+      armed = true;
+      if (fallbackTimer !== null) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      // Two frames: let the landing screen's paint settle before the first
+      // background mount queues behind it.
+      requestAnimationFrame(() => {
+        if (cancelled) return;
+        requestAnimationFrame(beginChain);
+      });
+    };
+
+    const observer = new MutationObserver(() => {
+      if (cancelled) return;
+      const current = document.querySelector(
+        `[data-route="${CSS.escape(initialPathRef.current)}"]`
+      );
+      if (current && current.childElementCount > 0 && (current.textContent || "").length > 80) {
+        observer.disconnect();
+        arm();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
     return () => {
       cancelled = true;
-      cancelAnimationFrame(id);
+      observer.disconnect();
+      cancelAnimationFrame(chainFrameRef.current);
+      if (fallbackTimerRef.current !== null) clearTimeout(fallbackTimerRef.current);
     };
     // Runs once: the warm order is a module constant and the chain starts from
     // the landing screen captured at mount.
@@ -131,6 +181,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     .map((route) => (
       <div
         key={route}
+        data-route={route}
         className={`page-transition min-h-full ${route === pathname ? "" : "hidden"}`}
       >
         {routeTable[route]}

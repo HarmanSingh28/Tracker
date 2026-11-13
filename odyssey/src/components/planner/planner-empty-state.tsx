@@ -7,6 +7,14 @@ interface PlannerEmptyStateProps {
    */
   isPastDay: boolean;
   /**
+   * The schedule read is still in flight. The screen shows the timeline shell
+   * (the slots exist) but must not CLAIM the day is blank while the answer is
+   * unknown, so the heading switches to a waiting line. P0-T11: this replaces
+   * the old show-nothing-until-loaded gate, which held the whole screen back
+   * for the database round-trip.
+   */
+  isLoading?: boolean;
+  /**
    * Optional click handler. When provided, the entire empty state becomes
    * clickable for quick scheduling access.
    */
@@ -32,7 +40,7 @@ interface PlannerEmptyStateProps {
  * `globals.css`, matching `keystonePulse` (M2) and `date-ring-pulse`, so
  * honouring reduced motion costs no JS and no hydration-time flash.
  */
-export function PlannerEmptyState({ isPastDay, onClick }: PlannerEmptyStateProps) {
+export function PlannerEmptyState({ isPastDay, isLoading, onClick }: PlannerEmptyStateProps) {
   return (
     <div
       role={onClick ? "button" : undefined}
@@ -131,7 +139,9 @@ export function PlannerEmptyState({ isPastDay, onClick }: PlannerEmptyStateProps
 
       <div className="space-y-1.5">
         <h3 className="text-base font-bold text-on-surface">
-          {isPastDay
+          {isLoading
+            ? "Loading your day…"
+            : isPastDay
             ? "Nothing was scheduled on this day"
             : "Your day is a clean slate"}
         </h3>

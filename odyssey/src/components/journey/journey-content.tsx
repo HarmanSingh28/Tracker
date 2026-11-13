@@ -41,6 +41,9 @@ export function JourneyContent() {
   const containerRef = useRef<HTMLDivElement>(null);
   const todayRef = useRef<HTMLDivElement>(null);
   const [isTodayInView, setIsTodayInView] = useState(true);
+  // Blocks arrive after the profile id resolves (the query is keyed to the
+  // journey start), so this mounts empty and fills in. The screen renders its
+  // shell from `user` immediately.
   const [allBlocks, setAllBlocks] = useState<ScheduleBlock[]>([]);
 
   // Dynamic day range: allows extending infinitely forward and scrolling back to Day 1
@@ -54,11 +57,6 @@ export function JourneyContent() {
     completedPath: "",
     upcomingPath: "",
   });
-
-  useEffect(() => {
-    fetchUser();
-    db.scheduleBlocks.toArray().then(setAllBlocks);
-  }, [fetchUser]);
 
   const activeDay = useMemo(() => {
     return getJourneyDayNumber(user?.createdAt);
@@ -80,6 +78,32 @@ export function JourneyContent() {
   const endDay = useMemo(() => {
     return activeDay + futureDaysCount;
   }, [activeDay, futureDaysCount]);
+
+  // P0-T11: a whole-table read is a startup cost the visible screen pays
+  // for. Only the rendered window's days are needed, and `date` is an
+  // indexed field, so read exactly those rows once the range is known.
+  // The read re-runs when the window grows (expand buttons) -- rows inside an
+  // already-fetched window are unchanged, so this stays correct, and the extra
+  // reads happen only on a user tap.
+  useEffect(() => {
+    if (!user?.createdAt) return;
+    let cancelled = false;
+    const start = getDateForJourneyDay(startDay, user.createdAt);
+    const end = getDateForJourneyDay(endDay, user.createdAt);
+    db.scheduleBlocks
+      .where("date")
+      .between(start, end, true, true)
+      .toArray()
+      .then((rows) => {
+        if (!cancelled) setAllBlocks(rows);
+      })
+      .catch(() => {
+        if (!cancelled) setAllBlocks([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.createdAt, startDay, endDay]);
 
   // Map of completion statistics for every day in range
   const dayStatsMap = useMemo(() => {

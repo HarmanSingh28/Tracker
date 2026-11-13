@@ -687,6 +687,57 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-13 - First screen opens fast; the screen you open gets the device first (P0-T11)
+
+**What changed:** three fixes to the cold-open path, driven by measurement rather than
+guesses:
+
+1. **The background warm-up no longer steals the landing screen's device time.** The P0-T10
+   warm-up chain started on a `requestAnimationFrame` from an effect, which fires while React
+   is still hydrating and the initial bundles are still executing; `requestIdleCallback`
+   did not help either -- the browser reports "idle" between React's slices, so the first
+   background screen's chunk fetch + parse + render still landed in the middle of the
+   landing screen's work. Measured A/B (blocking rAF for the first 1.2 s): content landed
+   ~540 ms without the chain vs ~700-760 ms with it. The chain now starts only when the
+   route the user actually opened has rendered its own content: each wrapper carries a
+   `data-route` attribute, and the chain's trigger watches for the landing wrapper to have
+   real content (children + text) before arming, with a 4 s fallback. Cold-open content:
+   **~760 ms -> ~530 ms**, measured over 4 clean runs. All 8 screens still warm, in order,
+   right after (~570 ms), revisits still instant (~73 ms measured), zero console errors.
+2. **The planner paints real content at first paint.** The screen used to render nothing
+   until the database answered (~300 ms after the shell painted). Its empty-state card is
+   now the first paint, with a "Loading your day..." heading while the read is in flight;
+   the card cannot claim "Your day is a clean slate" until the read resolves (the
+   confident-false-zero guard moved into the card, replacing the old show-nothing gate).
+   A failed read settles the card with its timeline showing rather than a false blank claim.
+3. **Journey stops reading the entire schedule table at startup.** It read every schedule
+   row ever created just to colour day markers; it now reads only the rendered window's
+   days through the indexed `date` field, re-reading only when the window grows (a user
+   tap). This screen is in the warm-up chain, so the whole-table read competed with
+   whatever screen the user opened first.
+
+**The load-bearing measurement lesson:** "the browser is idle" and "React is done" are not
+the same thing. `requestIdleCallback` fired at ~170 ms and cost the landing screen ~220 ms.
+The only reliable signal that the landing screen no longer needs the device is the landing
+screen's own rendered content. Reuse this pattern for any future background work started
+from the shell.
+
+**Code:** `src/components/layout/app-shell.tsx` (data-route attrs + content-triggered warm
+start), `src/components/planner/planner-empty-state.tsx` (+`isLoading` waiting heading),
+`src/components/planner/planner-content.tsx` (card as first paint), `src/lib/utils/planner-empty-state.ts`
+(+ its test, single-argument contract), `src/components/journey/journey-content.tsx`
+(indexed window read).
+
+**Verified:** `npm run verify` EXIT 0 (55 suites / 782 tests, build compiles). Browser pass
+on 3100 at 412x900: cold `/planner` content 523-547 ms across 4 runs (was 682-860 ms), warm
+chain joins at ~560-590 ms with all 8 wrappers in the owner's order, keep-alive revisit
+73 ms, empty-state settles to "Your day is a clean slate" (never stuck on the waiting
+heading), landing on `/habits` and `/stats` works identically (chain keyed to whatever
+route opened), zero console errors.
+
+**Not checked:** real Android device (IndexedDB open is costlier there; the direction of
+the win is the same); no screenshot pairs (no visual change by design).
+
 ### 2026-11-13 - Progressive startup, screens stay alive, habit cards finally animate (P0-T10)
 
 **What changed:** the app no longer blocks on everything before showing a screen. The
@@ -1038,14 +1089,16 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-13 (working tree = P0-T10 progressive startup + keep-alive, not yet committed):**
-  Today's stream shipped three features: `P0-T9` (`1e7d405f`, item entrances + motion-blur
-  page fade), `E4` (`af913857`, weekly review card on stats), and now `P0-T10` — staged
-  one-at-a-time screen warm-up in the owner's order, visited routes stay mounted (hidden, not
-  unmounted) so revisits never rebuild, and the habits list finally gets the shared
-  `item-enter` entrance (its `AnimatePresence initial={false}` was suppressing the very first
-  mount, the one users always see). See the §9 entry. **Committing in this session: this
-  feature only — plan lines, context.md §9/§10, habits page, app-shell.**
+- **2026-11-13 (working tree = P0-T11 first-screen fast path, not yet committed):**
+  Today's stream shipped four features: `P0-T9` (`1e7d405f`, item entrances + motion-blur
+  page fade), `E4` (`af913857`, weekly review card), `P0-T10` (progressive startup +
+  keep-alive) and now `P0-T11` — the background warm-up chain waits for the landing screen's
+  own rendered content before starting (cold-open content ~760 ms -> ~530 ms measured), the
+  planner paints its empty-state card at first paint (waiting heading until the database
+  answers, never a false "clean slate"), and journey reads only the days it renders instead
+  of the whole schedule table. See the §9 entry. **Committing in this session: this feature
+  only — plan lines, context.md §9/§10, app-shell, planner-empty-state (+util/test),
+  planner-content, journey-content.**
 - **`/` and `/wallpaper` are prefetch-only, never background-mounted.** Both redirect on
   mount (`/` -> `/planner` once onboarding is done, `/wallpaper` -> `/stats` when the wallpaper
   is off); a warmed `/wallpaper` dragged a fresh `/planner` visit to `/stats` during a probe.
@@ -1057,7 +1110,11 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
   while the page is still hidden in the warm-up, so it is over before the page is revealed.
   Use the CSS `item-enter` class for anything that must animate on each open; a framer
   entrance is only right for a page that is mounted and visible in the same frame.
-- **Verify queue:** 13/5 — over-full. Run `/verify` then `node scripts/plan.js queue clear`.
+- **"Browser idle" is not "React done."** `requestIdleCallback` fired mid-hydration and cost
+  the landing screen ~220 ms. Background work started from the shell must wait for the
+  landing screen's rendered content (`data-route` wrapper has children + text), not for an
+  idle callback. Pattern and numbers in the §9 P0-T11 entry.
+- **Verify queue:** 14/5 — over-full. Run `/verify` then `node scripts/plan.js queue clear`.
 - **Servers:** 3100 is mine and must be stopped before the report; port 3000 untouched (owner).
 - **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held
   `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token

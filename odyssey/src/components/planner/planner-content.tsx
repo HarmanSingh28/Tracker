@@ -1264,14 +1264,19 @@ export function PlannerContent() {
         )
       )}
 
-      {/* M3 - Zero-block state for the selected day. 
+      {/* M3 - Zero-block state for the selected day.
           Only shown when there are NO blocks - hides the 24-hour timeline.
           Click opens the quick scheduling window (same behavior as journey page).
-          Gated on `blocksLoading` so it cannot claim a day is blank before the read resolves. */}
-      {shouldShowPlannerEmptyState(blocksLoading, blocks) ? (
+          P0-T11: shown immediately with isLoading set while the read is in
+          flight, so the screen has real content on the first paint instead of
+          waiting out the database round-trip. The card switches to the waiting
+          heading and cannot claim the day is a clean slate until the read
+          resolves. */}
+      {shouldShowPlannerEmptyState(blocks) ? (
         <PlannerEmptyState
           isPastDay={isSelectedPastDay}
-          onClick={handleOpenQuickSchedule}
+          isLoading={blocksLoading}
+          onClick={blocksLoading ? undefined : handleOpenQuickSchedule}
         />
       ) : (
         /* 24-Hour Chrono Stream Timeline
