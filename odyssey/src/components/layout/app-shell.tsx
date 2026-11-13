@@ -71,11 +71,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
   
-  // Hide shell header/bottom-nav on root page and day-schedule (has its own header + back nav)
+  // Hide shell header/bottom-nav on root page and day-schedule (has its own header + back nav).
+  // P0-T9: these two routes bypass the shell's keyed transition div below, so
+  // they get the same page-open animation here.
   if (pathname === "/" || pathname === "/day-schedule") {
     return (
       <>
-        {children}
+        <div key={pathname} className="page-transition min-h-full">
+          {children}
+        </div>
         {afterPaint && <AppUpdateModal />}
       </>
     );

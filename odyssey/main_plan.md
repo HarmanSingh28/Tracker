@@ -344,7 +344,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 
 | Phase file | Features |
 |---|---|
-| [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 85 lines, 3 open |
+| [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 85 lines, 2 open |
 | [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 39 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 21 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 25 lines, 25 open |
@@ -357,7 +357,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 
 **3.1 Stabilise tasks (carry-over from the old Phase 0)**
 - [x] **P0-T8** -- De-AI the app's voice: rewrite marketing-speak user-facing copy and storytelling comments in plain language. `SHIPPED` · spec: `plans/phase-1.md L16`
-- [ ] **P0-T9** -- Entrance animation on every screen's items + motion-blur page fade-in. `NOT BUILT` · spec: `plans/phase-1.md L20`
+- [x] **P0-T9** -- Entrance animation on every screen's items + motion-blur page fade-in. `SHIPPED` · spec: `plans/phase-1.md L20`
 - [x] **P0-T1** -- Land in-flight theme work + fix `matchMedia` leak. `SHIPPED` · spec: `plans/phase-1.md L22`
 - [x] **P0-T2** -- Refresh knowledge graph (`graphify update .`). `SHIPPED` · spec: `plans/phase-1.md L23`
 - [x] **P0-T3** -- Category normalisation: promote `normalizeCategory()` to a shared util, narrow the union, document alias re.... `SHIPPED` · spec: `plans/phase-1.md L24`

@@ -435,35 +435,113 @@
   scrollbar-width: none;
 }
 
-/* Smooth Page & View Transitions */
-@keyframes pageFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(6px);
+/* Smooth Page & View Transitions (P0-T9). A screen now opens with a short
+   blur that resolves to sharp -- the cheap stand-in for the motion blur the
+   owner asked for -- on top of the tiny fade it already had. Keyframes and
+   the classes that use them live inside the reduced-motion query, so the
+   animation simply does not exist for users who opted out. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pageFadeIn {
+    0% {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(6px);
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0px);
+      transform: none;
+    }
   }
-  100% {
-    opacity: 1;
-    transform: none;
+
+  @keyframes viewSlideIn {
+    0% {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0px);
+      transform: none;
+    }
+  }
+
+  /* PERF-7e: blurring a whole page is a per-frame repaint pass low-end
+     devices skip; they keep the original fade only. */
+  @keyframes pageFadeInLite {
+    0% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes viewSlideInLite {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .page-transition {
+    animation: pageFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .view-transition {
+    animation: viewSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html[data-lowend] .page-transition {
+    animation-name: pageFadeInLite;
+  }
+
+  html[data-lowend] .view-transition {
+    animation-name: viewSlideInLite;
   }
 }
 
-.page-transition {
-  animation: pageFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes viewSlideIn {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .view-transition {
+    animation: none;
   }
 }
 
-.view-transition {
-  animation: viewSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+/* P0-T9 -- the habits screen's item entrance, shared by every screen's
+   cards. Fill mode is `backwards`, not `both`: `backwards` holds the hidden
+   start state through the stagger delay and then RELEASES the element, while
+   `both` would pin the final keyframe's `transform: none` over the
+   hover/active/drag transforms the same cards carry for the rest of their
+   life. Per-item stagger comes from an inline `animationDelay`. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes itemRiseIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .item-enter {
+    animation: itemRiseIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-enter {
+    animation: none;
+  }
 }
 
 /* Smooth Interactive Micro-animations */

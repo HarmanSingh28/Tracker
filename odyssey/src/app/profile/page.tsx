@@ -126,7 +126,7 @@ export default function ProfilePage() {
         </div>
 
         {/* 1. Identity Hero Banner */}
-        <section className="rounded-3xl bg-surface-container border border-outline/15 p-4 sm:p-5 shadow-lg relative overflow-hidden space-y-4">
+        <section className="item-enter rounded-3xl bg-surface-container border border-outline/15 p-4 sm:p-5 shadow-lg relative overflow-hidden space-y-4">
           {/* Subtle ambient glow behind avatar */}
           <div className="absolute -top-12 -left-12 w-44 h-44 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-12 -right-12 w-44 h-44 rounded-full bg-secondary/10 blur-3xl pointer-events-none" />
@@ -179,7 +179,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 2. Appearance & Theme Selection */}
-        <section className="rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3">
+        <section className="item-enter rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "40ms" }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-primary font-bold text-sm">
               <Palette className="w-4 h-4" />
@@ -194,7 +194,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 3. Personal Details (Editable) */}
-        <section className="rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3.5">
+        <section className="item-enter rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3.5" style={{ animationDelay: "80ms" }}>
           <div className="flex items-center gap-2 text-primary font-bold text-sm">
             <User className="w-4 h-4" />
             <span>Personal Information</span>
@@ -292,7 +292,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 4. Concrete Milestones & Stats */}
-        <section className="rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3">
+        <section className="item-enter rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "120ms" }}>
           <div className="flex items-center gap-2 text-primary font-bold text-sm">
             <Target className="w-4 h-4" />
             <span>Journey Performance</span>
@@ -320,7 +320,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 5. Unlocked Badges */}
-        <section className="rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3">
+        <section className="item-enter rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "160ms" }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-primary font-bold text-sm">
               <Award className="w-4 h-4" />
@@ -371,7 +371,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 5b. Wallpaper Control -- OFF by default */}
-      <section className="rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3">
+      <section className="item-enter rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "200ms" }}>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-surface-container border border-outline/15 flex items-center justify-center text-primary shrink-0">
@@ -429,7 +429,7 @@ export default function ProfilePage() {
       <ArchivedHabitsCard />
 
       {/* 6. Account & Data Actions */}
-        <section className="rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3">
+        <section className="item-enter rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "240ms" }}>
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
               <span className="text-xs font-bold text-on-surface">Data &amp; Progress Reset</span>

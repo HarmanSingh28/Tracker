@@ -421,6 +421,24 @@ export function DayScheduleContent() {
 
   const [loading, setLoading] = useState(true);
 
+  // P0-T9: the rows' entrance stagger plays once per date load. A saved row
+  // re-keys (an empty-stretch key becomes the block's id), which remounts it --
+  // without this gate every save would replay the entrance. The class drops
+  // after the intro window and only comes back on a date flip.
+  const [rowsIntro, setRowsIntro] = useState<{ date: string; done: boolean }>({
+    date: "",
+    done: false,
+  });
+  useEffect(() => {
+    if (loading) return;
+    const t = window.setTimeout(
+      () => setRowsIntro({ date: dateStr, done: true }),
+      520
+    );
+    return () => window.clearTimeout(t);
+  }, [dateStr, loading]);
+  const rowsAnimate = rowsIntro.date !== dateStr || !rowsIntro.done;
+
   // Reloading shows the spinner again; done during render so React Compiler
   // doesn't flag a synchronous setState in an effect.
   const [prevDateStr, setPrevDateStr] = useState<string | null>(null);
@@ -1289,8 +1307,11 @@ export function DayScheduleContent() {
            (stacking context + containing block for the in-card category
            dropdown above), so the low-end kill-switch must not strip it. */
         data-blur-essential
-        style={{ minHeight: cardMinHeight }}
-        className={`group relative flex items-center gap-3 p-3 rounded-2xl border border-l-4 ${cat.leftBorder} select-none ${
+        style={{
+          minHeight: cardMinHeight,
+          animationDelay: `${Math.min(index, 10) * 30}ms`,
+        }}
+        className={`${rowsAnimate ? "item-enter " : ""}group relative flex items-center gap-3 p-3 rounded-2xl border border-l-4 ${cat.leftBorder} select-none ${
           cat.cardBg
         } ${cat.cardBorder} backdrop-blur-xl my-1 shadow-sm ${stackClass} ${
           isDragging
@@ -1593,7 +1614,7 @@ export function DayScheduleContent() {
             Above the day-title input: the allocation is the read-at-a-glance
             summary of the day, while the title is a note the user writes about
             it. Reading order now leads with the day's shape. */}
-        <section className="p-3.5 rounded-2xl bg-surface-container-low border border-outline/10 space-y-2.5 shadow-sm">
+        <section className="item-enter p-3.5 rounded-2xl bg-surface-container-low border border-outline/10 space-y-2.5 shadow-sm">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-on-surface flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-primary" />

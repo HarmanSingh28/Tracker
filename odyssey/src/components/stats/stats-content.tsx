@@ -432,7 +432,7 @@ export function StatsContent() {
       </div>
 
       {/* Hero Rank Card - Akiflow Obsidian Glassmorphism */}
-      <div className="relative overflow-hidden rounded-3xl bg-surface-container-low/95 p-4 sm:p-5 border border-outline/[0.08] shadow-lg space-y-3.5">
+      <div className="item-enter relative overflow-hidden rounded-3xl bg-surface-container-low/95 p-4 sm:p-5 border border-outline/[0.08] shadow-lg space-y-3.5">
         <div className="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
         <div className="flex items-start justify-between gap-3 relative z-10">
           <div className="flex items-center gap-3 min-w-0">
@@ -479,7 +479,7 @@ export function StatsContent() {
       </div>
 
       {/* MONTHLY HEATMAP CALENDAR (Akiflow Dark Glassmorphism) */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-surface-container-low/95 border border-outline/[0.08] space-y-4 shadow-sm">
+      <div className="item-enter p-4 sm:p-5 rounded-3xl bg-surface-container-low/95 border border-outline/[0.08] space-y-4 shadow-sm" style={{ animationDelay: "40ms" }}>
         {/* Month Navigation Header */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -602,7 +602,8 @@ export function StatsContent() {
       {wallpaperResolved && wallpaperEnabled && (
         <Link
           href="/wallpaper"
-          className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-surface-container-low via-surface-container-low to-background border border-primary/30 hover:border-primary/60 p-4 sm:p-5 shadow-[0_0_24px_rgba(108,0,255,0.08)] hover:shadow-[0_0_32px_rgba(108,0,255,0.18)] transition-all duration-300 block"
+          className="item-enter group relative overflow-hidden rounded-3xl bg-gradient-to-br from-surface-container-low via-surface-container-low to-background border border-primary/30 hover:border-primary/60 p-4 sm:p-5 shadow-[0_0_24px_rgba(108,0,255,0.08)] hover:shadow-[0_0_32px_rgba(108,0,255,0.18)] transition-all duration-300 block"
+          style={{ animationDelay: "80ms" }}
         >
         <div className="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-primary/15 blur-2xl pointer-events-none group-hover:bg-primary/25 transition-all" />
         <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-full blur-xl pointer-events-none" />
@@ -633,7 +634,7 @@ export function StatsContent() {
       {/* 2x2 KPI Matrix (Akiflow Obsidian Glass) */}
       <div className="grid grid-cols-2 gap-3">
         {/* Days Done */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden">
+        <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "120ms" }}>
           <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
             <Flame className="w-4 h-4 shrink-0" />
             <span>Days Done</span>
@@ -650,7 +651,7 @@ export function StatsContent() {
         </div>
 
         {/* Diamonds */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden">
+        <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "150ms" }}>
           <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
             <Gem className="w-4 h-4 shrink-0" />
             <span>Diamonds</span>
@@ -667,7 +668,7 @@ export function StatsContent() {
         </div>
 
         {/* Total XP */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden">
+        <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "180ms" }}>
           <div className="flex items-center gap-1.5 text-xs font-semibold text-sky-400">
             <Zap className="w-4 h-4 shrink-0" />
             <span>Total XP</span>
@@ -684,7 +685,7 @@ export function StatsContent() {
         </div>
 
         {/* Adherence */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden">
+        <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "210ms" }}>
           <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
             <TrendingUp className="w-4 h-4 shrink-0" />
             <span>Adherence</span>

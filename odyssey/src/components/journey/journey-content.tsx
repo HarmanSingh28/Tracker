@@ -261,7 +261,7 @@ export function JourneyContent() {
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-6">
       {/* Odyssey Progress Summary Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-surface-container p-5 border border-outline/10 shadow-xl space-y-4">
+      <div className="item-enter relative overflow-hidden rounded-3xl bg-surface-container p-5 border border-outline/10 shadow-xl space-y-4">
         <div className="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
         <div className="absolute -left-12 -bottom-12 w-40 h-40 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none" />
 
@@ -322,7 +322,9 @@ export function JourneyContent() {
       {/* B14  -  quick-capture inbox (owner placement: the Journey page). Sits
           between the progress banner and the trail so a thought can be parked
           the moment the page opens, before scrolling into the days. */}
-      <InboxSection />
+      <div className="item-enter" style={{ animationDelay: "60ms" }}>
+        <InboxSection />
+      </div>
 
       {/* Gamified Winding Journey Road Canvas */}
       <div ref={containerRef} className="relative w-full flex flex-col items-center py-3">

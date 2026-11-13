@@ -952,6 +952,21 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 
 **Not checked:** real Android device (the jank budget of the 12px strip is argued, not measured), and no 390px phone-width pass for the frost strip.
 
+### 2026-11-13 - P0-T9 item entrances + motion-blur page fade-in (SHIPPED)
+
+**Owner request:** "add animation of items as it is in habits page", then "add a motion blur and a tiny fade in effect when i open any other screen."
+
+**What shipped:** one shared CSS entrance, `itemRiseIn` behind `.item-enter` (the habits-card feel: opacity 0 / y 10 / scale 0.97, 0.28s `cubic-bezier(0.16,1,0.3,1)`), with small capped per-item stagger delays, applied to: stats (hero, calendar, wallpaper link, 4 KPI cards), habit-graph cards, journey banner + inbox wrapper, profile's 7 sections, shop banner/pills/rows, planner hour slots (top-to-bottom stagger by hour), day-schedule rows, and the wallpaper screen. The page open (`pageFadeIn`/`viewSlideIn`) now also plays a short `filter: blur(8px)` resolving to sharp — the owner's motion blur — with `*Lite` keyframes swapping the blur out under `html[data-lowend]`, and both transitions moved under `prefers-reduced-motion` gates like every other animation in the file. `/` and `/day-schedule` joined the app shell's keyed page-transition div.
+
+**Durable decisions/traps:**
+1. **Entrance animations must use fill mode `backwards`, never `both`**, when the element also carries hover/active/drag transforms: `both` pins the final keyframe's `transform: none` over the element's own transforms forever; `backwards` releases it after the run.
+2. **Re-keyed list items replay entrances**: a day-schedule row's key changes when a save turns an empty stretch into a block id, so a bare per-row entrance would replay on every save. The rows' stagger is intro-gated (`rowsIntro` state drops the class ~520ms after load, returns on a date flip). Stable-key lists (shop, graphs, planner slots) need no gate.
+3. Skipped deliberately, named: journey trail nodes are NOT individually animated (their wrappers carry `translate-x-*` zigzag offset classes; the entrance transform would override and then jump at release), and the trail container stays static because its SVG path is measured from node positions at mount; merged planner groups are skipped because their root always carries the `merge-in` class and a second `animation` declaration on the same element would clash.
+
+**Verification:** full `npm run verify` EXIT 0 with the owner's untracked `weekly-review.test.ts` moved aside for the run and restored after (typecheck, lint 0 errors, 54 suites / 779 tests, build with all routes prerendered). Built-CSS probe confirmed the blur keyframes, lite variants, lowend swap and `.item-enter` all survive the minifier (the HD31 trap). Browser pass on 3100: planner slots play `itemRiseIn` with stagger, stats shows 6 staggered cards, day-schedule wrapper plays `pageFadeIn` and its rows correctly drop the entrance after the intro window, reduced motion kills every animation (`none`), and `data-lowend` swaps `pageFadeIn` to `pageFadeInLite` and back. Dev server stopped before commit; port 3000 untouched.
+
+**Not checked:** real device (Android), and no 390px visual pass — the change is animation-only at existing timings; layout, colours and copy are untouched.
+
 ## §10 Git + task state (the ONE live entry — overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -959,9 +974,9 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-13 (working tree on top of `9dcf006f`):** the HD31 chrome pass is implemented but uncommitted: solid app bars in `globals.css`-token terms across `header.tsx`, `bottom-nav.tsx`, both day-schedule headers, `onboarding-shell.tsx` and the template-library sticky bar, plus the 12px `.app-header-frost` strip under the top bar (blur via `backdrop-blur-sm`, mask in `globals.css`). Checked in the browser at 1080x700 in light and dark; `npm run verify` EXIT 0.
-- **Verification:** full `npm run verify` EXIT 0 — typecheck, lint 0 errors (80 pre-existing warnings), 54 suites / 779 tests, `next build` clean with 12 routes prerendered.
-- **Untracked, not mine and deliberately left alone:** `src/lib/utils/weekly-review.test.ts` (created 09:12 today, imports a missing `./weekly-review` module and uses a `createdAt` field `HabitLog` does not have). It **breaks `npm run typecheck`**, so it was moved aside for the verify run and restored afterwards. It needs either its implementation or deletion by whoever owns it.
-- **Servers:** port 3000 left alone (owner). No agent listeners on 3001/3100.
-- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Run `/verify` and `queue clear` when ready (queue over-full at 9/5). Open Phase 2 items include `D8`, `E4` (weekly report half), `E5`, `E7`—`E10`, `E13`, `HD8`—`HD12`, `HD28`, `DS-3`; `HD14`/`HD15` deferred to Phase 7.
+- **2026-11-13 (HEAD `95031122` + the P0-T9 commit):** P0-T9 shipped and queued: shared `item-enter` entrance with capped stagger on every screen's items, motion-blur page fade-in (`*Lite` on lowend, reduced-motion gated), `/` and `/day-schedule` joined the shell's keyed transition. Verified in the built CSS and in the browser (see the §9 entry). **Committing in this session: this feature only — plan lines, context, and the ten touched source files.**
+- **Untracked, not mine and deliberately left alone:** `src/lib/utils/weekly-review.test.ts` (imports a missing `./weekly-review` module and a `createdAt` field `HabitLog` does not have; it breaks typecheck/tests/voice-guard, so it was moved aside for the verify run and restored after). It needs its implementation or deletion by whoever owns it.
+- **Verify queue:** 11/5, over-full. Run `/verify` then `node scripts/plan.js queue clear`.
+- **Servers:** none of mine running (3001/3100 freed); port 3000 untouched (owner).
+- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2 items include `D8`, `E4` (weekly report half), `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`; `HD14`/`HD15` deferred to Phase 7.
 

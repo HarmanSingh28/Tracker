@@ -138,7 +138,7 @@ export default function ShopPage() {
           the literals. */}
 
       {/* Diamond Vault Balance Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-surface-container p-5 border border-outline/10 shadow-xl space-y-4">
+      <div className="item-enter relative overflow-hidden rounded-3xl bg-surface-container p-5 border border-outline/10 shadow-xl space-y-4">
         <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-secondary/10 blur-2xl pointer-events-none" />
         <div className="absolute -left-8 -bottom-8 w-32 h-32 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
 
@@ -196,7 +196,7 @@ export default function ShopPage() {
       </div>
 
       {/* Category Filter Pills */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar py-1">
+      <div className="item-enter flex gap-2 overflow-x-auto no-scrollbar py-1" style={{ animationDelay: "60ms" }}>
         {[
           { id: "all", label: "All Items" },
           { id: "boost", label: "XP Boosts" },
@@ -217,10 +217,11 @@ export default function ShopPage() {
 
       {/* Armory Catalog Items */}
       <div className="space-y-3">
-        {filteredItems.map((item) => (
+        {filteredItems.map((item, idx) => (
           <div
             key={item.id}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container border border-outline/10 hover:border-outline/25 transition-all shadow-sm"
+            className="item-enter flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container border border-outline/10 hover:border-outline/25 transition-all shadow-sm"
+            style={{ animationDelay: `${Math.min(idx, 8) * 40}ms` }}
           >
             <div className="flex items-start gap-3.5 min-w-0">
               <div className="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-2xl shrink-0">

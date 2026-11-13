@@ -31,6 +31,7 @@ interface Props {
  */
 function ObservedCard({
   habit,
+  index,
   historyByHabit,
   fullyLoadedByHabit,
   todayStr,
@@ -39,6 +40,8 @@ function ObservedCard({
   onNeedFullHistory,
 }: {
   habit: Habit;
+  /** Position in the list, for the entrance stagger (P0-T9). */
+  index: number;
   historyByHabit: Record<string, HabitHistoryMaps>;
   fullyLoadedByHabit: Record<string, boolean>;
   todayStr: string;
@@ -72,7 +75,11 @@ function ObservedCard({
   }, [habit.id, isFullyLoaded, onNeedFullHistory]);
 
   return (
-    <div ref={ref}>
+    <div
+      ref={ref}
+      className="item-enter"
+      style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
+    >
       <HabitGraphCard
         habit={habit}
         completedByDate={hist.completedByDate}
@@ -98,9 +105,10 @@ export function HabitGraphCards({
 }: Props) {
   return (
     <>
-      {habits.map((habit) => (
+      {habits.map((habit, idx) => (
         <ObservedCard
           key={habit.id}
+          index={idx}
           habit={habit}
           historyByHabit={historyByHabit}
           fullyLoadedByHabit={fullyLoadedByHabit}

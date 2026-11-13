@@ -431,18 +431,21 @@ export function TimelineHourSlot({
           setIsDragging(false);
           setDragTarget(null);
         }}
-        className={`group relative flex items-center gap-2 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${isDragging ? "opacity-50 scale-95" : ""} ${cat.cardBg} my-1 shadow-sm ${
+        className={`item-enter group relative flex items-center gap-2 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${isDragging ? "opacity-50 scale-95" : ""} ${cat.cardBg} my-1 shadow-sm ${
           isRecentlySaved
             ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)] scale-[1.01] bg-surface-container-low relative z-20"
             : isCurrent
             ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.22)] bg-surface-container-low relative z-20"
             : ""
         }`}
-        style={
-          heightPx !== undefined
+        style={{
+          ...(heightPx !== undefined
             ? { height: `${heightPx}px`, overflow: "hidden" }
-            : undefined
-        }
+            : {}),
+          // P0-T9: top-to-bottom entrance stagger, capped so the last visible
+          // slots never wait behind a long list.
+          animationDelay: `${Math.min(slot.hour, 10) * 25}ms`,
+        }}
       >
         {/* Structured Left Spine Time Stamp */}
         <div className="flex flex-col items-center justify-center shrink-0 w-12 text-center">
@@ -584,13 +587,14 @@ export function TimelineHourSlot({
       data-hour={slot.hour}
       onClick={handleSlotClick}
       onContextMenu={(e) => e.preventDefault()}
-      className={`group relative flex items-center gap-2 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border ${cat.cardBorder} ${cat.cardBg} my-0.5 ${
+      className={`item-enter group relative flex items-center gap-2 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border ${cat.cardBorder} ${cat.cardBg} my-0.5 ${
         isRecentlySaved
           ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)] scale-[1.01] bg-surface-container-low relative z-20"
           : isCurrent
           ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.22)] bg-surface-container-low relative z-20"
           : ""
       }`}
+      style={{ animationDelay: `${Math.min(slot.hour, 10) * 25}ms` }}
     >
       <div className="flex flex-col items-center justify-center shrink-0 w-12 text-center">
         <span

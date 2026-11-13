@@ -416,7 +416,7 @@ export function WallpaperContent() {
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-12 pt-2 space-y-6">
 
       {/* Simulation Environment Mode Bar */}
-      <div className="flex items-center justify-center">
+      <div className="item-enter flex items-center justify-center">
         <div className="inline-flex p-1 bg-surface-container-low rounded-full shadow-inner border border-outline/10">
           <button
             onClick={() => setSimMode("guide")}
@@ -444,7 +444,7 @@ export function WallpaperContent() {
       </div>
 
       {/* Center Stage: Phone Simulator */}
-      <div className="flex flex-col items-center">
+      <div className="item-enter flex flex-col items-center" style={{ animationDelay: "60ms" }}>
         <div className="relative w-full max-w-[340px] shadow-2xl rounded-[48px] border-4 border-surface-container-highest/60 overflow-hidden bg-surface-container-lowest">
           <WallpaperPreview
             data={wallpaperData}
@@ -455,7 +455,7 @@ export function WallpaperContent() {
       </div>
 
       {/* Interactive Controls & Settings Deck */}
-      <div className="space-y-5">
+      <div className="item-enter space-y-5" style={{ animationDelay: "120ms" }}>
         {/* 1. Engine Switcher Segmented Control */}
         <div className="space-y-2">
           <label className="text-sm font-semibold text-on-surface flex items-center gap-2">
