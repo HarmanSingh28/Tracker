@@ -17,7 +17,8 @@
 
 import { logWarn, readString, writeString } from "@/lib/utils/logger";
 import { useEffect, useState, useMemo, useCallback, useRef, useLayoutEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useQueryParam } from "@/lib/utils/query-params";
 import { useUserStore } from "@/lib/stores/user-store";
 import { useScheduleStore } from "@/lib/stores/schedule-store";
 import {
@@ -187,7 +188,6 @@ const getTodayStr = () => {
 
 export function DayScheduleContent() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { user, fetchUser, addDiamonds } = useUserStore();
   const userId = user?.id;
   const {
@@ -199,9 +199,10 @@ export function DayScheduleContent() {
     autoFillSleep,
   } = useScheduleStore();
 
-  const paramDate = searchParams.get("date");
+  const paramDate = useQueryParam("date");
   const dateStr = paramDate && /^\d{4}-\d{2}-\d{2}$/.test(paramDate) ? paramDate : getTodayStr();
-  const dayNum = searchParams.get("day") ? parseInt(searchParams.get("day")!, 10) : null;
+  const paramDay = useQueryParam("day");
+  const dayNum = paramDay ? parseInt(paramDay, 10) : null;
 
   /**
    * Border-drag state (`C2` follow-up). While the drag runs the day renders
@@ -499,12 +500,50 @@ export function DayScheduleContent() {
    * Called from the ref callback as well as on change, because the value is
    * also written from outside the textarea (the block-sync effect above), and
    * a ref callback re-runs on every render for exactly that reason.
+   *
+   * P0-T12: skips layout calculation when the element is hidden (e.g. while
+   * this screen is background-mounted or inactive). Resizing occurs when the
+   * screen becomes visible or when the user types.
    */
   const autosizeTextarea = (el: HTMLTextAreaElement | null) => {
     if (!el) return;
+    if (el.offsetParent === null || el.closest(".hidden")) return;
     el.style.height = "auto";
     el.style.height = `${el.scrollHeight}px`;
   };
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const parent = el.parentElement;
+    if (!parent) return;
+
+    const resizeAll = () => {
+      if (parent.classList.contains("hidden")) return;
+      for (const textarea of Object.values(inputRefs.current)) {
+        if (textarea) {
+          textarea.style.height = "auto";
+          textarea.style.height = `${textarea.scrollHeight}px`;
+        }
+      }
+    };
+
+    resizeAll();
+
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === "attributes" && m.attributeName === "class") {
+          if (!parent.classList.contains("hidden")) {
+            resizeAll();
+          }
+        }
+      }
+    });
+
+    observer.observe(parent, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
 
   // Fetch user profile on mount
   useEffect(() => {
@@ -1528,7 +1567,7 @@ export function DayScheduleContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-on-surface pb-16">
+    <div ref={containerRef} className="min-h-screen bg-background text-on-surface pb-16">
       {/* HEADER  -  back to journey, title, progress ring */}
       {/* No backdrop-blur: sticky bar re-samplings were live scroll jank on
           Android. Fully opaque (no /97 tint) so the bar reads solid. */}

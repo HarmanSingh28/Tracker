@@ -83,6 +83,12 @@
       "brief": "first screen opens fast: what you open loads first, the rest quietly afterwards",
       "status": "SHIPPED",
       "added": "2026-11-13"
+    },
+    {
+      "id": "P0-T12",
+      "brief": "zero re-renders on tab navigation",
+      "status": "SHIPPED",
+      "added": "2026-11-13"
     }
   ]
 }

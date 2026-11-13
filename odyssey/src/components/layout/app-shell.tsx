@@ -8,7 +8,7 @@ import { FloatingFeedbackButton } from "@/components/feedback/feedback-modal";
 import { usePathname } from "next/navigation";
 import { syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
 import { isLowEndDevice } from "@/lib/utils/low-end";
-import { prefetchOrder, routeTable, routes, warmOrder } from "./app-routes";
+import { RouteView, prefetchOrder, routeTable, routes, warmOrder } from "./app-routes";
 
 // PERF-5 -- two modals whose job is to appear while the user is already in the
 // app: the evening reminder (which waits for the clock to reach 20:00) and the
@@ -179,13 +179,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const routeViews = routes
     .filter((route) => mountedSet.has(route))
     .map((route) => (
-      <div
+      <RouteView
         key={route}
-        data-route={route}
-        className={`page-transition min-h-full ${route === pathname ? "" : "hidden"}`}
+        route={route}
+        active={route === pathname}
       >
         {routeTable[route]}
-      </div>
+      </RouteView>
     ));
 
   // Hide shell header/bottom-nav on root page and day-schedule (each has its

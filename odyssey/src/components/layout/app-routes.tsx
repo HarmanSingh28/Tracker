@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 
 /**
  * P0-T10 -- the shell's route table, kept out of `app-shell.tsx` so the shell
@@ -78,3 +78,33 @@ export const prefetchOrder: Array<[string, () => Promise<unknown>]> = [
 
 /** Every path the shell keeps alive, in warm-then-prefetch order. */
 export const routes = [...warmOrder, ...prefetchOrder.map(([path]) => path)];
+
+export interface RouteViewProps {
+  route: string;
+  active: boolean;
+  children: ReactNode;
+}
+
+/**
+ * P0-T12 -- strictly memoized screen container.
+ *
+ * When navigating between tabs, only the leaving tab (active: true -> false)
+ * and entering tab (active: false -> true) re-render to toggle `.hidden`.
+ * The other 8 keep-alive tabs have active: false -> false, so React bails out
+ * without inspecting, diffing, or running any component effects within them.
+ */
+export const RouteView = memo(
+  function RouteView({ route, active, children }: RouteViewProps) {
+    return (
+      <div
+        data-route={route}
+        className={`page-transition min-h-full ${active ? "" : "hidden"}`}
+        aria-hidden={!active}
+      >
+        {children}
+      </div>
+    );
+  },
+  (prev, next) => prev.active === next.active && prev.route === next.route
+);
+

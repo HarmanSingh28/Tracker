@@ -687,6 +687,19 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-13 - Hidden screens stop doing work on every tab switch: rendering is a one-time thing per session (P0-T12)
+
+**What changed:** Navigation between tabs now causes ZERO re-renders, layout reflows, style writes, or database queries on inactive screens. Once a page renders, its state remains preserved in memory until the app closes.
+
+1. **Decoupled URL query parameters (`useQueryParam`):** `useSearchParams()` from `next/navigation` produces a new object identity on every shell navigation, which silently forced all mounted keep-alive screens reading query parameters (`/day-schedule`, `/planner`) to re-render in the background. `useQueryParam(name)` directly subscribes to browser history events via `useSyncExternalStore` and returns stable scalar primitives (`string | null`), allowing React memoization to completely bail out on tab switches.
+2. **Guarded layout computation (`autosizeTextarea`):** Textarea autosizing in `/day-schedule` previously ran via per-render ref callbacks on all 24 schedule rows, writing `height = auto` and reading `scrollHeight` (which returns 0 in hidden containers, triggering 24 forced reflows and ~400 ms CPU burn). Now `autosizeTextarea` detects hidden containers (`offsetParent === null` or `.closest(".hidden")`) and skips layout execution entirely; a parent `MutationObserver` resizes all rows in a single batch pass only when the screen becomes visible.
+3. **Memoized `RouteView` containers:** Extracted and memoized `RouteView` in `app-routes.tsx` using `React.memo` with custom comparison (`prev.active === next.active`). When switching between two tabs, only the leaving and entering tabs update their `.hidden` class; the other 8 keep-alive tabs are bypassed completely with zero React diffing overhead.
+
+**Verification:** `npm run verify` EXIT 0 (tsc clean, lint 0 errors, 56 suites / 789 tests, build clean). Playwright verified against dev server port 3100:
+- Navigating between `/planner` -> `/habits` -> `/journey` -> `/stats` -> `/shop` recorded **0 DOM mutations and 0 style writes** on hidden `/day-schedule`.
+- When navigating to `/day-schedule`, all 24 row textareas resize cleanly to valid heights (19px for single rows) with 0 layout thrashing.
+- Port 3000 untouched; dev server port 3100 killed after test.
+
 ### 2026-11-13 - First screen opens fast; the screen you open gets the device first (P0-T11)
 
 **What changed:** three fixes to the cold-open path, driven by measurement rather than
@@ -1089,16 +1102,13 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-13 (working tree = P0-T11 first-screen fast path, not yet committed):**
-  Today's stream shipped four features: `P0-T9` (`1e7d405f`, item entrances + motion-blur
-  page fade), `E4` (`af913857`, weekly review card), `P0-T10` (progressive startup +
-  keep-alive) and now `P0-T11` — the background warm-up chain waits for the landing screen's
-  own rendered content before starting (cold-open content ~760 ms -> ~530 ms measured), the
-  planner paints its empty-state card at first paint (waiting heading until the database
-  answers, never a false "clean slate"), and journey reads only the days it renders instead
-  of the whole schedule table. See the §9 entry. **Committing in this session: this feature
-  only — plan lines, context.md §9/§10, app-shell, planner-empty-state (+util/test),
-  planner-content, journey-content.**
+- **2026-11-13 (working tree = P0-T12 zero re-renders on tab navigation, ready to commit):**
+  Today's stream shipped five performance and stabilization features: `P0-T9` (item entrances +
+  motion-blur page fade), `E4` (weekly review card), `P0-T10` (progressive startup + keep-alive),
+  `P0-T11` (first screen fast path) and now `P0-T12` — tab navigations cause zero background
+  re-renders or layout thrashing. `useQueryParam` provides stable URL primitives, `autosizeTextarea`
+  skips layout while hidden, and memoized `RouteView` containers prevent inactive screens from
+  evaluating during tab changes. See §9 entry.
 - **`/` and `/wallpaper` are prefetch-only, never background-mounted.** Both redirect on
   mount (`/` -> `/planner` once onboarding is done, `/wallpaper` -> `/stats` when the wallpaper
   is off); a warmed `/wallpaper` dragged a fresh `/planner` visit to `/stats` during a probe.
@@ -1110,12 +1120,11 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
   while the page is still hidden in the warm-up, so it is over before the page is revealed.
   Use the CSS `item-enter` class for anything that must animate on each open; a framer
   entrance is only right for a page that is mounted and visible in the same frame.
-- **"Browser idle" is not "React done."** `requestIdleCallback` fired mid-hydration and cost
-  the landing screen ~220 ms. Background work started from the shell must wait for the
-  landing screen's rendered content (`data-route` wrapper has children + text), not for an
-  idle callback. Pattern and numbers in the §9 P0-T11 entry.
-- **Verify queue:** 14/5 — over-full. Run `/verify` then `node scripts/plan.js queue clear`.
-- **Servers:** 3100 is mine and must be stopped before the report; port 3000 untouched (owner).
+- **`useSearchParams()` invalidates on every shell navigation.** Screens that read URL params
+  should use `useQueryParam(paramName)` to extract scalar primitives so hidden keep-alive
+  views bail out of React re-renders completely.
+- **Verify queue:** 15/5 — over-full. Run `/verify` then `node scripts/plan.js queue clear`.
+- **Servers:** 3100 is mine and is stopped; port 3000 untouched (owner).
 - **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held
   `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token
   alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2

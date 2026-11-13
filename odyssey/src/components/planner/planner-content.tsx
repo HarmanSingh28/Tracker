@@ -2,7 +2,8 @@
 
 import { logWarn, readString, writeString, readJson, writeJson } from "@/lib/utils/logger";
 import { Suspense, useEffect, useState, useMemo, useCallback, useRef } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useQueryParam } from "@/lib/utils/query-params";
 import { useUserStore } from "@/lib/stores/user-store";
 import { useScheduleStore } from "@/lib/stores/schedule-store";
 import { useHabitStore } from "@/lib/stores/habit-store";
@@ -107,9 +108,8 @@ const shiftDate = (dateStr: string, days: number): string => {
 };
 
 export function PlannerContent() {
-  const searchParams = useSearchParams();
   const router = useRouter();
-  const queryDate = searchParams ? searchParams.get("date") : null;
+  const queryDate = useQueryParam("date");
   const { user, fetchUser, addXp } = useUserStore();
   const { habits, todayLogs, historyLogs, historyValues, fetchHabits, setHabitLogValue, loading: habitsLoading } = useHabitStore();
 
