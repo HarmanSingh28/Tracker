@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Header } from "./header";
 import { BottomNav } from "./bottom-nav";
@@ -8,14 +8,15 @@ import { FloatingFeedbackButton } from "@/components/feedback/feedback-modal";
 import { usePathname } from "next/navigation";
 import { syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
 import { isLowEndDevice } from "@/lib/utils/low-end";
+import { prefetchOrder, routeTable, routes, warmOrder } from "./app-routes";
 
 // PERF-5 -- two modals whose job is to appear while the user is already in the
 // app: the evening reminder (which waits for the clock to reach 20:00) and the
 // app-update notice (which waits for a version check). Both were statically
 // imported by the shell, so their code -- and the database and journey helpers
 // they pull in -- was part of every screen's first paint in order to render
-// nothing. They are loaded after the first paint now: nothing about when they are
-// allowed to appear changes, only whether the screen had to wait for them.
+// nothing. They are loaded after the first paint now: nothing about when they
+// are allowed to appear changes, only whether the screen had to wait for them.
 const EveningReminderModal = dynamic(
   () => import("@/components/notifications/evening-reminder-modal").then((m) => m.EveningReminderModal),
   { ssr: false }
@@ -27,9 +28,6 @@ const AppUpdateModal = dynamic(
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  // "Has the first frame been painted" -- see the import block above. A frame
-  // rather than the effect body, because an effect can run before the paint this
-  // exists to get out of the way of.
   const [afterPaint, setAfterPaint] = useState(false);
 
   useEffect(() => {
@@ -64,43 +62,118 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
     window.addEventListener("focus", handleFocusSync);
     document.addEventListener("visibilitychange", handleFocusSync);
-
     return () => {
       window.removeEventListener("focus", handleFocusSync);
       document.removeEventListener("visibilitychange", handleFocusSync);
     };
   }, []);
-  
-  // Hide shell header/bottom-nav on root page and day-schedule (has its own header + back nav).
-  // P0-T9: these two routes bypass the shell's keyed transition div below, so
-  // they get the same page-open animation here.
-  if (pathname === "/" || pathname === "/day-schedule") {
+
+  // Staged warm-up (owner instruction 2026-11-13). `mountedRoutes` holds the
+  // routes whose screens exist in the DOM; the current route always joins it
+  // immediately, the rest follow one at a time in `warmOrder`.
+  const [mountedRoutes, setMountedRoutes] = useState<string[]>(() => [pathname]);
+
+  // Warm-up chain. Started once, from the screen the user landed on; a route
+  // the user navigates to joins through the render below without waiting for
+  // the chain.
+  const initialPathRef = useRef(pathname);
+
+  useEffect(() => {
+    const pending = warmOrder.filter((route) => route !== initialPathRef.current);
+    let cancelled = false;
+
+    const mountNext = () => {
+      const next = pending.shift();
+      if (!next) return false;
+      setMountedRoutes((prev) => (prev.includes(next) ? prev : [...prev, next]));
+      return true;
+    };
+
+    const step = () => {
+      if (cancelled) return;
+      if (!mountNext()) {
+        // Mount chain done -- prefetch the code of the two screens that must
+        // not be background-mounted (see warmOrder's comment).
+        const prefetch = (index: number) => {
+          if (cancelled || index >= prefetchOrder.length) return;
+          const [path, load] = prefetchOrder[index];
+          if (path !== initialPathRef.current) void load();
+          requestAnimationFrame(() => prefetch(index + 1));
+        };
+        requestAnimationFrame(() => prefetch(0));
+        return;
+      }
+      // Two frames: the first lets the screen just mounted reach the screen,
+      // the second gives its chunk fetch/parse a head start before the next
+      // screen queues behind it.
+      requestAnimationFrame(() => {
+        if (cancelled) return;
+        requestAnimationFrame(step);
+      });
+    };
+
+    const id = requestAnimationFrame(step);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(id);
+    };
+    // Runs once: the warm order is a module constant and the chain starts from
+    // the landing screen captured at mount.
+  }, []);
+
+  // The keep-alive set the DOM shows: everything warmed so far, plus whatever
+  // route the user is on right now (mounted the moment they navigate to it).
+  const mountedSet = new Set(mountedRoutes);
+  mountedSet.add(pathname);
+
+  const routeViews = routes
+    .filter((route) => mountedSet.has(route))
+    .map((route) => (
+      <div
+        key={route}
+        className={`page-transition min-h-full ${route === pathname ? "" : "hidden"}`}
+      >
+        {routeTable[route]}
+      </div>
+    ));
+
+  // Hide shell header/bottom-nav on root page and day-schedule (each has its
+  // own header + back nav).
+  const bypassChrome = pathname === "/" || pathname === "/day-schedule";
+
+  // A path outside the known route table has no keep-alive entry; render it
+  // the plain way rather than showing nothing.
+  if (!routes.includes(pathname)) {
     return (
       <>
-        <div key={pathname} className="page-transition min-h-full">
-          {children}
-        </div>
+        <Header />
+        <main className="flex-1 pt-14 sm:pt-16 pb-app-content w-full touch-pan-y">
+          <div key={pathname} className="page-transition min-h-full">
+            {children}
+          </div>
+        </main>
+        <FloatingFeedbackButton />
         {afterPaint && <AppUpdateModal />}
+        <BottomNav />
+        <EveningReminderModal />
       </>
     );
   }
 
   return (
     <>
-      <Header />
-      <main className="flex-1 pt-14 sm:pt-16 pb-app-content w-full max-w-full touch-pan-y">
-        <div key={pathname} className="page-transition min-h-full">
-          {children}
-        </div>
-      </main>
-      <FloatingFeedbackButton />
-      {afterPaint && (
-        <>
-          <EveningReminderModal />
-          <AppUpdateModal />
-        </>
+      {!bypassChrome && <Header />}
+      {bypassChrome ? (
+        routeViews
+      ) : (
+        <main className="flex-1 pt-14 sm:pt-16 pb-app-content w-full touch-pan-y">
+          {routeViews}
+        </main>
       )}
-      <BottomNav />
+      {!bypassChrome && <FloatingFeedbackButton />}
+      {afterPaint && <AppUpdateModal />}
+      {!bypassChrome && <BottomNav />}
+      {!bypassChrome && <EveningReminderModal />}
     </>
   );
 }

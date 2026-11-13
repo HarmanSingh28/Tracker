@@ -687,6 +687,61 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-13 - Progressive startup, screens stay alive, habit cards finally animate (P0-T10)
+
+**What changed:** the app no longer blocks on everything before showing a screen. The
+landing route paints first, then the remaining screens are warmed **one at a time** in
+the owner's order (habits, journey, stats, armory/vault, then the sub-screens), each after
+a double `requestAnimationFrame` so a chunk fetch and a first data read never land on the
+same frame as the visible screen. Opening a screen a second time is instant: every visited
+route **stays mounted**, hidden via `display:none` on its wrapper, so nothing rebuilds,
+nothing re-reads storage, and no data spinner reappears.
+
+**Three complaints, three causes:**
+
+1. *"You are reloading habits every time I open it"* -- the shell unmounted the previous
+   route on every navigation. Now a route table keeps each visited page mounted; only the
+   first visit to a route costs a mount.
+2. *"Items still snap in"* -- the habits list was the one screen with **zero** `.item-enter`
+   elements. Its rows used framer-motion behind
+   `AnimatePresence mode="popLayout" initial={false}`, and `initial={false}` suppresses
+   exactly the first mount -- which is always the hand-over from the skeleton, the one the
+   user always sees. Removed that flag, and wired the rows to the shared CSS `item-enter`
+   class with the same 30 ms capped stagger as the other screens, because a framer entrance
+   that plays while the page is still hidden in the warm-up would never be seen. The CSS
+   animation restarts on reveal, so the entrance is visible on every open.
+3. *"No soft edge under the top bar"* -- the frost strip (`app-header-frost`, `h-3`,
+   `backdrop-blur-sm`, mask-faded downward) already existed and computed; it was verified
+   visually now and left as-is.
+
+**Also excluded deliberately:** `/` and `/wallpaper` are **code-prefetched only**, never
+background-mounted. Both redirect on mount (`/` -> `/planner` when onboarding is done,
+`/wallpaper` -> `/stats` when the wallpaper is off), and a probe caught a warmed `/wallpaper`
+dragging a fresh `/planner` visit to `/stats`.
+
+**Code:** `src/components/layout/app-routes.tsx` (the route table, warm order and
+prefetch order — extracted so the shell stays under the 250-line component limit),
+`src/components/layout/app-shell.tsx` (keep-alive wrappers keyed by route with `hidden` on
+the non-current ones, the one-at-a-time warm-up chain), `src/app/habits/page.tsx`
+(`initial={false}` removed from the four list `AnimatePresence`es, `item-enter` + stagger on
+list and heatmap cards).
+
+**Verified:** `npm run verify` EXIT 0 (55 suites / 784 tests, build compiles). Browser pass on
+3100 at 412x900: a MutationObserver on a cold `/planner` recorded the wrappers joining one at a
+time in the owner's order — planner 128 ms, habits 133, journey 174, stats 210, vault 243,
+graphs 292, profile 321, day-schedule 354 — eight wrappers, with neither `/` nor `/wallpaper`
+among them. `/wallpaper` still redirects to `/stats` on a real visit and `/` still renders
+onboarding, so excluding them from the warm-up did not disable either screen. A habits wrapper
+tagged with a probe attribute still carried that attribute after leaving for stats and coming
+back (`display:none`, same DOM node, cards still mounted, no skeleton), which is the keep-alive
+proof. All five tab hops compute `pageFadeIn 0.25s` on exactly one visible wrapper, their items
+replay `itemRiseIn` from `currentTime 0`, and there are zero console errors. `pageFadeIn`
+interpolates `blur(8px)` -> 0 frame by frame; stats items interpolate 0 -> 0.56 -> 0.81 -> 1.00
+over 280 ms. No layout, colour or copy change.
+
+**Not checked:** real Android device; no 390px light/dark screenshot pair for the new
+warm-up (the change moves when screens mount, not how they look).
+
 ### 2026-11-13 - Weekly review card (E4), companion to the S23 comparison card
 
 **What changed:** the stats screen's habit section now carries a **weekly review** card beneath the S23 Habit completion card. It reads the week's trend (`up` / `down` / `flat` from the same `deltaPp` the comparison card prints), picks the **strongest** habit of the week (best completion rate over its due days), flags the **needs-attention** habit (lowest rate, only when it missed any due day), gives a **suggested action** naming both, and ends with a **warm closing** line that follows the trend. All numbers are derived from existing log rows through the same `isHabitComplete` path — no schema field was added, and backfilling a past day corrects the review. Card only renders when at least two habits have due days this week; one habit or no comparison shows the "Keep it up!" baseline instead.
@@ -983,9 +1038,30 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-13 (working tree = E4 weekly review, not yet committed):** E4 shipped and queued: `weekly-review.ts` + `weekly-review-card.tsx` wired into the stats habit section (see the §9 entry). `plan.js done E4` and `queue add E4` are already run (queue now 5/5). **Committing in this session: this feature only — plan lines, context.md §9/§10, and the touched files.**
-- **Pre-existing, reverted in this session:** `app-shell.tsx` carried uncommitted route keep-alive/lazy-load edit leftovers referencing undefined symbols (`handleFocus?sync`, `setMountedRoutes`, `routeTable`); `handleFocusSync` was defined but its cleanup referenced a broken name, so typecheck failed. The file is back to HEAD — the keep-alive lazy-loading change is not in the tree.
-- **Verify queue:** 5/5, full. Run `/verify` then `node scripts/plan.js queue clear`.
-- **Servers:** none of mine running; port 3000 untouched (owner). `.next` was deleted at the owner's request earlier in the session stream — the owner's dev server on 3000 needs a clean rebuild.
-- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2 items include `D8`, `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`; `HD14`/`HD15` deferred to Phase 7.
+- **2026-11-13 (working tree = P0-T10 progressive startup + keep-alive, not yet committed):**
+  Today's stream shipped three features: `P0-T9` (`1e7d405f`, item entrances + motion-blur
+  page fade), `E4` (`af913857`, weekly review card on stats), and now `P0-T10` — staged
+  one-at-a-time screen warm-up in the owner's order, visited routes stay mounted (hidden, not
+  unmounted) so revisits never rebuild, and the habits list finally gets the shared
+  `item-enter` entrance (its `AnimatePresence initial={false}` was suppressing the very first
+  mount, the one users always see). See the §9 entry. **Committing in this session: this
+  feature only — plan lines, context.md §9/§10, habits page, app-shell.**
+- **`/` and `/wallpaper` are prefetch-only, never background-mounted.** Both redirect on
+  mount (`/` -> `/planner` once onboarding is done, `/wallpaper` -> `/stats` when the wallpaper
+  is off); a warmed `/wallpaper` dragged a fresh `/planner` visit to `/stats` during a probe.
+  Any future change to the warm-up order must keep them out of the mount chain.
+- **A hidden wrapper still mounts, fetches and redirects.** `display:none` does not stop
+  effects, so "cheap keep-alive" and "no background redirects" pull in opposite directions —
+  the fix is exclusion (`/`, `/wallpaper`), not suppression.
+- **Framer-motion entrances are invisible under keep-alive.** A `motion.div` entrance plays
+  while the page is still hidden in the warm-up, so it is over before the page is revealed.
+  Use the CSS `item-enter` class for anything that must animate on each open; a framer
+  entrance is only right for a page that is mounted and visible in the same frame.
+- **Verify queue:** 13/5 — over-full. Run `/verify` then `node scripts/plan.js queue clear`.
+- **Servers:** 3100 is mine and must be stopped before the report; port 3000 untouched (owner).
+- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held
+  `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token
+  alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2
+  items include `D8`, `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`;
+  `HD14`/`HD15` deferred to Phase 7.
 

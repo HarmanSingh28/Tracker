@@ -71,6 +71,12 @@
       "brief": "weekly review",
       "status": "SHIPPED",
       "added": "2026-11-13"
+    },
+    {
+      "id": "P0-T10",
+      "brief": "screens load one at a time (planner first), opened pages stay mounted for instant revisits, habit cards animate in",
+      "status": "SHIPPED",
+      "added": "2026-11-13"
     }
   ]
 }

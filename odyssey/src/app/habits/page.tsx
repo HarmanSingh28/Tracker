@@ -1234,8 +1234,15 @@ AnimatePresence, which suppresses the enter transition and leaves the
              transformed card would widen the document's scrollable area and
              the whole page could be panned sideways. */
          <div className="space-y-2.5 overflow-x-clip">
-            <AnimatePresence mode="popLayout" initial={false}>
-{activeHabits.map((h) => {
+            {/* No `initial={false}` here: it suppresses the entrance exactly on
+                the first list mount -- the hand-over from the skeleton, the one
+                the user always sees -- so the cards snapped in. Date switches
+                still animate (new keys = new children). The `item-enter` CSS
+                class on each card is what carries the entrance on a revisit:
+                a framer mount animation plays once and is already over while
+                the page is still hidden in the background warm-up. */}
+            <AnimatePresence mode="popLayout">
+              {activeHabits.map((h, i) => {
                 const isScheduled = isHabitScheduledOnDate(h, selectedDate);
                 const log = getCompletionRecord(h, selectedDate, todayStr, { todayLogs, historyLogs, historyValues });
                 const isCompleted = isHabitComplete(h, log);
@@ -1245,7 +1252,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                 <HabitGestureCard
                   key={`${selectedDate}-${h.id}`}
                   habit={h}
-                  className={`group flex flex-col p-3.5 rounded-2xl cursor-pointer transition-colors duration-200 select-none border active:scale-[0.99] shadow-xs ${
+                  className={`item-enter group flex flex-col p-3.5 rounded-2xl cursor-pointer transition-colors duration-200 select-none border active:scale-[0.99] shadow-xs ${
                     isCompleted
                       ? "bg-surface-container-low/90 shadow-sm"
                       : isFutureSelectedDate
@@ -1260,6 +1267,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                         ? `${habitColor}50`
                         : `${habitColor}35`
                       : undefined,
+                    animationDelay: `${Math.min(i * 30, 180)}ms`,
                   }}
                   onCardClick={handleCardClick}
                   onEdit={setEditingHabit}
@@ -1297,7 +1305,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                 swipeable card, because nothing on it can be progressed. */}
             {pausedHabits.length > 0 && (
               <div className="space-y-2.5 pt-1" aria-label="Paused habits">
-                <AnimatePresence mode="popLayout" initial={false}>
+                <AnimatePresence mode="popLayout">
                   {pausedHabits.map((h) => (
                     <motion.div
                       key={`paused-${h.id}`}
@@ -1322,8 +1330,8 @@ AnimatePresence, which suppresses the enter transition and leaves the
         /* 2. HEATMAP VIEW (`B6`, windowed `M25`): one 16-week matrix per habit
            with ‹/› paging instead of the year-wide inner scroller. */
         <div className="space-y-2.5 overflow-x-clip">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {activeHabits.map((h) => {
+          <AnimatePresence mode="popLayout">
+            {activeHabits.map((h, i) => {
               const isScheduled = isHabitScheduledOnDate(h, selectedDate);
               const isCompleted = selectedDate === todayStr
                 ? Boolean(todayLogs[h.id]?.completed || historyLogs[h.id]?.[selectedDate])
@@ -1333,7 +1341,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                 <HabitGestureCard
                   key={h.id}
                   habit={h}
-                  className={`p-3 sm:p-3.5 rounded-2xl bg-surface-container-low border shadow-xs transition-colors duration-200 select-none flex flex-col justify-between hover:bg-surface-container-high/40 active:scale-[0.98] border-l-4 ${
+                  className={`item-enter p-3 sm:p-3.5 rounded-2xl bg-surface-container-low border shadow-xs transition-colors duration-200 select-none flex flex-col justify-between hover:bg-surface-container-high/40 active:scale-[0.98] border-l-4 ${
                     !isScheduled ? "border-dashed border-outline/20 opacity-90" : "border-outline/15"
                   } ${
                     h.priority === "critical" ? "border-l-red-500" :
@@ -1343,6 +1351,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                   style={{
                     borderColor: isScheduled ? `${habitColor}35` : undefined,
                     boxShadow: isCompleted ? `0 0 10px ${habitColor}12` : undefined,
+                    animationDelay: `${Math.min(i * 30, 180)}ms`,
                   }}
                   onEdit={setEditingHabit}
                   onComplete={handleHoldComplete}
@@ -1458,7 +1467,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
             {/* B13  -  paused habits in the heatmap view get the same quiet rows. */}
             {pausedHabits.length > 0 && (
               <div className="space-y-2.5 pt-1" aria-label="Paused habits">
-                <AnimatePresence mode="popLayout" initial={false}>
+                <AnimatePresence mode="popLayout">
                   {pausedHabits.map((h) => (
                     <motion.div
                       key={`paused-heatmap-${h.id}`}
