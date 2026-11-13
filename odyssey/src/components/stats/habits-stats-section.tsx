@@ -4,10 +4,8 @@ import Link from "next/link";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import type { Habit } from "@/lib/db";
 import type { WeekComparison } from "@/lib/utils/weekly-completion";
-import type { WeeklyReview } from "@/lib/utils/weekly-review";
 import { countDueAndDoneToday, type HabitLogLike } from "@/lib/utils/habit-stats";
 import type { CompletedByDate, ValueByDate } from "@/lib/utils/compliance";
-import { WeeklyReviewCard } from "@/components/stats/weekly-review-card";
 
 interface Props {
   habits: Habit[];
@@ -16,14 +14,13 @@ interface Props {
   historyByHabit: Record<string, { completedByDate: CompletedByDate; valueByDate: ValueByDate }>;
   todayStr: string;
   weekComparison: WeekComparison | null;
-  weeklyReview: WeeklyReview | null;
 }
 
 function percent(rate: number): string {
   return `${Math.round(rate * 100)}%`;
 }
 
-export function HabitsStatsSection({ habits, logsByHabitDate, todayStr, weekComparison, weeklyReview }: Props) {
+export function HabitsStatsSection({ habits, logsByHabitDate, todayStr, weekComparison }: Props) {
   const active = habits.filter((h) => !h.archivedAt);
   const today = countDueAndDoneToday(active, logsByHabitDate, todayStr);
   const todayPct = today.due > 0 ? Math.round((today.done / today.due) * 100) : null;
@@ -102,7 +99,9 @@ export function HabitsStatsSection({ habits, logsByHabitDate, todayStr, weekComp
         </div>
       </div>
 
-      {weeklyReview && <WeeklyReviewCard review={weeklyReview} />}
+      {weekComparison && (
+        <p className="text-[10px] font-mono text-on-surface-variant/80">Same days last week · Monday start</p>
+      )}
     </Link>
   );
 }

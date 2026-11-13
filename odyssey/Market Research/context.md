@@ -806,13 +806,13 @@ over 280 ms. No layout, colour or copy change.
 **Not checked:** real Android device; no 390px light/dark screenshot pair for the new
 warm-up (the change moves when screens mount, not how they look).
 
-### 2026-11-13 - Weekly review card (E4), companion to the S23 comparison card
+### 2026-11-13 - Weekly review card (E4): 3-line card + per-habit half-page sheet
 
-**What changed:** the stats screen's habit section now carries a **weekly review** card beneath the S23 Habit completion card. It reads the week's trend (`up` / `down` / `flat` from the same `deltaPp` the comparison card prints), picks the **strongest** habit of the week (best completion rate over its due days), flags the **needs-attention** habit (lowest rate, only when it missed any due day), gives a **suggested action** naming both, and ends with a **warm closing** line that follows the trend. All numbers are derived from existing log rows through the same `isHabitComplete` path — no schema field was added, and backfilling a past day corrects the review. Card only renders when at least two habits have due days this week; one habit or no comparison shows the "Keep it up!" baseline instead.
+**What changed:** the stats screen now carries a standalone **weekly review** card — its own card below the S23 Habit completion card (restructured same day per owner instruction: separate card, at most **three content lines**, each one actionable; tapping it opens a **half-page sheet** with one review per habit, **at most two lines each**, weakest first so the biggest gap leads). Card line 1 is the headline (this week's rate against last week's, with the percentage-point delta), line 2 is the single next action naming the habit to work on, line 3 is the week's shape (perfect days where every due habit came in, days to make up, and the weekday that works best). Sheet rows carry done/due + rate + a per-habit trend arrow (vs that habit's own last week, computed over the mirrored Mon..today-minus-7 window) and one action line: full week says keep the slot, zero says shrink it to two minutes, slipping says move it earlier, improving says lock the slot in; a habit created this week reads "new" instead of a fake 0% drop. No schema field was added; a backfilled day corrects everything. Only renders when a comparison exists; strongest/needs-attention still need two habits with due days, the totals and sheet rows do not.
 
-**Code:** `src/lib/utils/weekly-review.ts` (`getWeeklyReview`, `countHabitStats`, `mondayOf`/`addDays` UTC-safe helpers), `src/components/stats/weekly-review-card.tsx`, wired through `habits-stats-section.tsx` / `stats-content.tsx`. `weekly-review.test.ts` (the previously-unowned scratch file referenced in §10) is now implemented and green: trend/strongest/needs-attention/suggested-action/one-habit-null all covered.
+**Code:** `src/lib/utils/weekly-review.ts` (`getWeeklyReview` — week totals, per-weekday walk with the perfect-day scan, per-habit rows with `habitNote`; `countHabitStats`, `mondayOf`/`addDays` UTC-safe helpers), `src/components/stats/weekly-review-card.tsx` (3-line card, tap target), `src/components/stats/weekly-review-sheet.tsx` (bottom sheet, same shape as the profile sheet; backdrop + Escape to close), wired into `stats-content.tsx` as its own card; the habit section keeps its original shape. Tests: 8 green, including weakest-first ordering, per-habit trend vs own last week, and the created-this-week "new" path.
 
-**Verified:** `npm run verify` EXIT 0 — tsc clean, lint 0 errors, all suites pass (previous `weekly-review.test.ts` typecheck breaks gone), build compiled with all 12 routes prerendered. `plan.js check` OK; E4 -> SHIPPED and queued (queue now 5/5 — `/verify` due then `queue clear`).
+**Verified:** `npm run verify` EXIT 0 — tsc clean, lint 0 errors, 56 suites / 789 tests, build compiled with all 14 routes prerendered. Visual pass in light AND dark at desktop width on the agent's own server (3100): card shows the three lines, sheet opens/closes via backdrop and Escape, rows weakest first. E4 already SHIPPED/queued from the morning commit; this is the same feature restructured, so no new queue entry.
 
 
 ### 2026-11-12 - D2 focus-session timers: Stop pauses, Resume continues (Pomodoro + Simple)
@@ -1102,13 +1102,13 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-13 (working tree = P0-T12 zero re-renders on tab navigation, ready to commit):**
-  Today's stream shipped five performance and stabilization features: `P0-T9` (item entrances +
-  motion-blur page fade), `E4` (weekly review card), `P0-T10` (progressive startup + keep-alive),
-  `P0-T11` (first screen fast path) and now `P0-T12` — tab navigations cause zero background
-  re-renders or layout thrashing. `useQueryParam` provides stable URL primitives, `autosizeTextarea`
-  skips layout while hidden, and memoized `RouteView` containers prevent inactive screens from
-  evaluating during tab changes. See §9 entry.
+- **2026-11-13 (working tree = E4 restructured into the 3-line card + per-habit sheet, ready to commit):**
+  E4 (weekly review) restructured per owner instruction: its own card below the S23 habit
+  completion card, at most three content lines, each actionable; tapping opens a half-page
+  sheet with one two-line review per habit, weakest first. `getWeeklyReview` gained week
+  totals (due/done/missed, perfect days, best weekday) and per-habit rows with a per-habit
+  trend vs that habit's own last week. See §9 entry. Earlier today: `P0-T9`, `P0-T10`,
+  `P0-T11`, `P0-T12` all shipped and committed.
 - **`/` and `/wallpaper` are prefetch-only, never background-mounted.** Both redirect on
   mount (`/` -> `/planner` once onboarding is done, `/wallpaper` -> `/stats` when the wallpaper
   is off); a warmed `/wallpaper` dragged a fresh `/planner` visit to `/stats` during a probe.
@@ -1123,6 +1123,8 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 - **`useSearchParams()` invalidates on every shell navigation.** Screens that read URL params
   should use `useQueryParam(paramName)` to extract scalar primitives so hidden keep-alive
   views bail out of React re-renders completely.
+- **Unrelated working-tree changes are not part of E4 and stay unstaged:** `globals.css`
+  (P0-T12 animation easing) and `bottom-nav.tsx` (prefetch + touch tweaks, owner's session).
 - **Verify queue:** 15/5 — over-full. Run `/verify` then `node scripts/plan.js queue clear`.
 - **Servers:** 3100 is mine and is stopped; port 3000 untouched (owner).
 - **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held

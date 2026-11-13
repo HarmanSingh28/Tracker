@@ -19,6 +19,8 @@ import { useRouter } from "next/navigation";
 import { useUserStore } from "@/lib/stores/user-store";
 import { db, type Habit, type HabitLog, type ScheduleBlock } from "@/lib/db";
 import { HabitsStatsSection } from "@/components/stats/habits-stats-section";
+import { WeeklyReviewCard } from "@/components/stats/weekly-review-card";
+import { WeeklyReviewSheet } from "@/components/stats/weekly-review-sheet";
 import { getWeekComparison, type WeekComparison } from "@/lib/utils/weekly-completion";
 import { getWeeklyReview, type WeeklyReview } from "@/lib/utils/weekly-review";
 import { buildHistoryMaps, logsByHabitDateMap } from "@/lib/utils/habit-stats";
@@ -98,6 +100,7 @@ export function StatsContent() {
   const [viewYear, setViewYear] = useState<number>(() => new Date().getFullYear());
   const [viewMonth, setViewMonth] = useState<number>(() => new Date().getMonth());
   const [popupDate, setPopupDate] = useState<string | null>(null);
+  const [reviewSheetOpen, setReviewSheetOpen] = useState(false);
 
   // Long press / tap-and-hold timer refs
   const pressTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -599,8 +602,18 @@ export function StatsContent() {
         historyByHabit={historyByHabit}
         todayStr={todayStr}
         weekComparison={weekComparison}
-        weeklyReview={weeklyReview}
       />
+
+      {/* E4 - weekly review: its own card with three actionable lines; tapping
+          it opens the half-page sheet with one row per habit, weakest first. */}
+      {weeklyReview && (
+        <>
+          <WeeklyReviewCard review={weeklyReview} onOpen={() => setReviewSheetOpen(true)} />
+          {reviewSheetOpen && (
+            <WeeklyReviewSheet review={weeklyReview} onClose={() => setReviewSheetOpen(false)} />
+          )}
+        </>
+      )}
 
       {/* WALLPAPER STUDIO GATEWAY CARD -- hidden entirely when the wallpaper
           master switch is off, so the feature is unreachable rather than
