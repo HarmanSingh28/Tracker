@@ -35,6 +35,8 @@ export interface SheetDragPolicy {
   downClamp: number;
   /** Offset to draw for raw travel `dy`; defaults to a plain clamp. */
   move?: (dy: number) => number;
+  /** Runs at pointer-down, before the first move: capture the starting state. */
+  start?: () => void;
   /** Release. Receives raw travel, so thresholds match the finger. */
   end: (dy: number) => void;
 }
@@ -47,6 +49,7 @@ export function useSheetDrag() {
   const begin = (e: React.PointerEvent, policy: SheetDragPolicy) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const startY = e.clientY;
+    policy.start?.();
 
     const onMove = (ev: PointerEvent) => {
       const dy = ev.clientY - startY;
