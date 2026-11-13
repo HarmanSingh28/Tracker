@@ -810,9 +810,11 @@ warm-up (the change moves when screens mount, not how they look).
 
 **What changed:** the stats screen now carries a standalone **weekly review** card — its own card below the S23 Habit completion card (restructured same day per owner instruction: separate card, at most **three content lines**, each one actionable; tapping it opens a **half-page sheet** with one review per habit, **at most two lines each**, weakest first so the biggest gap leads). Card line 1 is the headline (this week's rate against last week's, with the percentage-point delta), line 2 is the single next action naming the habit to work on, line 3 is the week's shape (perfect days where every due habit came in, days to make up, and the weekday that works best). Sheet rows carry done/due + rate + a per-habit trend arrow (vs that habit's own last week, computed over the mirrored Mon..today-minus-7 window) and one action line: full week says keep the slot, zero says shrink it to two minutes, slipping says move it earlier, improving says lock the slot in; a habit created this week reads "new" instead of a fake 0% drop. No schema field was added; a backfilled day corrects everything. Only renders when a comparison exists; strongest/needs-attention still need two habits with due days, the totals and sheet rows do not.
 
-**Code:** `src/lib/utils/weekly-review.ts` (`getWeeklyReview` — week totals, per-weekday walk with the perfect-day scan, per-habit rows with `habitNote`; `countHabitStats`, `mondayOf`/`addDays` UTC-safe helpers), `src/components/stats/weekly-review-card.tsx` (3-line card, tap target), `src/components/stats/weekly-review-sheet.tsx` (bottom sheet, same shape as the profile sheet; backdrop + Escape to close), wired into `stats-content.tsx` as its own card; the habit section keeps its original shape. Tests: 8 green, including weakest-first ordering, per-habit trend vs own last week, and the created-this-week "new" path.
+**Drag behaviour (added same day, owner request):** the sheet now snaps between **60vh collapsed and 92vh expanded**. Swiping **up** on the body (touch) or scrolling to its bottom (wheel) expands it — an upward gesture **never closes** it. Dragging the **top bar down** past ~80px closes it from either height; in the expanded state, dragging the **body down at its scroll top** collapses back to 60vh first (so closing is always two steps from expanded). While dragging the sheet tracks the finger 1:1. The gesture lives in a shared hook (`src/components/common/use-sheet-drag.ts`, policy-per-zone, listeners attached at pointer-down so a fast flick is never swallowed) that the **habit session modal now uses too** (same owner request): drag its top bar down to close — the drag goes through the session's close path, so elapsed time still banks. The collapsed body is a pure gesture zone (`touch-none`); expanded it scrolls normally.
 
-**Verified:** `npm run verify` EXIT 0 — tsc clean, lint 0 errors, 56 suites / 789 tests, build compiled with all 14 routes prerendered. Visual pass in light AND dark at desktop width on the agent's own server (3100): card shows the three lines, sheet opens/closes via backdrop and Escape, rows weakest first. E4 already SHIPPED/queued from the morning commit; this is the same feature restructured, so no new queue entry.
+**Code:** `src/lib/utils/weekly-review.ts` (`getWeeklyReview` — week totals, per-weekday walk with the perfect-day scan, per-habit rows with `habitNote`; `countHabitStats`, `mondayOf`/`addDays` UTC-safe helpers), `src/components/stats/weekly-review-card.tsx` (3-line card, tap target), `src/components/stats/weekly-review-sheet.tsx` (bottom sheet, same shape as the profile sheet; backdrop + Escape to close), `src/components/common/use-sheet-drag.ts` (the shared drag hook), `src/components/habits/habit-session-modal.tsx` (top bar wired to the hook; close banks first via a ref so the compiler-purity lint is satisfied). Tests: 8 green, including weakest-first ordering, per-habit trend vs own last week, and the created-this-week "new" path.
+
+**Verified:** `npm run verify` EXIT 0 — tsc clean, lint 0 errors, 56 suites / 789 tests, build compiled with all 14 routes prerendered. Visual pass in light AND dark at desktop width on the agent's own server (3100), plus scripted pointer-gesture tests on the built bundle: swipe up on the sheet body expands 60vh → 92vh and never closes; body drag down at top collapses back; top-bar drag down closes; the session modal's top-bar drag tracks then closes through the banking path. E4 already SHIPPED/queued from the morning commit; this is the same feature restructured, so no new queue entry.
 
 
 ### 2026-11-12 - D2 focus-session timers: Stop pauses, Resume continues (Pomodoro + Simple)
@@ -1102,13 +1104,15 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-13 (working tree = E4 restructured into the 3-line card + per-habit sheet, ready to commit):**
-  E4 (weekly review) restructured per owner instruction: its own card below the S23 habit
-  completion card, at most three content lines, each actionable; tapping opens a half-page
-  sheet with one two-line review per habit, weakest first. `getWeeklyReview` gained week
-  totals (due/done/missed, perfect days, best weekday) and per-habit rows with a per-habit
-  trend vs that habit's own last week. See §9 entry. Earlier today: `P0-T9`, `P0-T10`,
-  `P0-T11`, `P0-T12` all shipped and committed.
+- **2026-11-13 (working tree = E4 sheet drag + shared sheet-gesture hook, ready to commit):**
+  E4 follow-up per owner request: the weekly review sheet now drags — swipe up on the body
+  expands 60vh -> 92vh and never closes; top-bar drag down closes; expanded body drag down
+  at scroll top collapses first. The gesture is a shared hook
+  (`src/components/common/use-sheet-drag.ts`) now also used by the habit session modal
+  (simple timer and Pomodoro alike): drag its top bar down to close, closing still banks
+  elapsed time. Sheet snaps real heights (60vh/92vh) so the gesture reads clearly even
+  with few rows. See §9 entry (the same-day 3-line restructuring is recorded there).
+  Earlier today: `P0-T9`, `P0-T10`, `P0-T11`, `P0-T12` all shipped and committed.
 - **`/` and `/wallpaper` are prefetch-only, never background-mounted.** Both redirect on
   mount (`/` -> `/planner` once onboarding is done, `/wallpaper` -> `/stats` when the wallpaper
   is off); a warmed `/wallpaper` dragged a fresh `/planner` visit to `/stats` during a probe.

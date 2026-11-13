@@ -44,6 +44,7 @@ import {
 import { timeUnitMinuteFactor } from "@/lib/utils/habit-units";
 import { getHabitColor } from "@/lib/utils/habit-colors";
 import { readJson, remove, writeJson } from "@/lib/utils/logger";
+import { useSheetDrag, CLOSE_DRAG_PX } from "@/components/common/use-sheet-drag";
 import { HabitSessionTimer } from "./habit-session-timer";
 import { HabitSessionCounter } from "./habit-session-counter";
 import { HabitSessionPomodoro } from "./habit-session-pomodoro";
@@ -71,6 +72,9 @@ const TICK_MS = 500;
 
 /** localStorage key for persisting the Pomodoro session across page reloads. */
 const POMODORO_STORAGE_KEY = "odyssey:pomodoro-session";
+
+/** Downward travel the sheet may draw before it snaps back (px). */
+const HANDLE_DOWN_CLAMP = 480;
 
 interface StoredPomodoroSession {
   startedAt: number | null;
@@ -317,6 +321,19 @@ export function HabitSessionModal({
     onClose();
   };
 
+  // The sheet gesture (weekly review uses the same hook): drag the top bar
+  // down to close. Closing banks the session first, so the drag goes through
+  // handleClose. It reaches it through a ref because the drag policy is built
+  // during render, and a handler with clock reads must not look render-time.
+  const sheetDrag = useSheetDrag();
+  const closeRef = useRef(handleClose);
+  useEffect(() => {
+    closeRef.current = handleClose;
+  });
+  const endDrag = useCallback((dy: number) => {
+    if (dy > CLOSE_DRAG_PX) closeRef.current();
+  }, []);
+
   /**
    * Edit the current phase's duration while the timer is stopped.
    * Validates: focus > relax > 0. If editing focus duration while in relax phase,
@@ -361,10 +378,23 @@ export function HabitSessionModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-surface-container rounded-t-[32px] sm:rounded-[32px] border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300 cursor-default"
+        style={sheetDrag.style}
+        className={`w-full max-w-lg bg-surface-container rounded-t-[32px] sm:rounded-[32px] border border-outline/15 shadow-2xl p-5 space-y-4 cursor-default ${
+          sheetDrag.dragging
+            ? "select-none"
+            : "animate-in slide-in-from-bottom-6 duration-300"
+        }`}
       >
-        <div className="flex flex-col items-center -mb-1">
+        <div
+          {...sheetDrag.dragProps(() => ({
+            upClamp: 0,
+            downClamp: HANDLE_DOWN_CLAMP,
+            end: endDrag,
+          }))}
+          className="flex flex-col items-center -mb-1 touch-none select-none"
+        >
           <div className="w-12 h-1.5 rounded-full bg-outline/20 mb-3" />
+
           <div className="w-full flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="text-2xl shrink-0">{habit ? habit.icon : "🎯"}</span>
