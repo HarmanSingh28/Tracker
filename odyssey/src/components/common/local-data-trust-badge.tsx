@@ -19,7 +19,7 @@ import { cn } from "cn";
  *
  * `§19 L973` names three surfaces - Settings, Onboarding, Profile:
  *   - `variant="card"`   its own block, matching the Profile page's cards
- *   - `variant="inline"` nests inside an existing card (Settings' Local Vault,
+ *   - `variant="inline"` nests inside an existing card (Settings' Local Data,
  *                        and the M6 welcome card)
  *
  * All three now exist. The onboarding surface was absent for the whole of M1's

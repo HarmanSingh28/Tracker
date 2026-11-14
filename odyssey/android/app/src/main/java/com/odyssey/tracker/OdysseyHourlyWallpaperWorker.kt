@@ -160,7 +160,6 @@ class OdysseyHourlyWallpaperWorker : BroadcastReceiver() {
         val activeDay = json.optInt("activeDay", 1)
         val rankBadge = json.optString("rankBadge", "🌱")
         val rankName = json.optString("rankName", "Beginner")
-        val userLevel = json.optInt("userLevel", 1)
         val userStreak = json.optInt("userStreak", activeDay)
 
         // Parse user blocks
@@ -361,12 +360,13 @@ class OdysseyHourlyWallpaperWorker : BroadcastReceiver() {
         val rankY = headerY + headerH * 0.64f
         canvas.drawText(rankStr, cardPad + 28f, rankY, rankPaint)
 
+        // ADR 0010: no levels; the journey day is the only counter left.
         val subRankPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
             textSize = width * 0.026f
             color = "#94A3B8".toColorInt()
         }
-        val levelStr = "Level ${String.format(Locale.getDefault(), "%02d", userLevel)} Explorer"
+        val levelStr = "Day ${String.format(Locale.getDefault(), "%02d", activeDay)} of your journey"
         val levelY = headerY + headerH * 0.88f
         canvas.drawText(levelStr, cardPad + 28f, levelY, subRankPaint)
 

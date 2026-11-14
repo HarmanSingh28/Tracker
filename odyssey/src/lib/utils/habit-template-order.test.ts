@@ -13,7 +13,7 @@ import {
 const TEMPLATES = [
   { id: "tpl-sunlight", name: "Morning Sunlight & Hydration", domainLabel: "Vitality & Fitness" },
   { id: "tpl-mobility", name: "10-Min Joint Mobility Flow", domainLabel: "Vitality & Fitness" },
-  { id: "tpl-frog", name: "Eat The Frog (Daily Highlight)", domainLabel: "Mindful Focus" },
+  { id: "tpl-priority", name: "Tackle Your Daily Highlight", domainLabel: "Mindful Focus" },
   { id: "tpl-deepwork", name: "90-Min Deep Work Sprint", domainLabel: "Mindful Focus" },
   { id: "tpl-shutdown", name: "Workday Shutdown Protocol", domainLabel: "Mindful Focus" },
   { id: "tpl-reading", name: "Read 20 Pages Non-Fiction", domainLabel: "Craft & Skill" },
@@ -62,10 +62,10 @@ describe("orderTemplatesForGoal", () => {
 
   it("puts Deep Focus's habits first", () => {
     const ordered = orderTemplatesForGoal(TEMPLATES, "focus");
-    expect(ordered[0].name).toBe("Eat The Frog (Daily Highlight)");
+    expect(ordered[0].name).toBe("Tackle Your Daily Highlight");
     // All four Mindful Focus templates lead.
     expect(names(ordered).slice(0, 4).every((n) =>
-      ["Eat The Frog (Daily Highlight)", "90-Min Deep Work Sprint", "Workday Shutdown Protocol", "Zero Social Feeds Before 12:00"].includes(n)
+      ["Tackle Your Daily Highlight", "90-Min Deep Work Sprint", "Workday Shutdown Protocol", "Zero Social Feeds Before 12:00"].includes(n)
     )).toBe(true);
   });
 

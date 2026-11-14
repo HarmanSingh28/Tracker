@@ -89,6 +89,12 @@
       "brief": "zero re-renders on tab navigation",
       "status": "SHIPPED",
       "added": "2026-11-13"
+    },
+    {
+      "id": "UNLOCK-1",
+      "brief": "Currency economy removed: shop and Armory nav tab gone; XP/diamonds/level/vault/frog/keystone stripped from UI, stores and native wallpaper payload; Dexie v3 migration wipes stored currency on first launch; unlocks are day-count only.",
+      "status": "SHIPPED",
+      "added": "2026-11-14"
     }
   ]
 }

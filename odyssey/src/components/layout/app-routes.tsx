@@ -17,7 +17,6 @@ const LazyPlanner = dynamic(() => import("@/app/planner/page"), { ssr: false });
 const LazyHabits = dynamic(() => import("@/app/habits/page"), { ssr: false });
 const LazyJourney = dynamic(() => import("@/app/journey/page"), { ssr: false });
 const LazyStats = dynamic(() => import("@/app/stats/page"), { ssr: false });
-const LazyShop = dynamic(() => import("@/app/shop/page"), { ssr: false });
 const LazyStatsHabits = dynamic(() => import("@/app/stats/habits/page"), { ssr: false });
 const LazyProfile = dynamic(() => import("@/app/profile/page"), { ssr: false });
 const LazyWallpaper = dynamic(() => import("@/app/wallpaper/page"), { ssr: false });
@@ -29,7 +28,6 @@ export const routeTable: Record<string, ReactNode> = {
   "/habits": <LazyHabits />,
   "/journey": <LazyJourney />,
   "/stats": <LazyStats />,
-  "/shop": <LazyShop />,
   "/stats/habits": <LazyStatsHabits />,
   "/profile": <LazyProfile />,
   "/wallpaper": <LazyWallpaper />,
@@ -61,8 +59,7 @@ export const warmOrder = [
   "/habits",
   "/journey",
   "/stats",
-  "/shop",
-  // Sub-screens: after the five main tabs, so they never compete with a
+  // Sub-screens: after the four main tabs, so they never compete with a
   // screen the user may open first.
   "/stats/habits",
   "/profile",

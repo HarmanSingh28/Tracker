@@ -18,7 +18,7 @@ import { useUserStore } from "@/lib/stores/user-store";
 import { db, type ScheduleBlock } from "@/lib/db";
 import { getJourneyDayNumber, getDateForJourneyDay } from "@/lib/utils/journey";
 import { InboxSection } from "@/components/inbox/inbox-section";
-import { calculateRank, getRankInfo } from "@/lib/utils/gamification";
+import { calculateRank, getRankInfo, getNextRank } from "@/lib/utils/gamification";
 import { getDaysDoneLabel, isDaysDoneActive } from "@/lib/utils/warm-copy";
 import { evaluateDayCompletion, type DayCompletionStats } from "@/lib/utils/day-status";
 import {
@@ -66,10 +66,14 @@ export function JourneyContent() {
     return getRankInfo(calculateRank(daysComplied));
   }, [daysComplied]);
 
-  const currentLevel = user?.level || (Math.floor((user?.xp ?? 0) / 500) + 1);
-  const currentXp = user?.xp ?? 0;
-  const targetXp = currentLevel * 500;
-  const xpPercent = Math.min(100, Math.round(((currentXp % 500) / 500) * 100));
+  const nextRank = useMemo(() => {
+    return getNextRank(rankInfo.name);
+  }, [rankInfo.name]);
+
+  const nextRankTarget = nextRank ? nextRank.streak : rankInfo.streak;
+  const progressPct = nextRank
+    ? Math.min(100, Math.max(0, Math.round((daysComplied / nextRank.streak) * 100)))
+    : 100;
 
   const startDay = useMemo(() => {
     return Math.max(1, activeDay - pastDaysCount);
@@ -308,12 +312,16 @@ export function JourneyContent() {
             </div>
           </div>
 
-          {/* XP Gauge - Single Line Without Line Break */}
+          {/* Rank Progress Gauge - progression measured in days done, not XP */}
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between text-xs font-mono whitespace-nowrap overflow-hidden">
               <span className="truncate">
-                <span className="text-on-surface-variant">From Level {currentLevel}: </span>
-                <span className="text-primary font-bold">{currentXp} / {targetXp} XP ({xpPercent}%)</span>
+                <span className="text-on-surface-variant">
+                  {nextRank ? `Next: ${nextRank.name} (${nextRank.division})` : "Max Rank Reached"}
+                </span>
+                <span className="text-primary font-bold">
+                  {" "}· {daysComplied} / {nextRankTarget} days ({progressPct}%)
+                </span>
               </span>
             </div>
             <div className="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden border border-outline/10">
@@ -336,7 +344,7 @@ export function JourneyContent() {
                   the fill 2px and left a sliver of track between fill and edge. */}
               <div
                 className="h-full rounded-full bg-primary shadow-sm shadow-primary/30 transition-all duration-700"
-                style={{ width: `${xpPercent}%` }}
+                style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>

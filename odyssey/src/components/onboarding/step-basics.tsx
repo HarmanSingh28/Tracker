@@ -16,8 +16,8 @@
  *
  *   - Habits are already taught by doing them. Steps 2 and 3 create a real
  *     habit and review it, so a third explanation repeats two working screens.
- *   - Rewards need no action. XP and diamonds arrive on their own; a scene
- *     selling them would be describing something the user never operates.
+ *   - Rewards need no action. Progress is counted in days, not points; a scene
+ *     selling it would be describing something the user never operates.
  *   - The wallpaper is off by default and costs battery (`P8-E1`). Walking
  *     someone through an opt-in they have not opted into is the wrong first
  *     impression, and it is exactly what this step exists to avoid.

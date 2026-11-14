@@ -15,7 +15,7 @@
 - [ ] **J3** — Modular plans vs full bundle with real totals shown. `NOT BUILT` · `GATED` · also: `HD26`
 - [ ] **J4** — Personalise examples, never hide terms. `PARTIAL` — **status changed from `NOT BUILT` on 2026-10-16: the first half shipped with `A3`, the second is now unreachable.** *"Personalise examples"* landed as the starter library ordering by the goal chosen in onboarding. *"Never hide terms"* was a guardrail attached to the paywall half of **`HD25`**, which is now **`NOT APPROVED`** because it would price-discriminate by profession — so with nothing being sold, there are no terms left to hide. The prohibition is kept as a standing rule rather than deleted: if a paid tier is ever proposed, this line is where "never hide terms" is enforced · also: `A3`, `HD25`, `F10`
 - [ ] **J5** — Trial timing (deliver value before offering trial). `NOT BUILT` · also: `HD27`
-- [ ] **J6** — Separate shop economies (earned vs paid cosmetics vs real-world rewards). `NOT BUILT` · also: `F7`
+- [ ] **J6** — Separate cosmetic unlocks from self-defined real-world rewards. `NOT BUILT` — retired shop/currency economy (ADR 0010); cosmetics unlocked through day-count progression, real-world rewards are self-defined non-currency milestones · also: `F7`
 
 **Constraint:** one Pro subscription, monthly and annual. **No token packs, no
 per-module passes, no real-money trading.** Core habits, schedule, completion and

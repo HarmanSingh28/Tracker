@@ -24,7 +24,6 @@ function payload(overrides: Partial<WallpaperData> = {}) {
     activeDay: 7,
     rankName: "Consistent",
     rankBadge: "C",
-    userLevel: 3,
     userStreak: 0,
     plannedHours: 6,
     blocks: [],

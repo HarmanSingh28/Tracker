@@ -151,7 +151,7 @@ export function getLocalTodayStr(): string {
  *
  * B13: a day inside the habit's pause window is NOT scheduled , this is the
  * ROOT-CAUSE exemption (rule 17): every consumer of "is this habit expected
- * today" (frog, S22 hero, planner counts, week reports, the habits page's
+ * today" (S22 hero, planner counts, week reports, the habits page's
  * done/total) runs through this one function, so a pause de-expects every
  * surface by construction and nothing re-derives its own rule.
  */

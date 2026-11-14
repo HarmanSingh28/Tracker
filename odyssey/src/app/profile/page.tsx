@@ -7,7 +7,7 @@ import {
   ArrowLeft,
   User,
   Flame,
-  Gem,
+  Zap,
   Award,
   Check,
   Save,
@@ -21,7 +21,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { useUserStore } from "@/lib/stores/user-store";
-import { getRankInfo, calculateRank, RANKS } from "@/lib/utils/gamification";
+import { getRankInfo, calculateRank, getNextRank, RANKS } from "@/lib/utils/gamification";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { LocalDataTrustBadge } from "@/components/common/local-data-trust-badge";
 import { Switch } from "@/components/ui/switch";
@@ -69,8 +69,14 @@ export default function ProfilePage() {
     return getRankInfo(calculateRank(daysComplied));
   }, [daysComplied]);
 
-  const xpCurrent = (user?.xp ?? 0) % 500;
-  const xpPercent = Math.min(100, Math.round((xpCurrent / 500) * 100));
+  const nextRank = useMemo(() => {
+    return getNextRank(rankInfo.name);
+  }, [rankInfo.name]);
+
+  const nextRankTarget = nextRank ? nextRank.streak : rankInfo.streak;
+  const progressPct = nextRank
+    ? Math.min(100, Math.max(0, Math.round((daysComplied / nextRank.streak) * 100)))
+    : 100;
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,7 +102,7 @@ export default function ProfilePage() {
   const handleResetProgress = async () => {
     if (
       window.confirm(
-        "Are you sure you want to reset all progress to zero? (Level 1, 0 XP, 0 Diamonds, 0 Days Done)"
+        "Are you sure you want to reset all progress to zero? (Beginner Rank, 0 Days Done, 0 Streak)"
       )
     ) {
       await resetToZero();
@@ -158,21 +164,25 @@ export default function ProfilePage() {
               </div>
 
               <span className="text-xs font-semibold text-primary mt-1">
-                {rankInfo.name} • Level {user?.level ?? 1}
+                {rankInfo.name} • {rankInfo.division}
               </span>
             </div>
           </div>
 
-          {/* Level Progress */}
+          {/* Rank Progress */}
           <div className="space-y-1.5 pt-1 border-t border-outline/10 relative z-10">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-on-surface-variant">Level {user?.level ?? 1} Progress</span>
-              <span className="text-secondary font-bold">{xpCurrent} / 500 XP</span>
+              <span className="text-on-surface-variant">
+                {nextRank ? `Next: ${nextRank.name} (${nextRank.division})` : "Max Rank Achieved"}
+              </span>
+              <span className="text-secondary font-bold">
+                {daysComplied} / {nextRankTarget} days {nextRank && `(${progressPct}%)`}
+              </span>
             </div>
             <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden p-0.5">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-500 shadow-sm shadow-primary/30"
-                style={{ width: `${xpPercent}%` }}
+                style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
@@ -308,12 +318,12 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            {/* Diamonds */}
+            {/* Active Streak */}
             <div className="p-3 rounded-2xl bg-surface-container-high/70 border border-outline/10 text-center space-y-0.5">
-              <span className="text-[10.5px] font-mono text-on-surface-variant block">Vault Gems</span>
+              <span className="text-[10.5px] font-mono text-on-surface-variant block">Active Streak</span>
               <div className="flex items-center justify-center gap-1 text-primary font-mono font-bold text-lg">
-                <Gem className="w-4 h-4" />
-                <span>{user?.diamonds ?? 0}</span>
+                <Zap className="w-4 h-4" />
+                <span>{user?.streak ?? 0}d</span>
               </div>
             </div>
           </div>
@@ -434,7 +444,7 @@ export default function ProfilePage() {
             <div className="flex flex-col">
               <span className="text-xs font-bold text-on-surface">Data &amp; Progress Reset</span>
               <span className="text-[11px] text-on-surface-variant">
-                Clear days done and gamification back to Level 1
+                Clear days done and gamification back to the start
               </span>
             </div>
 

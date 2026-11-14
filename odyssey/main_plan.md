@@ -346,7 +346,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 88 lines, 2 open |
 | [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 38 open |
-| [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 21 lines, 17 open |
+| [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 25 lines, 25 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 24 open |
@@ -558,30 +558,33 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 
 ### phase-3
 
+**5.0 Economy reset & unlock-by-days (ADR 0010)**
+- [x] **UNLOCK-1** -- Remove currency economy surfaces and code: Armory/shop page and nav tab, diamond/XP/vault displays, reward.... `SHIPPED` · spec: `plans/phase-3.md L15`
+- [ ] **UNLOCK-2** -- Unlock catalog: define items and day-threshold conditions (any habit, specific habit, schedule follow-throu.... `NOT BUILT` · spec: `plans/phase-3.md L16`
 **5.1 Gamification & avatar catalogue — `MASTER_TODO_REVISED.md §5 F L302–324`**
-- [ ] **F1** -- Existing progression (XP/ranks/thresholds, rank messages, avatar scenes). `PARTIAL` · spec: `plans/phase-3.md L15`
-- [ ] **F2** -- Achievement badge wall with visible conditions + earned date. `NOT BUILT` · spec: `plans/phase-3.md L16`
-- [ ] **F3** -- Completion celebration (confetti, warm copy, first-day card). `PARTIAL` · spec: `plans/phase-3.md L17`
-- [ ] **F4** -- Chapters and seasonal items (30-day arcs, themed packs). `NOT BUILT` · spec: `plans/phase-3.md L18`
-- [ ] **F5** -- Avatar/pet/skills with grouped inventory. `NOT BUILT` · spec: `plans/phase-3.md L19`
-- [ ] **F6** -- Avatar house/world reacting to real follow-through. `NOT BUILT` · spec: `plans/phase-3.md L20`
-- [ ] **F7** -- User-defined real-world reward shop, separate from cosmetics. `NOT BUILT` · spec: `plans/phase-3.md L21`
-- [ ] **F8** -- Streak shield and recovery. `RETIRED 2026-10-19, with B25` · spec: `plans/phase-3.md L22`
-- [ ] **F9** -- Marketplace for user-made items. `NOT BUILT` · spec: `plans/phase-3.md L23`
-- [ ] **F10** -- Cash out virtual currency. `NOT APPROVED` · spec: `plans/phase-3.md L24`
-- [ ] **F11** -- Developer coffee support tile. `NOT BUILT` · spec: `plans/phase-3.md L25`
-- [ ] **BP-3** -- Character degradation animation ("brain rot", avatar health). `NOT BUILT` · spec: `plans/phase-3.md L26`
+- [ ] **F1** -- Existing progression (ranks/thresholds by days done, rank messages, avatar scenes). `PARTIAL` · spec: `plans/phase-3.md L20`
+- [ ] **F2** -- Achievement badge wall with visible conditions + earned date. `NOT BUILT` · spec: `plans/phase-3.md L21`
+- [ ] **F3** -- Completion celebration (confetti, warm copy, first-day card). `PARTIAL` · spec: `plans/phase-3.md L22`
+- [ ] **F4** -- Chapters and seasonal items (30-day arcs, themed packs). `NOT BUILT` · spec: `plans/phase-3.md L23`
+- [ ] **F5** -- Avatar/pet/skills with grouped inventory. `NOT BUILT` · spec: `plans/phase-3.md L24`
+- [ ] **F6** -- Avatar house/world reacting to real follow-through. `NOT BUILT` · spec: `plans/phase-3.md L25`
+- [ ] **F7** -- User-defined real-world rewards (non-cosmetic), separate from unlocks. `NOT BUILT` · spec: `plans/phase-3.md L26`
+- [ ] **F8** -- Streak shield and recovery. `RETIRED 2026-10-19, with B25` · spec: `plans/phase-3.md L27`
+- [ ] **F9** -- Marketplace for user-made items. `NOT BUILT` · spec: `plans/phase-3.md L28`
+- [ ] **F10** -- Cash out virtual currency. `NOT APPROVED` · spec: `plans/phase-3.md L29`
+- [ ] **F11** -- Developer coffee support tile. `NOT BUILT` · spec: `plans/phase-3.md L30`
+- [ ] **BP-3** -- Character degradation animation ("brain rot", avatar health). `NOT BUILT` · spec: `plans/phase-3.md L31`
 **5.2 Avatar world & flagship items — `§19 Tier 5 L1067–1083`**
-- [ ] **XL1** -- Interactive avatar living room engine. `NOT BUILT` · spec: `plans/phase-3.md L30`
-- [ ] **XL2** -- Dynamic furniture habit sync (bookshelf, desk, plants, eggs). `NOT BUILT` · spec: `plans/phase-3.md L31`
-- [ ] **XL3** -- Room themes & background environments. `NOT BUILT` · spec: `plans/phase-3.md L32`
-- [ ] **XL4** -- Avatar nudge engine (dialogue bubbles). `NOT BUILT` · spec: `plans/phase-3.md L33`
-- [ ] **XL7** -- Avatar health damage (hardcore mode). `NOT BUILT` · spec: `plans/phase-3.md L34`
-- [ ] **HD5** -- Habit & category colour picker (preserve violet brand accent). `NOT BUILT` · spec: `plans/phase-3.md L35`
-**5.3 Economy correctness (must precede shop expansion)**
-- [x] **D9** -- Dual XP accounting (profile vs Temporary Wallet). `SHIPPED` · spec: `plans/phase-3.md L39`
-- [ ] **ECON-1** -- `useUserStore` split into profile / wallet / inventory slices (D2). `NOT BUILT` · spec: `plans/phase-3.md L40`
-- [ ] **ECON-2** -- XP curve: live is flat 500/level; research proposes `100 × L^1.5`. `DEFERRED` · spec: `plans/phase-3.md L41`
+- [ ] **XL1** -- Interactive avatar living room engine. `NOT BUILT` · spec: `plans/phase-3.md L35`
+- [ ] **XL2** -- Dynamic furniture habit sync (bookshelf, desk, plants, eggs). `NOT BUILT` · spec: `plans/phase-3.md L36`
+- [ ] **XL3** -- Room themes & background environments. `NOT BUILT` · spec: `plans/phase-3.md L37`
+- [ ] **XL4** -- Avatar nudge engine (dialogue bubbles). `NOT BUILT` · spec: `plans/phase-3.md L38`
+- [ ] **XL7** -- Avatar health damage (hardcore mode). `NOT BUILT` · spec: `plans/phase-3.md L39`
+- [ ] **HD5** -- Habit & category colour picker (preserve violet brand accent). `NOT BUILT` · spec: `plans/phase-3.md L40`
+**5.3 Economy (retired — ADR 0010)**
+- [ ] **D9** -- Dual XP accounting (profile vs Temporary Wallet). `RETIRED 2026-11-13` · spec: `plans/phase-3.md L44`
+- [ ] **ECON-1** -- `useUserStore` split into profile / wallet / inventory slices (D2). `RETIRED 2026-11-13` · spec: `plans/phase-3.md L45`
+- [ ] **ECON-2** -- XP curve. `RETIRED 2026-11-13` · spec: `plans/phase-3.md L46`
 
 ### phase-4
 
@@ -684,7 +687,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **J3** -- Modular plans vs full bundle with real totals shown. `NOT BUILT` · spec: `plans/phase-6.md L15`
 - [ ] **J4** -- Personalise examples, never hide terms. `PARTIAL` · spec: `plans/phase-6.md L16`
 - [ ] **J5** -- Trial timing (deliver value before offering trial). `NOT BUILT` · spec: `plans/phase-6.md L17`
-- [ ] **J6** -- Separate shop economies (earned vs paid cosmetics vs real-world rewards). `NOT BUILT` · spec: `plans/phase-6.md L18`
+- [ ] **J6** -- Separate cosmetic unlocks from self-defined real-world rewards. `NOT BUILT` · spec: `plans/phase-6.md L18`
 **8.2 Third-party integrations**
 - [ ] **C7** -- Calendar sync: read-only overlay first, then two-way. `NOT BUILT` · spec: `plans/phase-6.md L26`
 - [ ] **SC9** -- Google/Outlook two-way sync with conflict handling. `NOT BUILT` · spec: `plans/phase-6.md L27`

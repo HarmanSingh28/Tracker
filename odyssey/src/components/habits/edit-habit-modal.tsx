@@ -68,12 +68,6 @@ interface EditHabitModalProps {
      }
   ) => void;
   onDelete: (habitId: string) => void;
-  /** S19 , this habit is the user's one keystone habit. */
-  isKeystone?: boolean;
-  /** Omitted where designation is not offered; the row hides itself then. */
-  onSetKeystone?: (habitId: string) => void;
-  /** The CURRENT keystone's name, so a replacement can ask first. */
-  keystoneHabitName?: string;
   /** B13 , pause this habit for `days` whole days (dated window, ADR 0006). */
   onPause?: (days: number) => void;
   /** B13 , end the active pause now (the window is clamped, not erased). */
@@ -95,9 +89,6 @@ export function EditHabitModal({
   onClose,
   onSave,
   onDelete,
-  isKeystone = false,
-  onSetKeystone,
-  keystoneHabitName,
   onPause,
   onResume,
   pausedDaysLeft = null,
@@ -120,13 +111,10 @@ export function EditHabitModal({
   const [unit, setUnit] = useState("");
   const [targetValue, setTargetValue] = useState("");
   const [color, setColor] = useState("");
-  const [confirmKeystone, setConfirmKeystone] = useState(false);
-  // B2 , the single generic "Advanced" drawer became named groups, including a
-  // dedicated keystone group. Defaults keep the form calm: nothing optional is
-  // open until asked for.
+  // B2 , the single generic "Advanced" drawer became named groups. Defaults keep
+  // the form calm: nothing optional is open until asked for.
   const [openMotivation, setOpenMotivation] = useState(false);
   const [openLook, setOpenLook] = useState(false);
-  const [openKeystone, setOpenKeystone] = useState(false);
 
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   // B13 , the sheet's pause picker is folded by default.
@@ -456,7 +444,7 @@ export function EditHabitModal({
                           )}
                         </span>
                         <span className="text-[10px] font-bold" style={{ color: habitColor }}>
-                          +15 XP • +1 💎
+                          +1 day
                         </span>
                       </div>
                     );
@@ -552,70 +540,6 @@ export function EditHabitModal({
                   </p>
                 </div>
               </>
-            )}
-
-            {/* Keystone designation (S19, now its own folded group). Owner
-                decision 2026-10-23 stands: replacing an existing keystone asks
-                first, and deliberately there is no "clear"  -  choosing another
-                habit moves the pin, so it cannot be left empty by accident. */}
-            {onSetKeystone && (
-              <FormSection
-                title="Keystone habit"
-                hint={isKeystone ? "This is your keystone" : "The one habit that holds the rest up"}
-                open={openKeystone}
-                onToggle={() => setOpenKeystone((v) => !v)}
-              >
-                {isKeystone ? (
-                  <p className="text-xs text-on-surface-variant">
-                    <span className="px-3 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primary text-[11px] font-mono font-bold inline-block">
-                      Keystone
-                    </span>{" "}
-                    Choosing another habit as keystone below moves the pin.
-                  </p>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      keystoneHabitName ? setConfirmKeystone(true) : onSetKeystone(habit.id)
-                    }
-                    className="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-bold cursor-pointer active:scale-95 transition-transform"
-                  >
-                    Make keystone
-                  </button>
-                )}
-
-                {confirmKeystone && !isKeystone && keystoneHabitName && (
-                  <div
-                    role="alert"
-                    className="rounded-xl border border-primary/30 bg-primary/10 px-3 py-2.5 space-y-2"
-                  >
-                    <p className="text-xs text-on-surface">
-                      <span className="font-bold">{keystoneHabitName}</span> is your
-                      keystone. Replace it with
-                      <span className="font-bold"> {habit.name}</span>?
-                    </p>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onSetKeystone(habit.id);
-                          setConfirmKeystone(false);
-                        }}
-                        className="flex-1 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold cursor-pointer active:scale-[0.98] transition-transform"
-                      >
-                        Replace keystone
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmKeystone(false)}
-                        className="flex-1 py-2 rounded-lg bg-surface-container border border-outline/15 text-on-surface text-xs font-bold cursor-pointer"
-                      >
-                        Keep current
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </FormSection>
             )}
 
             {/* Motivation  -  optional, folded. */}

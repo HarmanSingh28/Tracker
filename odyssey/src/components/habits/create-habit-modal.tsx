@@ -18,7 +18,7 @@ import {
   prioritySummary,
 } from "@/lib/utils/habit-form-summary";
 import { DOMAINS } from "@/components/habits/habit-form-options";
-import { X, Check, Sparkles, ArrowLeft } from "lucide-react";
+import { X, Check, ArrowLeft } from "lucide-react";
 
 interface CreateHabitModalProps {
   isOpen: boolean;
@@ -416,15 +416,6 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
               priority={prioritySummary(priority)}
               type={type}
             />
-
-            {/* Gamification Reward Hint */}
-            <div className="p-3 rounded-xl bg-surface-container-low border border-outline/10 flex items-center justify-between text-xs font-mono">
-              <span className="text-on-surface-variant flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                Habit Creation Yield:
-              </span>
-              <span className="text-primary font-bold">+30 XP • +5 💎</span>
-            </div>
 
             {/* Submit Button */}
             <button

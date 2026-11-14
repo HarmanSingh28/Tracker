@@ -1,24 +1,20 @@
 import { type Habit } from "@/lib/db";
 import { getLocalTodayStr, isHabitScheduledOnDate } from "./habit-colors";
 import { isPauseActive, isPauseWindowOn } from "./habit-lifecycle";
-import { withKeystoneOnWallpaper } from "./keystone";
 
 /**
- * S22 , how the wallpaper chooses its rotating four habits.
+ * S22 - how the wallpaper chooses its rotating four habits.
  *
  * This module is pure: no canvas, no React, no database. Both wallpaper surfaces
  * (the on-screen preview and the generated canvas) call `selectWallpaperHabits`,
  * so they cannot disagree about which four habits appear or in what order.
- *
- * The rule layers on top of the S19 keystone rather than replacing it: the
- * keystone keeps the first slot, and "unlogged first" applies to the rest.
  */
 
 /**
  * The time-of-day score used before S22.
  *
  * Kept byte-for-byte (and moved here from wallpaper-generator) so that callers
- * without completion information , including the native payload , behave exactly
+ * without completion information - including the native payload - behave exactly
  * as they did. A habit "belongs" to the hour nearest the current one.
  */
 function parseHabitHour(h: Habit): number {
@@ -91,21 +87,14 @@ export interface WallpaperHabitOptions {
   dateStr?: string;
   /** Habit ids completed on `dateStr`. An empty set means "nothing done". */
   completedIds?: ReadonlySet<string>;
-  keystoneId?: string;
 }
 
 /**
  * The wallpaper's four habits.
  *
- * Without both `dateStr` and `completedIds` this is exactly the old behaviour:
- * time-of-day choice, with the keystone pinned first. That keeps the native
- * payload and any legacy caller untouched.
- *
- * With them, the pool is ordered in three groups , due today and unlogged, due
- * today and done, then everything else (a weekly habit that is not due today has
- * no business leading a "what is left today" row) , each group keeping the
- * existing time-of-day order. The keystone is applied last so it keeps the first
- * slot even when it is already done: it is an anchor, not a to-do.
+ * Without both `dateStr` and `completedIds` this is the time-of-day choice.
+ * With them, the pool is ordered in three groups - due today and unlogged, due
+ * today and done, then everything else, each group keeping time-of-day order.
  */
 export function selectWallpaperHabits(
   habits: Habit[] = [],
@@ -116,16 +105,10 @@ export function selectWallpaperHabits(
     maxCount = 4,
     dateStr,
     completedIds,
-    keystoneId,
   } = options;
 
   if (!dateStr || !completedIds) {
-    return withKeystoneOnWallpaper(
-      selectDynamicHabits(habits, hour, maxCount),
-      habits,
-      keystoneId,
-      maxCount
-    );
+    return selectDynamicHabits(habits, hour, maxCount);
   }
 
   const group = (habit: Habit): number => {
@@ -144,10 +127,5 @@ export function selectWallpaperHabits(
     .sort((a, b) => a.group - b.group || a.score - b.score || a.index - b.index)
     .map((entry) => entry.habit);
 
-  return withKeystoneOnWallpaper(
-    ordered.slice(0, maxCount),
-    habits,
-    keystoneId,
-    maxCount
-  );
+  return ordered.slice(0, maxCount);
 }

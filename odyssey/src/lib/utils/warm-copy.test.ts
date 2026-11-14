@@ -5,59 +5,38 @@ import {
   isDaysDoneActive,
 } from "./warm-copy";
 
-const OPTS = { xpPerCompletion: 15, perfectDayBonus: 50 };
-
 describe("getCompletionToast", () => {
-  it("keeps the XP amount in every copy that mentions XP", () => {
-    expect(getCompletionToast("scheduled", OPTS)).toContain("15");
-    expect(getCompletionToast("rest-day", OPTS)).toContain("15");
-    expect(getCompletionToast("perfect-day", OPTS)).toContain("50");
-  });
-
-  it("always says 'pending' while the XP is still in flight", () => {
-    // M4 established that these figures settle at midnight. Warm copy that said
-    // "earned" would be a nicer sentence about money the user does not have.
-    for (const kind of ["scheduled", "rest-day", "perfect-day"] as const) {
-      expect(getCompletionToast(kind, OPTS)).toMatch(/pending/);
-    }
-  });
-
   it("does not claim a day is finished on an ordinary completion", () => {
-    const toast = getCompletionToast("scheduled", OPTS);
+    const toast = getCompletionToast("scheduled");
     expect(toast).not.toMatch(/perfect|all habits|every/i);
   });
 
   it("only says 'perfect day' when told the day is perfect", () => {
-    expect(getCompletionToast("perfect-day", OPTS)).toMatch(/perfect day/i);
+    expect(getCompletionToast("perfect-day")).toMatch(/perfect day/i);
   });
 
   it("says the rest-day habit was NOT scheduled, rather than claiming a routine was ticked", () => {
-    // The old string was "Rest-day completion registered!", which reads like a
-    // scheduled routine was completed. It was not.
-    const toast = getCompletionToast("rest-day", OPTS);
+    const toast = getCompletionToast("rest-day");
     expect(toast).toMatch(/not scheduled today/i);
     expect(toast).not.toMatch(/routine complete|habit completed/i);
   });
 
-  it("gives reverting no XP and no praise", () => {
-    const toast = getCompletionToast("reverted", OPTS);
-    expect(toast).not.toContain("XP");
-    expect(toast).not.toMatch(/15|50/);
+  it("gives reverting no praise", () => {
+    const toast = getCompletionToast("reverted");
     expect(toast).not.toMatch(/great|nice|awesome|well done/i);
+  });
+
+  it("never mentions XP, diamonds, or pending currency (ADR 0010)", () => {
+    for (const kind of ["scheduled", "rest-day", "perfect-day", "reverted"] as const) {
+      expect(getCompletionToast(kind)).not.toMatch(/xp|diamond|pending|vault/i);
+    }
   });
 
   it("keeps the four toasts distinct", () => {
     const all = (["perfect-day", "scheduled", "rest-day", "reverted"] as const).map((k) =>
-      getCompletionToast(k, OPTS)
+      getCompletionToast(k)
     );
     expect(new Set(all).size).toBe(4);
-  });
-
-  it("never prints NaN or undefined when an XP figure is missing", () => {
-    const bad = { xpPerCompletion: Number.NaN, perfectDayBonus: undefined as unknown as number };
-    for (const kind of ["scheduled", "rest-day", "perfect-day"] as const) {
-      expect(getCompletionToast(kind, bad)).not.toMatch(/NaN|undefined/);
-    }
   });
 });
 

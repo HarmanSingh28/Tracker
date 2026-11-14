@@ -65,7 +65,6 @@ export function buildNativeSchedulePayload(data: WallpaperData): string {
     activeDay: data.activeDay,
     rankName: data.rankName,
     rankBadge: data.rankBadge,
-    userLevel: data.userLevel,
     // Was `data.userStreak || data.activeDay || 1`, which meant a brand-new
     // user with a real streak of 0 was shown the journey day number, and a
     // day-1 user was shown 1. Neither is a streak. The native header renders
@@ -238,7 +237,7 @@ export async function syncCurrentScheduleToNative(targetDateStr?: string): Promi
           .equals(user.id)
           .toArray();
 
-        const rankInfo = getRankInfo(user.militaryRank || calculateRank(user.streak ?? 0));
+        const rankInfo = getRankInfo(calculateRank(user.streak ?? 0));
         const plannedHours = blocks.length;
         const activeDay = user.streak > 0 ? user.streak : 1;
         const activeChapter = Math.ceil(activeDay / 7);
@@ -251,7 +250,6 @@ export async function syncCurrentScheduleToNative(targetDateStr?: string): Promi
           activeDay,
           rankBadge: rankInfo.badge,
           rankName: rankInfo.name,
-          userLevel: user.level ?? 1,
           userStreak: trueStreak(user.streak),
           plannedHours,
           dateStr: activeDateStr,

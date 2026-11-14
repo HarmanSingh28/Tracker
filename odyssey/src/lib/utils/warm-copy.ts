@@ -17,44 +17,30 @@
  * ## On the empty states
  *
  * M13's brief also names empty states. They were audited and left alone:
- * the Habits keystone ("Your journey begins with one keystone habit"), the
- * Planner clean slate, the template library and the vault all already read like
- * a person wrote them. Rewriting copy that is already warm would be churn done
- * to look busy -- the same instinct that produces "generic" copy in the first
- * place. That audit is recorded on the M13 line as a finding, not a gap.
+ * the Habits first-habit prompt, the Planner clean slate, and the template
+ * library all already read like a person wrote them. Rewriting copy that is
+ * already warm would be churn done to look busy - the same instinct that
+ * produces "generic" copy in the first place. That audit is recorded on the
+ * M13 line as a finding, not a gap.
  */
 
 export type CompletionKind = "perfect-day" | "scheduled" | "rest-day" | "reverted";
 
-export interface CompletionCopyOptions {
-  xpPerCompletion: number;
-  perfectDayBonus: number;
-}
-
-function xp(value: number): string {
-  return Number.isFinite(value) ? String(Math.round(value)) : "0";
-}
-
 /**
  * The toast shown when a completion is toggled.
  *
- * `reverted` carries no XP figures because undoing a completion awards nothing;
- * the old inline copy was "Habit reverted.", which was accurate but flat, and
- * it is kept accurate rather than made to sound like progress.
+ * Currency removed (ADR 0010): completions no longer mention XP/diamonds or a
+ * pending payout. Copy stays honest about what happened.
  */
-export function getCompletionToast(
-  kind: CompletionKind,
-  { xpPerCompletion, perfectDayBonus }: CompletionCopyOptions
-): string {
+export function getCompletionToast(kind: CompletionKind): string {
   switch (kind) {
     case "perfect-day":
-      return `Perfect day  -  every scheduled habit done. +${xp(perfectDayBonus)} bonus pending, pays at midnight`;
+      return "Perfect day - every scheduled habit done.";
     case "scheduled":
-      return `That's one in the bank. +${xp(xpPerCompletion)} XP pending`;
+      return "That's one in the bank.";
     case "rest-day":
-      // Names what actually happened. The old string, "Rest-day completion
-      // registered!", read like a scheduled routine had been ticked off.
-      return `Not scheduled today, done anyway. +${xp(xpPerCompletion)} XP pending`;
+      // Names what actually happened: done, but it was not on today's plan.
+      return "Not scheduled today, done anyway.";
     case "reverted":
       return "Completion undone.";
   }

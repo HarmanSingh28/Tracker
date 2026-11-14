@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Shield, Flame } from "lucide-react";
+import { Flame } from "lucide-react";
 import { useUserStore } from "@/lib/stores/user-store";
 
 // PERF-5 -- the header is on every screen, so anything it imports statically is
@@ -78,18 +78,7 @@ export function Header() {
 
           {/* Gamified HUD Status Chips */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* 1. Shield / Level */}
-            <div
-              className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high border border-outline/10 text-secondary"
-              title={`Level ${user?.level ?? 1}`}
-            >
-              <Shield className="w-3 h-3 text-secondary shrink-0" />
-              <span className="text-[11px] font-bold font-mono leading-none">
-                Lv. {user?.level ?? 1}
-              </span>
-            </div>
-
-            {/* 2. Fire / Days done */}
+            {/* Days done */}
             <div
               className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high border border-outline/10 text-amber-400"
               title={`Days done: ${daysComplied}`}

@@ -12,7 +12,6 @@ import { PausedHabitRow } from "@/components/habits/paused-habit-row";
 import { HabitGitHubHeatmap } from "@/components/habits/habit-github-heatmap";
 import { HabitListCard } from "@/components/habits/habit-list-card";
 import { HabitChallengeView } from "@/components/habits/habit-challenge-view";
-import { KeystoneBadge } from "@/components/habits/keystone-badge";
 import { HabitsSkeleton } from "@/components/habits/habits-skeleton";
 import { HabitIcon } from "@/components/habits/habit-icon";
 import { HabitDateStrip } from "@/components/habits/habit-date-strip";
@@ -35,19 +34,12 @@ import { useSharedClock } from "@/lib/utils/shared-clock";
 import { getDayHabitProgress } from "@/lib/utils/habit-progress";
 import { isHabitComplete, getCompletionRecord } from "@/lib/utils/habit-completion";
 import { getCompletionToast, getDaysDoneLabel, isDaysDoneActive } from "@/lib/utils/warm-copy";
-import { orderHabitsForDisplay, resolveKeystoneHabit } from "@/lib/utils/keystone";
-import type { ChallengeHabitInput } from "@/lib/utils/challenges";import { useDaysDoneMilestones } from "@/components/habits/use-days-done-milestones";
-import {
-  XP_CREATION_DIAMONDS,
-  XP_CREATION_XP,
-  XP_PER_COMPLETION,
-  XP_PERFECT_DAY_BONUS,
-} from "@/lib/utils/reward-rules";
+import type { ChallengeHabitInput } from "@/lib/utils/challenges";
+import { useDaysDoneMilestones } from "@/components/habits/use-days-done-milestones";
 import {
   Plus,
   Flame,
   Sparkles,
-  Lock,
   LayoutList,
   CalendarDays,
   X,
@@ -83,20 +75,18 @@ const MilestoneDialog = dynamic(
 );
 
 export default function HabitsPage() {
-  const { user, fetchUser, updateUser, addXp, addDiamonds } = useUserStore();
+  const { user, fetchUser, updateUser } = useUserStore();
   // PERF-8b: the id as a scalar keeps the memoised rows' handler props stable
-  // when the profile object itself is replaced (an XP award, a settings save).
-  const userId = user?.id ?? null;  const {
+  // when the profile object itself is replaced.
+  const userId = user?.id ?? null;
+  const {
     habits,
     todayLogs,
     historyLogs,
     historyValues,
     lastCompletedAt,
     daysDoneByHabit,
-    temporaryWallet,
     fetchHabits,
-    fetchTemporaryWallet,
-    settleElapsedRewards,
     toggleHabitLog,
     setHabitLogValue,
     markHabitSlip,
@@ -273,57 +263,6 @@ export default function HabitsPage() {
     prevTodayRef.current = todayStr;
   }, [todayStr, user, fetchHabits]);
 
-  /**
-   * Settle elapsed rewards (ADR 0002).
-   *
-   * The app cannot run at 00:00 if it is closed, so "paid at midnight" means
-   * paid the first moment the app is alive after the date rolls over. This runs
-   * on three triggers, all of which are the same thing -- the app being open
-   * across a day boundary:
-   *   - mount, which catches a day that passed while the app was closed
-   *   - the existing day-change detector, which catches a rollover while open
-   *   - window focus, which covers the app being backgrounded over midnight
-   *
-   * Idempotent, so the overlap between these three is harmless.
-   */
-  useEffect(() => {
-    if (!user?.id) return;
-
-    let cancelled = false;
-
-    const settle = async () => {
-      try {
-        const result = await settleElapsedRewards(user.id);
-        if (cancelled || !result.didSettle) return;
-        // One toast for the whole catch-up. A user returning after a week away
-        // should not get seven separate notifications.
-        showToast(
-          result.settledDays === 1
-            ? `Yesterday settled: +${result.xp} XP • +${result.diamonds} 💎`
-            : `${result.settledDays} days settled: +${result.xp} XP • +${result.diamonds} 💎`
-        );
-      } catch (e) {
-        // A failed settlement must not break the screen. It stays owed, and the
-        // next trigger retries it.
-        logWarn("habits", "reward settlement failed", e);
-      }
-    };
-
-    void settle();
-
-    const onVisible = () => {
-      if (document.visibilityState === "visible") void settle();
-    };
-    window.addEventListener("focus", onVisible);
-    document.addEventListener("visibilitychange", onVisible);
-
-    return () => {
-      cancelled = true;
-      window.removeEventListener("focus", onVisible);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, [user?.id, settleElapsedRewards, showToast]);
-
   useEffect(() => {
     fetchUser().then((u) => {
       if (u) {
@@ -391,13 +330,15 @@ export default function HabitsPage() {
     return habits.filter((h) => isHabitScheduledOnDate(h, selectedDate));
   }, [habits, selectedDate]);
 
-  // S19 , the keystone leads both views; a stale or archived id changes nothing.
-  // B13: paused habits sort to the BOTTOM of this list (keystone.ts), and the
-  // views below render them as quiet rows instead of full cards.
-  const orderedHabits = useMemo(
-    () => orderHabitsForDisplay(habits, user?.keystoneHabitId),
-    [habits, user?.keystoneHabitId]
-  );
+  // Paused habits sort to the bottom of this list; active habits retain natural order.
+  const orderedHabits = useMemo(() => {
+    return [...habits].sort((a, b) => {
+      const aPaused = isPauseActive(a.pausedUntil, todayStr);
+      const bPaused = isPauseActive(b.pausedUntil, todayStr);
+      if (aPaused !== bPaused) return aPaused ? 1 : -1;
+      return 0;
+    });
+  }, [habits, todayStr]);
 
   // B13 , split the display list: full cards first, paused quiet-rows last.
   const pausedHabits = useMemo(
@@ -509,11 +450,6 @@ export default function HabitsPage() {
         }
       } catch (e) { logWarn("page", "haptic feedback failed", e); }
 
-      // No XP is credited here. Rewards accrue in the vault and are paid on
-      // rollover (ADR 0002). Crediting the profile at the moment of the tick AND
-      // settling the same day's accrual later was paying every completion twice.
-      await fetchTemporaryWallet(userId);
-
       // Read the *store*, not the `habits`/`historyLogs` captured in this
       // closure: those are the values from before the toggle, so asking them
       // whether the day is now complete would always answer "one short". The
@@ -533,26 +469,19 @@ export default function HabitsPage() {
       // inline calendar, counted stepper, edit modal).
 
       // M13 -- the toast copy lives in a tested module so the rules (never claim
-      // more than happened, never call pending XP earned) are enforced once.
+      // more than happened) are enforced once.
       showToast(
         getCompletionToast(
-          justCompletedTheDay ? "perfect-day" : isScheduled ? "scheduled" : "rest-day",
-          { xpPerCompletion: XP_PER_COMPLETION, perfectDayBonus: XP_PERFECT_DAY_BONUS }
+          justCompletedTheDay ? "perfect-day" : isScheduled ? "scheduled" : "rest-day"
         )
       );
     } else {
-      await fetchTemporaryWallet(userId);
-      showToast(getCompletionToast("reverted", {
-        xpPerCompletion: XP_PER_COMPLETION,
-        perfectDayBonus: XP_PERFECT_DAY_BONUS,
-      }));
+      showToast(getCompletionToast("reverted"));
     }
     },
     // `selectedDate` is only the default-parameter fallback; it belongs in the
     // list so a day change does not hand the rows a stale callback.
-    // `userId` (scalar) instead of `user`: an XP award replaces the user
-    // object, and churning this identity would re-render every memoised row.
-    [userId, todayStr, selectedDate, showToast, toggleHabitLog, fetchTemporaryWallet]
+    [userId, todayStr, selectedDate, showToast, toggleHabitLog]
   );
 
   const handleCreateHabit = async (data: {
@@ -579,8 +508,6 @@ export default function HabitsPage() {
     challenge?: { id: string; startedAt: string; durationDays: number };
     /** A challenge creates several habits at once: one toast, one refresh. */
     suppressFeedback?: boolean;
-    /** Only the first habit of a challenge may claim the keystone pin. */
-    assignKeystone?: boolean;
   }) => {
     if (!user) return;
     const created = await addHabit({
@@ -608,30 +535,16 @@ export default function HabitsPage() {
       challengeStartedAt: options?.challenge?.startedAt,
       challengeDurationDays: options?.challenge?.durationDays,
     });
-    // S19 , the first habit becomes the keystone (the empty state promises it);
-    // later habits never steal the pin from a habit that already holds it.
-    const mayAssignKeystone = options?.assignKeystone ?? true;
-    if (mayAssignKeystone && !user.keystoneHabitId) {
-      await updateUser({ keystoneHabitId: created.id });
-    }
-    // One-off rewards for creating a habit. Deliberately NOT routed through the
-    // vault: nothing was completed, so there is no day for it to accrue against.
-    // It stays an immediate credit.
-    await addXp(XP_CREATION_XP);
-    await addDiamonds(XP_CREATION_DIAMONDS);
     if (options?.suppressFeedback) return created;
-    await fetchUser();
-    await fetchTemporaryWallet(user.id);
     await fetchHabits(user.id, selectedDate, { force: true });
-    showToast(`Your journey with "${data.name}" begins now. First milestone: 3 days done. +${XP_CREATION_XP} XP • +${XP_CREATION_DIAMONDS} 💎 added`);
+    showToast(`Your journey with "${data.name}" begins now. First milestone: 3 days done.`);
     return created;
   };
 
   // B7 , starting a challenge. Each habit walks the SAME creation path as a
-  // hand-built one (same write, same rewards, same keystone rule), so a
-  // challenge habit can never quietly differ from a crafted one. The difference
-  // is only in the feedback: one toast and one refresh for the whole challenge
-  // instead of one per habit.
+  // hand-built one, so a challenge habit can never quietly differ from a
+  // crafted one. The difference is only in the feedback: one toast and one
+  // refresh for the whole challenge instead of one per habit.
   const handleStartChallenge = async (inputs: ChallengeHabitInput[]) => {
     if (!user || inputs.length === 0) return;
     const createdIds: string[] = [];
@@ -655,13 +568,10 @@ export default function HabitsPage() {
             durationDays: input.challengeDurationDays,
           },
           suppressFeedback: true,
-          assignKeystone: i === 0,
         }
       );
       if (created) createdIds.push(created.id);
     }
-    await fetchUser();
-    await fetchTemporaryWallet(user.id);
     await fetchHabits(user.id, selectedDate, { force: true });
     setIsCreateModalOpen(false);
     showToast(
@@ -670,10 +580,10 @@ export default function HabitsPage() {
   };
 
   // B1 , an imported habit walks the SAME creation path as a hand-built one
-  // (same write, same rewards, same keystone rule), so an imported habit can
-  // never quietly differ from a crafted one. Unknown categories from old or
-  // hand-built links land on the form's default rather than writing a tag the
-  // pickers cannot show.
+  // (same write, same validation, same category normalisation), so an imported
+  // habit can never quietly differ from a crafted one. Unknown categories from
+  // old or hand-built links land on the form's default rather than writing a
+  // tag the pickers cannot show.
   const handleImportAdd = async (offer: SharedHabitData) => {
     if (!offer || !user) {
       setImportOffer(null);
@@ -808,20 +718,6 @@ export default function HabitsPage() {
     if (!live || !isPauseActive(live.pausedUntil, todayStr)) return null;
     return live.pausedUntil ? pauseDaysLeft(live.pausedUntil, todayStr) : null;
   }, [editingHabit, habits, todayStr]);
-
-  // S19 , designation only ever MOVES the pin (choosing another habit rewrites
-  // the id; archiving retires it), so there is no clear path and no toast on
-  // success. A failed write is reported: the chip appears only if it landed.
-  const handleSetKeystone = useCallback(
-    async (habitId: string) => {
-      try {
-        await updateUser({ keystoneHabitId: habitId });
-      } catch {
-        showToast("Couldn't save your keystone  -  try again.");
-      }
-    },
-    [updateUser, showToast]
-  );
 
   // A quit habit's day is one of three things: clean (the run grows), a slip (the run
   // ends), or cleared. Tapping the active choice clears the day, which is the only way
@@ -1065,34 +961,6 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
         onDateLongPress={handleDateLongPress}
       />
 
-
-
-
-      {/* Reward Vault Banner
-
-          Shows what TODAY has earned and not yet paid. The previous version added
-          a flat 45 XP and 12 diamonds to this figure, which made the vault claim
-          a balance the user had not earned; it now shows only real accruals.
-
-          Nothing here is claimable yet: the day's rewards settle into the profile
-          at rollover (ADR 0002), which is why the copy says "pending". */}
-      <div className="relative overflow-hidden rounded-2xl bg-surface-container-high p-3.5 flex items-center justify-between gap-2 border border-outline/10 shadow-sm">
-        <div className="absolute -right-8 -top-8 w-28 h-28 bg-secondary/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="flex items-center gap-2 text-secondary">
-          <Lock className="w-4 h-4" />
-          <span className="text-xs font-mono font-bold tracking-wider uppercase">Vault</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="flex items-center gap-1 bg-surface-container px-2.5 py-0.5 rounded-full text-primary font-mono text-xs font-semibold">
-            <Sparkles className="w-3 h-3" />
-            +{temporaryWallet?.todayAccruedXp || 0} XP
-          </span>
-          <span className="flex items-center gap-1 bg-surface-container px-2.5 py-0.5 rounded-full text-secondary font-mono text-xs font-semibold">
-            💎 +{temporaryWallet?.todayAccruedDiamonds || 0}
-          </span>
-        </div>
-      </div>
-
       {/* B13  -  the 14-day quiet review. Ask-first: it offers Pause / Let go /
           Keep per quiet habit and never touches data by itself. It mounts only
           once habits are loaded AND the client marker has been read, so the
@@ -1286,7 +1154,6 @@ AnimatePresence, which suppresses the enter transition and leaves the
                     daysDone={daysDoneByHabit[h.id] ?? 0}
                     lastDoneAt={lastCompletedAt[h.id]}
                     userId={userId}
-                    isKeystone={h.id === user?.keystoneHabitId}
                     onSelectDate={setSelectedDate}
                     onToggle={handleToggle}
                     onAvoidClean={handleAvoidClean}
@@ -1375,7 +1242,6 @@ AnimatePresence, which suppresses the enter transition and leaves the
                           <h4 className="text-xs font-bold text-on-surface truncate leading-tight" title={h.name}>
                             {h.name}
                           </h4>
-                          {h.id === user?.keystoneHabitId && <KeystoneBadge />}
                         </div>
                       </div>
                     </div>
@@ -1529,9 +1395,6 @@ AnimatePresence, which suppresses the enter transition and leaves the
           }}
           onSave={handleUpdateHabit}
           onDelete={handleDeleteHabit}
-          isKeystone={editingHabit.id === user?.keystoneHabitId}
-          keystoneHabitName={resolveKeystoneHabit(habits, user?.keystoneHabitId)?.name}
-          onSetKeystone={handleSetKeystone}
           onPause={(days) => void handlePauseHabit(editingHabit.id, days)}
           onResume={() => void handleResumeHabit(editingHabit.id)}
           pausedDaysLeft={editingPausedLeft}

@@ -85,7 +85,7 @@ export type ValueByDate = Record<string, number>;
  * value like "Read 1 page" changes nothing. Returns 0 for every non-counted type.
  *
  * Deliberately read by the counter ONLY. A day at the floor is *not* "complete"
- * for the heatmap, the date strip, the confetti or the reward vault , those all
+ * for the heatmap, the date strip, the confetti or any reward view - those all
  * keep `isHabitComplete`, so they can disagree with this counter by intent.
  */
 export function emergencyMinimum(habit: Habit): number {
@@ -123,8 +123,8 @@ export function isDayDone(
  * The dates this habit earned a day, ascending.
  *
  * The scheduling filter is the point (ADR 0005): a once-a-week habit ticked on
- * all seven days accrues one day, not seven , the same schedule-aware rule the
- * reward vault applies (ADR 0001 section 6.2).
+ * all seven days accrues one day, not seven - the same schedule-aware rule the
+ * day counter applies (ADR 0001 section 6.2).
  *
  * Ascending order is load-bearing for milestone dates: the nth entry is the day
  * the counter reached n, so a rung's date is `dates[threshold - 1]`.

@@ -28,6 +28,7 @@ Vectorisation is local via `BAAI/bge-small-en-v1.5`, keeping memory retrieval fa
 | `c:\PROJECTS\.env` | server config + LLM API key (**git-ignored**) |
 | `c:\PROJECTS\scripts\hindsight.ps1` | `up` / `down` / `restart` / `status` / `logs` for the server |
 | `c:\PROJECTS\scripts\hindsight-run.cmd` | foreground runner used by the logon task |
+| `c:\PROJECTS\scripts\run-hidden.vbs` | silent WScript launcher to prevent console window flicker/snapping |
 | Windows task **Hindsight Memory Server** | starts the server at logon (no manual start needed) |
 | Windows task **Hindsight Watchdog** | runs `hindsight.ps1 up` every 5 min; restarts a dead server |
 | `~/.config/opencode/opencode.jsonc` | OpenCode MCP entry (remote URL, no secret) |
@@ -79,6 +80,7 @@ OpenCode start. Three separate causes, all fixed:
 | Task setting `IdleSettings.StopOnIdleEnd` was `True`, so Windows killed the server when the machine went idle, and `RestartCount` was `0` | `StopOnIdleEnd=False`, `RestartCount=3` / `PT1M` |
 | Cold boot measures **~89s**; OpenCode's `mcp.timeout.startup` was `60000`ms, so it gave up mid-boot | raised to `180000`, catalog to `120000` |
 | A stray `python -m hindsight_stdio` process (launched by Antigravity's `agy.exe`) competed over the same pg0 data directory | killed; OpenCode must use the remote URL, never stdio |
+| Scheduled tasks launching `powershell.exe`/`cmd.exe` directly flashed console windows every 5 minutes | Tasks now run via `wscript.exe //B //Nologo scripts\run-hidden.vbs`, eliminating window creation entirely |
 
 The `StopOnIdleEnd` setting is the reason the failure looked permanent rather
 than random: the server was being killed deliberately by the scheduler, then

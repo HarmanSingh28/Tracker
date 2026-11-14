@@ -36,8 +36,7 @@ import {
 } from "@/lib/utils/day-status";
 import {
   Flame,
-  Gem,
-  Zap,
+  Award,
   TrendingUp,
   Clock,
   ShieldCheck,
@@ -223,9 +222,6 @@ export function StatsContent() {
       label: `Next: ${nextRank.name} (${nextRank.division})`,
     };
   }, [daysDoneCount, rankInfo.streak, nextRank]);
-
-  const currentXp = user?.xp ?? 0;
-  const currentLevel = user?.level || (Math.floor(currentXp / 500) + 1);
 
   // Month options starting from the user's initial join month to current month
   const availableMonths = useMemo(() => {
@@ -453,11 +449,6 @@ export function StatsContent() {
                 <h3 className="text-base font-bold text-on-surface truncate">{rankInfo.name}</h3>
               </div>
               <div className="flex items-center flex-wrap gap-x-2 gap-y-1 text-xs font-mono text-on-surface-variant mt-1">
-                <span className="inline-flex items-center gap-1 text-sky-400 whitespace-nowrap font-semibold">
-                  <Zap className="w-3.5 h-3.5 shrink-0" />
-                  <span>Lv. {currentLevel}</span>
-                </span>
-                <span className="text-outline/40">•</span>
                 <span className="inline-flex items-center gap-1 text-amber-400 whitespace-nowrap font-semibold">
                   <Flame className="w-3.5 h-3.5 shrink-0" />
                   <span>{daysDoneCount} Done</span>
@@ -670,36 +661,36 @@ export function StatsContent() {
           </div>
         </div>
 
-        {/* Diamonds */}
+        {/* Active Streak */}
         <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "150ms" }}>
           <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
-            <Gem className="w-4 h-4 shrink-0" />
-            <span>Diamonds</span>
+            <Flame className="w-4 h-4 shrink-0" />
+            <span>Active Streak</span>
           </div>
           <div>
             <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold font-mono text-on-surface">{user?.diamonds || 0}</span>
-              <span className="text-xs text-on-surface-variant">💎</span>
+              <span className="text-2xl font-bold font-mono text-on-surface">{user?.streak || 0}</span>
+              <span className="text-xs text-on-surface-variant">🔥</span>
             </div>
             <p className="text-[11px] font-mono text-on-surface-variant mt-0.5 truncate">
-              Armory Vault
+              Consecutive days
             </p>
           </div>
         </div>
 
-        {/* Total XP */}
+        {/* Longest Streak */}
         <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "180ms" }}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-sky-400">
-            <Zap className="w-4 h-4 shrink-0" />
-            <span>Total XP</span>
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
+            <Award className="w-4 h-4 shrink-0" />
+            <span>Longest Streak</span>
           </div>
           <div>
             <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold font-mono text-on-surface">{currentXp}</span>
-              <span className="text-xs text-on-surface-variant font-mono">XP</span>
+              <span className="text-2xl font-bold font-mono text-on-surface">{user?.highestStreak || 0}</span>
+              <span className="text-xs text-on-surface-variant font-mono">days</span>
             </div>
             <p className="text-[11px] font-mono text-on-surface-variant mt-0.5 truncate">
-              Level {currentLevel}
+              Personal best
             </p>
           </div>
         </div>

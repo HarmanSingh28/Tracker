@@ -7,6 +7,7 @@ import { useUserStore } from "@/lib/stores/user-store";
 import { db } from "@/lib/db";
 import { clearFloatingBlocks } from "@/lib/utils/floating-blocks";
 import { getDaysDoneLabel } from "@/lib/utils/warm-copy";
+import { calculateRank, getRankInfo, getNextRank } from "@/lib/utils/gamification";
 import { checkForAppUpdate, downloadAndInstallNativeApk, getNativeAppVersion } from "@/lib/utils/android-bridge";
 import { HeadsUpAlertsCard } from "@/components/settings/heads-up-alerts-card";
 import { useWallpaperToggle } from "@/lib/stores/wallpaper-toggle-store";
@@ -122,10 +123,12 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
 
   if (!isOpen) return null;
 
-  const currentXp = user?.xp ?? 0;
-  const currentLevel = user?.level ?? (Math.floor(currentXp / 500) + 1);
-  const targetXp = currentLevel * 500;
-  const xpPercent = Math.min(100, Math.round(((currentXp % 500) / 500) * 100));
+  const rankInfo = getRankInfo(calculateRank(daysComplied));
+  const nextRank = getNextRank(rankInfo.name);
+  const nextRankTarget = nextRank ? nextRank.streak : rankInfo.streak;
+  const progressPct = nextRank
+    ? Math.min(100, Math.max(0, Math.round((daysComplied / nextRank.streak) * 100)))
+    : 100;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-surface-container-lowest/85 animate-in fade-in duration-200">
@@ -138,7 +141,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
           <div className="w-full flex items-center justify-between">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-on-surface">Profile & Settings</h2>
-              <p className="text-xs text-on-surface-variant">Manage rhythm, notifications, and local vault</p>
+              <p className="text-xs text-on-surface-variant">Manage rhythm, notifications, and local data</p>
             </div>
             <button
               onClick={onClose}
@@ -149,7 +152,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
           </div>
         </div>
 
-        {/* Profile Card with Level & XP */}
+        {/* Profile Card with Days Done & Rank */}
         <div className="relative overflow-hidden rounded-2xl bg-surface-container-low p-4 border border-outline/10">
           <div className="flex items-center gap-3.5">
             <div className="relative">
@@ -161,7 +164,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
                 />
               </div>
               <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-surface-container-lowest text-primary border border-primary/30 shadow">
-                LVL {currentLevel}
+                {rankInfo.badge}
               </span>
             </div>
             <div className="flex-1 min-w-0">
@@ -170,26 +173,26 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
                 <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
               </div>
               <p className="text-xs text-on-surface-variant font-mono mt-0.5">
-                Scholar · Division II
+                {rankInfo.name} · {rankInfo.division}
                 {getDaysDoneLabel(daysComplied, "long") && ` · ${getDaysDoneLabel(daysComplied, "long")}`}
               </p>
             </div>
           </div>
 
-          {/* XP Bar */}
+          {/* Rank Progress Bar */}
           <div className="mt-4 pt-1">
             <div className="flex justify-between items-center text-xs font-mono mb-1.5">
-              <span className="text-on-surface-variant">Progression to Lv. {currentLevel + 1}</span>
-              <span className="text-primary font-semibold">{currentXp} / {targetXp} XP ({xpPercent}%)</span>
+              <span className="text-on-surface-variant">
+                {nextRank ? `Next: ${nextRank.name} (${nextRank.division})` : "Max Rank Reached"}
+              </span>
+              <span className="text-primary font-semibold">
+                {daysComplied} / {nextRankTarget} days {nextRank && `(${progressPct}%)`}
+              </span>
             </div>
             <div className="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
-              {/* Same reversal as the Journey XP bar, which this is a byte-for-byte
-                  twin of. `primary-container` (#EBDDFF light) is within a hair of
-                  the old track colour, so the fill faded out exactly where it
-                  met the empty part of its own bar. */}
               <div
                 className="h-full bg-primary rounded-full transition-all duration-500 shadow-sm shadow-primary/30"
-                style={{ width: `${xpPercent}%` }}
+                style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
@@ -295,7 +298,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
           </div>
         </div>
 
-        {/* Local Vault & Storage */}
+        {/* Local Data & Storage */}
         <div className="rounded-2xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -303,7 +306,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
                 <Database className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-on-surface">Local Vault Data</h4>
+                <h4 className="text-sm font-semibold text-on-surface">Local Data</h4>
                 <p className="text-xs text-on-surface-variant">Zero cloud dependency • 100% private</p>
               </div>
             </div>

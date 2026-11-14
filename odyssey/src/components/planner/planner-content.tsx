@@ -25,7 +25,6 @@ import { InfiniteDateStrip } from "@/components/planner/infinite-date-strip";
 import { CompletionFractionHeader } from "@/components/planner/completion-fraction-header";
 import { PlannerEmptyState } from "@/components/planner/planner-empty-state";
 import { triggerStreaksConfetti } from "@/lib/utils/confetti";
-import { XP_PER_BLOCK_COMPLETED } from "@/lib/utils/reward-rules";
 import { shouldShowPlannerEmptyState } from "@/lib/utils/planner-empty-state";
 import {
   findMerge,
@@ -110,7 +109,7 @@ const shiftDate = (dateStr: string, days: number): string => {
 export function PlannerContent() {
   const router = useRouter();
   const queryDate = useQueryParam("date");
-  const { user, fetchUser, addXp } = useUserStore();
+  const { user, fetchUser } = useUserStore();
   const { habits, todayLogs, historyLogs, historyValues, fetchHabits, setHabitLogValue, loading: habitsLoading } = useHabitStore();
 
   const getLocalDateStr = (d = new Date()) => {
@@ -275,16 +274,6 @@ export function PlannerContent() {
 
     if (nextStatus === "completed") {
       triggerStreaksConfetti(e.clientX, e.clientY);
-      if (user) {
-        // Schedule-block rewards are a SEPARATE pool from the habit vault.
-        // The vault derives from `habitLogs`, so crediting here cannot double-pay
-        // a habit settlement -- these are different tables and different events.
-        //
-        // It stays an immediate credit rather than accruing to midnight: it has
-        // no habit log to accrue against. Making it settle would need schedule
-        // blocks in the settlement ledger, which is a separate decision.
-        addXp(XP_PER_BLOCK_COMPLETED);
-      }
     }
 
     if (block && block.id) {
@@ -444,7 +433,6 @@ export function PlannerContent() {
     const block = markDonePrompt;
     setMarkDonePrompt(null);
     if (!block) return;
-    if (user) addXp(XP_PER_BLOCK_COMPLETED);
     triggerStreaksConfetti();
     await db.scheduleBlocks.update(block.id, {
       status: "completed",

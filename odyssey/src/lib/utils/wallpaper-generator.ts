@@ -7,7 +7,6 @@ export interface WallpaperData {
   activeDay: number;
   rankBadge: string;
   rankName: string;
-  userLevel: number;
   plannedHours: number;
   dateStr: string;
   formattedDate: string;
@@ -18,8 +17,6 @@ export interface WallpaperData {
   activeHour?: number;
   topClockOffset?: number;
   userStreak?: number;
-  /** S19 , the user's keystone habit, held in the rotating row. */
-  keystoneHabitId?: string;
   /**
    * S22 , habit ids completed on `dateStr`. Optional: when absent the row keeps
    * the old time-of-day-only order, so an older native caller is unaffected.
@@ -347,14 +344,14 @@ export async function generateWallpaperCanvas(data: WallpaperData): Promise<HTML
   ctx.fillStyle = "#34d399";
   ctx.fillText(dayBadgeText, badgeX + 14, headerY + 58);
 
-  // User Rank & Level (Large bold)
+  // User Rank (Large bold)
   ctx.font = "700 36px 'Plus Jakarta Sans', sans-serif";
   ctx.fillStyle = "#ffffff";
   ctx.fillText(`${data.rankBadge} ${data.rankName}`, cardPad + 36, headerY + 125);
 
   ctx.font = "500 24px 'Plus Jakarta Sans', sans-serif";
   ctx.fillStyle = "rgba(148, 163, 184, 0.85)";
-  ctx.fillText(`Level ${String(data.userLevel).padStart(2, "0")} Explorer`, cardPad + 36, headerY + 162);
+  ctx.fillText(`Day ${data.activeDay} of your journey`, cardPad + 36, headerY + 162);
 
   // Minimal Streak Count on right
   // Was: `data.userStreak !== undefined ? data.userStreak : data.activeDay`.
@@ -633,7 +630,6 @@ export async function generateWallpaperCanvas(data: WallpaperData): Promise<HTML
     maxCount: 4,
     dateStr: data.dateStr,
     completedIds: data.completedHabitIds ? new Set(data.completedHabitIds) : undefined,
-    keystoneId: data.keystoneHabitId,
   });
 
   if (userHobbies.length > 0) {

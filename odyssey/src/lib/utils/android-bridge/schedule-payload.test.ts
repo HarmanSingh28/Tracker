@@ -37,7 +37,6 @@ const data = (blocks: ScheduleBlock[]): WallpaperData => ({
   activeDay: 1,
   rankBadge: "",
   rankName: "",
-  userLevel: 1,
   userStreak: 0,
   plannedHours: blocks.length,
   dateStr: "2026-10-29",

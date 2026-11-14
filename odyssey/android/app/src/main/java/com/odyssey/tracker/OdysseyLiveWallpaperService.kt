@@ -77,7 +77,6 @@ private data class CachedSchedule(
     val activeDay: Int,
     val rankName: String,
     val rankBadge: String,
-    val userLevel: Int,
     val userStreak: Int,
     val blocks: List<ScheduleBlockItem>,
     val habits: List<HobbyItem>
@@ -385,7 +384,6 @@ class OdysseyLiveWallpaperService : WallpaperService() {
             var activeDay = 1
             var rankName = "Beginner"
             var rankBadge = "🌱"
-            var userLevel = 1
             var userStreak = 1
 
             val userBlocks = mutableListOf<ScheduleBlockItem>()
@@ -398,7 +396,6 @@ class OdysseyLiveWallpaperService : WallpaperService() {
                     activeDay = obj.optInt("activeDay", 1)
                     rankName = obj.optString("rankName", "Beginner")
                     rankBadge = obj.optString("rankBadge", "🌱")
-                    userLevel = obj.optInt("userLevel", 1)
                     userStreak = obj.optInt("userStreak", activeDay)
 
                     // Ensure we do NOT loop previous day's schedule into today
@@ -452,7 +449,6 @@ class OdysseyLiveWallpaperService : WallpaperService() {
                     activeDay = activeDay,
                     rankName = rankName,
                     rankBadge = rankBadge,
-                    userLevel = userLevel,
                     userStreak = userStreak,
                     blocks = userBlocks.toList(),
                     habits = userHabits.toList()
@@ -464,7 +460,6 @@ class OdysseyLiveWallpaperService : WallpaperService() {
                 activeDay = scheduleCache.activeDay
                 rankName = scheduleCache.rankName
                 rankBadge = scheduleCache.rankBadge
-                userLevel = scheduleCache.userLevel
                 userStreak = scheduleCache.userStreak
                 userBlocks.clear()
                 userBlocks.addAll(scheduleCache.blocks)
@@ -601,13 +596,14 @@ class OdysseyLiveWallpaperService : WallpaperService() {
             val rankY = headerY + headerH * 0.64f
             canvas.drawText(rankStr, cardPad + 28f, rankY, rankPaint)
 
-            // Header Bottom Row: Level Subtitle (Dedicated 3rd line)
+            // Header Bottom Row: Journey Day Subtitle (Dedicated 3rd line).
+            // ADR 0010: no levels; the journey day is the only counter left.
             val subRankPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
                 textSize = width * 0.026f
                 color = "#94A3B8".toColorInt()
             }
-            val levelStr = "Level ${String.format(Locale.getDefault(), "%02d", userLevel)} Explorer"
+            val levelStr = "Day ${String.format(Locale.getDefault(), "%02d", activeDay)} of your journey"
             val levelY = headerY + headerH * 0.88f
             canvas.drawText(levelStr, cardPad + 28f, levelY, subRankPaint)
 

@@ -226,7 +226,6 @@ export function WallpaperContent() {
       activeDay,
       rankBadge: rankInfo.badge,
       rankName: rankInfo.name,
-      userLevel: user?.level || 1,
       plannedHours: blocks.length,
       dateStr: selectedDateStr,
       formattedDate: selectedFormattedDate,
@@ -237,8 +236,6 @@ export function WallpaperContent() {
       // Was `user?.streak || 1`, which fed the native header a fabricated
       // streak: a brand-new user with a real streak of 0 was rendered "1".
       userStreak: user?.streak ?? 0,
-      // S19 , the wallpaper row keeps a permanent place for the keystone.
-      keystoneHabitId: user?.keystoneHabitId,
       // S22 , leads the row with what is still open today and marks what is done.
       completedHabitIds,
     };

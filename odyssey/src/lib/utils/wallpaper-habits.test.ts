@@ -11,7 +11,7 @@ import { selectDynamicHabits, selectWallpaperHabits } from "./wallpaper-habits";
  *      (the native payload and any legacy caller must not change behaviour);
  *   2. with it, habits due today and not done come first, in the existing
  *      time-of-day order, then due-and-done, then habits not due today;
- *   3. the keystone keeps the first slot even when it is already done;
+ *   3. the first slot keeps the existing time-of-day priority even when done;
  *   4. the input array is never mutated.
  */
 function habit(id: string, name: string, timeOfDay: string, extra: Partial<Habit> = {}): Habit {
@@ -79,15 +79,6 @@ describe("selectWallpaperHabits", () => {
     ]);
   });
 
-  it("keeps the keystone first without completion information", () => {
-    expect(ids(selectWallpaperHabits(all, { hour: 8, maxCount: 4, keystoneId: "mid" }))).toEqual([
-      "mid",
-      "early",
-      "late",
-      "weekly",
-    ]);
-  });
-
   it("puts habits that are due today and not done FIRST, in time order", () => {
     const picked = selectWallpaperHabits(all, {
       hour: 8,
@@ -110,43 +101,6 @@ describe("selectWallpaperHabits", () => {
     expect(ids(picked)).toEqual(["late", "mid", "early", "weekly"]);
   });
 
-  it("keeps the keystone in the first slot even when it is done", () => {
-    const picked = selectWallpaperHabits(all, {
-      hour: 8,
-      maxCount: 4,
-      dateStr: FRIDAY,
-      completedIds: new Set(["mid"]),
-      keystoneId: "mid",
-    });
-    expect(ids(picked)).toEqual(["mid", "late", "early", "weekly"]);
-  });
-
-  it("never duplicates the keystone", () => {
-    const picked = selectWallpaperHabits(all, {
-      hour: 8,
-      maxCount: 4,
-      dateStr: FRIDAY,
-      completedIds: new Set(),
-      keystoneId: "late",
-    });
-    // Nothing is done, so time-of-day decides the rest: mid(4) then early(14).
-    expect(ids(picked)).toEqual(["late", "mid", "early", "weekly"]);
-    expect(new Set(ids(picked)).size).toBe(picked.length);
-  });
-
-  it("respects maxCount, and the keystone survives the cut", () => {
-    const picked = selectWallpaperHabits(all, {
-      hour: 8,
-      maxCount: 2,
-      dateStr: FRIDAY,
-      completedIds: new Set(),
-      keystoneId: "early",
-    });
-    // The cut is mid, late; the keystone still takes a slot, so late drops.
-    expect(picked).toHaveLength(2);
-    expect(ids(picked)).toEqual(["early", "mid"]);
-  });
-
   it("reorders even when every habit fits (there are fewer than maxCount)", () => {
     const three = [early, mid, late];
     const picked = selectWallpaperHabits(three, {
@@ -158,20 +112,6 @@ describe("selectWallpaperHabits", () => {
     expect(ids(picked)).toEqual(["late", "early", "mid"]);
   });
 
-  it("ignores an archived keystone", () => {
-    const archived = habit("old", "Old", "10:00 AM", {
-      archivedAt: "2026-10-01T00:00:00.000Z",
-    });
-    const picked = selectWallpaperHabits([...all, archived], {
-      hour: 8,
-      maxCount: 4,
-      dateStr: FRIDAY,
-      completedIds: new Set(),
-      keystoneId: "old",
-    });
-    expect(picked.map((h) => h.id)).not.toContain("old");
-  });
-
   it("does not mutate the array it was given", () => {
     const input = [...all];
     const before = ids(input);
@@ -180,7 +120,6 @@ describe("selectWallpaperHabits", () => {
       maxCount: 4,
       dateStr: FRIDAY,
       completedIds: new Set(["mid"]),
-      keystoneId: "early",
     });
     expect(ids(input)).toEqual(before);
   });

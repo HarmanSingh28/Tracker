@@ -9,42 +9,27 @@ export interface Profile {
   motto?: string;
   dateOfBirth: string;
   createdAt: string;
-  
-  // Gamification
-  xp: number;
-  level: number;
-  diamonds: number;
+
   /**
-   * Native-only since ADR 0005. The web no longer reads these three: the
-   * app-wide counter is the derived "days done" (`user-store.daysComplied`), and
-   * the Kotlin wallpaper payload still consumes `streak`. They are kept and still
-   * written so the phone does not go blank while its side is migrated.
+   * Native-only since ADR 0005. The web no longer reads these: the app-wide
+   * counter is the derived "days done" (`user-store.daysComplied`), and the
+   * Kotlin wallpaper payload still consumes `streak`. Kept and still written so
+   * the phone does not go blank while its side is migrated.
    */
   streak: number;
   highestStreak: number;
-  militaryRank: string;
   integrityScore: number;
   lastReviewDate: string;
   lastPlanDate: string;
-  /**
-   * Retired with the streak (ADR 0005): the shop no longer sells a freeze and
-   * the profile no longer shows one. The fields stay so existing rows keep their
-   * shape and `economy.ts` remains tested; nothing reads them on the web.
-   */
-  streakFreezeActive: boolean;
-  streakFreezeCount?: number;
   unlockedBadges: string[];
   equippedItems?: string[];
-  
+
   // Customization
   equippedTheme: string;
   equippedMascot: string;
   equippedSound: string;
-  
-  notificationsEnabled: boolean;
 
-  /** The user's one keystone habit; a stale or archived id resolves to nothing (`utils/keystone.ts`), so archival retires the pin without rewriting the profile. */
-  keystoneHabitId?: string;
+  notificationsEnabled: boolean;
 }
 
 /**
@@ -431,16 +416,6 @@ export interface HabitLog {
   value?: number;
   notes?: string;
   loggedAt: string;
-  /**
-   * XP captured at the moment this day became complete (S19), not re-derived at
-   * settlement: `loggedAt` is the LAST write, so editing a counted value later
-   * would otherwise move or erase a bonus the user already earned.
-   *
-   * Additive fields, deliberately not indexed -- no Dexie version bump.
-   */
-  keystoneBonusXp?: number;
-  /** XP captured at the moment this day became the frog inside the window (S21). */
-  frogBonusXp?: number;
 }
 
 export interface WeeklyReport {
@@ -455,8 +430,6 @@ export interface WeeklyReport {
   mostProductiveHour: number;
   /** Declared but never written anywhere (dead field). Left in place, not relied on. */
   streakAtWeekEnd: number;
-  diamondsEarned: number;
-  xpEarned: number;
   categoryBreakdown: Record<string, number>;
   createdAt: string;
 }
@@ -472,34 +445,6 @@ export interface InboxItem {
   createdAt: string;
 }
 
-/**
- * One settled day of habit rewards (M4 / ADR 0002).
- *
- * This table is the record of what has been paid out. It replaces the
- * `odyssey_claimed_habit_rewards_${userId}` localStorage list, which ADR 0001
- * section 4 flagged as defect 7.1: browser storage is not a system of record, so
- * clearing site data or switching device offered to pay the same days again.
- *
- * `id` is `${userId}:${date}` rather than a uuid. That makes the primary key
- * itself the idempotency guard -- a second settlement of the same day fails the
- * `add` outright instead of needing a read-then-write race to lose (defect 7.2).
- */
-export interface RewardSettlement {
-  /** `${userId}:${date}` -- see above. Deterministic, and the uniqueness guard. */
-  id: string;
-  userId: string;
-  /** The calendar day whose rewards this settles. `YYYY-MM-DD`. */
-  date: string;
-  completedCount: number;
-  xp: number;
-  diamonds: number;
-  /** The perfect-day component of `xp`, kept separate so a card can label it. */
-  perfectBonusXp: number;
-  /** The captured keystone + frog component of `xp` (S19/S21). */
-  bonusXp?: number;
-  settledAt: string;
-}
-
 class OdysseyDB extends Dexie {
   profiles!: Table<Profile>;
   scheduleBlocks!: Table<ScheduleBlock>;
@@ -507,11 +452,10 @@ class OdysseyDB extends Dexie {
   habitLogs!: Table<HabitLog>;
   weeklyReports!: Table<WeeklyReport>;
   inboxItems!: Table<InboxItem>;
-  rewardSettlements!: Table<RewardSettlement>;
 
   constructor() {
     super('OdysseyDB');
-    
+
     this.version(1).stores({
       profiles: 'id, username',
       scheduleBlocks: 'id, userId, date, [userId+date]',
@@ -521,27 +465,13 @@ class OdysseyDB extends Dexie {
       inboxItems: 'id, userId, timeHorizon, createdAt'
     });
 
-    // Additive migration: a new table only. No existing table is modified, no
-    // field is removed or retyped, so `up()` has nothing to do -- Dexie creates
-    // the object store and leaves every existing row untouched. Declared
-    // separately from version 1 so an older install upgrades in place rather
-    // than being reset.
+    // Historical: reward settlement ledger (ADR 0002). Retired with the
+    // currency economy (ADR 0010) and removed in v3 below.
     this.version(2).stores({
       rewardSettlements: 'id, userId, date, [userId+date]'
     });
 
     // P0-T3: rewrite habit categories onto the four canonical domains.
-    //
-    // Stores declaration is UNCHANGED -- the `category` index already exists and
-    // no field is added, removed or retyped. Only row *values* change, so this
-    // is deliberately a separate `.upgrade()` on version 2 rather than a new
-    // version: bumping the schema version to do a data-only migration would
-    // make an upgrade look like a schema change.
-    //
-    // In practice there is nothing to rewrite -- no live write path ever
-    // produced a legacy value (see LEGACY_HABIT_CATEGORY_MAP) -- so this is a
-    // safety net for rows written by a build that predates the four-domain
-    // form. It is cheap, idempotent, and preserves anything unrecognised.
     this.version(2).upgrade(async (tx) => {
       await tx.table('habits').toCollection().modify((habit: Record<string, unknown>) => {
         const next = normalizeHabitCategory(String(habit.category ?? ''));
@@ -549,10 +479,25 @@ class OdysseyDB extends Dexie {
       });
     });
 
-    // S25 (the daily energy log) was removed by owner decision 2026-10-25. Its
-    // store existed in one build only; this version drops it so a browser that
-    // opened that build keeps working instead of being locked out by a lower
-    // declared version. A fresh install just runs the delete as a no-op.
+    // ADR 0010 (2026-11-13): no diamonds/XP/vault. Wipe stored currency balances
+    // and settlement history on first launch after update (irreversible, owner-
+    // approved). Habit/schedule content is untouched.
+    this.version(3).stores({
+      rewardSettlements: null,
+    }).upgrade(async (tx) => {
+      await tx.table('profiles').toCollection().modify((profile: Record<string, unknown>) => {
+        delete profile.xp;
+        delete profile.level;
+        delete profile.diamonds;
+        delete profile.streakFreezeActive;
+        delete profile.streakFreezeCount;
+        delete profile.keystoneHabitId;
+        delete profile.militaryRank;
+      });
+    });
+
+    // S25 (daily energy log) removed 2026-10-25. Drop so a browser that opened
+    // that build keeps working.
     this.version(4).stores({
       energyLogs: null,
     });

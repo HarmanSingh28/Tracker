@@ -7,102 +7,6 @@ import { isHabitComplete } from '../utils/habit-completion';
 import { buildDaysDoneMap, countDaysDoneForHabit } from '../utils/compliance';
 import { readHabitCache, writeHabitCache, clearHabitCache } from '../habit-cache';
 import { triggerStreaksConfetti } from '../utils/confetti';
-import {
-  DIAMONDS_PER_COMPLETION,
-  XP_PER_COMPLETION,
-  advanceStreakForSettlement,
-  computeDayReward,
-  frogBonusXp,
-  isPerfectDay,
-  keystoneBonusXp,
-} from '../utils/reward-rules';
-import { isFrogBonusWindow, todaysFrogHabit } from '../utils/frog';
-
-/**
- * Reward rates live in `lib/utils/reward-rules.ts` and are re-exported here so
- * existing importers keep working. Named constants per ADR 0001 section 7 -- the
- * values are not a settled product decision and must never be inlined at a call
- * site.
- */
-export { XP_PER_COMPLETION, DIAMONDS_PER_COMPLETION };
-
-/**
- * The bonuses a completion earns right now (S19/S21).
- *
- * Captured on the log because the reward is paid when the day ends: by then the
- * clock has moved and the keystone may have changed. Returns zeros when the
- * habit did not just become complete.
- */
-async function earnedCompletionBonuses(
-  userId: string,
-  habitId: string,
-  date: string,
-  becameCompleted: boolean
-): Promise<{ keystone: number; frog: number }> {
-  if (!becameCompleted) return { keystone: 0, frog: 0 };
-
-  const profile = await db.profiles.get(userId);
-  const keystone = profile?.keystoneHabitId === habitId ? keystoneBonusXp() : 0;
-
-  let frog = 0;
-  if (date === getLocalTodayStr() && isFrogBonusWindow(new Date())) {
-    const habits = await db.habits.where('userId').equals(userId).toArray();
-    if (todaysFrogHabit(habits, date)?.id === habitId) frog = frogBonusXp();
-  }
-
-  return { keystone, frog };
-}
-
-/**
- * Which captured fields to write. Re-completing recaptures, un-completing
- * clears (the bonus was for a completion that no longer exists), and any other
- * write leaves what was already captured untouched.
- */
-function bonusFields(
-  becameCompleted: boolean,
-  isCompleted: boolean,
-  keystone: number,
-  frog: number,
-  hasExistingLog: boolean
-): Partial<Pick<HabitLog, 'keystoneBonusXp' | 'frogBonusXp'>> {
-  if (becameCompleted) return { keystoneBonusXp: keystone, frogBonusXp: frog };
-  if (!isCompleted && hasExistingLog) return { keystoneBonusXp: 0, frogBonusXp: 0 };
-  return {};
-}
-
-export interface TemporaryWallet {
-  /**
-   * Days that have ended, carry at least one earned completion, and have not
-   * been settled yet. Normally empty: settlement runs automatically on rollover.
-   * It is non-empty only when the app was closed across a day boundary and the
-   * settlement has not run yet.
-   */
-  unclaimedDays: Array<{
-    date: string;
-    completedCount: number;
-    xp: number;
-    diamonds: number;
-    perfectBonusXp: number;
-    /** Captured keystone + frog XP included in `xp` (S19/S21). */
-    bonusXp: number;
-  }>;
-  totalXp: number;
-  totalDiamonds: number;
-  todayAccruedXp: number;
-  todayAccruedDiamonds: number;
-  /** The perfect-day bonus included in `todayAccruedXp`, for labelling it. */
-  todayPerfectBonusXp: number;
-  /** True when today has at least one due habit and all of them are done. */
-  todayPerfect: boolean;
-}
-
-export interface SettlementResult {
-  settledDays: number;
-  xp: number;
-  diamonds: number;
-  /** True when work was actually done -- lets a caller avoid a spurious toast. */
-  didSettle: boolean;
-}
 
 interface HabitState {
   habits: Habit[];
@@ -135,21 +39,12 @@ interface HabitState {
   /** User whose data the store currently holds; '' until first successful load. */
   loadedUserId: string;
   loading: boolean;
-  temporaryWallet: TemporaryWallet;
   hydrateFromCache: (userId: string, date: string) => void;
   fetchHabits: (
     userId: string,
     date: string,
     options?: { force?: boolean },
   ) => Promise<void>;
-  fetchTemporaryWallet: (userId: string) => Promise<void>;
-  claimTemporaryWallet: (userId: string) => Promise<{ claimedXp: number; claimedDiamonds: number }>;
-  /**
-   * Pays every unsettled day that has ended into the profile, then empties the
-   * wallet. Safe to call repeatedly -- the settlement ledger is keyed by
-   * `userId:date`, so a day can only ever be paid once (ADR 0002).
-   */
-  settleElapsedRewards: (userId: string) => Promise<SettlementResult>;
   addHabit: (habit: Omit<Habit, 'id' | 'createdAt' | 'currentStreak' | 'longestStreak' | 'totalCompletions'>) => Promise<Habit>;
   updateHabit: (id: string, updates: Partial<Habit>) => Promise<void>;
   toggleHabitLog: (userId: string, habitId: string, date: string) => Promise<boolean>;
@@ -170,16 +65,6 @@ interface HabitState {
   clearAllHabits: (userId: string) => Promise<void>;
 }
 
-const initialWallet: TemporaryWallet = {
-  unclaimedDays: [],
-  totalXp: 0,
-  totalDiamonds: 0,
-  todayAccruedXp: 0,
-  todayAccruedDiamonds: 0,
-  todayPerfectBonusXp: 0,
-  todayPerfect: false,
-};
-
 export const useHabitStore = create<HabitState>((set, get) => ({
   habits: [],
   todayLogs: {},
@@ -195,7 +80,6 @@ export const useHabitStore = create<HabitState>((set, get) => ({
   // later. Consumers treat `loading` as "nothing is known yet" and show a
   // neutral placeholder instead. No consumer existed for this flag before.
   loading: true,
-  temporaryWallet: initialWallet,
 
   /**
    * Seeds the store from the synchronous localStorage mirror, so the very first
@@ -339,216 +223,6 @@ const valuesMap: Record<string, Record<string, number>> = {};
       historyLogs: historyMap,
       historyValues: valuesMap,
     });
-
-    await get().fetchTemporaryWallet(userId);
-  },
-
-  /**
-   * Recomputes the Temporary Wallet from habit logs.
-   *
-   * IMPORTANT: `today` is resolved internally via getLocalTodayStr() and is
-   * deliberately NOT a parameter. The wallet is anchored to the real current
-   * date, so switching the date being viewed in the UI can never move it.
-   *
-   * A day earns a reward only when every one of these holds:
-   *   - the habit was completed that day (l.completed)
-   *   - the habit was SCHEDULED for that day (ADR 0001 section 6.2)
-   *   - the day has ended (d < today), so today's figure is shown separately
-   *     as an accrual and is not yet claimable
-   *
-   * Unscheduled completions are worth nothing -- otherwise a once-a-week habit
-   * marked done on all seven days would earn seven days of rewards.
-   *
-   * Settlement is read from the `rewardSettlements` table, not localStorage:
-   * browser storage is not a system of record (ADR 0001 section 4, defect 7.1).
-   */
-  fetchTemporaryWallet: async (userId) => {
-    const today = getLocalTodayStr();
-
-    const allLogs = await db.habitLogs
-      .where('userId')
-      .equals(userId)
-      .filter(l => l.completed)
-      .toArray();
-
-    // Count only completions of habits that were actually due that day.
-    // Read habits from the database rather than store state: the wallet is
-    // called from several places (including settlement) and must not silently
-    // drop rewards when it runs before fetchHabits has populated `habits`.
-    const allHabits = await db.habits.toArray();
-    const habitsById = new Map(allHabits.map(h => [h.id, h]));
-    const countsByDate: Record<string, number> = {};
-    const completedIdsByDate: Record<string, Set<string>> = {};
-    // S19/S21: bonuses were captured on the log at completion time, so summing
-    // them here cannot be moved by a later edit or a changed keystone.
-    const bonusXpByDate: Record<string, number> = {};
-    allLogs.forEach(l => {
-      const habit = habitsById.get(l.habitId);
-      if (!habit) return; // habit hard-deleted -> cannot verify it was due
-      if (!isHabitScheduledOnDate(habit, l.date)) return; // ADR 0001 section 6.2
-      countsByDate[l.date] = (countsByDate[l.date] || 0) + 1;
-      if (!completedIdsByDate[l.date]) completedIdsByDate[l.date] = new Set();
-      completedIdsByDate[l.date].add(l.habitId);
-      bonusXpByDate[l.date] =
-        (bonusXpByDate[l.date] || 0) + (l.keystoneBonusXp ?? 0) + (l.frogBonusXp ?? 0);
-    });
-
-    const settledRows = await db.rewardSettlements.where('userId').equals(userId).toArray();
-    const settledDates = new Set(settledRows.map(r => r.date));
-
-    const unclaimedDays: TemporaryWallet['unclaimedDays'] = [];
-    Object.keys(countsByDate).forEach(d => {
-      if (d < today && !settledDates.has(d)) {
-        const count = countsByDate[d];
-        if (count > 0) {
-          const perfect = isPerfectDay(allHabits, d, completedIdsByDate[d]);
-          unclaimedDays.push({
-            date: d,
-            completedCount: count,
-            ...computeDayReward(count, perfect, bonusXpByDate[d] || 0),
-          });
-        }
-      }
-    });
-
-    // Sort so the wallet reads chronologically and the streak rule sees a stable
-    // order. Object key order on a YYYY-MM-DD record happens to be sorted, but
-    // relying on that is a JS detail, not a guarantee.
-    unclaimedDays.sort((a, b) => a.date.localeCompare(b.date));
-
-    const todayCount = countsByDate[today] || 0;
-    const todayPerfect = isPerfectDay(allHabits, today, completedIdsByDate[today] || new Set());
-    const todayReward = computeDayReward(todayCount, todayPerfect, bonusXpByDate[today] || 0);
-
-    const totalXp = unclaimedDays.reduce((sum, d) => sum + d.xp, 0);
-    const totalDiamonds = unclaimedDays.reduce((sum, d) => sum + d.diamonds, 0);
-
-    set({
-      temporaryWallet: {
-        unclaimedDays,
-        totalXp,
-        totalDiamonds,
-        todayAccruedXp: todayReward.xp,
-        todayAccruedDiamonds: todayReward.diamonds,
-        todayPerfectBonusXp: todayReward.perfectBonusXp,
-        todayPerfect,
-      }
-    });
-  },
-
-  /**
-   * Pays every ended-but-unsettled day into the profile, then empties the vault.
-   *
-   * Runs on rollover (see the habits screen's date-change detector) and on app
-   * resume. It is NOT a manual claim and has no button: the old explicit claim
-   * existed only because the wallet had no automatic trigger, and it is what
-   * ADR 0001 section 4 was written about.
-   *
-   * Idempotent. `rewardSettlements.id` is `${userId}:${date}`, so a second run
-   * hits a constraint error and skips that day rather than paying twice
-   * (defect 7.2). A crash mid-transaction rolls the whole batch back, because
-   * the ledger write and the profile write share one Dexie transaction.
-   */
-  settleElapsedRewards: async (userId) => {
-    // No local `today` here: the day boundary is resolved inside
-    // fetchTemporaryWallet (which anchors on getLocalTodayStr() and takes no date
-    // parameter, so no caller can move it -- ADR 0001 section 7.3). Deriving the
-    // list there means settlement cannot disagree with the wallet about which days
-    // have ended.
-
-    // Read the wallet first: it is the derived, schedule-aware view of what is
-    // owed. Recomputing here instead of trusting stored state keeps one source of
-    // truth (rule 5.3 #1).
-    await get().fetchTemporaryWallet(userId);
-    const { unclaimedDays } = get().temporaryWallet;
-
-    if (unclaimedDays.length === 0) {
-      return { settledDays: 0, xp: 0, diamonds: 0, didSettle: false };
-    }
-
-    const { useUserStore } = await import('./user-store');
-    const uStore = useUserStore.getState();
-    const profile = await db.profiles.get(userId);
-
-    let xp = 0;
-    let diamonds = 0;
-    const settledDates: string[] = [];
-    const now = new Date().toISOString();
-
-    // One transaction across both tables: either the payout and its record both
-    // land, or neither does. This is the fix for defect 7.2, where the balance
-    // was written before the claim record and a crash between them paid twice.
-    await db.transaction('rw', [db.rewardSettlements, db.profiles], async () => {
-      for (const day of unclaimedDays) {
-        // `add` on a deterministic primary key throws if the day is already
-        // recorded. Treat that as "already settled", not as an error.
-        try {
-          await db.rewardSettlements.add({
-            id: `${userId}:${day.date}`,
-            userId,
-            date: day.date,
-            completedCount: day.completedCount,
-            xp: day.xp,
-            diamonds: day.diamonds,
-            perfectBonusXp: day.perfectBonusXp,
-            bonusXp: day.bonusXp,
-            settledAt: now,
-          });
-        } catch (e) {
-          if (e instanceof Error && e.name === 'ConstraintError') continue;
-          throw e;
-        }
-        xp += day.xp;
-        diamonds += day.diamonds;
-        settledDates.push(day.date);
-      }
-
-      if ((xp > 0 || diamonds > 0) && profile) {
-        const currentXp = typeof profile.xp === 'number' ? profile.xp : 0;
-        const newXp = currentXp + xp;
-
-        // ADR 0001 section 5: streak advances by an explicit consecutive-day
-        // rule, never by the number of days settled.
-        //
-        // Retained for the native wallpaper payload only (ADR 0005). No web
-        // surface reads this any more -- the app-wide "days done" counter is
-        // derived from `scheduleBlocks` in the user store. Removing the streak
-        // from settlement belongs to the pending native move.
-        const newStreak = advanceStreakForSettlement(settledDates, profile.streak || 0);
-
-        await db.profiles.update(userId, {
-          xp: newXp,
-          // Same flat curve the rest of the app uses; see ADR 0001 section 2.7.
-          level: Math.floor(newXp / 500) + 1,
-          diamonds: (typeof profile.diamonds === 'number' ? profile.diamonds : 0) + diamonds,
-          streak: newStreak,
-          highestStreak: Math.max(newStreak, profile.highestStreak || 0),
-          militaryRank: (await import('../utils/gamification')).calculateRank(newStreak),
-        });
-      }
-    });
-
-    // Push the authoritative profile back into the store so every screen reading
-    // XP sees the settlement without needing its own refresh.
-    await uStore.fetchUser();
-    await get().fetchTemporaryWallet(userId);
-
-    return {
-      settledDays: settledDates.length,
-      xp,
-      diamonds,
-      didSettle: settledDates.length > 0,
-    };
-  },
-
-  /**
-   * Retained for callers that want an explicit payout, but it is now just a thin
-   * wrapper over settlement -- there is no separate localStorage claim list and
-   * no separate code path, so the two cannot drift.
-   */
-  claimTemporaryWallet: async (userId) => {
-    const result = await get().settleElapsedRewards(userId);
-    return { claimedXp: result.xp, claimedDiamonds: result.diamonds };
   },
 
   addHabit: async (habitData) => {
@@ -605,14 +279,11 @@ const valuesMap: Record<string, Record<string, number>> = {};
     }
 
     const becameCompleted = isCompleted && !wasCompleted;
-    const { keystone, frog } = await earnedCompletionBonuses(userId, habitId, date, becameCompleted);
-    const bonusPatch = bonusFields(becameCompleted, isCompleted, keystone, frog, Boolean(existingLog));
 
     if (existingLog) {
       await db.habitLogs.update(existingLog.id, {
         completed: isCompleted,
         ...(counted || isAvoid ? { value } : {}),
-        ...bonusPatch,
         loggedAt: new Date().toISOString()
       });
     } else {
@@ -623,7 +294,6 @@ const valuesMap: Record<string, Record<string, number>> = {};
         date,
         completed: isCompleted,
         ...(counted || isAvoid ? { value } : {}),
-        ...bonusPatch,
         loggedAt: new Date().toISOString()
       };
       await db.habitLogs.add(newLog);
@@ -635,7 +305,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
       const updatedToday = { ...state.todayLogs };
       if (date === todayStr) {
         if (existingLog) {
-          updatedToday[habitId] = { ...existingLog, completed: isCompleted, ...(counted || isAvoid ? { value } : {}), ...bonusPatch };
+          updatedToday[habitId] = { ...existingLog, completed: isCompleted, ...(counted || isAvoid ? { value } : {}) };
         } else {
           updatedToday[habitId] = {
             id: uuidv4(),
@@ -644,7 +314,6 @@ const valuesMap: Record<string, Record<string, number>> = {};
             date,
             completed: isCompleted,
             ...(counted || isAvoid ? { value } : {}),
-            ...bonusPatch,
             loggedAt: new Date().toISOString()
           };
         }
@@ -713,10 +382,6 @@ const valuesMap: Record<string, Record<string, number>> = {};
       }));
     }
 
-    // Recompute the wallet from the real today. `date` here is the day the user
-    // toggled, which may be any past day -- it must not influence the wallet,
-    // so it is deliberately not passed (ADR 0001 section 6).
-    await get().fetchTemporaryWallet(userId);
     return isCompleted;
   },
 
@@ -738,14 +403,11 @@ const valuesMap: Record<string, Record<string, number>> = {};
       : value > 0;
 
     const becameCompleted = isCompleted && !wasCompleted;
-    const { keystone, frog } = await earnedCompletionBonuses(userId, habitId, date, becameCompleted);
-    const bonusPatch = bonusFields(becameCompleted, isCompleted, keystone, frog, Boolean(existingLog));
 
     if (existingLog) {
       await db.habitLogs.update(existingLog.id, {
         completed: isCompleted,
         ...(counted ? { value } : {}),
-        ...bonusPatch,
         loggedAt: new Date().toISOString()
       });
     } else if (value > 0 || !counted) {
@@ -756,7 +418,6 @@ const valuesMap: Record<string, Record<string, number>> = {};
         date,
         completed: isCompleted,
         ...(counted ? { value } : {}),
-        ...bonusPatch,
         loggedAt: new Date().toISOString()
       };
       await db.habitLogs.add(newLog);
@@ -768,7 +429,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
       const updatedToday = { ...state.todayLogs };
       if (date === todayStr) {
         if (existingLog) {
-          updatedToday[habitId] = { ...existingLog, completed: isCompleted, ...(counted ? { value } : {}), ...bonusPatch };
+          updatedToday[habitId] = { ...existingLog, completed: isCompleted, ...(counted ? { value } : {}) };
         } else if (value > 0 || !counted) {
           updatedToday[habitId] = {
             id: uuidv4(),
@@ -777,7 +438,6 @@ const valuesMap: Record<string, Record<string, number>> = {};
             date,
             completed: isCompleted,
             ...(counted ? { value } : {}),
-            ...bonusPatch,
             loggedAt: new Date().toISOString()
           };
         }
@@ -841,8 +501,6 @@ const valuesMap: Record<string, Record<string, number>> = {};
         } : h)
       }));
     }
-
-    await get().fetchTemporaryWallet(userId);
   },
 
   markHabitSlip: async (userId, habitId, date, slipped) => {
@@ -865,17 +523,12 @@ const valuesMap: Record<string, Record<string, number>> = {};
     const value = slipped ? 1 : 0;
     const loggedAt = new Date().toISOString();
 
-    // Clearing a slip is a completion transition like any other, so it can earn
-    // the keystone bonus. It can never earn the frog: quit habits are excluded
-    // from `todaysFrogHabit`.
     const becameClean = !slipped && !wasClean;
-    const { keystone, frog } = await earnedCompletionBonuses(userId, habitId, date, becameClean);
-    const bonusPatch = bonusFields(becameClean, completed, keystone, frog, Boolean(existingLog));
 
     if (existingLog) {
-      await db.habitLogs.update(existingLog.id, { completed, value, ...bonusPatch, loggedAt });
+      await db.habitLogs.update(existingLog.id, { completed, value, loggedAt });
     } else {
-      await db.habitLogs.add({ id: uuidv4(), habitId, userId, date, completed, value, ...bonusPatch, loggedAt });
+      await db.habitLogs.add({ id: uuidv4(), habitId, userId, date, completed, value, loggedAt });
     }
 
     const todayStr = getLocalTodayStr();
@@ -884,8 +537,8 @@ const valuesMap: Record<string, Record<string, number>> = {};
       const updatedToday = { ...state.todayLogs };
       if (date === todayStr) {
         updatedToday[habitId] = existingLog
-          ? { ...existingLog, completed, value, ...bonusPatch, loggedAt }
-          : { id: uuidv4(), habitId, userId, date, completed, value, ...bonusPatch, loggedAt };
+          ? { ...existingLog, completed, value, loggedAt }
+          : { id: uuidv4(), habitId, userId, date, completed, value, loggedAt };
       }
 
       const updatedHistory = { ...state.historyLogs };

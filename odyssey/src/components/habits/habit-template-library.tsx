@@ -71,8 +71,8 @@ export const HABIT_TEMPLATES: HabitTemplate[] = [
     packTitle: "🌅 Morning Architect",
   },
   {
-    id: "tpl-morning-frog",
-    name: "Eat The Frog (Daily Highlight)",
+    id: "tpl-morning-priority",
+    name: "Tackle Your Daily Highlight",
     icon: "🎯",
     category: "Productivity",
     domainLabel: "Mindful Focus",

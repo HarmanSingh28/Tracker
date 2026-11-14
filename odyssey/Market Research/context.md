@@ -1104,36 +1104,32 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-13 (working tree = E4 real-time sheet tracking, ready to commit):**
-  E4 follow-up round two per owner request, corrected after a first attempt got the
-  priority backwards: the sheet's top edge (header included) now moves in REAL TIME as
-  the user scrolls - 1px of scroll = 1px of sheet, from the first movement, between 60vh
-  and 92vh, no snap points and no per-step keyframes. The sheet height takes the travel
-  first; the list scroll takes only the leftover. Page behind scroll-locked (html + body,
-  restored on close). The shared hook (`src/components/common/use-sheet-drag.ts`) has an
-  optional `start()` capture; session modal re-verified (banking path intact).
-  See §9 entry. Earlier today: `P0-T9`..`P0-T12` shipped; E4 drag restructure shipped.
-- **`/` and `/wallpaper` are prefetch-only, never background-mounted.** Both redirect on
-  mount (`/` -> `/planner` once onboarding is done, `/wallpaper` -> `/stats` when the wallpaper
-  is off); a warmed `/wallpaper` dragged a fresh `/planner` visit to `/stats` during a probe.
-  Any future change to the warm-up order must keep them out of the mount chain.
-- **A hidden wrapper still mounts, fetches and redirects.** `display:none` does not stop
-  effects, so "cheap keep-alive" and "no background redirects" pull in opposite directions —
-  the fix is exclusion (`/`, `/wallpaper`), not suppression.
-- **Framer-motion entrances are invisible under keep-alive.** A `motion.div` entrance plays
-  while the page is still hidden in the warm-up, so it is over before the page is revealed.
-  Use the CSS `item-enter` class for anything that must animate on each open; a framer
-  entrance is only right for a page that is mounted and visible in the same frame.
-- **`useSearchParams()` invalidates on every shell navigation.** Screens that read URL params
-  should use `useQueryParam(paramName)` to extract scalar primitives so hidden keep-alive
-  views bail out of React re-renders completely.
-- **Unrelated working-tree changes are not part of E4 and stay unstaged:** `globals.css`
-  (P0-T12 animation easing) and `bottom-nav.tsx` (prefetch + touch tweaks, owner's session).
-- **Verify queue:** 15/5 — over-full. Run `/verify` then `node scripts/plan.js queue clear`.
+- **2026-11-14 (working tree = UNLOCK-1 currency removal, ready to commit):**
+  Economy wiped end-to-end: shop/Armory gone, XP/diamonds/level/vault/frog/keystone
+  stripped from UI, stores and the native wallpaper payload; Dexie v3 migration wipes
+  stored currency on first launch and drops `rewardSettlements`; unlocks are strictly
+  day-count based. D9/ECON-1/ECON-2 retired; UNLOCK-1 SHIPPED + queued for /verify.
+  `npm run verify` EXIT 0 (typecheck / lint 0 errors / 703 tests / build, all routes
+  static). Native Android recompiled clean with the changed payload contract.
+  Unrelated owner WIP in `stash@{0}` left untouched.
 - **Servers:** 3100 is mine and is stopped; port 3000 untouched (owner).
 - **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held
   `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token
   alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2
   items include `D8`, `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`;
   `HD14`/`HD15` deferred to Phase 7.
+
+### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
+
+**What shipped:** complete removal of the currency economy. `/shop` route, Armory navigation tab and shop banner gone; the four navigation destinations are now `/planner`, `/habits`, `/journey`, `/stats`. Profile and stats surfaces replaced levels/XP/gems with rank progression, days-done progress and Active Streak. `journey-content.tsx` now shows a days-done / rank progress bar (no XP gauge); stats KPI grid shows Active Streak and Longest Streak instead of Diamonds and Total XP. `header.tsx` HUD chips lost the Level badge. Wallpaper preview and the native Android payload no longer carry `userLevel`; the Kotlin renderers display "Day N of your journey" instead, keeping the contract tolerant (old APKs ignore the missing field, new web never sends it) so web + APK never crash each other. `D9`, `ECON-1`, `ECON-2` retired; `UNLOCK-2` (unlock catalog) remains NOT BUILT since there is no shop to unlock into.
+
+**Data migration:** `src/lib/db.ts` migrated to Dexie v3; on first launch it wipes stored `xp`, `level`, `diamonds`, `keystoneHabitId` and drops the `rewardSettlements` table, so no old currency survives a fresh install. `user-store.ts` and `habit-store.ts` stripped of `fetchTemporaryWallet`, `settleElapsedRewards`, `claimTemporaryWallet`, currency creation/toggle and challenge rewards. `wallet` slice removed; `militaryRank` removed from `Profile` (Kotlin bridge now ranks on `calculateRank(streak)`).
+
+**Keystone / frog cleanup:** keystone/frog bonus logic dropped from `selectWallpaperHabits`, the wallpaper generator, previews, habit content and `edit-habit-modal.tsx`. Keystone ordering replaced by `isPauseActive` for the habits list. `tpl-morning-frog` / "Eat The Frog" relabelled to `tpl-morning-priority` / "Tackle Your Daily Highlight" and the reference updated in `CHALLENGES` and its test data (productivity idiom, not a removed mechanic). Habit creation/edit modals show "+1 day" instead of XP/diamond hints; celebration modal and rank-up reward text cleaned up.
+
+**Docs:** `docs/adr/0010-unlock-economy-no-currency.md` (unlocks strictly day-count based, no currency/XP/shop), `plans/phase-3.md`, `plans/phase-6.md` (`J6`) updated to day-count unlocks and reindexed.
+
+**Verification:** `npm run verify` EXIT 0 — typecheck clean, build succeeds, all routes prerendered, **703 tests pass** (all 51 suites); native Android side recompiled clean in the same change. Full sweep for `xp|diamonds|level|keystone|frog|vault|Armory|rewardSettlements|temporaryWallet|settleElapsedRewards|/shop` across `src/`, tests and Android reports no functional references left; intentional currency wording retained only in `db.ts` (migration comments) and `warm-copy` tests (ADR statement).
+
+**Not checked:** real Android device / APK smoke test of the changed payload rendering (web payload contract change verified via existing `android-bridge.test.ts` and `schedule-payload.test.ts`); a visual pass on the new journey bar and stats KPIs in light/dark done at build-compilation only.
 

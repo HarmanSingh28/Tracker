@@ -26,7 +26,7 @@ export interface Challenge {
 export const CHALLENGES: Challenge[] = [
   {
     id: "morning-21",
-    templateIds: ["tpl-morning-sunlight", "tpl-morning-mobility", "tpl-morning-frog"],
+    templateIds: ["tpl-morning-sunlight", "tpl-morning-mobility", "tpl-morning-priority"],
     title: "21-Day Morning Architect",
     goal: "Own your first hour, every day, for three weeks",
     durationDays: 21,

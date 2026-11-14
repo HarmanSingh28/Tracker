@@ -236,7 +236,7 @@ export function WallpaperPreview({
               <span className="truncate">{data.rankName}</span>
             </div>
             <span className="text-[10px] text-slate-400 font-medium">
-              Level {String(data.userLevel).padStart(2, "0")} Explorer
+              Day {data.activeDay} of your journey
             </span>
           </div>
 
@@ -372,7 +372,6 @@ export function WallpaperPreview({
           maxCount: 4,
           dateStr: data.dateStr,
           completedIds: data.completedHabitIds ? new Set(data.completedHabitIds) : undefined,
-          keystoneId: data.keystoneHabitId,
         });
         const count = userHobbies.length;
 

@@ -47,9 +47,7 @@ import {
   type OnboardingStep,
 } from "@/lib/utils/onboarding-flow";
 import { useHabitStore } from "@/lib/stores/habit-store";
-import { useUserStore } from "@/lib/stores/user-store";
 import { getOrCreateUser } from "@/lib/user";
-import { XP_CREATION_DIAMONDS, XP_CREATION_XP } from "@/lib/utils/reward-rules";
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -90,9 +88,6 @@ export default function OnboardingPage() {
 
   const addHabit = useHabitStore((s) => s.addHabit);
   const deleteHabit = useHabitStore((s) => s.deleteHabit);
-  const addXp = useUserStore((s) => s.addXp);
-  const addDiamonds = useUserStore((s) => s.addDiamonds);
-  const fetchUser = useUserStore((s) => s.fetchUser);
 
   useEffect(() => {
     let cancelled = false;
@@ -167,14 +162,8 @@ export default function OnboardingPage() {
         ...prev,
         { id: habit.id, name: habit.name, icon: habit.icon, targetDays: data.targetDays },
       ]);
-
-      // Same creation reward the Habits tab grants, so the two entry points
-      // cannot disagree about what creating a habit is worth.
-      await addXp(XP_CREATION_XP);
-      await addDiamonds(XP_CREATION_DIAMONDS);
-      await fetchUser();
     },
-    [profileId, addHabit, addXp, addDiamonds, fetchUser]
+    [profileId, addHabit]
   );
 
   const handleRemoveHabit = useCallback(

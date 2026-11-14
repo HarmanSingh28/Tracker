@@ -188,7 +188,7 @@ const getTodayStr = () => {
 
 export function DayScheduleContent() {
   const router = useRouter();
-  const { user, fetchUser, addDiamonds } = useUserStore();
+  const { user, fetchUser } = useUserStore();
   const userId = user?.id;
   const {
     blocks,
@@ -1518,8 +1518,8 @@ export function DayScheduleContent() {
 
         {/* The 3-state review toggle (Tick / Cross / Unreviewed) was removed
             here on owner instruction. It was NOT decorative: tapping it wrote
-            the block's status and paid XP_PER_BLOCK_COMPLETED plus confetti, so
-            this page no longer offers a way to complete or miss a block at all.
+            the block's status and marked it reviewed, so this page no longer
+            offers a way to complete or miss a block at all.
 
             `/planner` and `/journey` still carry the identical control, and a
             status set there still renders here as struck-through text  -  the
