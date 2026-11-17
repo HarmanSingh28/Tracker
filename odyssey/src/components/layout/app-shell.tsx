@@ -7,6 +7,7 @@ import { BottomNav } from "./bottom-nav";
 import { FloatingFeedbackButton } from "@/components/feedback/feedback-modal";
 import { usePathname } from "next/navigation";
 import { syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
+import { setActiveRoute } from "@/lib/utils/route-active";
 import { isLowEndDevice } from "@/lib/utils/low-end";
 import { RouteView, prefetchOrder, routeTable, routes, warmOrder } from "./app-routes";
 
@@ -29,6 +30,13 @@ const AppUpdateModal = dynamic(
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [afterPaint, setAfterPaint] = useState(false);
+
+  // P0-T10 means a screen is never remounted, so "I am visible again" is the
+  // only signal a screen has to re-read data another screen may have written.
+  // Screens subscribe (`useOnBecomeActive`); the shell owns the truth.
+  useEffect(() => {
+    setActiveRoute(pathname);
+  }, [pathname]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setAfterPaint(true));

@@ -3,6 +3,7 @@
 import { logWarn, readString, writeString } from "@/lib/utils/logger";
 import { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import dynamic from "next/dynamic";
+import { setQueryParam } from "@/lib/utils/query-params";
 import { useUserStore } from "@/lib/stores/user-store";
 import { useHabitStore } from "@/lib/stores/habit-store";
 import { CreateHabitModal } from "@/components/habits/create-habit-modal";
@@ -299,13 +300,18 @@ export default function HabitsPage() {
   // B1 , read the share-link offer once, after hydration (same SSR-safety
   // pattern as the dismiss marker above). Malformed links fail flat with a
   // plain-language answer; nothing is ever written from unreadable bytes.
+  //
+  // P0-T10: every screen stays mounted, so this runs while the user may be on
+  // another route entirely. It used to rewrite the WHOLE search string to the
+  // bare pathname, which deleted the `date` that `/planner` and
+  // `/day-schedule` were opened with -- the day they were showing flipped to
+  // today a fraction of a second after loading. Only the `import` key is
+  // consumed now, and only when it is actually there.
   useEffect(() => {
     queueMicrotask(() => {
       try {
         const raw = new URLSearchParams(window.location.search).get("import");
-        if (window.history?.replaceState) {
-          window.history.replaceState(null, "", window.location.pathname);
-        }
+        setQueryParam("import", null);
         if (!raw) {
           setImportOffer(null);
           return;

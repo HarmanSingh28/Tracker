@@ -687,6 +687,47 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-17 - Planner and Quick Schedule share one day again: the URL carries the date, both screens re-read on activation (BUG-24)
+
+**What changed:** a date link no longer flips to today, and an edit made on one screen
+shows on the other without a reload - in both directions and for any date.
+
+The four causes, in the order they hurt:
+
+1. **`/habits` deleted the shared date.** Its share-link effect ran `history.replaceState(null,
+   "", pathname)` on mount. Every screen is mounted at once (`P0-T10`), so that wiped the `date`
+   that `/planner` and `/day-schedule` had just been opened with. Measured: `?date=2026-11-13&day=11`
+   painted "Friday, Nov 13" at 300 ms and "Tuesday, Nov 17" at 800 ms. It now writes only the
+   `import` key, and only when it is there.
+2. **The planner had two date sources.** A second effect loaded `queryDate ?? today` into `blocks`
+   while `selectedDate` stayed on the day the screen last chose, so `/planner?date=2026-11-12`
+   rendered today's empty rail under the other day's header. `selectedDate` is now the only
+   source, seeded synchronously from the URL.
+3. **Each screen kept its own copy of the day.** Planner state plus a private localStorage
+   cache; `/day-schedule` the zustand store, and the store never wrote that cache. Neither
+   re-read when it came back into view. There is now ONE shared frame-0 cache
+   (`schedule-block-cache.ts`) that the store and the planner both write, and an active-route
+   observable (`route-active.ts`, published by the shell) that makes a screen refetch the day
+   the user returns to.
+4. **No stale-read protection, one global day in the store.** Added newest-read-wins tokens
+   on both read paths, date-scoped row filters everywhere the rail is built, and the store's
+   `autoFillSleep` now counts occupancy only for the day being filled.
+
+`/day-schedule` also no longer reads or writes while hidden: its load effect and the
+"Tomorrow = Today" fill are gated on being the visible route. That fill mutates rows, so it
+running while the screen was backgrounded was a real write nobody asked for.
+
+**Verification:** `npm run verify` EXIT 0 (typecheck, lint, 52 suites / 712 tests, build).
+Browser, port 3100: `?date=2026-11-13&day=11` keeps its URL and its date; renaming a block in
+Quick Schedule shows the new title on the planner after tabbing back (no reload), and a write
+made while Quick Schedule was hidden appears when it is reopened; flipping between day 9
+(empty) and day 10 (5 blocks) leaks no rows; the planner's date strip now writes `?date=`
+instead of clearing the search string.
+
+**The lesson:** under keep-alive, the URL belongs to every mounted screen at once. A screen may
+read a shared key, but it must never rewrite the whole search string, and "I am visible again"
+is the only refresh signal a screen has.
+
 ### 2026-11-13 - Hidden screens stop doing work on every tab switch: rendering is a one-time thing per session (P0-T12)
 
 **What changed:** Navigation between tabs now causes ZERO re-renders, layout reflows, style writes, or database queries on inactive screens. Once a page renders, its state remains preserved in memory until the app closes.
@@ -1104,14 +1145,16 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-14 (working tree = UNLOCK-1 currency removal, ready to commit):**
-  Economy wiped end-to-end: shop/Armory gone, XP/diamonds/level/vault/frog/keystone
-  stripped from UI, stores and the native wallpaper payload; Dexie v3 migration wipes
-  stored currency on first launch and drops `rewardSettlements`; unlocks are strictly
-  day-count based. D9/ECON-1/ECON-2 retired; UNLOCK-1 SHIPPED + queued for /verify.
-  `npm run verify` EXIT 0 (typecheck / lint 0 errors / 703 tests / build, all routes
-  static). Native Android recompiled clean with the changed payload contract.
-  Unrelated owner WIP in `stash@{0}` left untouched.
+- **2026-11-17 (working tree = BUG-24 planner/Quick Schedule date sync, ready to commit):**
+  The two schedule screens now share one day: `/habits` no longer rewrites the whole search
+  string, so the URL's `date` survives; the planner's `selectedDate` is the only date source
+  (seeded from the URL); both screens write one shared frame-0 cache
+  (`schedule-block-cache.ts`); the store has newest-read-wins tokens + date-scoped mirrors;
+  and a new active-route observable (`route-active.ts`) makes a screen re-read the day when
+  the user returns to it, so edits cross over without a reload. Quick Schedule no longer
+  loads or writes while hidden. `npm run verify` EXIT 0 (typecheck / lint 0 errors /
+  712 tests, 52 suites / build clean). BUG-24 SHIPPED; `/verify` queue was already over-full
+  (16/5) so it was not re-queued - the owner should run `/verify`.
 - **Servers:** 3100 is mine and is stopped; port 3000 untouched (owner).
 - **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held
   `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { db, type ScheduleBlock } from '../db';
 import { v4 as uuidv4 } from 'uuid';
 import { blockHourSpan } from "@/lib/utils/day-status";
+import { setCachedBlocks } from "@/lib/utils/schedule-block-cache";
 
 interface ScheduleState {
   blocks: ScheduleBlock[];
@@ -14,10 +15,29 @@ interface ScheduleState {
   autoFillSleep: (userId: string, date: string) => Promise<void>;
 }
 
+const byStart = (a: ScheduleBlock, b: ScheduleBlock) =>
+  a.startTime.localeCompare(b.startTime);
+
+/**
+ * Newest read wins. The store holds ONE day's rows, so a read that resolves
+ * after the user has already flipped to another date must be discarded rather
+ * than shown under the new date's header.
+ */
+let fetchToken = 0;
+
+/** Time-spent cache mirror for the day `rows` belong to (`schedule-block-cache`). */
+const mirrorDay = (date: string, rows: ScheduleBlock[]) => {
+  setCachedBlocks(
+    date,
+    rows.filter((row) => row.date === date).sort(byStart)
+  );
+};
+
 export const useScheduleStore = create<ScheduleState>((set, get) => ({
   blocks: [],
   loading: false,
   fetchBlocksForDate: async (userId, date) => {
+    const token = ++fetchToken;
     set({ loading: true });
     const blocks = await db.scheduleBlocks
       .where('[userId+date]')
@@ -25,8 +45,11 @@ export const useScheduleStore = create<ScheduleState>((set, get) => ({
       .toArray();
 
     // Sort by startTime
-    blocks.sort((a, b) => a.startTime.localeCompare(b.startTime));
-    set({ blocks, loading: false });
+    blocks.sort(byStart);
+    if (token === fetchToken) {
+      set({ blocks, loading: false });
+      mirrorDay(date, blocks);
+    }
     return blocks;
   },
   addBlock: async (blockData) => {
@@ -36,22 +59,38 @@ export const useScheduleStore = create<ScheduleState>((set, get) => ({
       createdAt: new Date().toISOString()
     };
     await db.scheduleBlocks.add(newBlock);
-    set((state) => ({
-      blocks: [...state.blocks, newBlock].sort((a, b) => a.startTime.localeCompare(b.startTime))
-    }));
+    let next: ScheduleBlock[] = [];
+    set((state) => {
+      next = [...state.blocks, newBlock].sort(byStart);
+      return { blocks: next };
+    });
+    mirrorDay(newBlock.date, next);
     return newBlock;
   },
   updateBlock: async (id, updates) => {
+    const before = get().blocks.find((b) => b.id === id);
     await db.scheduleBlocks.update(id, updates);
-    set((state) => ({
-      blocks: state.blocks.map(b => b.id === id ? { ...b, ...updates } : b)
-    }));
+    let next: ScheduleBlock[] = [];
+    set((state) => {
+      next = state.blocks
+        .map(b => b.id === id ? { ...b, ...updates } : b)
+        .sort(byStart);
+      return { blocks: next };
+    });
+    // A block can be re-dated by a write; both days' mirrors must stay true.
+    for (const date of new Set([before?.date, updates.date])) {
+      if (date) mirrorDay(date, next);
+    }
   },
   deleteBlock: async (id) => {
+    const date = get().blocks.find((b) => b.id === id)?.date;
     await db.scheduleBlocks.delete(id);
-    set((state) => ({
-      blocks: state.blocks.filter(b => b.id !== id)
-    }));
+    let next: ScheduleBlock[] = [];
+    set((state) => {
+      next = state.blocks.filter(b => b.id !== id);
+      return { blocks: next };
+    });
+    if (date) mirrorDay(date, next);
   },
   commitSchedule: async (userId, date) => {
     const blocks = get().blocks;
@@ -60,9 +99,11 @@ export const useScheduleStore = create<ScheduleState>((set, get) => ({
         await db.scheduleBlocks.update(b.id, { isCommitted: true });
       }
     });
-    set((state) => ({
-      blocks: state.blocks.map(b => ({ ...b, isCommitted: true }))
-    }));
+    set((state) => {
+      const next = state.blocks.map(b => ({ ...b, isCommitted: true }));
+      return { blocks: next };
+    });
+    mirrorDay(date, get().blocks);
   },
   autoFillSleep: async (userId, date) => {
     const existing = get().blocks;
@@ -86,10 +127,16 @@ export const useScheduleStore = create<ScheduleState>((set, get) => ({
       // a different hour (e.g. 00:00-03:00). Counting those extra records
       // is what made "Planned" climb past 24. A slot now lands only where
       // no existing block covers any of its hours.
-      const alreadyHas = existing.some((b) => {
-        const [bs, be] = blockHourSpan(b);
-        return slotStart < be && bs < slotEnd;
-      });
+      //
+      // `existing` is filtered to THIS date: the store can briefly hold the
+      // day shown before a flip, and another day's rows must never count as
+      // occupancy here.
+      const alreadyHas = existing
+        .filter((b) => b.date === date)
+        .some((b) => {
+          const [bs, be] = blockHourSpan(b);
+          return slotStart < be && bs < slotEnd;
+        });
       if (!alreadyHas) {
         const endHourNum = parseInt(slot.endTime.split(':')[0], 10);
         const normEndH = endHourNum === 0 ? 24 : endHourNum;

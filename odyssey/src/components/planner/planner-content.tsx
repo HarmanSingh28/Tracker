@@ -3,11 +3,12 @@
 import { logWarn, readString, writeString, readJson, writeJson } from "@/lib/utils/logger";
 import { Suspense, useEffect, useState, useMemo, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { useQueryParam } from "@/lib/utils/query-params";
+import { useQueryParam, getQueryParamSnapshot, setQueryParam } from "@/lib/utils/query-params";
 import { useUserStore } from "@/lib/stores/user-store";
-import { useScheduleStore } from "@/lib/stores/schedule-store";
 import { useHabitStore } from "@/lib/stores/habit-store";
 import { db, type ScheduleBlock, type StoredScheduleCategory } from "@/lib/db";
+import { getCachedBlocks, setCachedBlocks } from "@/lib/utils/schedule-block-cache";
+import { useOnBecomeActive } from "@/lib/utils/route-active";
 import {
   holdFloatingBlock,
   releaseFloatingBlock,
@@ -64,26 +65,6 @@ import {
   Zap,
 } from "lucide-react";
 
-// Synchronous local cache helpers to ensure Frame-0 instant rendering without flashes
-const getCachedBlocks = (dateStr: string): ScheduleBlock[] => {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = readString(`odyssey_blocks_cache_${dateStr}`);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch (e) { logWarn("storage call failed: localStorage.getItem", "storage call failed: localStorage.getItem", e); }
-  return [];
-};
-
-const setCachedBlocks = (dateStr: string, blocksList: ScheduleBlock[]) => {
-  if (typeof window === "undefined") return;
-  try {
-    writeString(`odyssey_blocks_cache_${dateStr}`, JSON.stringify(blocksList));
-  } catch (e) { logWarn("page", "could not write to storage", e); }
-};
-
 // D5 , Focus Guard nudge: opt-in, remembers choice; dismissals are per-block per-day.
 type FocusGuardPref = "unset" | "on" | "off";
 const FOCUS_GUARD_PREF_KEY = "odyssey_focus_guard_pref";
@@ -127,16 +108,37 @@ export function PlannerContent() {
   const now = useSharedClock();
   const currentHour = now.getHours();
   const todayStr = localDateStr(now);
-  const [selectedDate, setSelectedDate] = useState<string>(() => getLocalDateStr());
-  const [blocks, setBlocks] = useState<ScheduleBlock[]>(() => getCachedBlocks(getLocalDateStr()));
+  // The day the planner opens on: the URL's `date` when this screen was opened
+  // from the date strip / stats, otherwise today. Read synchronously because
+  // the whole screen is client-only, and because a `?date=` deep link must not
+  // flash today's plan first.
+  const [selectedDate, setSelectedDate] = useState<string>(() => {
+    const fromUrl = getQueryParamSnapshot("date");
+    return fromUrl && /^\d{4}-\d{2}-\d{2}$/.test(fromUrl) ? fromUrl : getLocalDateStr();
+  });
+  const [blocks, setBlocks] = useState<ScheduleBlock[]>(() =>
+    getCachedBlocks(getQueryParamSnapshot("date") ?? getLocalDateStr())
+  );
 
   // The planner reads `db` directly rather than going through the schedule store
   // (debt D5), so it has no store-provided `loading` flag to borrow. Without one,
-  // `blocks` is `[]` on first paint for EVERY day , including days that have
-  // blocks , and the M3 clean-slate state would flash "Your day is a clean slate"
-  // at a full schedule before the read resolves. That is the same confident-false-
-  // zero class the habit-progress null percent and the M2 readout both avoid.
-  const [blocksLoading, setBlocksLoading] = useState(true);
+  // the M3 clean-slate state would flash "Your day is a clean slate" at a full
+  // schedule before the read resolves. That is the same confident-false-zero
+  // class the habit-progress null percent and the M2 readout both avoid.
+  //
+  // Derived from the date the loaded rows belong to, not toggled by the load
+  // effect: a synchronous setState inside an effect cascades a second render.
+  const [loadedDate, setLoadedDate] = useState<string | null>(null);
+  const blocksLoading = loadedDate !== selectedDate;
+
+  // Only rows that belong to the day on screen. Until this day's read lands the
+  // screen shows that day's own cached snapshot; a date flip therefore never
+  // paints the previous day's rows under the new date's header, and a stale
+  // read is harmless by construction.
+  const dayBlocks = useMemo(() => {
+    const rows = loadedDate === selectedDate ? blocks : getCachedBlocks(selectedDate);
+    return rows.filter((b) => b.date === selectedDate);
+  }, [blocks, loadedDate, selectedDate]);
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDistributionModalOpen, setIsDistributionModalOpen] = useState(false);
@@ -195,17 +197,17 @@ export function PlannerContent() {
    * day so it survives even if a single row is later deleted; the reader takes
    * the newest block's value. Auto-saved on blur , no button needed. */
   const handleSaveReflection = useCallback(async () => {
-    if (!blocks.length) return;
+    if (!dayBlocks.length) return;
     try {
       await Promise.all(
-        blocks.map((b) =>
+        dayBlocks.map((b) =>
           db.scheduleBlocks.update(b.id, { reflection: reflection.trim() || undefined })
         )
       );
     } catch (e) {
       logWarn("planner", "could not save reflection", e);
     }
-  }, [blocks, reflection]);
+  }, [dayBlocks, reflection]);
 
   // Load reflection for the selected date. Runs whenever the date changes.
   // Reflection is stored on every block of the day; the reader takes the newest
@@ -374,7 +376,7 @@ export function PlannerContent() {
     if (selectedDate !== todayStr) return null;
     if (focusBlock) return null; // already in a focus session
     const nowMin = now.getHours() * 60 + now.getMinutes();
-    for (const b of blocks) {
+    for (const b of dayBlocks) {
       if (b.status && b.status !== "pending") continue;
       if (focusGuardDismissed.has(b.id)) continue;
       if (getPlannerCatStyle(b.category || "", true).key !== "work") continue;
@@ -385,7 +387,7 @@ export function PlannerContent() {
       if (nowMin >= start && nowMin < end) return b;
     }
     return null;
-  }, [selectedDate, todayStr, focusBlock, blocks, focusGuardDismissed, now]);
+  }, [selectedDate, todayStr, focusBlock, dayBlocks, focusGuardDismissed, now]);
 
   const enableFocusGuard = useCallback(() => {
     setFocusGuardPref("on");
@@ -451,10 +453,17 @@ export function PlannerContent() {
   // planner screen, not just these two functions. `db`, `getCachedBlocks`,
   // `setCachedBlocks` and `writeString` are module bindings and stay out of the
   // array: including them would be noise, and they cannot change.
+  //
+  // Newest read wins: `/planner` and `/day-schedule` are both mounted, both
+  // read the same table, and a date flip starts a second read while the first
+  // is still in flight. Without the token the older day's rows landed last and
+  // painted under the newer date's header.
+  const loadTokenRef = useRef(0);
   const loadBlocks = useCallback(async (dateStr: string) => {
+    const token = ++loadTokenRef.current;
     try {
       const cached = getCachedBlocks(dateStr);
-      if (cached.length > 0) {
+      if (token === loadTokenRef.current && cached.length > 0) {
         setBlocks((prev) => (prev.length === 0 ? cached : prev));
       }
       const dayBlocks = await db.scheduleBlocks.where("date").equals(dateStr).toArray();
@@ -464,37 +473,34 @@ export function PlannerContent() {
       // copy of the same id, so a half-finished drop can never render a block twice.
       const onTimeline = new Set(dayBlocks.map((b) => b.id));
       const held = (await listFloatingBlocks(dateStr)).filter((b) => !onTimeline.has(b.id));
+      if (token !== loadTokenRef.current) return;
       setFloatingBlocks(held);
       setBlocks(dayBlocks);
+      setLoadedDate(dateStr);
       setCachedBlocks(dateStr, dayBlocks);
     } catch (err) {
-      console.error("Failed to load blocks:", err);
+      if (token === loadTokenRef.current) console.error("Failed to load blocks:", err);
     } finally {
       // Runs on the failure path too: a failed read means "we could not find
       // out", not "this day is empty", and the empty state must not claim it.
-      setBlocksLoading(false);
+      if (token === loadTokenRef.current) setLoadedDate(dateStr);
     }
-  }, [setBlocks, setBlocksLoading]);
+  }, [setBlocks, setLoadedDate]);
 
-  // Resolve the schedule date from the URL (falls back to today). The state
-  // sync is done during render so React Compiler doesn't flag a synchronous
-  // setState in an effect.
+  // Adopt the URL's date when it changes (date strip, stats, journey). Done
+  // during render so React Compiler doesn't flag a synchronous setState in an
+  // effect. The reset to `null` matters: without it, leaving `/planner` (URL
+  // cleared) and later opening the same day again was ignored, and the screen
+  // kept showing the day the user had picked in the planner instead.
   const [prevQueryDate, setPrevQueryDate] = useState<string | null>(null);
-  if (queryDate && /^\d{4}-\d{2}-\d{2}$/.test(queryDate) && prevQueryDate !== queryDate) {
-    setPrevQueryDate(queryDate);
-    setSelectedDate(queryDate);
-    const cached = getCachedBlocks(queryDate);
-    if (cached.length > 0) {
-      setBlocks(cached);
+  const validQueryDate =
+    queryDate && /^\d{4}-\d{2}-\d{2}$/.test(queryDate) ? queryDate : null;
+  if (validQueryDate !== prevQueryDate) {
+    setPrevQueryDate(validQueryDate);
+    if (validQueryDate && validQueryDate !== selectedDate) {
+      setSelectedDate(validQueryDate);
     }
   }
-
-  // Fetch + sync whenever the resolved date changes (including first mount).
-  useEffect(() => {
-    const dateStr = queryDate && /^\d{4}-\d{2}-\d{2}$/.test(queryDate) ? queryDate : getLocalDateStr();
-    loadBlocks(dateStr);
-    syncCurrentScheduleToNative(dateStr);
-  }, [queryDate, loadBlocks]);
 
   // Keep selectedDate ref updated
   const selectedDateRef = useRef(selectedDate);
@@ -510,28 +516,25 @@ export function PlannerContent() {
   // selectedDate advance below needs it.
   useEffect(() => {
     const handleReopen = () => {
-      if (document.visibilityState === "visible") {
-        const latestToday = getLocalDateStr();
+      if (document.visibilityState !== "visible") return;
+      const latestToday = getLocalDateStr();
+      const current = selectedDateRef.current;
 
-        const p = new URLSearchParams(window.location.search);
-        const qDate = p.get("date");
+      // A deep link always wins; otherwise a stale past day advances to today.
+      const fromUrl = getQueryParamSnapshot("date");
+      const target =
+        fromUrl && /^\d{4}-\d{2}-\d{2}$/.test(fromUrl)
+          ? fromUrl
+          : !current || current < latestToday
+            ? latestToday
+            : current;
 
-        // If no explicit query date and previously viewed date is yesterday/past, advance to today
-        if (!qDate) {
-          setSelectedDate((curr) => {
-            if (!curr || curr < latestToday) {
-              loadBlocks(latestToday);
-              syncCurrentScheduleToNative(latestToday);
-              return latestToday;
-            }
-            loadBlocks(curr);
-            syncCurrentScheduleToNative(curr);
-            return curr;
-          });
-        } else {
-          loadBlocks(qDate);
-          syncCurrentScheduleToNative(qDate);
-        }
+      if (target !== current) {
+        // The date effect below loads it, exactly once.
+        setSelectedDate(target);
+      } else {
+        void loadBlocks(target);
+        syncCurrentScheduleToNative(target);
       }
     };
 
@@ -562,9 +565,36 @@ export function PlannerContent() {
 
   // Blocks are keyed by date only, so they can load as soon as the date is
   // known -- no reason to make the schedule wait on the profile.
+  //
+  // ONE source of truth: `selectedDate`. This used to have a second effect
+  // reading the URL and falling back to today, so a URL that lost its `date`
+  // (any background screen rewriting the search string) replaced the day on
+  // screen with today's rows while the header still said the other day. The
+  // day's cached rows seed the frame-0 paint, and `blocksLoading` keeps the
+  // empty state from claiming a day that has not been read yet.
   useEffect(() => {
-    loadBlocks(selectedDate);
+    void loadBlocks(selectedDate);
+    syncCurrentScheduleToNative(selectedDate);
   }, [selectedDate, loadBlocks]);
+
+  // Keep the planner's frame-0 mirror true after every write made on it, so
+  // the next cold paint of this day starts from the last state the user saw
+  // rather than from before their edit.
+  useEffect(() => {
+    if (loadedDate !== selectedDate) return;
+    setCachedBlocks(selectedDate, blocks);
+  }, [blocks, loadedDate, selectedDate]);
+
+  // Keep-alive meant this screen never remounted, so edits made in the Quick
+  // Schedule (`/day-schedule`) were invisible here until a reload. Re-read the
+  // day the user returns to, without touching the date they chose.
+  useOnBecomeActive(
+    "/planner",
+    useCallback(() => {
+      void loadBlocks(selectedDateRef.current);
+      syncCurrentScheduleToNative(selectedDateRef.current);
+    }, [loadBlocks])
+  );
 
   // Habits are keyed by userId, so this must WAIT for the real profile id.
   //
@@ -587,15 +617,15 @@ export function PlannerContent() {
     setSelectedDate(dateStr);
     try {
       writeString("odyssey_planner_selected_date", dateStr);
-      if (typeof window !== "undefined" && window.location.search) {
-        window.history.replaceState(null, "", window.location.pathname);
-      }
+      // The URL's `date` is the app's current-day signal: `/day-schedule` reads
+      // it too, so it is kept in step with the day just chosen. This used to
+      // wipe the whole search string, which took the day away from every other
+      // mounted screen; only this screen is changing it now.
+      setQueryParam("date", dateStr);
+      setQueryParam("day", null);
     } catch (e) { logWarn("storage call failed: localStorage.setItem", "storage call failed: localStorage.setItem", e); }
-    const cached = getCachedBlocks(dateStr);
-    if (cached.length > 0) {
-      setBlocks(cached);
-    }
-  }, [setSelectedDate, setBlocks]);
+    // The date effect seeds the cache and reads the day; nothing to do here.
+  }, [setSelectedDate]);
 
   // Build full 24 hours array (Unscheduled hours remain EMPTY - no fake titles)
   const full24Hours = useMemo<PlannerHourSlotLike[]>(() => {
@@ -608,7 +638,7 @@ export function PlannerContent() {
       // Overlap test (half-open intervals): block starts before slot ends AND ends
       // after slot starts. A wrap past midnight (22:00 → 06:00) covers two
       // segments: [start → 1440) and [0 → end).
-      const matching = blocks.find((b) => {
+      const matching = dayBlocks.find((b) => {
         const bStart = minuteOfLabel(b.startTime);
         const bEnd = minuteOfLabel(b.endTime);
         if (bStart === null || bEnd === null) return false;
@@ -637,7 +667,7 @@ export function PlannerContent() {
         status: matching?.status || "pending",
       };
     });
-  }, [blocks]);
+  }, [dayBlocks]);
 
   const isSelectedToday = selectedDate === todayStr;
   const isSelectedPastDay = selectedDate < todayStr;
@@ -743,7 +773,7 @@ export function PlannerContent() {
     // (`C2`): a multi-hour plan is one plan, and dropping into its middle used
     // to look free and silently overlap it.
     const occupant =
-      findOccupantAtHour(blocks, toHour, new Set([block.id, ...floatingIds])) ?? null;
+      findOccupantAtHour(dayBlocks, toHour, new Set([block.id, ...floatingIds])) ?? null;
     const delta = toHour - fromHour;
     const shift = (t: string) => hourLabel(hourOf(t) + delta);
     const mover: ScheduleBlock = {
@@ -784,7 +814,7 @@ export function PlannerContent() {
     setRecentlySavedHour(toHour);
     setTimeout(() => setRecentlySavedHour((curr) => (curr === toHour ? null : curr)), 2800);
     syncCurrentScheduleToNative(selectedDate);
-  }, [blocks, floatingBlocks, selectedDate, setBlocks, setFloatingBlocks, startCornerFlight, setRecentlySavedHour]);
+  }, [dayBlocks, floatingBlocks, selectedDate, setBlocks, setFloatingBlocks, startCornerFlight, setRecentlySavedHour]);
 
   const handleDropFloating = useCallback(async (block: ScheduleBlock, toHour: number) => {
     if (!block?.id) return;
@@ -792,7 +822,7 @@ export function PlannerContent() {
     // Same occupancy rule as a rail drag: an hour inside a multi-hour plan is
     // occupied, so the drop displaces instead of overlapping.
     const occupant =
-      findOccupantAtHour(blocks, toHour, new Set([block.id, ...floatingIds])) ?? null;
+      findOccupantAtHour(dayBlocks, toHour, new Set([block.id, ...floatingIds])) ?? null;
     const placed: ScheduleBlock = {
       ...block,
       startTime: hourLabel(toHour),
@@ -828,7 +858,7 @@ export function PlannerContent() {
     setRecentlySavedHour(toHour);
     setTimeout(() => setRecentlySavedHour((curr) => (curr === toHour ? null : curr)), 2800);
     syncCurrentScheduleToNative(selectedDate);
-  }, [blocks, floatingBlocks, selectedDate, setBlocks, setFloatingBlocks, startCornerFlight, setRecentlySavedHour]);
+  }, [dayBlocks, floatingBlocks, selectedDate, setBlocks, setFloatingBlocks, startCornerFlight, setRecentlySavedHour]);
 
   const handleDeleteFloating = useCallback(
     async (block: ScheduleBlock) => {
@@ -1059,7 +1089,7 @@ export function PlannerContent() {
 
   const currentBlockTitle =
     selectedDate === todayStr
-      ? blocks.find((b) => {
+      ? dayBlocks.find((b) => {
           const start = parseInt(b.startTime.split(":")[0], 10);
           let end = parseInt(b.endTime.split(":")[0], 10);
           if (Number.isNaN(end)) end = start + 1;
@@ -1260,7 +1290,7 @@ export function PlannerContent() {
           waiting out the database round-trip. The card switches to the waiting
           heading and cannot claim the day is a clean slate until the read
           resolves. */}
-      {shouldShowPlannerEmptyState(blocks) ? (
+      {shouldShowPlannerEmptyState(dayBlocks) ? (
         <PlannerEmptyState
           isPastDay={isSelectedPastDay}
           isLoading={blocksLoading}
@@ -1348,7 +1378,7 @@ export function PlannerContent() {
         onClose={() => setIsDistributionModalOpen(false)}
         dateStr={selectedDate}
         categoryStats={categoryStats}
-        blocks={blocks}
+        blocks={dayBlocks}
       />
 
       {/* D1/ADR 0009  -  the focus session opened from a Deep Focus block's

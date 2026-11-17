@@ -21,6 +21,7 @@ import { useRouter } from "next/navigation";
 import { useQueryParam } from "@/lib/utils/query-params";
 import { useUserStore } from "@/lib/stores/user-store";
 import { useScheduleStore } from "@/lib/stores/schedule-store";
+import { useIsRouteActive } from "@/lib/utils/route-active";
 import {
   blockRangeMinutes,
   buildDayRows,
@@ -204,6 +205,8 @@ export function DayScheduleContent() {
   const paramDay = useQueryParam("day");
   const dayNum = paramDay ? parseInt(paramDay, 10) : null;
 
+  const isActive = useIsRouteActive("/day-schedule");
+
   /**
    * Border-drag state (`C2` follow-up). While the drag runs the day renders
    * from `liveBlocks` , the store rows with `computeResize` applied , and the
@@ -248,14 +251,18 @@ export function DayScheduleContent() {
   }, [ghostRows]);
 
   const liveBlocks = useMemo(() => {
+    // The store holds ONE day's rows and it is re-read whenever this screen
+    // becomes visible, so a row from the day shown before must never reach the
+    // rail. Filtering by date makes that impossible even mid-flip.
+    const dayOnly = blocks.filter((b) => b.date === dateStr);
     // A drag preview is validated against the CURRENT day's blocks , its id
     // belongs to the day the drag started on. A date flip empties the day
     // beneath a stale preview; the identity check makes it inert without a
     // resetting effect (setState-synchronously-in-effect is a lint error, and
     // a cascading re-render is exactly what it warns about).
-    if (!dragPreview || !blocks.some((x) => x.id === dragPreview.id)) return blocks;
-    return computeResize(blocks, dragPreview.id, dragPreview.endMin).next;
-  }, [blocks, dragPreview]);
+    if (!dragPreview || !dayOnly.some((x) => x.id === dragPreview.id)) return dayOnly;
+    return computeResize(dayOnly, dragPreview.id, dragPreview.endMin).next;
+  }, [blocks, dragPreview, dateStr]);
 
   /**
    * Yesterday's blocks , the "remembering" source (`schedule-remembered-category`).
@@ -560,7 +567,15 @@ export function DayScheduleContent() {
   // day empty, so the row is trimmed to 00:00 → 01:00 on load.
   //
   // Done BEFORE `loading` clears, so the bad shape is never painted.
+  //
+  // P0-T10/T12: every screen stays mounted, so this effect is the screen's
+  // ONLY refresh path. It runs when the day changes AND every time the screen
+  // becomes visible again -- otherwise an edit made on the Planner stayed
+  // invisible here until a reload. While this screen is hidden nothing is read
+  // and, more importantly, nothing is written: the whole-day repair below
+  // mutates rows, and a background screen must never write.
   useEffect(() => {
+    if (!isActive) return;
     if (!user?.id || !dateStr) return;
     let cancelled = false;
     const load = async () => {
@@ -583,7 +598,7 @@ export function DayScheduleContent() {
     return () => {
       cancelled = true;
     };
-  }, [user?.id, dateStr, fetchBlocksForDate, updateBlock]);
+  }, [user?.id, dateStr, isActive, fetchBlocksForDate, updateBlock]);
 
   /**
    * Tomorrow = Today (owner rule 2026-11-04): when this day is EMPTY and is
@@ -592,10 +607,13 @@ export function DayScheduleContent() {
    * (never replaces a day the user already planned). Run once per date pair:
    * the `blocks` dep ends it after the first fill (blocks no longer empty),
    * and the date-key dep restarts it when navigating to another future day.
+   *
+   * Visibility-gated for the same reason as the load above: this writes rows,
+   * and it used to be reachable while the screen was hidden behind another tab.
    */
   useEffect(() => {
-    if (!userId || loading) return;
-    if (blocks.length > 0) return;
+    if (!isActive || !userId || loading) return;
+    if (liveBlocks.length > 0) return;
     const todayKey = getTodayStr();
     if (dateStr <= todayKey) return; // today or past: no action
     let cancelled = false;
@@ -623,7 +641,7 @@ export function DayScheduleContent() {
     return () => {
       cancelled = true;
     };
-  }, [userId, dateStr, blocks, loading, addBlock]);
+  }, [userId, dateStr, liveBlocks, loading, isActive, addBlock]);
 
   // Synchronize blocks into row inputs and categories without clobbering the
   // active input. Runs off `dayRows` (not the raw blocks array): a block row's

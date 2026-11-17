@@ -76,3 +76,31 @@ export function useQueryParam(name: string): string | null {
     () => null
   );
 }
+
+/**
+ * Replace ONE query value, keeping every other key, and notify the screens
+ * that read it. `null` removes the key.
+ *
+ * This exists so no screen ever rewrites the whole search string on a shared
+ * URL. Under keep-alive the URL belongs to every mounted screen at once: a
+ * blind `replaceState(pathname)` on `/habits` (to consume its share link) was
+ * wiping the `date` that `/planner` and `/day-schedule` had just been opened
+ * with, and both pages silently fell back to today.
+ */
+export function setQueryParam(name: string, value: string | null): void {
+  if (typeof window === "undefined") return;
+  const params = new URLSearchParams(window.location.search);
+  if (value === null) {
+    if (!params.has(name)) return;
+    params.delete(name);
+  } else {
+    if (params.get(name) === value) return;
+    params.set(name, value);
+  }
+  const search = params.toString();
+  window.history.replaceState(
+    null,
+    "",
+    window.location.pathname + (search ? `?${search}` : "")
+  );
+}

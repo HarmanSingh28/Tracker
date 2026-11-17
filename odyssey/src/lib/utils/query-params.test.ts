@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   getQueryParamSnapshot,
+  setQueryParam,
   subscribeQueryParams,
 } from "./query-params";
 
@@ -33,6 +34,7 @@ describe("query-params utility", () => {
           get search() {
             return locationSearch;
           },
+          pathname: "/planner",
         };
       },
       history: mockHistory,
@@ -111,5 +113,45 @@ describe("query-params utility", () => {
     expect(first).toBe("2026-11-13");
     expect(second).toBe("2026-11-13");
     expect(first === second).toBe(true);
+  });
+
+  describe("setQueryParam", () => {
+    it("replaces one value and keeps every other key", () => {
+      locationSearch = "?date=2026-11-13&day=11&import=abc";
+      setQueryParam("date", "2026-11-14");
+
+      expect(getQueryParamSnapshot("date")).toBe("2026-11-14");
+      expect(getQueryParamSnapshot("day")).toBe("11");
+      expect(getQueryParamSnapshot("import")).toBe("abc");
+    });
+
+    it("removes only the named key when the value is null", () => {
+      locationSearch = "?date=2026-11-13&import=abc";
+      setQueryParam("import", null);
+
+      // The date the schedule screens were opened with must survive: this is
+      // the exact regression that made both pages fall back to today.
+      expect(getQueryParamSnapshot("date")).toBe("2026-11-13");
+      expect(getQueryParamSnapshot("import")).toBeNull();
+    });
+
+    it("does not touch history when the value is already correct", () => {
+      locationSearch = "?date=2026-11-13";
+      const spy = vi.spyOn(window.history, "replaceState");
+      setQueryParam("date", "2026-11-13");
+      expect(spy).not.toHaveBeenCalled();
+    });
+
+    it("notifies subscribers once", () => {
+      locationSearch = "?date=2026-11-13";
+      const callback = vi.fn();
+      const unsubscribe = subscribeQueryParams(callback);
+
+      setQueryParam("date", "2026-11-15");
+
+      expect(callback).toHaveBeenCalledTimes(1);
+      expect(getQueryParamSnapshot("date")).toBe("2026-11-15");
+      unsubscribe();
+    });
   });
 });
