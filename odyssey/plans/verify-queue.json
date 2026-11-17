@@ -101,6 +101,12 @@
       "brief": "one reminder per task at XX:57: a 2-hour block pings only at its first hour - closed by owner decision without an on-device ping test, the build and dex are verified",
       "status": "SHIPPED",
       "added": "2026-11-17"
+    },
+    {
+      "id": "BUG-25",
+      "brief": "Quick Schedule no longer snaps back to the Planner (phone fix)",
+      "status": "SHIPPED",
+      "added": "2026-11-17"
     }
   ]
 }

@@ -222,13 +222,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       {!bypassChrome && <Header />}
-      {bypassChrome ? (
-        routeViews
-      ) : (
-        <main className="flex-1 pt-14 sm:pt-16 pb-app-content w-full touch-pan-y">
-          {routeViews}
-        </main>
-      )}
+      {/* BUG-25: routeViews live in ONE stable tree position. Toggling them in
+          and out of <main> on the day-schedule transition unmounted and
+          remounted every keep-alive screen (P0-T10 broken) -- including the
+          hidden start page, whose mount effect then re-fired its redirect and
+          flung the user back to the Planner ~70 ms after Quick Schedule
+          opened. The chrome toggles around the screens; the screens do not. */}
+      <main
+        className={`flex-1 w-full touch-pan-y ${
+          bypassChrome ? "" : "pt-14 sm:pt-16 pb-app-content"
+        }`}
+      >
+        {routeViews}
+      </main>
       {!bypassChrome && <FloatingFeedbackButton />}
       {afterPaint && <AppUpdateModal />}
       {!bypassChrome && <BottomNav />}

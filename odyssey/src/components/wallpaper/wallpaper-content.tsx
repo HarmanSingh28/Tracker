@@ -114,11 +114,21 @@ export function WallpaperContent() {
   // NB: the actual early return for this guard lives *after* every other hook
   // below -- returning earlier would break the Rules of Hooks.
   const [toggleResolved, setToggleResolved] = useState(false);
+  // BUG-25: same failure class as the start page. The router object's identity
+  // changes on every navigation (Next 16 bfcacheId), so `[refreshToggle,
+  // router]` re-ran this effect on every route change and re-fired the
+  // redirect whenever the wallpaper was off -- the mounted-but-hidden screen
+  // dragged the user to /stats from wherever they were (this is what the
+  // warm-up exclusion below works around). Redirect once per mount; the
+  // refresh itself keeps its old re-run behaviour.
+  const redirectedRef = useRef(false);
   useEffect(() => {
     let cancelled = false;
     refreshToggle().finally(() => {
       if (cancelled) return;
       setToggleResolved(true);
+      if (redirectedRef.current) return;
+      redirectedRef.current = true;
       if (!useWallpaperToggle.getState().enabled) router.replace("/stats");
     });
     return () => {

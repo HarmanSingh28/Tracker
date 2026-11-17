@@ -23,7 +23,7 @@
  *      step that is empty for no visible reason.
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Compass } from "lucide-react";
 import { OnboardingShell } from "@/components/onboarding/onboarding-shell";
@@ -57,7 +57,19 @@ export default function OnboardingPage() {
   // holds a plain splash until the browser has answered.
   const [isChecking, setIsChecking] = useState(true);
 
+  // BUG-25. In Next 16 the object `useRouter()` returns changes identity on
+  // every navigation (its memo includes the layout's bfcacheId), so with
+  // `[router]` deps this effect re-ran on EVERY route change. This page stays
+  // mounted (hidden) in the keep-alive shell after its redirect -- and the
+  // phone's session always starts here, because the APK loads the root URL on
+  // every cold start -- so each later navigation re-fired
+  // `replace("/planner")`: Quick Schedule appeared and ~70ms later flipped
+  // back to the Planner, every time. The gate runs once per mount.
+  const checkedRef = useRef(false);
+
   useEffect(() => {
+    if (checkedRef.current) return;
+    checkedRef.current = true;
     if (hasCompletedOnboarding()) {
       router.replace("/planner");
       return;

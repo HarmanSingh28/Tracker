@@ -1191,6 +1191,22 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 
 **Not checked:** real device (Android), and no 390px visual pass — the change is animation-only at existing timings; layout, colours and copy are untouched.
 
+### 2026-11-17 - BUG-25: Quick Schedule snapped back to the Planner ~70 ms after opening (phone, every time) — fixed
+
+**Owner report:** "i am opening the quick schedule page and it is snaping back to the planner page." Answers: all entry points, phone APK, instant flip, no reload, **every single time**.
+
+**Why it took a reshaped test to find it:** the APK loads the ROOT URL on every cold start, so a phone session always begins on the start page (`/`), which then stays mounted-but-hidden in the keep-alive shell after its redirect. Desktop deep links — every prior test this session — never mounted `/`, so the trigger did not exist in my sessions. (Instrumentation — WebView remote debugging + a screen diary — was prepared and approved but skipped once the root cause was found; it needs an APK rebuild to reach the phone anyway.)
+
+**Two stacked causes, both fixed:**
+1. `app-shell.tsx` rendered its keep-alive screens in TWO different tree positions — inside `<main>` on normal screens, directly under the fragment on `/day-schedule` (`bypassChrome`) — so entering Quick Schedule unmounted and **remounted every screen**, including the hidden start page. Keep-alive (P0-T10) was silently broken on that one transition, and every screen paid a remount on each Quick Schedule visit. Fix: routeViews render in ONE stable tree position (`<main>` always); the chrome (header/nav/FAB/modals) toggles around the screens; the header padding becomes a conditional className.
+2. The remounted start page's mount gate (`hasCompletedOnboarding() → router.replace("/planner")`) re-fired on the remount — and would also have re-fired on any re-render, because **Next 16's `useRouter()` returns a new object identity on every navigation** (verified in `dist/client/components/navigation.js`: the memo's deps include the layout's `bfcacheId`). Fix: ref guard, once per mount. The wallpaper screen's redirect (→ `/stats` when the wallpaper is off — the same class, observed once before as "a warm-up including /wallpaper redirected a fresh /planner visit to /stats") got the same guard.
+
+**Repro signature (URL watcher on 3100):** `pushState → /day-schedule?date=2026-11-17&day=66` at t=5508, `replaceState → /planner` at t=5578 — a 70 ms fling. After the fix: `pushState` only, and the screen holds across retests.
+
+**Verified:** cold-start-at-root repro (the phone's shape) holds; system Back from Quick Schedule still returns to the Planner (expected, user-initiated); Quick Schedule keeps its own header and hides the bottom nav, content intact; planner layout unchanged; **0 console errors**; screenshots saved (`planner/day-schedule-after-bug25-fix.png` in the workspace root). `npm run verify` EXIT 0 — 51 suites / 703 tests. BUG-25 SHIPPED via `plan.js`, queued for `/verify` (queue now 18/5, over-full).
+
+**Not checked:** the real phone — the fix is verified in the browser at the phone's exact session shape; the owner should confirm after the next deploy reaches Vercel. No light-mode screenshot pair (structural change only; both themes share the layout). No unit test for the once-per-mount guard (no existing `next/navigation` test infra; the browser repro covers it). Related latent defect found, not fixed: the XX:57 notification's "Update Task" tap dispatches an hour-edit event that **no web listener exists for**, so that button opens nothing — flagging for its own brief.
+
 ## §10 Git + task state (the ONE live entry — overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1198,21 +1214,21 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-17 (working tree = B14 declined: Journey quick-capture inbox removed, ready to commit):**
-  The whole capture feature is gone from the Journey page (components, helpers, 11 tests,
-  mount); the `inboxItems` table stays in the schema (additive-only, rule 19 — no user data
-  destroyed). B14 → `DECLINED 2026-11-17`; HD3 and SCI-6 swept. `npm run verify` EXIT 0,
-  51 suites / 703 tests, build clean; browser pass on 3100 confirmed the section is gone
-  and the page renders. `/verify` queue is 17/5 (over-full since 2026-11-12) — the owner
-  should run `/verify`.
-- **HEAD:** `81e39021 fix(BUG-24): defer query-param notifications...` plus this commit.
-- **Servers:** my 3100 server is stopped; port 3000 untouched (owner), 3001/3100 free.
+- **2026-11-17 (working tree = BUG-25 fixed: Quick Schedule snap-back to the Planner, ready to commit):**
+  Quick Schedule no longer snaps back: the keep-alive screens render in one stable tree position
+  (entering Quick Schedule no longer remounts all ten screens), and the start-page + wallpaper
+  redirect gates run once per mount. Root causes, repro (70 ms fling) and verification in §9.
+  `npm run verify` EXIT 0, 51 suites / 703 tests. BUG-25 → SHIPPED. `/verify` queue is 18/5
+  (over-full) — the owner should run `/verify`.
+- **HEAD:** `fac81b4f refactor(B14): remove the quick-capture inbox...` plus this commit.
+- **Servers:** my 3100 server is stopped before commit; port 3000 untouched (owner), 3001/3100 free.
 - **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
   Phase 1 is closed. Flagged before: **`BUG-5`'s native half** (Kotlin `optInt("currentStreak", 1)`
   renders an absent streak as 1 on the lock screen — the toolchain hold was stale). `DS-2` (Astryx
   token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2
   items include `D8`, `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`;
-  `HD14`/`HD15` deferred to Phase 7.
+  `HD14`/`HD15` deferred to Phase 7. New flag from this session: the XX:57 notification's
+  "Update Task" tap has no web listener — the button opens nothing (separate brief needed).
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 
