@@ -95,6 +95,12 @@
       "brief": "Currency economy removed: shop and Armory nav tab gone; XP/diamonds/level/vault/frog/keystone stripped from UI, stores and native wallpaper payload; Dexie v3 migration wipes stored currency on first launch; unlocks are day-count only.",
       "status": "SHIPPED",
       "added": "2026-11-14"
+    },
+    {
+      "id": "BUG-19",
+      "brief": "one reminder per task at XX:57: a 2-hour block pings only at its first hour - closed by owner decision without an on-device ping test, the build and dex are verified",
+      "status": "SHIPPED",
+      "added": "2026-11-17"
     }
   ]
 }

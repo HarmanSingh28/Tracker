@@ -344,7 +344,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 
 | Phase file | Features |
 |---|---|
-| [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 88 lines, 1 open |
+| [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 88 lines, 0 open |
 | [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 38 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
@@ -390,7 +390,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **BUG-22** -- The dev overlay threw **"Encountered a script tag while rendering React component"** on every load, pointin.... `SHIPPED` · spec: `plans/phase-1.md L61`
 - [x] **BUG-23** -- The journey screen threw a **hydration error** on the "Day N Active" banner: the server rendered Day 1, the.... `SHIPPED` · spec: `plans/phase-1.md L62`
 - [x] **BUG-24** -- The planner and the Quick Schedule drifted apart through dates: a date deep link flipped to today, and an e.... `SHIPPED` · spec: `plans/phase-1.md L63`
-- [ ] **BUG-19** -- The XX:57 reminder announced the upcoming hour **and the hour after it**: a 2-hour task (e.g. `PARTIAL` · spec: `plans/phase-1.md L64`
+- [x] **BUG-19** -- The XX:57 reminder announced the upcoming hour **and the hour after it**: a 2-hour task (e.g. `SHIPPED` · spec: `plans/phase-1.md L64`
 - [x] **BUG-6** -- `getOrCreateUser()` returned `users[0]` from an unordered `toArray()`. `SHIPPED` · spec: `plans/phase-1.md L65`
 - [x] **BUG-11 (3/4 sites)** -- Three UTC-date keys converted to local date: `app/api/app-version/route.ts` (releaseDate fallback), `app/wa.... `SHIPPED` · spec: `plans/phase-1.md L66`
 **3.3 Micro polish — Tier 1 (30 min – 2 hrs each)**

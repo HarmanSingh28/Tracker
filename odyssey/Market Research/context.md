@@ -688,11 +688,23 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
 
+### 2026-11-17 - BUG-19 closed out: one reminder per task, shipped without a device observation
+
+**What changed: no app code.** `BUG-19` ("the XX:57 reminder pinged a 2-hour task once per hour") moved `PARTIAL` → `SHIPPED` by **owner decision on 2026-11-17**, explicitly **without** an on-device observation. The owner declined the phone test ("no need to do it in this way, prepare a message we will git push it and update the app"), so the decision is recorded as a decision, not as a verification.
+
+**What the evidence actually supports:** the JS payload carries the original block span (`blockStartHour`/`blockEndHour` via `blockHourSpan()`), and `src/lib/utils/android-bridge/schedule-payload.test.ts` plus `wallpaper-generator.test.ts` pin that contract (both hours of a 2-hour block carry the same original span). The Kotlin worker's skip branch is `OdysseyCadenceNotificationWorker.kt` L267–276: it announces only when `nextHour == blockStartHour`. A fresh `:app:assembleDebug` on current source was `BUILD SUCCESSFUL` (1 m 21 s, JBR 17 + Gradle 8.4, offline), and the built `classes3.dex` contains both `blockStartHour` and `continues the task`. The **shipped 1.3.8 APK** (`public/downloads/odyssey-latest.apk`, versionCode 13) contains the same two strings in its `classes3.dex`, so the fix is in the build the owner installs — the earlier log entry only proved it against 1.3.7.
+
+**The disclosed gap, stated plainly:** no phone was ever connected (`adb devices` empty; the owner declined the test). So the single-ping behaviour has never been observed on hardware; the 2-hour check is left to normal use. Marking it `SHIPPED` reverses the `BUG-7` precedent quoted in `plans/phase-5.md`, and that line now says so instead of claiming both bugs share a status.
+
+**Also in this session, unshipped findings (not fixed, deliberately):** `context.md` still lists `/shop` as a route and documents the retired currency/XP economy, says Dexie `version(2)` / 7 tables (it is `version(4)` / 6) and claims 31 suites / 469 tests (actually 52 / 712); 24 TSX files exceed the 250-line component limit. The `/verify` queue is 17/5 and has been over-full since 2026-11-12.
+
+**Gates:** `npm run verify` EXIT 0 immediately before the flip — typecheck clean, lint 0 errors / 80 warnings, **52 suites / 712 tests**, production build 13 routes. Kotlin `assembleDebug` green. `plan.js check` clean after the flip. No server started; port 3000 untouched.
+
 ### 2026-11-17 - BUG-19 status refresh (fix already shipped; build re-verified locally) + M18 moved to Phase 4
 
 **What changed: no app code.** Both items the owner asked for turned out to be records, not bugs.
 
-1. **BUG-19 ("XX:57 reminder pinged a 2-hour task once per hour") — the fix was already complete and shipped.** The JS payload carries the original block span (`blockStartHour`/`blockEndHour` via `blockHourSpan()`), the Kotlin worker announces only when `nextHour == blockStartHour`, and `REL-1`'s 2026-10-29 outcome confirmed the fix is inside the **released v1.3.7 APK** (versionCode 12, `/downloads/odyssey-latest.apk`). This session re-verified from scratch: the two payload/reminder test files are green (17/17), a fresh `:app:assembleDebug` is `BUILD SUCCESSFUL` (30 s), and the rule's strings (`blockStartHour`, `continues the task that started at`) are present in `classes3.dex` of the fresh `app-debug.apk`. The raw-APK byte search misses — the dex is deflated inside the zip; extract and search the dex. Status stays `PARTIAL` for the one thing left: **an on-device XX:57 reproduction** (2-hour task → exactly one ping at its first hour, silence at the second). No adb device was connected this session. Fresh debug APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
+1. **BUG-19 ("XX:57 reminder pinged a 2-hour task once per hour") — the fix was already complete and shipped.** The JS payload carries the original block span (`blockStartHour`/`blockEndHour` via `blockHourSpan()`), the Kotlin worker announces only when `nextHour == blockStartHour`, and `REL-1`'s 2026-10-29 outcome confirmed the fix is inside the **released v1.3.7 APK** (versionCode 12, `/downloads/odyssey-latest.apk`). This session re-verified from scratch: the two payload/reminder test files are green (17/17), a fresh `:app:assembleDebug` is `BUILD SUCCESSFUL` (30 s), and the rule's strings (`blockStartHour`, `continues the task that started at`) are present in `classes3.dex` of the fresh `app-debug.apk`. The raw-APK byte search misses — the dex is deflated inside the zip; extract and search the dex. Status at that point stayed `PARTIAL` for the one thing left: **an on-device XX:57 reproduction** (2-hour task → exactly one ping at its first hour, silence at the second). No adb device was connected this session. Fresh debug APK: `android/app/build/outputs/apk/debug/app-debug.apk`. **Superseded the same day:** the owner closed `BUG-19` `SHIPPED` on 2026-11-17 without the device test — see the close-out entry above, which discloses that gap.
 2. **The stale "this machine cannot compile Kotlin" claims were corrected in place** (BUG-19's body and the BUG-1/2/7 debt note in `plans/phase-1.md`). The claim has been false since at least 2026-10-29 — `REL-1` recorded "a JDK 17 (`~/.jdks/jbr-17.0.14`) and an unpacked Gradle 8.4 dist were already on this machine" with the recipe in §7 — but the older defect lines still carried it. Build recipe: run `~\.gradle\wrapper\dists\gradle-8.4-bin\...\gradle-8.4\bin\gradle.bat :app:assembleDebug` with `JAVA_HOME` set to the JBR 17 — the repo has no `gradlew.bat` and needs none.
 3. **`M18` (tip jar / coffee button) moved from Phase 1 §3.3 to Phase 4 §6.0** (owner instruction). Its duplicate **`F11` was NOT moved** — it stays in Phase 3 §5.1; the `also:` pair still means build-once. When picked up, expect a payment/monetisation gate (Play policy) before code. `reindex` + `check` clean.
 
@@ -1160,17 +1172,21 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-17 (working tree = BUG-19 status refresh + M18 → Phase 4, docs only, ready to commit):**
-  BUG-19's fix confirmed complete and already inside released v1.3.7; status stays `PARTIAL`
-  pending the on-device XX:57 ping test (owner). Stale "cannot compile Kotlin" claims fixed in
-  `plans/phase-1.md`; fresh debug APK built and dex-verified. `M18` moved to Phase 4 §6.0
-  (its duplicate `F11` stays in Phase 3). No app source changed; `plan.js check` OK.
-  `/verify` queue still over-full (16/5) — the owner should run `/verify`.
-- **Servers:** none started this session; port 3000 untouched (owner).
+- **2026-11-17 (working tree = BUG-19 close-out, docs only, ready to commit):**
+  `BUG-19` is `SHIPPED` by owner decision 2026-11-17, closed **without** an on-device
+  ping test (owner declined it); the line and the §9 entry disclose that gap. Evidence
+  behind the flip: green `assembleDebug`, the skip branch + `blockStartHour` present in
+  the built and the shipped 1.3.8 `classes3.dex`, payload contract tests green. The
+  `BUG-7` cross-reference that claimed both bugs shared a `PARTIAL` status is corrected.
+  No app source changed; no APK rebuild or `version.json` bump needed. `plan.js check` OK.
+  `/verify` queue is **17/5** (over-full since 2026-11-12) — the owner should run `/verify`.
+- **HEAD:** `9cf205eb docs(BUG-19,M18): ...` plus this close-out commit; `origin/main` is
+  one docs commit behind until the push.
+- **Servers:** none started; port 3000 untouched (owner), 3001/3100 free.
 - **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
-  Now unblocked and flagged: **`BUG-5`'s native half** (Kotlin `optInt("currentStreak", 1)` renders an
-  absent streak as 1 on the lock screen — the toolchain hold was stale). `DS-2` (Astryx token
-  alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2
+  Phase 1 is closed. Flagged before: **`BUG-5`'s native half** (Kotlin `optInt("currentStreak", 1)`
+  renders an absent streak as 1 on the lock screen — the toolchain hold was stale). `DS-2` (Astryx
+  token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2
   items include `D8`, `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`;
   `HD14`/`HD15` deferred to Phase 7.
 
