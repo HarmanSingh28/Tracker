@@ -359,7 +359,8 @@ to v2.0 (ECON-2, contradiction C3).
 
 ### The phases (`main_plan.md` order — overrides all other phase numbering, C1)
 
-1. **Small things, polish, micro-interactions, stabilise** — M1–M18 micro,
+1. **Small things, polish, micro-interactions, stabilise** — M1–M17 micro (M18
+   moved to Phase 4 §6.0, owner 2026-11-17),
    S1–S25 tier-2, CONS-1–3 cross-surface, P0-T2/T3/T6/T7 stabilise. Exit gate:
    gates clean, P0-T6 adapter landed, CONS-2 narrow-screen sweep, no uncommitted
    work.
@@ -686,6 +687,20 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > directly in Hindsight memory -- recall them via Hindsight (docs/HINDSIGHT.md)
 > the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
 > whenever it passes ~8 entries; the archive absorbs everything older.
+
+### 2026-11-17 - BUG-19 status refresh (fix already shipped; build re-verified locally) + M18 moved to Phase 4
+
+**What changed: no app code.** Both items the owner asked for turned out to be records, not bugs.
+
+1. **BUG-19 ("XX:57 reminder pinged a 2-hour task once per hour") — the fix was already complete and shipped.** The JS payload carries the original block span (`blockStartHour`/`blockEndHour` via `blockHourSpan()`), the Kotlin worker announces only when `nextHour == blockStartHour`, and `REL-1`'s 2026-10-29 outcome confirmed the fix is inside the **released v1.3.7 APK** (versionCode 12, `/downloads/odyssey-latest.apk`). This session re-verified from scratch: the two payload/reminder test files are green (17/17), a fresh `:app:assembleDebug` is `BUILD SUCCESSFUL` (30 s), and the rule's strings (`blockStartHour`, `continues the task that started at`) are present in `classes3.dex` of the fresh `app-debug.apk`. The raw-APK byte search misses — the dex is deflated inside the zip; extract and search the dex. Status stays `PARTIAL` for the one thing left: **an on-device XX:57 reproduction** (2-hour task → exactly one ping at its first hour, silence at the second). No adb device was connected this session. Fresh debug APK: `android/app/build/outputs/apk/debug/app-debug.apk`.
+2. **The stale "this machine cannot compile Kotlin" claims were corrected in place** (BUG-19's body and the BUG-1/2/7 debt note in `plans/phase-1.md`). The claim has been false since at least 2026-10-29 — `REL-1` recorded "a JDK 17 (`~/.jdks/jbr-17.0.14`) and an unpacked Gradle 8.4 dist were already on this machine" with the recipe in §7 — but the older defect lines still carried it. Build recipe: run `~\.gradle\wrapper\dists\gradle-8.4-bin\...\gradle-8.4\bin\gradle.bat :app:assembleDebug` with `JAVA_HOME` set to the JBR 17 — the repo has no `gradlew.bat` and needs none.
+3. **`M18` (tip jar / coffee button) moved from Phase 1 §3.3 to Phase 4 §6.0** (owner instruction). Its duplicate **`F11` was NOT moved** — it stays in Phase 3 §5.1; the `also:` pair still means build-once. When picked up, expect a payment/monetisation gate (Play policy) before code. `reindex` + `check` clean.
+
+**The caught mistake:** removing M18's line by hand, the editor replaced the **M19 line's header** with M16's text (`plan.js check` immediately failed: "M16 has conflicting statuses: BUILT | SHIPPED" — the duplicate id's divergent status exposed the corruption). Restored in the same session; M19's line verified intact. Lesson: `plan.js check` parses ids from line headers, so a mangled header surfaces as a status conflict on the *other* id — do not hand-edit feature lines.
+
+**Unblocked, deliberately not touched (one feature at a time):** the sweep showed **`BUG-5`'s native half is now buildable** — the Kotlin worker still reads `optInt("currentStreak", 1)` so an absent streak key renders as 1 on the lock screen; its "cannot compile Kotlin" hold is stale. Flagged for the owner's next pick.
+
+**Gates:** two BUG-19 test files 17/17 green; Kotlin `assembleDebug` green; `plan.js check` OK (348 lines, 333 ids, index fresh). Full `npm run verify` not run — no app source changed. No server started (nothing to serve; 3000 untouched).
 
 ### 2026-11-17 - Planner and Quick Schedule share one day again: the URL carries the date, both screens re-read on activation (BUG-24)
 
@@ -1145,19 +1160,16 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-17 (working tree = BUG-24 planner/Quick Schedule date sync, ready to commit):**
-  The two schedule screens now share one day: `/habits` no longer rewrites the whole search
-  string, so the URL's `date` survives; the planner's `selectedDate` is the only date source
-  (seeded from the URL); both screens write one shared frame-0 cache
-  (`schedule-block-cache.ts`); the store has newest-read-wins tokens + date-scoped mirrors;
-  and a new active-route observable (`route-active.ts`) makes a screen re-read the day when
-  the user returns to it, so edits cross over without a reload. Quick Schedule no longer
-  loads or writes while hidden. `npm run verify` EXIT 0 (typecheck / lint 0 errors /
-  712 tests, 52 suites / build clean). BUG-24 SHIPPED; `/verify` queue was already over-full
-  (16/5) so it was not re-queued - the owner should run `/verify`.
-- **Servers:** 3100 is mine and is stopped; port 3000 untouched (owner).
-- **Next feature:** owner's pick via `node scripts/plan.js next` (it will surface held
-  `BUG-19` — skip deliberately) or `node scripts/plan.js show <ID>`. `DS-2` (Astryx token
+- **2026-11-17 (working tree = BUG-19 status refresh + M18 → Phase 4, docs only, ready to commit):**
+  BUG-19's fix confirmed complete and already inside released v1.3.7; status stays `PARTIAL`
+  pending the on-device XX:57 ping test (owner). Stale "cannot compile Kotlin" claims fixed in
+  `plans/phase-1.md`; fresh debug APK built and dex-verified. `M18` moved to Phase 4 §6.0
+  (its duplicate `F11` stays in Phase 3). No app source changed; `plan.js check` OK.
+  `/verify` queue still over-full (16/5) — the owner should run `/verify`.
+- **Servers:** none started this session; port 3000 untouched (owner).
+- **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
+  Now unblocked and flagged: **`BUG-5`'s native half** (Kotlin `optInt("currentStreak", 1)` renders an
+  absent streak as 1 on the lock screen — the toolchain hold was stale). `DS-2` (Astryx token
   alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2
   items include `D8`, `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`;
   `HD14`/`HD15` deferred to Phase 7.

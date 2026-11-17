@@ -12,6 +12,17 @@
 accounts, moderation and a Play Store UGC compliance review. See contradiction
 **C1** for the ordering risk this phase carries.
 
+### 6.0 Relocated from Phase 1 — owner decision 2026-11-17
+
+`M18` (tip jar / coffee button) sat in Phase 1 §3.3 micro-polish; the owner moved it
+to the start of Phase 4 on 2026-11-17. Its duplicate **`F11` — "Developer coffee
+support tile" (`plans/phase-3.md` §5.1) was NOT moved** and stays in Phase 3; the
+two remain the same feature seen from two documents (build once, never twice —
+main_plan.md §0.3). Both lines are `NOT BUILT`, zero code. When this is picked up,
+expect a payment/monetisation gate question (Play policy) before any code.
+
+- [ ] **M18** — Tip jar / coffee button. `NOT BUILT` · also: `F11`
+
 ### 6.1 Social catalogue — `MASTER_TODO_REVISED.md §5 H L354–370`
 
 - [ ] **H1** — Profiles/privacy with granular per-field and per-habit visibility. `NOT BUILT` · `GATED`
