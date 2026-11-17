@@ -38,7 +38,7 @@ export const routeTable: Record<string, ReactNode> = {
  * P0-T10 -- the order screens warm in, owner instruction 2026-11-13. The
  * screen the user opens renders immediately and is never kept waiting by the
  * others; the rest then load one at a time, in the order the owner named:
- * planner, habits, journey, stats, armory, then the sub-screens.
+ * planner, habits, journey, stats, then the sub-screens.
  *
  * "one at a time" is the load-bearing part. Mounting every screen at once put
  * all ten screens' chunk fetches and first data reads on the same frames as

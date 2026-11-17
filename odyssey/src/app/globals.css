@@ -85,7 +85,7 @@
      and <main> reserves exactly --app-content-bottom, which is derived from
      both. Before this, <main> reserved a flat 96px (pb-24) while the button
      occupied 80px-114px, so its top 18px sat over content: measured at 21.8%
-     of a month-calendar day button at 360px, plus a shop purchase button and a
+     of a month-calendar day button at 360px, plus action buttons and a
      profile text input at EVERY width. Two magic numbers in two files that
      disagreed; a derived value cannot. Do not reintroduce a literal here. */
   --app-nav-h: 4rem;
