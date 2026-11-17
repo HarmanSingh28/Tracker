@@ -9,6 +9,11 @@ describe("query-params utility", () => {
   let locationSearch = "";
   let popstateListeners: Array<(e: Event) => void> = [];
 
+  // The notification is deferred to a microtask (see the insertion-effect
+  // guard in query-params.ts), so tests flush one microtask round to observe
+  // it. The flush is queued AFTER the pending notify, so one await is enough.
+  const flushNotification = () => new Promise<void>((resolve) => queueMicrotask(resolve));
+
   beforeEach(() => {
     locationSearch = "";
     popstateListeners = [];
@@ -60,46 +65,82 @@ describe("query-params utility", () => {
     expect(getQueryParamSnapshot("date")).toBe("2026-11-13");
   });
 
-  it("notifies subscriber when history.pushState is called", () => {
+  it("does NOT notify synchronously inside pushState (React insertion-effect guard)", async () => {
+    // Next.js applies navigations from a useInsertionEffect; a synchronous
+    // listener there calls setState mid-effect and React throws
+    // "useInsertionEffect must not schedule updates". Pin the deferral.
+    const callback = vi.fn();
+    const unsubscribe = subscribeQueryParams(callback);
+
+    window.history.pushState(null, "", "/planner?date=2026-11-17");
+    expect(callback).not.toHaveBeenCalled();
+
+    await flushNotification();
+    expect(callback).toHaveBeenCalledTimes(1);
+    expect(getQueryParamSnapshot("date")).toBe("2026-11-17");
+
+    unsubscribe();
+  });
+
+  it("coalesces several navigations in one task into one notification", async () => {
+    const callback = vi.fn();
+    const unsubscribe = subscribeQueryParams(callback);
+
+    window.history.pushState(null, "", "/planner?date=2026-11-17");
+    window.history.pushState(null, "", "/planner?date=2026-11-18");
+
+    await flushNotification();
+    expect(callback).toHaveBeenCalledTimes(1);
+    // The listeners read the CURRENT snapshot, so the last navigation wins.
+    expect(getQueryParamSnapshot("date")).toBe("2026-11-18");
+
+    unsubscribe();
+  });
+
+  it("notifies subscriber when history.pushState is called", async () => {
     const callback = vi.fn();
     const unsubscribe = subscribeQueryParams(callback);
 
     window.history.pushState(null, "", "/planner?date=2026-11-14");
+    await flushNotification();
     expect(callback).toHaveBeenCalledTimes(1);
     expect(getQueryParamSnapshot("date")).toBe("2026-11-14");
 
     unsubscribe();
   });
 
-  it("notifies subscriber when history.replaceState is called", () => {
+  it("notifies subscriber when history.replaceState is called", async () => {
     const callback = vi.fn();
     const unsubscribe = subscribeQueryParams(callback);
 
     window.history.replaceState(null, "", "/planner?date=2026-11-15");
+    await flushNotification();
     expect(callback).toHaveBeenCalledTimes(1);
     expect(getQueryParamSnapshot("date")).toBe("2026-11-15");
 
     unsubscribe();
   });
 
-  it("notifies subscriber on popstate event", () => {
+  it("notifies subscriber on popstate event", async () => {
     const callback = vi.fn();
     const unsubscribe = subscribeQueryParams(callback);
 
     for (const listener of popstateListeners) {
       listener(new Event("popstate"));
     }
+    await flushNotification();
     expect(callback).toHaveBeenCalledTimes(1);
 
     unsubscribe();
   });
 
-  it("stops notifying after unsubscribing", () => {
+  it("stops notifying after unsubscribing", async () => {
     const callback = vi.fn();
     const unsubscribe = subscribeQueryParams(callback);
 
     unsubscribe();
     window.history.pushState(null, "", "/planner?date=2026-11-16");
+    await flushNotification();
     expect(callback).not.toHaveBeenCalled();
   });
 
@@ -142,12 +183,13 @@ describe("query-params utility", () => {
       expect(spy).not.toHaveBeenCalled();
     });
 
-    it("notifies subscribers once", () => {
+    it("notifies subscribers once", async () => {
       locationSearch = "?date=2026-11-13";
       const callback = vi.fn();
       const unsubscribe = subscribeQueryParams(callback);
 
       setQueryParam("date", "2026-11-15");
+      await flushNotification();
 
       expect(callback).toHaveBeenCalledTimes(1);
       expect(getQueryParamSnapshot("date")).toBe("2026-11-15");

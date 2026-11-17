@@ -15,6 +15,13 @@
  * primitive (string | null). When unrelated navigations happen, the primitive
  * value does not change (`===`), so React bails out of re-rendering entirely.
  *
+ * The notification is deferred to a coalesced microtask. Next.js applies App
+ * Router navigations by calling `window.history.pushState` from inside a
+ * `useInsertionEffect`, and a synchronous listener would call `setState`
+ * during that effect. React throws "useInsertionEffect must not schedule
+ * updates". A microtask runs after the commit task unwinds, and listeners
+ * only ever read the CURRENT snapshot, so coalescing loses nothing.
+ *
  * Returns `null` on the server or when the router has not mounted.
  */
 
@@ -22,10 +29,16 @@ import { useSyncExternalStore } from "react";
 
 let listeners: Array<() => void> = [];
 
+let notifyScheduled = false;
 function notify() {
-  for (const listener of listeners) {
-    listener();
-  }
+  if (notifyScheduled) return;
+  notifyScheduled = true;
+  queueMicrotask(() => {
+    notifyScheduled = false;
+    for (const listener of listeners) {
+      listener();
+    }
+  });
 }
 
 let lastPatchedWindow: unknown = null;

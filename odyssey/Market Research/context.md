@@ -700,6 +700,20 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 
 **Gates:** `npm run verify` EXIT 0 immediately before the flip — typecheck clean, lint 0 errors / 80 warnings, **52 suites / 712 tests**, production build 13 routes. Kotlin `assembleDebug` green. `plan.js check` clean after the flip. No server started; port 3000 untouched.
 
+### 2026-11-17 - "useInsertionEffect must not schedule updates" fixed: the query store no longer notifies mid-commit (BUG-24 follow-up)
+
+**Owner report (dev-overlay screenshot):** `useInsertionEffect must not schedule updates`, pointing at `src/lib/utils/query-params.ts:27` (`notify()`) called from `window.history.pushState` at line 42.
+
+**Root cause.** The query-params store (built for BUG-24/P0-T12) patched `history.pushState`/`replaceState` and called its `useSyncExternalStore` listeners **synchronously** inside the patched method. Next.js applies App Router navigations by calling `window.history.pushState` from inside a **`useInsertionEffect`** — so on the next navigation the listener ran mid-effect and each one called `setState`, which React forbids during an insertion effect. Not the app's own code: no `src/` file calls `pushState` directly (grepped).
+
+**Fix.** `notify()` is now **deferred to a coalesced microtask**: the listeners fire after the commit task unwinds, never mid-commit, and several navigations in one task produce one notification. Nothing is lost — the listeners only ever read the *current* `window.location.search` snapshot, so the last navigation wins and every consumer (`/planner`'s `date`, Quick Schedule's `date`/`day`) re-renders one microtask later. `popstate` goes through the same path for consistency.
+
+**Tests.** 2 new regression tests: no synchronous notification inside `pushState` (the exact React guard), and coalescing (two pushStates → one callback, last URL wins). The four prior notification tests now flush one microtask round. 13/13 in the file; full suite **714 passed**.
+
+**Gates:** `npm run verify` EXIT 0 — tsc clean, lint 0 errors, 714 tests, build with all routes prerendered. One iteration: the voice guard caught an em dash in the new comment (fixed). Browser confirmation NOT run this session — the error was a dev-overlay console throw; the deferral is covered by the regression tests and the semantics by the existing BUG-24 browser pass.
+
+**Swept:** `query-params` consumers are only `/planner` (`date`) and Quick Schedule (`date`/`day`); `route-active.ts` is a separate observable and untouched. BUG-24's plan line carries the follow-up status note.
+
 ### 2026-11-17 - BUG-19 status refresh (fix already shipped; build re-verified locally) + M18 moved to Phase 4
 
 **What changed: no app code.** Both items the owner asked for turned out to be records, not bugs.
@@ -1172,16 +1186,16 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-17 (working tree = BUG-19 close-out, docs only, ready to commit):**
-  `BUG-19` is `SHIPPED` by owner decision 2026-11-17, closed **without** an on-device
-  ping test (owner declined it); the line and the §9 entry disclose that gap. Evidence
-  behind the flip: green `assembleDebug`, the skip branch + `blockStartHour` present in
-  the built and the shipped 1.3.8 `classes3.dex`, payload contract tests green. The
-  `BUG-7` cross-reference that claimed both bugs shared a `PARTIAL` status is corrected.
-  No app source changed; no APK rebuild or `version.json` bump needed. `plan.js check` OK.
-  `/verify` queue is **17/5** (over-full since 2026-11-12) — the owner should run `/verify`.
-- **HEAD:** `9cf205eb docs(BUG-19,M18): ...` plus this close-out commit; `origin/main` is
-  one docs commit behind until the push.
+- **2026-11-17 (working tree = BUG-24 follow-up: query-params notify deferred, ready to commit):**
+  The "useInsertionEffect must not schedule updates" dev-overlay error is fixed: `notify()` in
+  `src/lib/utils/query-params.ts` is now a coalesced microtask, so the store's
+  `useSyncExternalStore` listeners never `setState` inside Next.js's insertion-effect-driven
+  `pushState` (no `src/` file calls `pushState` directly — it is Next's navigation path). 2
+  regression tests added; `npm run verify` EXIT 0, 714 tests. Browser confirmation of the
+  overlay error gone NOT run (regression-test-covered only). BUG-19 is SHIPPED (owner decision,
+  commit `1eb3f39f`); `plan.js check` OK. `/verify` queue is 17/5 (over-full since 2026-11-12)
+  — the owner should run `/verify`.
+- **HEAD:** `1eb3f39f docs(BUG-19): close it out...` plus this follow-up commit.
 - **Servers:** none started; port 3000 untouched (owner), 3001/3100 free.
 - **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
   Phase 1 is closed. Flagged before: **`BUG-5`'s native half** (Kotlin `optInt("currentStreak", 1)`
