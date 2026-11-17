@@ -62,7 +62,7 @@ src: `MASTER_TODO_REVISED.md §19 Tier 4 L1046–1065`
 - [ ] **SCI-3** — Intentional "not doing" list (private, distinct from anti-habits). `NOT BUILT`
 - [ ] **SCI-4** — Pay-yourself-first scheduling. `NOT BUILT`
 - [ ] **SCI-5** — Soft active-habit limit suggestion (never a hard cap). `NOT BUILT`
-- [ ] **SCI-6** — Weekly Mind Sweep capture into inbox. `NOT BUILT`
+- [ ] **SCI-6** — Weekly Mind Sweep capture into inbox. `NOT BUILT` — the inbox it targeted (`B14`, quick-capture on the Journey page) was declined and removed 2026-11-17; the `inboxItems` table survives in the schema, so this line's target would need to be re-decided before building
 - [ ] **SCI-7** — Habit recommendation engine (curated mappings first). `NOT BUILT` · → **Phase 7** · also: `I22`
 - [ ] **SCI-8** — Mood logging (exploratory, lower confidence, no diagnosis). `NOT BUILT`
 

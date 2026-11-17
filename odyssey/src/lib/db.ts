@@ -451,6 +451,9 @@ class OdysseyDB extends Dexie {
   habits!: Table<Habit>;
   habitLogs!: Table<HabitLog>;
   weeklyReports!: Table<WeeklyReport>;
+  // The quick-capture inbox UI (B14) was declined and removed 2026-11-17. The
+  // table stays (schema is additive-only, rule 19): existing rows are never
+  // destroyed by removing a reader, and a future capture surface may reuse it.
   inboxItems!: Table<InboxItem>;
 
   constructor() {

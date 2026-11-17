@@ -475,7 +475,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **B11** -- Habit stacking "After A, do B" + temptation bundles. `DECLINED 2026-11-09 by owner decision: do not build; do not re-open without a fresh owner instruction.` · spec: `plans/phase-2.md L40`
 - [x] **B12** -- Flexible habits, rollover, hardening window. `DECLINED 2026-11-09 by owner decision: do not build; do not re-open without a fresh owner instruction.` · spec: `plans/phase-2.md L41`
 - [x] **B13** -- Pause / archive / inactive review (14-day prompt). `SHIPPED` · spec: `plans/phase-2.md L42`
-- [x] **B14** -- Quick-capture inbox/backlog. `SHIPPED` · spec: `plans/phase-2.md L43`
+- [ ] **B14** -- Quick-capture inbox/backlog. `DECLINED` · spec: `plans/phase-2.md L43`
 - [x] **B15** -- Completion labels (creation confirm, last-done, own streak). `SHIPPED` · spec: `plans/phase-2.md L44`
 - [x] **B16** -- A counted habit's **emergency minimum** counts toward its days-done total. `SHIPPED` · spec: `plans/phase-2.md L45`
 - [x] **B17** -- Counted habits fill their heatmap in proportion to progress ("water in the bucket"). `SHIPPED` · spec: `plans/phase-2.md L46`

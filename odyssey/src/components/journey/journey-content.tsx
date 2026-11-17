@@ -17,7 +17,6 @@ import { useRouter } from "next/navigation";
 import { useUserStore } from "@/lib/stores/user-store";
 import { db, type ScheduleBlock } from "@/lib/db";
 import { getJourneyDayNumber, getDateForJourneyDay } from "@/lib/utils/journey";
-import { InboxSection } from "@/components/inbox/inbox-section";
 import { calculateRank, getRankInfo, getNextRank } from "@/lib/utils/gamification";
 import { getDaysDoneLabel, isDaysDoneActive } from "@/lib/utils/warm-copy";
 import { evaluateDayCompletion, type DayCompletionStats } from "@/lib/utils/day-status";
@@ -349,13 +348,6 @@ export function JourneyContent() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* B14  -  quick-capture inbox (owner placement: the Journey page). Sits
-          between the progress banner and the trail so a thought can be parked
-          the moment the page opens, before scrolling into the days. */}
-      <div className="item-enter" style={{ animationDelay: "60ms" }}>
-        <InboxSection />
       </div>
 
       {/* Gamified Winding Journey Road Canvas */}

@@ -700,6 +700,18 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 
 **Gates:** `npm run verify` EXIT 0 immediately before the flip — typecheck clean, lint 0 errors / 80 warnings, **52 suites / 712 tests**, production build 13 routes. Kotlin `assembleDebug` green. `plan.js check` clean after the flip. No server started; port 3000 untouched.
 
+### 2026-11-17 - The Journey page's quick-capture inbox is removed by owner decision (B14 DECLINED)
+
+**Owner request:** "remove this capture thing from the journey page and in the main_plan update the status to declined."
+
+**What was removed.** The whole B14 quick-capture inbox, which lived on the Journey page between the progress banner and the trail: the capture box (one line + three bucket chips), the grouped rows with Plan/Dismiss, and the plan modal (day strip + hour grid). Deleted: `src/components/inbox/` (5 components), `src/lib/utils/inbox.ts` + its 11 tests, and the mount + import in `journey-content.tsx`. Suite count 714 → **703**.
+
+**The deliberate keep: the `inboxItems` TABLE stays in the schema.** Schema changes are additive-only and need an ADR (rule 2); removing a reader must never destroy user data (rule 19). Any rows a user already saved sit untouched in IndexedDB; the db.ts comment records why the table outlives its UI. A future capture surface (HD3 drawer, SCI-6 Mind Sweep) may reuse it.
+
+**Status.** B14 → `DECLINED 2026-11-17` via `plan.js status`; the header's stale `SHIPPED` date and tick were normalized to the house DECLINED convention (unticked, like C6/C8). Cross-reference sweep: **HD3** (the NOT BUILT "inbox drawer") now stands alone — its line notes the removal; **SCI-6** (Weekly Mind Sweep capture into inbox) lost its target — its line records that the table survives but the surface would need a re-decision before building. `plan.js check` OK.
+
+**Gates:** `npm run verify` EXIT 0 — tsc clean, lint 0 errors (80 pre-existing warnings), **51 suites / 703 tests**, build with all routes prerendered. Browser pass on my own server (3100, production build, since stopped; 3000 untouched): the Journey page renders banner → day trail directly; the accessibility snapshot contains no capture/inbox text; screenshot taken (`journey-b14-removed.png` in the session dir). Light/dark pair not needed — nothing visual was added, only removed; the page renders fully in the theme it loaded in.
+
 ### 2026-11-17 - "useInsertionEffect must not schedule updates" fixed: the query store no longer notifies mid-commit (BUG-24 follow-up)
 
 **Owner report (dev-overlay screenshot):** `useInsertionEffect must not schedule updates`, pointing at `src/lib/utils/query-params.ts:27` (`notify()`) called from `window.history.pushState` at line 42.
@@ -1186,17 +1198,15 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-17 (working tree = BUG-24 follow-up: query-params notify deferred, ready to commit):**
-  The "useInsertionEffect must not schedule updates" dev-overlay error is fixed: `notify()` in
-  `src/lib/utils/query-params.ts` is now a coalesced microtask, so the store's
-  `useSyncExternalStore` listeners never `setState` inside Next.js's insertion-effect-driven
-  `pushState` (no `src/` file calls `pushState` directly — it is Next's navigation path). 2
-  regression tests added; `npm run verify` EXIT 0, 714 tests. Browser confirmation of the
-  overlay error gone NOT run (regression-test-covered only). BUG-19 is SHIPPED (owner decision,
-  commit `1eb3f39f`); `plan.js check` OK. `/verify` queue is 17/5 (over-full since 2026-11-12)
-  — the owner should run `/verify`.
-- **HEAD:** `1eb3f39f docs(BUG-19): close it out...` plus this follow-up commit.
-- **Servers:** none started; port 3000 untouched (owner), 3001/3100 free.
+- **2026-11-17 (working tree = B14 declined: Journey quick-capture inbox removed, ready to commit):**
+  The whole capture feature is gone from the Journey page (components, helpers, 11 tests,
+  mount); the `inboxItems` table stays in the schema (additive-only, rule 19 — no user data
+  destroyed). B14 → `DECLINED 2026-11-17`; HD3 and SCI-6 swept. `npm run verify` EXIT 0,
+  51 suites / 703 tests, build clean; browser pass on 3100 confirmed the section is gone
+  and the page renders. `/verify` queue is 17/5 (over-full since 2026-11-12) — the owner
+  should run `/verify`.
+- **HEAD:** `81e39021 fix(BUG-24): defer query-param notifications...` plus this commit.
+- **Servers:** my 3100 server is stopped; port 3000 untouched (owner), 3001/3100 free.
 - **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
   Phase 1 is closed. Flagged before: **`BUG-5`'s native half** (Kotlin `optInt("currentStreak", 1)`
   renders an absent streak as 1 on the lock screen — the toolchain hold was stale). `DS-2` (Astryx
