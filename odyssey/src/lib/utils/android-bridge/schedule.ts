@@ -1,4 +1,4 @@
-import { type WallpaperData, build24HourlyBlocks } from "../wallpaper-generator";
+import { type WallpaperData, build24HourlyBlocks } from "../schedule-wallpaper-types";
 import { logWarn, writeString } from "@/lib/utils/logger";
 import { db } from "../../db";
 import { calculateRank, getRankInfo } from "../gamification";
@@ -196,8 +196,7 @@ let syncDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 /**
  * Automatically fetches today's latest schedule & habits from IndexedDB
  * and pushes the updated payload directly to the Android native bridge.
- * This ensures the lockscreen & live wallpapers refresh immediately
- * whenever any task is added, edited, deleted, or auto-filled!
+ * This keeps the native layer (cadence notifications, future widgets) in sync.
  */
 export async function syncCurrentScheduleToNative(targetDateStr?: string): Promise<boolean> {
   if (typeof window === "undefined") return false;

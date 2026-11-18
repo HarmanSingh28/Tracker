@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { build24HourlyBlocks } from "./wallpaper-generator";
+import { build24HourlyBlocks } from "./schedule-wallpaper-types";
 import type { ScheduleBlock } from "@/lib/db";
 
 const block = (

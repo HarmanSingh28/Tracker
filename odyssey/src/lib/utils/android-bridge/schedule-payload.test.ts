@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildNativeSchedulePayload } from "./schedule";
-import type { WallpaperData } from "../wallpaper-generator";
+import type { WallpaperData } from "../schedule-wallpaper-types";
 import type { ScheduleBlock } from "@/lib/db";
 
 /**

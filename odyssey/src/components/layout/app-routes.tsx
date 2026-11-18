@@ -19,7 +19,6 @@ const LazyJourney = dynamic(() => import("@/app/journey/page"), { ssr: false });
 const LazyStats = dynamic(() => import("@/app/stats/page"), { ssr: false });
 const LazyStatsHabits = dynamic(() => import("@/app/stats/habits/page"), { ssr: false });
 const LazyProfile = dynamic(() => import("@/app/profile/page"), { ssr: false });
-const LazyWallpaper = dynamic(() => import("@/app/wallpaper/page"), { ssr: false });
 const LazyDaySchedule = dynamic(() => import("@/app/day-schedule/page"), { ssr: false });
 
 export const routeTable: Record<string, ReactNode> = {
@@ -30,7 +29,6 @@ export const routeTable: Record<string, ReactNode> = {
   "/stats": <LazyStats />,
   "/stats/habits": <LazyStatsHabits />,
   "/profile": <LazyProfile />,
-  "/wallpaper": <LazyWallpaper />,
   "/day-schedule": <LazyDaySchedule />,
 };
 
@@ -46,13 +44,11 @@ export const routeTable: Record<string, ReactNode> = {
  * rendered once before the next one starts, so the visible screen always gets
  * the device first.
  *
- * `/` and `/wallpaper` are deliberately NOT in this list: both navigate on
- * mount when their own state says so (onboarding done -> planner; wallpaper
- * off -> stats), so mounting either in the background would drag the user off
- * the screen they are reading (measured: a warm-up including /wallpaper
- * redirected a fresh /planner visit to /stats). They mount on the user's first
- * real visit -- and stay alive after that -- with only their code prefetched
- * in the background, in the same one-at-a-time chain.
+ * `/` is deliberately NOT in this list: it navigates on mount when onboarding
+ * is not done (redirects to planner), so mounting it in the background would
+ * drag the user off the screen they are reading. It mounts on the user's first
+ * real visit -- and stays alive after that -- with only its code prefetched
+ * in the background.
  */
 export const warmOrder = [
   "/planner",
@@ -67,7 +63,6 @@ export const warmOrder = [
 ];
 
 export const prefetchOrder: Array<[string, () => Promise<unknown>]> = [
-  ["/wallpaper", () => import("@/app/wallpaper/page")],
   // The onboarding flow runs on "/" and is last -- it is only ever the first
   // screen, and once onboarding is done it immediately redirects to planner.
   ["/", () => import("@/app/page")],

@@ -3,10 +3,10 @@
 /**
  * Step 4 -- the two things a new user cannot guess (`A2`).
  *
- * Scope is deliberately tiny. The researched `A2` asked for a scene each on
- * wallpaper, habits, schedule and rewards. That was cut on owner instruction to
- * "only what is required to use the app for basic tasks", which leaves exactly
- * two actions a first-time user cannot discover by looking:
+ * Scope is deliberately tiny. The researched `A2` asked for scenes on habits,
+ * schedule and rewards. That was cut on owner instruction to "only what is
+ * required to use the app for basic tasks", which leaves exactly two actions a
+ * first-time user cannot discover by looking:
  *
  *   1. Plan your day -- tap an empty hour and type what you are doing.
  *   2. Mark it done -- tap the habit each day.
@@ -18,9 +18,6 @@
  *     habit and review it, so a third explanation repeats two working screens.
  *   - Rewards need no action. Progress is counted in days, not points; a scene
  *     selling it would be describing something the user never operates.
- *   - The wallpaper is off by default and costs battery (`P8-E1`). Walking
- *     someone through an opt-in they have not opted into is the wrong first
- *     impression, and it is exactly what this step exists to avoid.
  *   - Journey and stats are reflection, not a basic task.
  *
  * One scene, not two. The research behind this app found people bounce off long

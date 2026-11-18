@@ -9,12 +9,6 @@
     <!-- Network access to load live Vercel deployments -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
-    <!-- Normal install-time permission: ZERO runtime popup dialogs (100% user trust & safety) -->
-    <uses-permission android:name="android.permission.SET_WALLPAPER" />
-    <!-- NOTE: WAKE_LOCK was declared here but is never used anywhere in the
-         codebase (0 occurrences of newWakeLock/PowerManager). Removed rather
-         than kept as an unused permission. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -49,31 +43,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Odyssey Real-Time Dynamic Lockscreen Wallpaper Service -->
-        <service
-            android:name=".OdysseyLiveWallpaperService"
-            android:enabled="true"
-            android:exported="true"
-            android:label="Odyssey Live Wallpaper"
-            android:permission="android.permission.BIND_WALLPAPER">
-            <intent-filter>
-                <action android:name="android.service.wallpaper.WallpaperService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.service.wallpaper"
-                android:resource="@xml/wallpaper" />
-        </service>
 
-        <!-- Odyssey Hourly Background Auto-Update Receiver -->
-        <receiver
-            android:name=".OdysseyHourlyWallpaperWorker"
-            android:enabled="true"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.odyssey.tracker.ACTION_HOURLY_WALLPAPER_UPDATE" />
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
 
         <!-- Odyssey XX:57 Cadence Notification Worker -->
         <receiver

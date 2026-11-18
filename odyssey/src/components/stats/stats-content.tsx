@@ -27,7 +27,7 @@ import { getWeeklyReview, type WeeklyReview } from "@/lib/utils/weekly-review";
 import { buildHistoryMaps, logsByHabitDateMap } from "@/lib/utils/habit-stats";
 import { calculateRank, getRankInfo, getNextRank } from "@/lib/utils/gamification";
 import { getJourneyStartDate, getJourneyDayNumberForDate } from "@/lib/utils/journey";
-import { useWallpaperToggle } from "@/lib/stores/wallpaper-toggle-store";
+
 import {
   computeAdherence,
   evaluateDayCompletion,
@@ -41,7 +41,6 @@ import {
   TrendingUp,
   Clock,
   ShieldCheck,
-  Smartphone,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -69,15 +68,7 @@ const WEEKDAY_NAMES = ["M", "T", "W", "T", "F", "S", "S"];
 export function StatsContent() {
   const router = useRouter();
   const { user, fetchUser } = useUserStore();
-  // Master wallpaper switch -- gates the Wallpaper Studio entry point. Individual
-  // selectors, not the whole store object, so ordinary store writes (e.g. the
-  // `loaded` flag) do not re-render this entire page.
-  const wallpaperEnabled = useWallpaperToggle((s) => s.enabled);
-  const refreshWallpaperToggle = useWallpaperToggle((s) => s.refresh);
-  // Until the authoritative state has been resolved for THIS visit we render no
-  // wallpaper UI at all. Fail-closed: showing the card and then hiding it would
-  // flash a feature the user may have already switched off.
-  const [wallpaperResolved, setWallpaperResolved] = useState(false);
+
   const [allBlocks, setAllBlocks] = useState<ScheduleBlock[]>([]);
   const [habits, setHabits] = useState<Habit[]>([]);
   const [habitLogs, setHabitLogs] = useState<HabitLog[]>([]);
@@ -150,18 +141,7 @@ export function StatsContent() {
     [habits, habitLogs]
   );
 
-  // Resolve native state separately, and only reveal the studio once it has
-  // actually answered -- see wallpaperResolved above.
-  useEffect(() => {
-    let cancelled = false;
-    refreshWallpaperToggle().finally(() => {
-      if (cancelled) return;
-      setWallpaperResolved(true);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [refreshWallpaperToggle]);
+
 
   // Compute day completion stats for all recorded dates
   const dayStatsByDate = useMemo(() => {
@@ -608,41 +588,7 @@ export function StatsContent() {
         </>
       )}
 
-      {/* WALLPAPER STUDIO GATEWAY CARD -- hidden entirely when the wallpaper
-          master switch is off, so the feature is unreachable rather than
-          merely inert. Also hidden until the authoritative state resolves, so
-          a switch flipped elsewhere never flashes this card on arrival. */}
-      {wallpaperResolved && wallpaperEnabled && (
-        <Link
-          href="/wallpaper"
-          className="item-enter group relative overflow-hidden rounded-3xl bg-gradient-to-br from-surface-container-low via-surface-container-low to-background border border-primary/30 hover:border-primary/60 p-4 sm:p-5 shadow-[0_0_24px_rgba(108,0,255,0.08)] hover:shadow-[0_0_32px_rgba(108,0,255,0.18)] transition-all duration-300 block"
-          style={{ animationDelay: "80ms" }}
-        >
-        <div className="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-primary/15 blur-2xl pointer-events-none group-hover:bg-primary/25 transition-all" />
-        <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-full blur-xl pointer-events-none" />
 
-        <div className="flex items-center justify-between gap-3 relative z-10">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-surface-container border border-primary/30 flex items-center justify-center text-primary shrink-0 shadow-inner group-hover:scale-105 transition-transform">
-              <Smartphone className="w-5 h-5" />
-            </div>
-
-            <div className="min-w-0 space-y-0.5">
-              <h3 className="text-sm sm:text-base font-bold text-on-surface group-hover:text-primary transition-colors truncate">
-                Wallpaper Studio
-              </h3>
-              <p className="text-xs font-mono text-on-surface-variant truncate">
-                Schedule Lockscreen Sync
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-primary/15 group-hover:bg-primary text-primary group-hover:text-on-primary border border-primary/30 group-hover:border-primary shrink-0 transition-all duration-300 shadow-md group-hover:scale-110">
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
-          </div>
-        </div>
-        </Link>
-      )}
 
       {/* 2x2 KPI Matrix (Akiflow Obsidian Glass) */}
       <div className="grid grid-cols-2 gap-3">

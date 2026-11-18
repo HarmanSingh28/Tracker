@@ -20,7 +20,7 @@ export function StepIntro({ onBegin, addedCount }: StepIntroProps) {
         className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-container-high/90 border border-primary/35 text-primary text-xs font-mono font-bold"
       >
         <Sparkles className="w-3.5 h-3.5" />
-        <span>SCHEDULE · HABITS · WALLPAPER</span>
+        <span>SCHEDULE · HABITS</span>
       </motion.div>
 
       <motion.h1

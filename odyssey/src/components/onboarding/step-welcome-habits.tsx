@@ -13,7 +13,7 @@
  * store, so anything added here is already on the Habits tab when the flow ends.
  */
 
-import { CalendarClock, ListChecks, Plus, Smartphone } from "lucide-react";
+import { CalendarClock, ListChecks, Plus } from "lucide-react";
 import { LocalDataTrustBadge } from "@/components/common/local-data-trust-badge";
 import { GOAL_TAGS, type GoalTag } from "@/lib/utils/goal-tags";
 
@@ -27,11 +27,6 @@ const PILLARS = [
     Icon: CalendarClock,
     title: "Schedule",
     body: "Shape the day on a 24-hour rail. Tap any hour to plan it.",
-  },
-  {
-    Icon: Smartphone,
-    title: "Wallpaper",
-    body: "Put today's plan on your lock screen, if you want it there.",
   },
 ] as const;
 
@@ -52,7 +47,7 @@ export function StepWelcomeHabits({ onOpenCreate, addedCount }: StepWelcomeHabit
     <section className="space-y-5">
       <div className="space-y-1.5">
         <h1 className="text-xl sm:text-2xl font-bold text-on-surface tracking-tight">
-          Three things worth knowing
+          Two things worth knowing
         </h1>
         <p className="text-xs text-on-surface-variant leading-relaxed">
           Start with one habit. Everything else can wait.

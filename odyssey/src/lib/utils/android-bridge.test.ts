@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildNativeSchedulePayload } from "./android-bridge";
-import type { WallpaperData } from "./wallpaper-generator";
+import type { WallpaperData } from "./schedule-wallpaper-types";
 
 /**
  * BUG-5 regression guard.

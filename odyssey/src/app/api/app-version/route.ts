@@ -36,7 +36,7 @@ export async function GET(request: Request) {
     changelog: Array.isArray(versionConfig.changelog) ? versionConfig.changelog : [
       "Smart Live Date Engine: Automatically opens today's live schedule on app start and midnight rollover",
       "Date-Specific Native Notifications: XX:57 background task cadence alerts strictly target today's live tasks",
-      "Multi-Day Native Sync: Tomorrow's evening planning automatically synchronizes with native lockscreen and live wallpapers",
+      "Multi-Day Native Sync: Tomorrow's evening planning data stays in sync for reminders and widgets.",
       "Smooth Quick Schedule Stream: Stable 24h inline hourly editing without focus interruptions",
     ],
   };

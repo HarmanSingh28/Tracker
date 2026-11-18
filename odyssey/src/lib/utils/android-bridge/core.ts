@@ -14,11 +14,7 @@ import { logWarn } from "@/lib/utils/logger";
  * answered in exactly one place and nothing else can get it wrong.
  */
 
-export interface NativeWallpaperResult {
-  success: boolean;
-  method: "native_bridge" | "native_share" | "web_browser_unsupported" | "error";
-  message: string;
-}
+
 
 export interface SyncVerificationResult {
   success: boolean;
@@ -35,53 +31,24 @@ export interface SyncVerificationResult {
 
 declare global {
   interface Window {
-    /**
-     * The bridge, under either of its historical names.
-     *
-     * The Android side has exposed the same object as both `OdysseyAndroid` and
-     * `Android`. Rather than duplicate that choice at ~50 call sites -- which is
-     * exactly how the two drifted apart -- resolve it once, here.
-     */
     OdysseyAndroid?: OdysseyBridge;
     /** @deprecated Historical alias for {@link OdysseyAndroid}. Read via `nativeBridge()`. */
     Android?: LegacyAndroidBridge;
-    /** @deprecated Historical alias. Read via `nativeBridge()`. */
-    AndroidWallpaper?: LegacyAndroidBridge;
-    Capacitor?: { Plugins?: { Wallpaper?: { setWallpaper?: (opts: { image: string; target: string }) => Promise<{ success?: boolean }> } } };
+    Capacitor?: { Plugins?: Record<string, unknown> };
   }
 }
 
 /** Methods on the current bridge. Optional because a browser has none of them. */
 export interface OdysseyBridge {
-  setLockscreenWallpaper?: (base64Image: string) => boolean;
-  setWallpaper?: (base64Image: string) => void;
-  setCustomWallpaper?: (base64Image: string, targetScreen: string) => boolean;
-  saveCustomWallpaper?: (base64Image: string) => boolean;
-  getCustomWallpaper?: () => string;
-  clearCustomWallpaper?: () => boolean;
-  applyCustomWallpaper?: (targetScreen: string) => boolean;
-  pickCustomWallpaperPhoto?: (targetScreen?: string) => boolean;
-  saveAlternateWallpaper?: (base64Image: string, targetScreen: string) => boolean;
-  getAlternateWallpaper?: (targetScreen: string) => string;
-  clearAlternateWallpaper?: (targetScreen: string) => boolean;
-  applyAlternateWallpaper?: (targetScreen: string) => boolean;
-  clearLockscreenWallpaper?: () => boolean;
-  isWallpaperEnabled?: () => boolean;
-  setWallpaperMasterEnabled?: (enabled: boolean) => boolean;
   syncSchedule?: (scheduleJson: string) => boolean | void;
   syncScheduleWithResult?: (scheduleJson: string) => string;
   getSyncedSchedule?: () => string;
   verifySync?: () => string;
-  launchLiveWallpaperPicker?: () => void;
-  enableHourlyAutoUpdate?: () => boolean;
-  disableHourlyAutoUpdate?: () => boolean;
-  isHourlyAutoUpdateEnabled?: () => boolean;
   enableCadenceNotifications?: () => boolean;
   disableCadenceNotifications?: () => boolean;
   isCadenceNotificationsEnabled?: () => boolean;
   triggerTestNotification?: () => boolean;
   armCadenceNotification?: () => boolean;
-  openSystemWallpaperChooser?: () => boolean;
   getAppVersionCode?: () => number;
   getAppVersionName?: () => string;
   downloadAndInstallApk?: (apkUrl: string) => boolean;
@@ -116,7 +83,7 @@ export function errText(e: unknown): string {
  */
 export function nativeBridge(): OdysseyBridge | null {
   if (typeof window === "undefined") return null;
-  return window.OdysseyAndroid ?? window.Android ?? window.AndroidWallpaper ?? null;
+  return window.OdysseyAndroid ?? window.Android ?? null;
 }
 
 /** True when the bridge exists *and* implements `method`. */
@@ -182,12 +149,7 @@ export function isAndroidApp(): boolean {
  */
 export function isNativeBridgeAvailable(): boolean {
   if (typeof window === "undefined") return false;
-  return (
-    hasNative("setCustomWallpaper") ||
-    hasNative("setLockscreenWallpaper") ||
-    hasNative("setWallpaper") ||
-    Boolean(window.Capacitor?.Plugins?.Wallpaper?.setWallpaper)
-  );
+  return hasNative("syncSchedule") || hasNative("getAppVersionCode");
 }
 
 /**
