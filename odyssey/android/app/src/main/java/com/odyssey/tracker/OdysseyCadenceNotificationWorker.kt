@@ -87,25 +87,34 @@ class OdysseyCadenceNotificationWorker : BroadcastReceiver() {
                 set(Calendar.MINUTE, 57)
             }
 
+            // Quiet hours: never arm an alarm whose only purpose is to check
+            // whether to post (the receiver would skip it anyway and re-arm).
+            // Skip straight to 06:57 — nothing between 23:57 and 06:57 posts.
+            val armedHour = cal.get(Calendar.HOUR_OF_DAY)
+            if (armedHour >= 23 || armedHour < 6) {
+                cal.set(Calendar.HOUR_OF_DAY, 6)
+                cal.set(Calendar.MINUTE, 57)
+                if (cal.timeInMillis <= System.currentTimeMillis()) {
+                    cal.add(Calendar.DAY_OF_YEAR, 1)
+                }
+            }
+
             // Guard against edge cases where target time might already have elapsed in this minute
             if (cal.timeInMillis <= System.currentTimeMillis() + 2000) {
                 cal.add(Calendar.HOUR_OF_DAY, 1)
             }
 
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    alarmManager.setAndAllowWhileIdle(
-                        AlarmManager.RTC_WAKEUP,
-                        cal.timeInMillis,
-                        pendingIntent
-                    )
-                } else {
-                    alarmManager.set(
-                        AlarmManager.RTC_WAKEUP,
-                        cal.timeInMillis,
-                        pendingIntent
-                    )
-                }
+                // Inexact on purpose: this is a reminder, not a choreography
+                // step. The OS may batch it with other alarms (up to ~15 min
+                // late in doze) — the notification still fires in the right
+                // hour window, and exact alarms cost real battery.
+                alarmManager.setWindow(
+                    AlarmManager.RTC_WAKEUP,
+                    cal.timeInMillis,
+                    10 * 60 * 1000L, // 10-minute delivery window
+                    pendingIntent
+                )
 
                 prefs.edit()
                     .putBoolean("cadence_notifications_enabled", true)
@@ -150,6 +159,27 @@ class OdysseyCadenceNotificationWorker : BroadcastReceiver() {
 
             Log.d(TAG, "Cancelled cadence notification alarm.")
         }
+
+        /** Quiet hours: 23:00–06:00, matching the copy shown on the alert card. */
+        const val QUIET_START_HOUR = 23
+        const val QUIET_END_HOUR = 6
+        const val QUIET_FMT = "23:00-06:00"
+        /** Battery guard: even with quiet hours, cap the wake-ups that post. */
+        const val DAILY_CAP = 14
+
+        fun postsToday(prefs: android.content.SharedPreferences, now: Calendar): Int {
+            val dayKey = "cadence_posts_" + java.text.SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(now.time)
+            if (prefs.getString("cadence_posts_day", "") != dayKey) return 0
+            return prefs.getInt(dayKey, 0)
+        }
+
+        fun incrementPostsToday(prefs: android.content.SharedPreferences, now: Calendar) {
+            val dayKey = "cadence_posts_" + java.text.SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(now.time)
+            prefs.edit()
+                .putString("cadence_posts_day", dayKey)
+                .putInt(dayKey, prefs.getInt(dayKey, 0) + 1)
+                .apply()
+        }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -161,12 +191,28 @@ class OdysseyCadenceNotificationWorker : BroadcastReceiver() {
             return
         }
 
+        // Quiet hours (23:00–06:00): drop the trigger even if an alarm was
+        // armed before quiet hours began (e.g. re-armed by a boot broadcast
+        // inside the window, or a bare test dispatch).
+        val now = Calendar.getInstance()
+        val hour = now.get(Calendar.HOUR_OF_DAY)
+        if (hour >= QUIET_START_HOUR || hour < QUIET_END_HOUR) {
+            Log.d(TAG, "Quiet hours (${QUIET_FMT}) - dropping trigger")
+            return
+        }
+
         ensureNotificationChannel(context)
 
         val pendingResult = goAsync()
         Thread {
             try {
-                processAndDispatchNotification(context, forceTest = false)
+                if (postsToday(prefs, now) >= DAILY_CAP) {
+                    Log.d(TAG, "Daily cap ($DAILY_CAP) reached - dropping trigger")
+                    return@Thread
+                }
+                if (processAndDispatchNotification(context, forceTest = false)) {
+                    incrementPostsToday(prefs, now)
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "Error in cadence notification: ${e.message}", e)
             } finally {
@@ -176,7 +222,7 @@ class OdysseyCadenceNotificationWorker : BroadcastReceiver() {
         }.start()
     }
 
-    private fun processAndDispatchNotification(context: Context, forceTest: Boolean = false) {
+    private fun processAndDispatchNotification(context: Context, forceTest: Boolean = false): Boolean {
         val now = Calendar.getInstance()
         val currentH = now.get(Calendar.HOUR_OF_DAY)
         val nextHour = (currentH + 1) % 24
@@ -251,7 +297,7 @@ class OdysseyCadenceNotificationWorker : BroadcastReceiver() {
         // If the upcoming hour is marked as Sleep or Rest, skip notification completely (unless forceTest)
         if (!forceTest && isSleepOrRest(blockTitle, blockCategory, blockTag)) {
             Log.d(TAG, "Hour $nextHour is Sleep/Rest ('$blockTitle', cat: '$blockCategory'). Skipping notification.")
-            return
+            return false
         }
 
         // 1b. ONE PING PER TASK (owner 2026-10-29).
@@ -262,7 +308,7 @@ class OdysseyCadenceNotificationWorker : BroadcastReceiver() {
         // blockStartHour (-1) keeps the old per-hour behaviour.
         if (!forceTest && hasBlock && blockStartHour >= 0 && nextHour != blockStartHour) {
             Log.d(TAG, "Hour $nextHour continues the task that started at $blockStartHour ('$blockTitle'); already announced. Skipping.")
-            return
+            return false
         }
 
         // 2. BUILD NOTIFICATION STRINGS
@@ -318,11 +364,13 @@ class OdysseyCadenceNotificationWorker : BroadcastReceiver() {
         try {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, builder.build())
             Log.d(TAG, "Dispatched XX:57 notification for hour $nextHour ('$blockTitle', forceTest=$forceTest)")
+            return true
         } catch (e: SecurityException) {
             Log.w(TAG, "POST_NOTIFICATIONS permission not granted: ${e.message}")
         } catch (e: Exception) {
             Log.e(TAG, "Failed to post notification: ${e.message}", e)
         }
+        return false
     }
 
     private fun isSleepOrRest(title: String, category: String, tag: String): Boolean {

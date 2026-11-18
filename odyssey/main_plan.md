@@ -348,8 +348,8 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 36 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
-| [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
-| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 24 open |
+| [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 10 open |
+| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 13 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 26 lines, 26 open |
 
@@ -627,18 +627,18 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 **6.5.3 The items — full detail, in priority order**
 - [x] **REL-1** -- Bump `version.json` — **and it is coupled to an APK rebuild, not a standalone edit.**. `SHIPPED 2026-10-29` · spec: `plans/phase-performance.md L118`
 - [x] **PERF-0** -- Baselines and reconciliation. `PARTIAL` · spec: `plans/phase-performance.md L119`
-- [x] **PERF-1** -- Stop re-rendering the whole wallpaper 30×/second. `BUILT` · spec: `plans/phase-performance.md L121`
+- [x] **PERF-1** -- Stop re-rendering the whole wallpaper 30×/second. `DECLINED` · spec: `plans/phase-performance.md L121`
 - [ ] **PERF-2** -- Eliminate wasted device wake-ups. `PARTIAL` · spec: `plans/phase-performance.md L123`
 - [ ] **PERF-3** -- Cold-start and WebView load path. `NOT BUILT` · spec: `plans/phase-performance.md L125`
 - [x] **PERF-4** -- Redundant JS timers and clock re-renders. `PARTIAL` · spec: `plans/phase-performance.md L127`
 - [x] **PERF-5** -- Route-level code splitting and bundle diet. `SHIPPED 2026-10-19` · spec: `plans/phase-performance.md L129`
-- [ ] **PERF-6** -- JS ↔ Kotlin bridge and wallpaper sync efficiency. `NOT BUILT` · spec: `plans/phase-performance.md L131`
+- [ ] **PERF-6** -- JS ↔ Kotlin bridge and wallpaper sync efficiency. `DECLINED` · spec: `plans/phase-performance.md L131`
 - [x] **PERF-7** -- Reduce heavy `backdrop-filter` blur. `SHIPPED 2026-10-19` · spec: `plans/phase-performance.md L133`
 - [x] **PERF-8** -- React render efficiency in the heavy screens. `SHIPPED` · spec: `plans/phase-performance.md L135`
 - [x] **PERF-19** -- 52-week heatmap re-render isolation + event delegation. `SHIPPED 2026-10-20` · spec: `plans/phase-performance.md L136`
 - [ ] **PERF-9** -- Animation and compositing hygiene. `PARTIAL` · spec: `plans/phase-performance.md L138`
 - [ ] **PERF-10** -- Fonts, images and static assets. `PARTIAL` · spec: `plans/phase-performance.md L140`
-- [ ] **PERF-11** -- Bitmap handling for custom wallpapers. `NOT BUILT` · spec: `plans/phase-performance.md L142`
+- [ ] **PERF-11** -- Bitmap handling for custom wallpapers. `DECLINED` · spec: `plans/phase-performance.md L142`
 - [x] **PERF-12** -- `SharedPreferences.commit()` → `apply()`. `SHIPPED 2026-10-19 (unverified)` · spec: `plans/phase-performance.md L144`
 - [ ] **PERF-13** -- Release build optimisation. `NOT BUILT` · spec: `plans/phase-performance.md L146`
 - [ ] **PERF-14** -- Logging, leaks and lifecycle hygiene. `NOT BUILT` · spec: `plans/phase-performance.md L148`
@@ -651,36 +651,36 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 ### phase-5
 
 **7.1 Wallpaper catalogue — `§5 G L326–352`**
-- [x] **G1** -- Schedule wallpaper with current hour + done/upcoming blocks. `SHIPPED` · spec: `plans/phase-5.md L16`
-- [x] **G2** -- Current/next priority, incomplete before complete, fraction visible. `SHIPPED` · spec: `plans/phase-5.md L17`
+- [x] **G1** -- Schedule wallpaper with current hour + done/upcoming blocks. `DECLINED` · spec: `plans/phase-5.md L16`
+- [x] **G2** -- Current/next priority, incomplete before complete, fraction visible. `DECLINED` · spec: `plans/phase-5.md L17`
 - [ ] **G3** -- Habit-state cue: Prep → Active → Done appearance. `NOT BUILT` · spec: `plans/phase-5.md L18`
 - [ ] **G4** -- Identity line during the habit's window. `NOT BUILT` · spec: `plans/phase-5.md L19`
 - [ ] **G5** -- Schedule palette / energy gradient (sunrise→midday→sunset). `NOT BUILT` · spec: `plans/phase-5.md L20`
 - [ ] **G6** -- Decay/recharge desaturation, **default off until validated**. `NOT BUILT` · spec: `plans/phase-5.md L21`
-- [ ] **G7** -- Ghost schedule overlay (planner-first; wallpaper may be too dense). `NOT BUILT` · spec: `plans/phase-5.md L22`
+- [ ] **G7** -- Ghost schedule overlay (planner-first; wallpaper may be too dense). `DECLINED` · spec: `plans/phase-5.md L22`
 - [ ] **G8** -- Themes/countdown styles with preview before applying. `NOT BUILT` · spec: `plans/phase-5.md L23`
 - [ ] **G9** -- Life Week theme (weeks lived/remaining, approximate + dismissible). `NOT BUILT` · spec: `plans/phase-5.md L24`
 - [ ] **G10** -- Chapter covers (chapter number, top habit, best days-done run). `NOT BUILT` · spec: `plans/phase-5.md L25`
 - [ ] **G11** -- Shareable replay/template export. `NOT BUILT` · spec: `plans/phase-5.md L26`
-- [ ] **G12** -- Duration-weighted spectrum + live countdown. `PARTIAL` · spec: `plans/phase-5.md L27`
-- [ ] **G13** -- Wallpaper-exclusive cues, user-controlled and readable. `NOT BUILT` · spec: `plans/phase-5.md L28`
+- [ ] **G12** -- Duration-weighted spectrum + live countdown. `DECLINED` · spec: `plans/phase-5.md L27`
+- [ ] **G13** -- Wallpaper-exclusive cues, user-controlled and readable. `DECLINED` · spec: `plans/phase-5.md L28`
 **7.2 Wallpaper correctness — do these **first** in this phase**
-- [ ] **BUG-7** -- Turning the wallpaper master switch off did not survive an app restart; the switch showed ON again while th.... `PARTIAL` · spec: `plans/phase-5.md L43`
-- [ ] **BUG-1** -- Category colour defined **4× independently**, and the four disagree. `PARTIAL` · spec: `plans/phase-5.md L45`
+- [ ] **BUG-7** -- Turning the wallpaper master switch off did not survive an app restart; the switch showed ON again while th.... `DECLINED` · spec: `plans/phase-5.md L43`
+- [ ] **BUG-1** -- Category colour defined **4× independently**, and the four disagree. `DECLINED` · spec: `plans/phase-5.md L45`
 - [ ] **BUG-2** -- 24-hour spectrum contradiction: generator draws it (`wallpaper-generator.ts:386`),. `PARTIAL` · spec: `plans/phase-5.md L63`
 **7.3 Wallpaper state items (relocated from the gamification phase)**
-- [ ] **FD15** -- Wallpaper dynamic state transitions (Pre-Warning → Active Glow → Completed Dim). `NOT BUILT` · spec: `plans/phase-5.md L71`
-- [ ] **FD16** -- Live identity statement on lock screen. `NOT BUILT` · spec: `plans/phase-5.md L72`
-- [ ] **FD17** -- Wallpaper neglect decay mode (3-day desaturation). `NOT BUILT` · spec: `plans/phase-5.md L73`
-- [ ] **FD18** -- Circadian sky gradient background. `NOT BUILT` · spec: `plans/phase-5.md L74`
-- [ ] **FD19** -- Ghost schedule overlay. `NOT BUILT` · spec: `plans/phase-5.md L75`
+- [ ] **FD15** -- Wallpaper dynamic state transitions (Pre-Warning → Active Glow → Completed Dim). `DECLINED` · spec: `plans/phase-5.md L71`
+- [ ] **FD16** -- Live identity statement on lock screen. `DECLINED` · spec: `plans/phase-5.md L72`
+- [ ] **FD17** -- Wallpaper neglect decay mode (3-day desaturation). `DECLINED` · spec: `plans/phase-5.md L73`
+- [ ] **FD18** -- Circadian sky gradient background. `DECLINED` · spec: `plans/phase-5.md L74`
+- [ ] **FD19** -- Ghost schedule overlay. `DECLINED` · spec: `plans/phase-5.md L75`
 **7.4 Widgets & ambient surfaces**
 - [ ] **XL12** -- Android Glance home-screen widgets (2×2 and 4×1). `NOT BUILT` · spec: `plans/phase-5.md L79`
 - [ ] **XL13** -- Persistent notification-shade progress HUD. `NOT BUILT` · spec: `plans/phase-5.md L80`
 - [ ] **XL15** -- Daily schedule replay video generator. `NOT BUILT` · spec: `plans/phase-5.md L81`
-- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `BLOCKED` · spec: `plans/phase-5.md L82`
+- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `DECLINED` · spec: `plans/phase-5.md L82`
 **7.5 Wallpaper items relocated from Phases 1–2**
-- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `PARTIAL` · spec: `plans/phase-5.md L95`
+- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `DECLINED` · spec: `plans/phase-5.md L95`
 - [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L97`
 
 ### phase-6

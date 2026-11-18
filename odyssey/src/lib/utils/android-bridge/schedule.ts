@@ -14,9 +14,10 @@ import {
  * Schedule synchronisation , P0-T6.
  *
  * Everything that turns IndexedDB state into the JSON payload the native
- * wallpaper reads, and pushes it across the bridge. Grouped here because these
- * functions only make sense together: the payload is the contract, and the sync
- * and verify paths are two readings of it.
+ * layer reads (cadence notifications, future widgets), and pushes it across
+ * the bridge. Grouped here because these functions only make sense together:
+ * the payload is the contract, and the sync and verify paths are two readings
+ * of it.
  */
 
 /**
@@ -78,17 +79,38 @@ export function buildNativeSchedulePayload(data: WallpaperData): string {
 }
 
 /**
- * Synchronizes today's 24-hour hourly blocks to Android SharedPreferences
- * so the native Live Wallpaper engine can render and center the current hour
- * dynamically whenever the user wakes their screen!
+ * Synchronizes today's 24-hour hourly blocks to Android SharedPreferences.
+ * Change detection: if the payload is byte-identical to the last one pushed,
+ * the bridge call (and the alarm re-arm it triggers on the native side) is
+ * skipped, so routine app-open traffic costs nothing. `syncedAt: Date.now()`
+ * inside the payload would defeat that, so equality is compared on the
+ * payload WITHOUT the timestamp, and the cached copy keeps its real
+ * `syncedAt` from the last actual push.
  */
+let lastPushedPayload: string | null = null;
+
 export async function syncScheduleDataToNative(data: WallpaperData): Promise<boolean> {
   if (typeof window === "undefined") return false;
 
   const payload = buildNativeSchedulePayload(data);
 
+  // Strip `syncedAt` for the equality check only; the pushed/cached payload
+  // keeps its real timestamp.
+  let comparable = payload;
+  try {
+    const obj = JSON.parse(payload);
+    if (typeof obj.syncedAt === "number") {
+      delete obj.syncedAt;
+      comparable = JSON.stringify(obj);
+    }
+  } catch {
+    // Non-JSON (should not happen): fall through and compare raw.
+  }
+  if (comparable === lastPushedPayload) return true;
+
   // Save to web local cache
   writeString("odyssey_native_schedule_cache", payload);
+  lastPushedPayload = comparable;
 
   // Push to Android native bridge if present. `undefined` means no bridge (or
   // a bridge that threw) -- the local cache is still correct, so report success.

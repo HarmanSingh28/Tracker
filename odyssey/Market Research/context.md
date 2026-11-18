@@ -683,10 +683,19 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 
 ## 9. SESSION LOG — durable learnings
 
-> **Rolling window: the newest entries live here.** Older entries are archived in
-> directly in Hindsight memory -- recall them via Hindsight (docs/HINDSIGHT.md)
-> the REST API (docs/HINDSIGHT.md) instead of re-reading this file. Trim this window
-> whenever it passes ~8 entries; the archive absorbs everything older.
+> **Rolling window: the newest entries live here.** Older entries are preserved in
+> Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
+> re-reading this file. Trim this window whenever it passes ~8 entries.
+
+### 2026-11-18 — Wallpaper removed; battery/cadence improvements shipped
+
+**Committed (this batch):** Removed wallpaper/live-wallpaper stack (Android service/worker/bridge, web routes/UI, wallpaper modules/tests), extracted `schedule-wallpaper-types.ts`, kept `syncSchedule*` + cadence reminders. Cadence no longer gates on `wallpaper_enabled`; web `syncCurrentScheduleToNative` skips redundant native pushes when the payload (minus `syncedAt`) is unchanged.
+
+**Battery work:** Android cadence uses inexact `setWindow` (10 min), quiet hours 23:00–06:00, daily cap 14; receiver enforces quiet hours/cap. `MainActivity.pauseTimers()`/`resumeTimers()` on pause/resume. Habit session 500 ms tick paused while `document.hidden`. Low-end threshold raised to ≤4 GB / ≤4 cores (`isLowEndDevice`). One-time `restoreUserWallpaperOnce` (gated by `wallpaper_migration_done`) restores saved alternates/custom/backup wallpapers then clears wallpaper prefs/files.
+
+**Plan/status:** `G1,G2,G7,G12,G13,M10,BUG-1,BUG-2,BUG-7,FD15–FD19,XL16,PERF-1,PERF-6,PERF-11` → `DECLINED` (superseded). `plan.js check` OK. `npm run verify` green (web), `:app:assembleDebug` green. Fixed `voice-guard` em dash in `habit-session-modal.tsx`.
+
+**Not done:** XL12 (widgets) still future; no on-device cadence/restore verification; unrelated `.mcp-servers`/`scroll*` left uncommitted.
 
 ### 2026-11-17 - BUG-19 closed out: one reminder per task, shipped without a device observation
 
@@ -1256,18 +1265,11 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-18 (working tree = C10 shipped: 1-4 tab keys + Escape closes topmost panel, ready to commit):**
-  Pulled forward from Phase 6 by owner decision. `npm run verify` EXIT 0, 53 suites / 710 tests,
-  build clean; browser checks passed with 0 console errors (keys, typing guard, modal guard,
-  inline Escape). C10 → SHIPPED via `plan.js done`; duplicate Phase 6 line removed so status is
-  single. `/verify` queue is 21/5 (over-full) — owner should run `/verify`.
-- **HEAD:** `d56435a0 feat(D8): focus radar ripple...` plus this commit. BUG-26 and D8 are local
-  commits waiting to be pushed so the phone receives them (BUG-25 is already on origin/main).
-- **Servers:** my 3100 server is stopped before commit; port 3000 untouched (owner), 3001/3100 free.
-- **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
-  The plan tool still points at `A4`, whose own line defers it to Phase 7 — don't treat it as next.
-  Real open Phase 2 options: `E5` time-of-day stats, `HD6` extra habit reminders (APK rebuild),
-  `C7` calendar sync (large). `DS-2` (Astryx token alignment) still blocks Astryx adoption.
+- **2026-11-18 (working tree = wallpaper removed + battery/cadence/webview improvements, pending this commit):**
+  Committed `35e91014` (wallpaper removal + APK rebuild) earlier; this commit adds the battery follow-ups: cadence inexact alarm + quiet hours 23:00–06:00 + daily cap (14), `MainActivity` pauseTimers/resumeTimers + one-time wallpaper restore migration (`wallpaper_migration_done`), habit session 500 ms tick pauses while hidden, low-end threshold raised to ≤4 GB/cores, heads-up card wires native enable/disable, schedule sync change detection (skip unchanged payload). Plan updates via `plan.js` (many wallpaper/PERF entries → DECLINED). `npm run verify` green; `:app:assembleDebug` green. `.mcp-servers`/`scroll*` changes left unstaged.
+- **HEAD:** `35e91014 chore: remove wallpaper stack, keep schedule sync and cadence reminders, rebuild debug APK` (plus uncommitted changes being committed now).
+- **Servers:** no dev server of mine running; port 3000 untouched (owner).
+- **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`. `plan.js next` currently points to `A4` (deferred contextually) — ask owner what to do next. Widgets (XL12, Phase 5) are the natural follow-up to the wallpaper removal direction if desired.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

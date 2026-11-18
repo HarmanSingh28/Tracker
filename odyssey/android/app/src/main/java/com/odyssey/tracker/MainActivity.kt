@@ -86,6 +86,13 @@ class MainActivity : AppCompatActivity() {
             OdysseyCadenceNotificationWorker.scheduleNextCadenceNotification(this)
         }
 
+        // One-time migration (runs once, first launch after the wallpaper
+        // removal update): if the user's own lock/home wallpaper was saved as
+        // an "alternate", restore it to the system now, then clean up every
+        // wallpaper preference key and backup file. Gated on
+        // `wallpaper_migration_done` so it never re-applies afterwards.
+        restoreUserWallpaperOnce(prefs)
+
         pendingOpenHour = intent.getIntExtra(EXTRA_OPEN_HOUR_EDIT, -1)
 
         val defaultUrl = getString(R.string.default_vercel_url)
@@ -246,9 +253,17 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         webView.onResume()
+        // Resume the WebView's shared timers too — onPause() below suspends
+        // them, and onResume() alone does not restart them.
+        webView.resumeTimers()
     }
 
     override fun onPause() {
+        // Pause the WebView's shared timers (JS timers across ALL WebViews in
+        // this process). webView.onPause() only pauses the layout/parsing for
+        // THIS WebView, so a running setInterval inside the page kept waking
+        // the CPU while the app sat in the background.
+        webView.pauseTimers()
         webView.onPause()
         super.onPause()
     }
@@ -256,6 +271,94 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         webView.destroy()
         super.onDestroy()
+    }
+
+    /**
+     * One-time migration for the wallpaper-removal update: put the user's own
+     * lock/home wallpaper back if Odyssey had saved one as an "alternate",
+     * then wipe every wallpaper preference key and backup file.
+     *
+     * Gated on `wallpaper_migration_done` so it runs exactly once — a user who
+     * later changes their wallpaper in the system picker must never have
+     * Odyssey's stale copy re-applied over it.
+     */
+    private fun restoreUserWallpaperOnce(prefs: android.content.SharedPreferences) {
+        if (prefs.getBoolean("wallpaper_migration_done", false)) return
+
+        var restored = false
+        try {
+            val wallpaperManager = android.app.WallpaperManager.getInstance(this)
+
+            for (target in arrayOf("lock", "home")) {
+                try {
+                    // Same lookup order the old bridge used: the per-target
+                    // disk file first, then the base64 preference key.
+                    val file = java.io.File(filesDir, "custom_restoration_wallpaper_${target}.png")
+                    val bitmap = if (file.exists()) {
+                        android.graphics.BitmapFactory.decodeFile(file.absolutePath)
+                    } else {
+                        val key = if (target == "home") "alternate_home_wallpaper" else "alternate_lock_wallpaper"
+                        val base64 = prefs.getString(key, "") ?: ""
+                        if (base64.isNotBlank()) {
+                            val clean = if (base64.contains(",")) base64.substringAfter(",") else base64
+                            val bytes = android.util.Base64.decode(clean.trim(), android.util.Base64.DEFAULT)
+                            android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        } else null
+                    }
+
+                    if (bitmap != null) {
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+                            val flag = if (target == "home") android.app.WallpaperManager.FLAG_SYSTEM
+                            else android.app.WallpaperManager.FLAG_LOCK
+                            wallpaperManager.setBitmap(bitmap, null, true, flag)
+                        } else {
+                            wallpaperManager.setBitmap(bitmap)
+                        }
+                        restored = true
+                    }
+                } catch (e: Exception) {
+                    android.util.Log.w("OdysseyNative", "Wallpaper restore ($target) failed: ${e.message}")
+                }
+            }
+
+            // If neither alternate existed, fall back to the pre-Odyssey
+            // backup bitmap the wallpaper engine saved on first apply.
+            if (!restored) {
+                val backupFile = java.io.File(filesDir, "previous_user_wallpaper.png")
+                if (backupFile.exists()) {
+                    val backupBitmap = android.graphics.BitmapFactory.decodeFile(backupFile.absolutePath)
+                    if (backupBitmap != null) {
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+                            try { wallpaperManager.setBitmap(backupBitmap, null, true, android.app.WallpaperManager.FLAG_LOCK) } catch (_: Exception) {}
+                            try { wallpaperManager.setBitmap(backupBitmap, null, true, android.app.WallpaperManager.FLAG_SYSTEM) } catch (_: Exception) {}
+                        } else {
+                            wallpaperManager.setBitmap(backupBitmap)
+                        }
+                        backupFile.delete()
+                        restored = true
+                    }
+                }
+            }
+
+            // Clean up every wallpaper preference key and backup file, whether
+            // or not anything was restored — the feature is gone either way.
+            prefs.edit().remove("wallpaper_enabled")
+                .remove("hourly_auto_update_enabled")
+                .remove("alternate_lock_wallpaper")
+                .remove("alternate_home_wallpaper")
+                .apply()
+            for (target in arrayOf("lock", "home")) {
+                java.io.File(filesDir, "custom_restoration_wallpaper_${target}.png").delete()
+            }
+
+            android.util.Log.d("OdysseyNative", "Wallpaper migration done (restored=$restored)")
+        } catch (e: Exception) {
+            android.util.Log.e("OdysseyNative", "Wallpaper migration failed: ${e.message}", e)
+        } finally {
+            // Mark done even on failure: a broken restore must not retry on
+            // every launch, and the keys/files are already deleted.
+            prefs.edit().putBoolean("wallpaper_migration_done", true).apply()
+        }
     }
 }
 

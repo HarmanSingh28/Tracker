@@ -15,6 +15,9 @@ import { has, readString, writeString } from "@/lib/utils/logger";
 import {
   getNotificationPermissionState,
   sendTestNotificationToAndroid,
+  enableCadenceNotifications,
+  disableCadenceNotifications,
+  isAndroidApp,
 } from "@/lib/utils/android-bridge";
 import { PermissionEducation } from "@/components/common/permission-education";
 
@@ -62,6 +65,16 @@ const [enabled, setEnabled] = useState<boolean>(() => {
   const handleToggle = (checked: boolean) => {
     setEnabled(checked);
     writeString(STORAGE_KEY, String(checked));
+    // Wire to native: cadence notifications must also stop/start on the
+    // native side. The native flag (cadence_notifications_enabled, default
+    // true) is the authoritative gate; the web key is used on the web.
+    if (isAndroidApp()) {
+      if (checked) {
+        enableCadenceNotifications();
+      } else {
+        disableCadenceNotifications();
+      }
+    }
     onToast(checked ? "Hourly XX:57 Heads-Up Alerts enabled." : "Hourly alerts paused.");
   };
 

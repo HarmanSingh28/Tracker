@@ -191,8 +191,23 @@ export function HabitSessionModal({
   // Display tick , unified for simple timer and Pomodoro. Uses Date.now() at
   // render time so backgrounding the tab has no cost beyond display updates.
   // 500ms is coarse enough to be cheap and fine enough for a session view.
+  // The interval does not exist while the tab is hidden (document.hidden):
+  // elapsed time derives from Date.now() deltas, so a hidden tab loses
+  // nothing except the 2 Hz display updates nobody can see. This only stops
+  // the timer waking the WebView in the background. `visibleTick` forces the
+  // effect to re-run on visibilitychange so the interval comes back.
+  const [visibleTick, setVisibleTick] = useState(0);
+  useEffect(() => {
+    const onVisibility = () => {
+      if (!document.hidden) setVisibleTick((t) => t + 1);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
   useEffect(() => {
     if (!running && !pomRunning) return;
+    if (typeof document !== "undefined" && document.hidden) return;
 
     const id = setInterval(() => {
       const now = Date.now();
@@ -230,7 +245,8 @@ export function HabitSessionModal({
     }, TICK_MS);
 
     return () => clearInterval(id);
-  }, [running, pomRunning, targetMs, timer, currentValue, target, isFutureSelectedDate, pomodoroSettings, onSetValue, showToast, habit?.unit]);
+    // visibleTick re-arms the interval after the tab is shown again.
+  }, [running, pomRunning, visibleTick, targetMs, timer, currentValue, target, isFutureSelectedDate, pomodoroSettings, onSetValue, showToast, habit?.unit]);
 
   /**
    * Bank the elapsed focused minutes over whatever was already logged.
