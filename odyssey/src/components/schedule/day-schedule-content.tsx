@@ -1625,8 +1625,10 @@ export function DayScheduleContent() {
                     e.preventDefault();
                     commitTitle();
                   } else if (e.key === "Escape") {
-                    // Not commitTitle: Escape must DISCARD the draft.
+                    // Not commitTitle: Escape must DISCARD the draft, and
+                    // must not close a panel underneath this inline editor.
                     e.preventDefault();
+                    e.stopPropagation();
                     cancelTitleEdit();
                   }
                 }}

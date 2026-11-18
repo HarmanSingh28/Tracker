@@ -45,6 +45,7 @@ import { timeUnitMinuteFactor } from "@/lib/utils/habit-units";
 import { getHabitColor } from "@/lib/utils/habit-colors";
 import { readJson, remove, writeJson } from "@/lib/utils/logger";
 import { useSheetDrag, CLOSE_DRAG_PX } from "@/components/common/use-sheet-drag";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { HabitSessionTimer } from "./habit-session-timer";
 import { HabitSessionCounter } from "./habit-session-counter";
 import { HabitSessionPomodoro } from "./habit-session-pomodoro";
@@ -334,6 +335,10 @@ export function HabitSessionModal({
     }
     onClose();
   };
+
+  // C10: Escape uses the same close path as the X and the drag - closing a
+  // session mid-run banks the time already spent, never discards it.
+  useEscapeDismiss(true, handleClose);
 
   // The sheet gesture (weekly review uses the same hook): drag the top bar
   // down to close. Closing banks the session first, so the drag goes through

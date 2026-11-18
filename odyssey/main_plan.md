@@ -345,12 +345,12 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 90 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 37 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 36 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 24 open |
-| [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 40 lines, 38 open |
+| [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 26 lines, 26 open |
 
 ### phase-1
@@ -497,7 +497,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **C8** -- Morning planning and evening shutdown flows. `DECLINED` · spec: `plans/phase-2.md L62`
 - [ ] **C9** -- Reschedule-on-miss + one-tap schedule image share. `DECLINED` · spec: `plans/phase-2.md L63`
 - [ ] **C7** -- Calendar sync. `NOT BUILT` · spec: `plans/phase-2.md L64`
-- [ ] **C10** -- Desktop keyboard shortcuts. `NOT BUILT` · spec: `plans/phase-2.md L65`
+- [x] **C10** -- Desktop keyboard shortcuts. `SHIPPED` · spec: `plans/phase-2.md L65`
 **4.4 Focus & digital wellbeing — `§5 D L256–272`**
 - [x] **D1** -- Full-screen Focus Session with Why, countdown, Mark Complete. `SHIPPED` · spec: `plans/phase-2.md L70`
 - [x] **D2** -- Timer choices: stopwatch / countdown / Pomodoro layouts. `SHIPPED` · spec: `plans/phase-2.md L71`
@@ -702,33 +702,32 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **INT-1** -- Screen-time dashboard (time by app/category + trends). `NOT BUILT` · spec: `plans/phase-6.md L32`
 - [ ] **INT-2** -- Routine voice transitions for timer-guided stacks. `NOT BUILT` · spec: `plans/phase-6.md L33`
 - [ ] **SC7** -- Cosmetic marketplace (needs moderation, ownership, fraud, economy rules). `NOT BUILT` · spec: `plans/phase-6.md L34`
-- [ ] **C10** -- Desktop keyboard shortcuts. `NOT BUILT` · spec: `plans/phase-6.md L35`
 **8.3 Polish, hardening & behavioural systems**
-- [ ] **FD1** -- 24-badge achievement system. `NOT BUILT` · spec: `plans/phase-6.md L41`
-- [ ] **FD2** -- Non-punitive recovery screen after missed days. `NOT BUILT` · spec: `plans/phase-6.md L42`
-- [ ] **FD3** -- Monthly seasons & chapter passes. `NOT BUILT` · spec: `plans/phase-6.md L43`
-- [ ] **FD4** -- Rank-up cinematic avatar entry. `NOT BUILT` · spec: `plans/phase-6.md L44`
-- [ ] **FD5** -- Habit SIP auto-scaling after 14×100%. `NOT BUILT` · spec: `plans/phase-6.md L45`
-- [ ] **FD6** -- Habit Resonance card visuals (new→glow→gold→diamond). `NOT BUILT` · spec: `plans/phase-6.md L46`
-- [ ] **FD7** -- Parallel Self projection. `NOT BUILT` · spec: `plans/phase-6.md L47`
-- [ ] **FD8** -- Habit Weather daily forecast. `NOT BUILT` · spec: `plans/phase-6.md L48`
-- [ ] **FD9** -- Compound effect visualiser. `NOT BUILT` · spec: `plans/phase-6.md L49`
-- [ ] **FD10** -- Minimum Viable Habit (MVH) emergency switch. `NOT BUILT` · spec: `plans/phase-6.md L50`
-- [ ] **FD11** -- Monthly essentialism audit. `NOT BUILT` · spec: `plans/phase-6.md L51`
-- [ ] **FD12** -- Habit debt clearing system. `NOT BUILT` · spec: `plans/phase-6.md L52`
-- [ ] **FD13** -- Memento Mori / Life Weeks dot grid. `NOT BUILT` · spec: `plans/phase-6.md L53`
-- [ ] **FD14** -- Decision Fatigue Triage mode (collapse to one active task). `NOT BUILT` · spec: `plans/phase-6.md L54`
-- [x] **XL14** -- Interactive landing & onboarding. `BUILT` · spec: `plans/phase-6.md L55`
-- [x] **POL-1** -- Battery/render hardening: default-off background features, render cost. `BUILT` · spec: `plans/phase-6.md L56`
+- [ ] **FD1** -- 24-badge achievement system. `NOT BUILT` · spec: `plans/phase-6.md L43`
+- [ ] **FD2** -- Non-punitive recovery screen after missed days. `NOT BUILT` · spec: `plans/phase-6.md L44`
+- [ ] **FD3** -- Monthly seasons & chapter passes. `NOT BUILT` · spec: `plans/phase-6.md L45`
+- [ ] **FD4** -- Rank-up cinematic avatar entry. `NOT BUILT` · spec: `plans/phase-6.md L46`
+- [ ] **FD5** -- Habit SIP auto-scaling after 14×100%. `NOT BUILT` · spec: `plans/phase-6.md L47`
+- [ ] **FD6** -- Habit Resonance card visuals (new→glow→gold→diamond). `NOT BUILT` · spec: `plans/phase-6.md L48`
+- [ ] **FD7** -- Parallel Self projection. `NOT BUILT` · spec: `plans/phase-6.md L49`
+- [ ] **FD8** -- Habit Weather daily forecast. `NOT BUILT` · spec: `plans/phase-6.md L50`
+- [ ] **FD9** -- Compound effect visualiser. `NOT BUILT` · spec: `plans/phase-6.md L51`
+- [ ] **FD10** -- Minimum Viable Habit (MVH) emergency switch. `NOT BUILT` · spec: `plans/phase-6.md L52`
+- [ ] **FD11** -- Monthly essentialism audit. `NOT BUILT` · spec: `plans/phase-6.md L53`
+- [ ] **FD12** -- Habit debt clearing system. `NOT BUILT` · spec: `plans/phase-6.md L54`
+- [ ] **FD13** -- Memento Mori / Life Weeks dot grid. `NOT BUILT` · spec: `plans/phase-6.md L55`
+- [ ] **FD14** -- Decision Fatigue Triage mode (collapse to one active task). `NOT BUILT` · spec: `plans/phase-6.md L56`
+- [x] **XL14** -- Interactive landing & onboarding. `BUILT` · spec: `plans/phase-6.md L57`
+- [x] **POL-1** -- Battery/render hardening: default-off background features, render cost. `BUILT` · spec: `plans/phase-6.md L58`
 **8.4 Habit-science extras — `§12 L637–644`**
-- [ ] **SCI-1** -- Personal affirmations (1–3 saved, optional display). `NOT BUILT` · spec: `plans/phase-6.md L60`
-- [ ] **SCI-2** -- Visualization prompt (what a good day looks like). `NOT BUILT` · spec: `plans/phase-6.md L61`
-- [ ] **SCI-3** -- Intentional "not doing" list (private, distinct from anti-habits). `NOT BUILT` · spec: `plans/phase-6.md L62`
-- [ ] **SCI-4** -- Pay-yourself-first scheduling. `NOT BUILT` · spec: `plans/phase-6.md L63`
-- [ ] **SCI-5** -- Soft active-habit limit suggestion (never a hard cap). `NOT BUILT` · spec: `plans/phase-6.md L64`
-- [ ] **SCI-6** -- Weekly Mind Sweep capture into inbox. `NOT BUILT` · spec: `plans/phase-6.md L65`
-- [ ] **SCI-7** -- Habit recommendation engine (curated mappings first). `NOT BUILT` · spec: `plans/phase-6.md L66`
-- [ ] **SCI-8** -- Mood logging (exploratory, lower confidence, no diagnosis). `NOT BUILT` · spec: `plans/phase-6.md L67`
+- [ ] **SCI-1** -- Personal affirmations (1–3 saved, optional display). `NOT BUILT` · spec: `plans/phase-6.md L62`
+- [ ] **SCI-2** -- Visualization prompt (what a good day looks like). `NOT BUILT` · spec: `plans/phase-6.md L63`
+- [ ] **SCI-3** -- Intentional "not doing" list (private, distinct from anti-habits). `NOT BUILT` · spec: `plans/phase-6.md L64`
+- [ ] **SCI-4** -- Pay-yourself-first scheduling. `NOT BUILT` · spec: `plans/phase-6.md L65`
+- [ ] **SCI-5** -- Soft active-habit limit suggestion (never a hard cap). `NOT BUILT` · spec: `plans/phase-6.md L66`
+- [ ] **SCI-6** -- Weekly Mind Sweep capture into inbox. `NOT BUILT` · spec: `plans/phase-6.md L67`
+- [ ] **SCI-7** -- Habit recommendation engine (curated mappings first). `NOT BUILT` · spec: `plans/phase-6.md L68`
+- [ ] **SCI-8** -- Mood logging (exploratory, lower confidence, no diagnosis). `NOT BUILT` · spec: `plans/phase-6.md L69`
 
 ### phase-7
 

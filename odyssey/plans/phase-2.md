@@ -62,7 +62,7 @@ catalogue lands here.
 - [ ] **C8** — Morning planning and evening shutdown flows. `DECLINED` — evening modal exists but is a **nudge, not a ritual** · also: `HD11`, `HD12` · status 2026-11-11: DECLINED -- Declined by owner decision 2026-11-09, do not re-open without a fresh owner instruction. Full morning-planning and evening-shutdown RITUALS are declined; the existing evening modal stays as-is (a nudge, not a ritual); HD8's 20:00 evening defence alert remains open as its own feature.
 - [ ] **C9** — Reschedule-on-miss + one-tap schedule image share. `DECLINED` · also: `HD28` · status 2026-11-11: DECLINED -- Declined by owner decision 2026-11-09, do not re-open without a fresh owner instruction. Reschedule-on-miss and one-tap schedule image share are declined; briefed in full and the owner declined the scope.
 - [ ] **C7** — Calendar sync. `NOT BUILT` · → **Phase 6**
-- [ ] **C10** — Desktop keyboard shortcuts. `NOT BUILT` · → **Phase 6**
+- [x] **C10** — Desktop keyboard shortcuts. `SHIPPED` · → **Phase 6** · status 2026-11-18: SHIPPED -- owner pulled C10 forward from Phase 6 and approved a 1-4 tabs + Escape shortcut set 2026-11-18 · done 2026-11-18: owner pulled C10 forward from Phase 6 and approved a 1-4 tabs + Escape shortcut set 2026-11-18; single status line after removing the Phase 6 duplicate
 
 ---
 ### 4.4 Focus & digital wellbeing — `§5 D L256–272`

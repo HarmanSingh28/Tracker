@@ -32,7 +32,9 @@ graphs stay free.
 - [ ] **INT-1** — Screen-time dashboard (time by app/category + trends). `NOT BUILT` · src: `§12 L656`
 - [ ] **INT-2** — Routine voice transitions for timer-guided stacks. `NOT BUILT` · src: `§12 L657`
 - [ ] **SC7** — Cosmetic marketplace (needs moderation, ownership, fraud, economy rules). `NOT BUILT` · `GATED` · also: `F9`
-- [ ] **C10** — Desktop keyboard shortcuts. `NOT BUILT` — additive, web-only
+Keyboard shortcuts (C10) were pulled forward from this phase and shipped in Phase 2 on
+2026-11-18; the old duplicate checkbox stood here and was removed so the feature has a single
+status line. The index points at `plans/phase-2.md`'s C10 entry.
 
 ### 8.3 Polish, hardening & behavioural systems
 

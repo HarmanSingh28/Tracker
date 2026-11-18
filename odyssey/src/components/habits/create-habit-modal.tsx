@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { type HabitCategory, type HabitType, type Habit } from "@/lib/db";
 import { HabitTemplateLibrary, type HabitTemplate } from "@/components/habits/habit-template-library";
 import type { ChallengeHabitInput } from "@/lib/utils/challenges";
@@ -103,8 +104,6 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
   const [openMotivation, setOpenMotivation] = useState(false);
   const [openLook, setOpenLook] = useState(false);
 
-  if (!isOpen) return null;
-
   const handleClose = () => {
     setIsExpanded(false);
     setView("browse");
@@ -116,6 +115,10 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
     setType("simple");
     onClose();
   };
+
+  useEscapeDismiss(isOpen, handleClose);
+
+  if (!isOpen) return null;
 
   const toggleDay = (idx: number) => {
     if (selectedDays.includes(idx)) {

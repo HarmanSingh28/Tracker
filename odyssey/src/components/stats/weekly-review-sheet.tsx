@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { useSheetDrag, CLOSE_DRAG_PX } from "@/components/common/use-sheet-drag";
 import { HabitReviewRow } from "./habit-review-row";
 import type { WeeklyReview } from "@/lib/utils/weekly-review";
@@ -85,14 +86,9 @@ export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
     setVh(nextVh);
   };
 
-  // Escape closes, matching every other sheet here.
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  // C10: Escape is handled by the shell's dismiss stack, so this sheet closes
+  // only if it is the newest panel - never alongside a sheet opened over it.
+  useEscapeDismiss(true, onClose);
 
   // Nothing behind the sheet may move while it is open. Both elements: mobile
   // Safari scrolls the document through html, other engines through body.

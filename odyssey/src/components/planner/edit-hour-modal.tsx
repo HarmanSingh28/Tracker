@@ -1,6 +1,7 @@
 "use client";
 
 import { logWarn } from "@/lib/utils/logger";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { useState, useEffect } from "react";
 import { type ScheduleBlock, type StoredScheduleCategory } from "@/lib/db";
 import { useHabitStore } from "@/lib/stores/habit-store";
@@ -148,6 +149,8 @@ export function EditHourModal({
       onClose();
     }, 200);
   };
+
+  useEscapeDismiss(shouldRender, handleClose);
 
   if (!shouldRender) return null;
 

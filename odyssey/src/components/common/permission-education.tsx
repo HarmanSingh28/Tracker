@@ -1,6 +1,7 @@
 "use client";
 
 import { BatteryMedium, BellRing, Moon } from "lucide-react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 
 /**
  * `A7` -- just-in-time permission education.
@@ -40,6 +41,7 @@ interface PermissionEducationProps {
 }
 
 export function PermissionEducation({ onProceed, onDismiss }: PermissionEducationProps) {
+  useEscapeDismiss(true, onDismiss);
   // PERF-5 -- the entrance is CSS now (`permissionPanelIn` /
   // `permissionBackdropIn` in `globals.css`). It was framer-motion, plus a
   // `useReducedMotion` hook to undo what the library does not honour on its own;

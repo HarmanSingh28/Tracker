@@ -11,6 +11,7 @@
  */
 
 import { X, Check } from "lucide-react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { type Habit } from "@/lib/db";
 import { getHabitColor } from "@/lib/utils/habit-colors";
 
@@ -34,6 +35,7 @@ export function HabitSessionConnectSheet({
   onPick,
   onClose,
 }: HabitSessionConnectSheetProps) {
+  useEscapeDismiss(open, onClose);
   if (!open) return null;
 
   // Counted only: `unit`/`targetValue` exist on counted habits, and a link

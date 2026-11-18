@@ -15,6 +15,7 @@ import { localDateStr } from "@/lib/utils/local-date";
 import { X, Bell, Moon, Sun, Database, Download, Upload, CheckCircle, ShieldCheck, Smartphone, RefreshCw, Palette, Image as ImageIcon } from "lucide-react";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { LocalDataTrustBadge } from "@/components/common/local-data-trust-badge";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 
 interface ProfileSettingsSheetProps {
   isOpen: boolean;
@@ -27,6 +28,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
   const [totalHabits, setTotalHabits] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const nativeVersion = getNativeAppVersion();
+  useEscapeDismiss(isOpen, onClose);
 
   // The saved Heads-Up Alert preference is read inside
   // `settings/heads-up-alerts-card.tsx`, which owns that storage key.

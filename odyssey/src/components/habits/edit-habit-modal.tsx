@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { type Habit, type HabitType } from "@/lib/db";
 import { useHabitStore } from "@/lib/stores/habit-store";
 import { useUserStore } from "@/lib/stores/user-store";
@@ -129,6 +130,7 @@ export function EditHabitModal({
   const [selectedHistoryDate, setSelectedHistoryDate] = useState<string>(selectedDate || today);
 
   const habitColor = useMemo(() => (habit ? getHabitColor(habit) : "#6C00FF"), [habit]);
+  useEscapeDismiss(isOpen, onClose);
 
   // The sentinel must start EMPTY rather than at `habit`. This modal is mounted
   // fresh on every open with a non-null habit, so `useState(habit)` would begin

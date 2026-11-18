@@ -1235,6 +1235,20 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 
 **Disclosed gaps:** no device test — the phone's WebView is the one place where a 1.55 scale over a 200px clock could read differently, and it was not checked. The `/verify` queue is **20/5** (over-full since 2026-11-12); `/verify` only handles exactly 5, so the batch audit is overdue and no longer covers what it holds.
 
+### 2026-11-18 - C10: computer keyboard shortcuts (pulled forward from Phase 6)
+
+**Owner decision:** after BUG-26 they picked C10; when told its own line parks it in Phase 6, they explicitly chose "pull C10 forward now" and approved the 1-4 tabs + Escape set.
+
+**What shipped.** Number keys **1–4** jump to Schedule, Habits, Journey and Stats; **Escape closes the newest open panel**. No new visuals — it works quietly in the background, phone untouched. A shared dismiss stack (`lib/utils/escape-dismiss.ts` + `useEscapeDismiss`) lets each open panel register only while open, so Escape closes just the topmost one; the old weekly-review-only Escape listener was removed in favour of it. The global listener lives in `useKeyboardShortcuts` (refs, not `[router]` deps — BUG-25 lesson) and ignores modified keys, repeats, text entry (including contenteditable/`role=textbox`), and all shortcuts while a panel is open.
+
+**Panels wired in:** profile sheet, create/edit habit, hour-edit and distribution windows, feedback, app-update and evening-reminder modals, permission education, focus session and its connect sheet, Pomodoro settings, weekly review, stats day popup, and the planner's "mark done?" prompt. Three inline editors (day title, counted-habit counter, Pomodoro duration) now `stopPropagation()` on Escape so their own "cancel this edit" behavior wins over the panel behind them — that regression was caught by reading the handlers before browser testing.
+
+**Plan hygiene:** C10 existed in both `phase-2.md` (tagged → Phase 6) and `phase-6.md`, producing conflicting statuses. The duplicate Phase 6 checkbox was replaced with a plain pointer, leaving one status line; `plan.js done C10` ticks it and the index is fresh.
+
+**Verified:** `npm run verify` EXIT 0 — **53 suites / 710 tests** (3 new tests) and a clean build. Browser on 3100 (production build): 2→Habits, 3→Journey, 4→Stats, 1→Schedule; pressing 2 inside the reflection box typed "2" without navigating; the profile sheet opened, Escape closed it, 2 did nothing while it was open, and Escape closed it again; the BUG-26 hour window opened and Escape closed it; the Quick Schedule title editor's Escape cancelled only the inline edit and stayed on the screen; Control+2 did nothing; 0 console errors.
+
+**Not checked:** nested panels with two real overlays open at once (the stack order is covered by a unit test, not an end-to-end double-overlay); the focus-session inline Escape path is wired the same way but was not driven in the browser; light/dark screenshot pair (no visual surface added).
+
 ## §10 Git + task state (the ONE live entry — overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1242,22 +1256,18 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-18 (working tree = D8 shipped: the focus session's start animation, ready to commit):**
-  Starting (or resuming) a focus session now sends three thin rings out from the clock once,
-  then they disappear. Decoration only: no data, no timer, no logging, nothing about other
-  people. Hidden under reduced motion and on low-end devices. D8 → SHIPPED; `npm run verify`
-  EXIT 0, 52 suites / 708 tests, build clean; browser-verified at 390x844 (Start, Resume,
-  no replay on Restart / mode switch / restored session, reduced-motion and low-end both
-  `display:none`). No device test (disclosed). `/verify` queue is 20/5 (over-full).
-- **HEAD:** `035b862a fix(BUG-26): hourly reminder's Update Task opens the hour editor` plus this
-  commit. BUG-25, BUG-26 and D8 are local commits waiting to be pushed so the phone gets the fixes.
+- **2026-11-18 (working tree = C10 shipped: 1-4 tab keys + Escape closes topmost panel, ready to commit):**
+  Pulled forward from Phase 6 by owner decision. `npm run verify` EXIT 0, 53 suites / 710 tests,
+  build clean; browser checks passed with 0 console errors (keys, typing guard, modal guard,
+  inline Escape). C10 → SHIPPED via `plan.js done`; duplicate Phase 6 line removed so status is
+  single. `/verify` queue is 21/5 (over-full) — owner should run `/verify`.
+- **HEAD:** `d56435a0 feat(D8): focus radar ripple...` plus this commit. BUG-26 and D8 are local
+  commits waiting to be pushed so the phone receives them (BUG-25 is already on origin/main).
 - **Servers:** my 3100 server is stopped before commit; port 3000 untouched (owner), 3001/3100 free.
 - **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
-  Phase 1 is closed. Plan tool still names `A4` as "next" although its own line defers it to
-  Phase 7 — do not treat that as the next build. Open Phase 2 options in plain terms: computer
-  keyboard shortcuts (`C10`), time-of-day stats (`E5`), calendar
-  sync (`C7`, large), extra habit reminders (`HD6`, needs APK rebuild). `DS-2` (Astryx token
-  alignment) still blocks Astryx adoption and awaits owner go-ahead + brief.
+  The plan tool still points at `A4`, whose own line defers it to Phase 7 — don't treat it as next.
+  Real open Phase 2 options: `E5` time-of-day stats, `HD6` extra habit reminders (APK rebuild),
+  `C7` calendar sync (large). `DS-2` (Astryx token alignment) still blocks Astryx adoption.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

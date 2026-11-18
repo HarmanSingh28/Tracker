@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import {
   X,
   Clock,
@@ -161,6 +162,8 @@ export function DistributionModal({
       onClose();
     }, 200);
   };
+
+  useEscapeDismiss(shouldRender, handleClose);
 
   if (!shouldRender) return null;
 

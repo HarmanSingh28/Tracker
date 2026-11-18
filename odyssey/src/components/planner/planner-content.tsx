@@ -9,6 +9,7 @@ import { useHabitStore } from "@/lib/stores/habit-store";
 import { db, type ScheduleBlock, type StoredScheduleCategory } from "@/lib/db";
 import { getCachedBlocks, setCachedBlocks } from "@/lib/utils/schedule-block-cache";
 import { useOnBecomeActive, useIsRouteActive } from "@/lib/utils/route-active";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { subscribeHourEdit, getHourEditRequest, clearHourEditRequest } from "@/lib/utils/hour-edit-request";
 import {
   holdFloatingBlock,
@@ -151,6 +152,7 @@ export function PlannerContent() {
   const [focusConnectOpen, setFocusConnectOpen] = useState(false);
   // Post-session "Mark done?" prompt; never writes without the owner's tap.
   const [markDonePrompt, setMarkDonePrompt] = useState<ScheduleBlock | null>(null);
+  useEscapeDismiss(!!markDonePrompt, () => setMarkDonePrompt(null));
   // D5 , Focus Guard nudge (opt-in). "unset" = show one-time enable prompt when eligible.
   const [focusGuardPref, setFocusGuardPref] = useState<FocusGuardPref>(() => {
     if (typeof window === "undefined") return "unset";

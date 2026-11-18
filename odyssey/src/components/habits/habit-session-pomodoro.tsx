@@ -135,7 +135,11 @@ export function HabitSessionPomodoro({
             onBlur={commitDraft}
             onKeyDown={(e) => {
               if (e.key === "Enter") commitDraft();
-              if (e.key === "Escape") setEditing(false);
+              if (e.key === "Escape") {
+                // C10: cancel this inline edit, not the Pomodoro settings sheet.
+                e.stopPropagation();
+                setEditing(false);
+              }
             }}
             className="w-28 text-4xl font-black font-mono text-on-surface text-center bg-surface-container-low border border-primary/40 rounded-2xl py-2 tabular-nums focus:ring-2 focus:ring-primary/40 outline-none"
           />

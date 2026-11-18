@@ -9,6 +9,7 @@
  */
 
 import { useState } from "react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { X } from "lucide-react";
 import { isValidPomodoro, PomodoroSettings } from "@/lib/utils/session-timer";
 
@@ -67,6 +68,7 @@ const NumberStepper = ({ label, value, onChange, min }: NumberStepperProps) => {
 export function PomodoroSettingsModal({ settings, onSave, onClose }: PomodoroSettingsModalProps) {
   const [focusMin, setFocusMin] = useState(settings.focusMin);
   const [relaxMin, setRelaxMin] = useState(settings.relaxMin);
+  useEscapeDismiss(true, onClose);
 
   const preview: PomodoroSettings = { focusMin, relaxMin };
   const valid = isValidPomodoro(preview);

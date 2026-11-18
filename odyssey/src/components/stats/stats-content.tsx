@@ -14,6 +14,7 @@
  */
 import { logWarn, writeString } from "@/lib/utils/logger";
 import { useEffect, useState, useMemo, useRef } from "react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUserStore } from "@/lib/stores/user-store";
@@ -99,6 +100,7 @@ export function StatsContent() {
   const [viewYear, setViewYear] = useState<number>(() => new Date().getFullYear());
   const [viewMonth, setViewMonth] = useState<number>(() => new Date().getMonth());
   const [popupDate, setPopupDate] = useState<string | null>(null);
+  useEscapeDismiss(!!popupDate, () => setPopupDate(null));
   const [reviewSheetOpen, setReviewSheetOpen] = useState(false);
 
   // Long press / tap-and-hold timer refs

@@ -119,6 +119,12 @@
       "brief": "focus start radar ripple on the session clock",
       "status": "SHIPPED",
       "added": "2026-11-18"
+    },
+    {
+      "id": "C10",
+      "brief": "1-4 switch main screens, Escape closes the topmost panel",
+      "status": "SHIPPED",
+      "added": "2026-11-18"
     }
   ]
 }

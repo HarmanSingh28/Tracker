@@ -1,6 +1,7 @@
 "use client";
 
 import { logWarn, readString, writeString } from "@/lib/utils/logger";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { useEffect, useState } from "react";
 import { Sparkles, Download, X, ArrowUpCircle, CheckCircle2, RefreshCw, Smartphone } from "lucide-react";
 import { checkForAppUpdate, downloadAndInstallNativeApk, isAndroidNativeApp, AppUpdateCheckResult } from "@/lib/utils/android-bridge";
@@ -16,6 +17,7 @@ export function AppUpdateModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
+  useEscapeDismiss(isOpen, () => setIsOpen(false));
 
   useEffect(() => {
     // 1. Strictly ignore web browser users (zero network calls / zero popups)

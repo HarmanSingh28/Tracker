@@ -10,6 +10,7 @@ import { syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
 import { setActiveRoute } from "@/lib/utils/route-active";
 import { parseOpenHourParam, requestHourEdit } from "@/lib/utils/hour-edit-request";
 import { isLowEndDevice } from "@/lib/utils/low-end";
+import { useKeyboardShortcuts } from "@/lib/hooks/use-keyboard-shortcuts";
 import { RouteView, prefetchOrder, routeTable, routes, warmOrder } from "./app-routes";
 
 // PERF-5 -- two modals whose job is to appear while the user is already in the
@@ -31,6 +32,7 @@ const AppUpdateModal = dynamic(
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [afterPaint, setAfterPaint] = useState(false);
+  useKeyboardShortcuts();
 
   // P0-T10 means a screen is never remounted, so "I am visible again" is the
   // only signal a screen has to re-read data another screen may have written.

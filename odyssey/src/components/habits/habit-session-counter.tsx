@@ -128,6 +128,8 @@ export function HabitSessionCounter({
             onKeyDown={(e) => {
               if (e.key === "Enter") commitDraft();
               if (e.key === "Escape") {
+                // C10: this key cancels the draft, not the whole session.
+                e.stopPropagation();
                 setEditing(false);
                 setDraft("");
               }

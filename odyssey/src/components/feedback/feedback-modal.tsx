@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import {
   MessageCircle,
   Copy,
@@ -25,6 +26,7 @@ const WHATSAPP_LINK_BASE = "https://wa.me/918219554921";
 export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
   const [copied, setCopied] = useState(false);
   const [message, setMessage] = useState("");
+  useEscapeDismiss(isOpen, onClose);
 
   if (!isOpen) return null;
 

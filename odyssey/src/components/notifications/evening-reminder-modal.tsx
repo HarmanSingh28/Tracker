@@ -6,6 +6,7 @@ import { useUserStore } from "@/lib/stores/user-store";
 import { db } from "@/lib/db";
 import { Moon, Sparkles, X, ChevronRight } from "lucide-react";
 import { getJourneyDayNumber } from "@/lib/utils/journey";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import {
   countPlannedHours,
   dismissalKeyFor,
@@ -147,6 +148,10 @@ export function EveningReminderModal() {
     const tomorrowDayNum = getJourneyDayNumber(user?.createdAt) + 1;
     router.push(`/day-schedule?date=${tomorrowDateStr}&day=${tomorrowDayNum}`);
   };
+
+  // C10: Escape dismisses the reminder the same way the X button does,
+  // including the per-day dismissal key that stops it returning tonight.
+  useEscapeDismiss(isOpen, handleDismiss);
 
   if (!isOpen) return null;
 
