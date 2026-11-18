@@ -1207,6 +1207,18 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 
 **Not checked:** the real phone — the fix is verified in the browser at the phone's exact session shape; the owner should confirm after the next deploy reaches Vercel. No light-mode screenshot pair (structural change only; both themes share the layout). No unit test for the once-per-mount guard (no existing `next/navigation` test infra; the browser repro covers it). Related latent defect found, not fixed: the XX:57 notification's "Update Task" tap dispatches an hour-edit event that **no web listener exists for**, so that button opens nothing — flagging for its own brief.
 
+### 2026-11-18 - BUG-26: the hourly reminder's "Update Task" button now opens the hour editor
+
+**Owner approved the brief, then:** "approved do it". The previous session's BUG-25 investigation had flagged that the phone's hourly reminder dispatches an `odyssey:open-hour-edit` event with `{hour}` but nothing in the web app listened — so both the notification card tap and the "Update Task" action did nothing.
+
+**What shipped.** A one-shot hand-off module (`lib/utils/hour-edit-request.ts`): the shell listens for the event and brings the Planner forward; the Planner waits until it is visible and the requested day's blocks are loaded, then opens the **existing** hour-edit window (the one behind the three-dot menu) for that hour, pre-filled with any block already there. Cold start from a notification is covered too: the APK adds `?openHour=N` to the root URL, so the shell captures that parameter on first client render (before the start-page redirect strips it). The request clears when the window opens; a 2-second duplicate guard absorbs the phone's double delivery (URL + event ~600 ms later). Malformed hours are ignored; the 23:57 notification's hour 0 targets tomorrow, matching the worker's date rule.
+
+**Durable traps:** (1) Next 16's `useRouter()` identity changes on every navigation (BUG-25) — the shell listener uses refs, not `[router]` deps; (2) React Compiler forbids ref writes during render and synchronous setState inside effects — the URL capture is a `useState` initializer and the modal open is a microtask; (3) reading the cold-start URL in a mount effect alone is too late because child effects (the start-page redirect) run first.
+
+**Verified:** the APK's exact event simulated from Stats, from Quick Schedule and on a cold start — lands on the Planner with the correct hour window (pre-filled with an existing block in one case), duplicate delivery does not double-open it, typing works, 0 console errors. `npm run verify` EXIT 0, **52 suites / 708 tests**, build clean. BUG-26 SHIPPED via `plan.js`, queued for `/verify` (queue now 19/5, over-full).
+
+**Not checked:** the real phone (confirm after the next push/deploy). A stale notification tapped hours later opens that hour on today's date — a native change + APK rebuild would be needed to carry the notification's date, deliberately out of scope.
+
 ## §10 Git + task state (the ONE live entry — overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1214,21 +1226,21 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-17 (working tree = BUG-25 fixed: Quick Schedule snap-back to the Planner, ready to commit):**
-  Quick Schedule no longer snaps back: the keep-alive screens render in one stable tree position
-  (entering Quick Schedule no longer remounts all ten screens), and the start-page + wallpaper
-  redirect gates run once per mount. Root causes, repro (70 ms fling) and verification in §9.
-  `npm run verify` EXIT 0, 51 suites / 703 tests. BUG-25 → SHIPPED. `/verify` queue is 18/5
-  (over-full) — the owner should run `/verify`.
-- **HEAD:** `fac81b4f refactor(B14): remove the quick-capture inbox...` plus this commit.
+- **2026-11-18 (working tree = BUG-26 fixed: hourly reminder's "Update Task" opens the hour editor, ready to commit):**
+  The phone's hour-edit signal is now delivered to the Planner's existing edit window (one-shot
+  request; cold-start URL fallback; duplicate guard). BUG-26 → SHIPPED; `npm run verify` EXIT 0,
+  52 suites / 708 tests, build clean; browser-simulated APK event verified from Stats, Quick
+  Schedule and cold start, 0 console errors. `/verify` queue is 19/5 (over-full) — the owner
+  should run `/verify`.
+- **HEAD:** `247ebf54 fix(BUG-25): Quick Schedule snapped back...` plus this commit. Both BUG-25
+  and BUG-26 are local commits waiting to be pushed so the phone gets the fixes.
 - **Servers:** my 3100 server is stopped before commit; port 3000 untouched (owner), 3001/3100 free.
 - **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
-  Phase 1 is closed. Flagged before: **`BUG-5`'s native half** (Kotlin `optInt("currentStreak", 1)`
-  renders an absent streak as 1 on the lock screen — the toolchain hold was stale). `DS-2` (Astryx
-  token alignment) still blocks Astryx adoption and awaits owner go-ahead + brief. Open Phase 2
-  items include `D8`, `E5`, `E7`–`E10`, `E13`, `HD8`–`HD12`, `HD28`, `DS-3`;
-  `HD14`/`HD15` deferred to Phase 7. New flag from this session: the XX:57 notification's
-  "Update Task" tap has no web listener — the button opens nothing (separate brief needed).
+  Phase 1 is closed. Plan tool still names `A4` as "next" although its own line defers it to
+  Phase 7 — do not treat that as the next build. Open Phase 2 options in plain terms: computer
+  keyboard shortcuts (`C10`), focus-start animation (`D8`), time-of-day stats (`E5`), calendar
+  sync (`C7`, large), extra habit reminders (`HD6`, needs APK rebuild). `DS-2` (Astryx token
+  alignment) still blocks Astryx adoption and awaits owner go-ahead + brief.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

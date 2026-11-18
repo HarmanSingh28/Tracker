@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { usePathname, useRouter } from "next/navigation";
 import { Header } from "./header";
 import { BottomNav } from "./bottom-nav";
 import { FloatingFeedbackButton } from "@/components/feedback/feedback-modal";
-import { usePathname } from "next/navigation";
 import { syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
 import { setActiveRoute } from "@/lib/utils/route-active";
+import { parseOpenHourParam, requestHourEdit } from "@/lib/utils/hour-edit-request";
 import { isLowEndDevice } from "@/lib/utils/low-end";
 import { RouteView, prefetchOrder, routeTable, routes, warmOrder } from "./app-routes";
 
@@ -37,6 +38,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setActiveRoute(pathname);
   }, [pathname]);
+
+  // BUG-26: the phone's hourly reminder fires this event when "Update Task"
+  // is tapped. The Planner owns the hour-edit window, so hand it the hour and
+  // bring that screen forward; the request stays pending until the window
+  // opens. Refs keep the listener out of router-identity churn (BUG-25):
+  // Next 16's `useRouter()` is a new object on every navigation.
+  const router = useRouter();
+  const pathnameRef = useRef(pathname);
+  const routerRef = useRef(router);
+  // Captured on first client render, before the start page's redirect strips
+  // the `?openHour=` the APK appends when the app was closed at tap time.
+  // A state initializer (not a ref write during render) also keeps the React
+  // Compiler happy; the value is never rendered, so hydration cannot disagree.
+  const [coldSearch] = useState(() =>
+    typeof window !== "undefined" ? window.location.search : ""
+  );
+
+  useEffect(() => {
+    pathnameRef.current = pathname;
+    routerRef.current = router;
+  }, [pathname, router]);
+
+  useEffect(() => {
+    const onOpenHour = (event: Event) => {
+      const detail = (event as CustomEvent<{ hour?: unknown }>).detail;
+      requestHourEdit(detail?.hour);
+      if (pathnameRef.current !== "/planner") routerRef.current.push("/planner");
+    };
+    const coldHour = parseOpenHourParam(coldSearch);
+    if (coldHour !== null) requestHourEdit(coldHour);
+    window.addEventListener("odyssey:open-hour-edit", onOpenHour);
+    return () => window.removeEventListener("odyssey:open-hour-edit", onOpenHour);
+  }, []);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setAfterPaint(true));

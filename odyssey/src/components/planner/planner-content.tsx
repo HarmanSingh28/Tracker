@@ -1,14 +1,15 @@
 "use client";
 
 import { logWarn, readString, writeString, readJson, writeJson } from "@/lib/utils/logger";
-import { Suspense, useEffect, useState, useMemo, useCallback, useRef } from "react";
+import { Suspense, useEffect, useState, useMemo, useCallback, useRef, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryParam, getQueryParamSnapshot, setQueryParam } from "@/lib/utils/query-params";
 import { useUserStore } from "@/lib/stores/user-store";
 import { useHabitStore } from "@/lib/stores/habit-store";
 import { db, type ScheduleBlock, type StoredScheduleCategory } from "@/lib/db";
 import { getCachedBlocks, setCachedBlocks } from "@/lib/utils/schedule-block-cache";
-import { useOnBecomeActive } from "@/lib/utils/route-active";
+import { useOnBecomeActive, useIsRouteActive } from "@/lib/utils/route-active";
+import { subscribeHourEdit, getHourEditRequest, clearHourEditRequest } from "@/lib/utils/hour-edit-request";
 import {
   holdFloatingBlock,
   releaseFloatingBlock,
@@ -717,12 +718,38 @@ export function PlannerContent() {
     [full24Hours]
   );
 
-  const handleOpenHour = (hour: number, block?: ScheduleBlock | null, endHour?: number) => {
+  const handleOpenHour = useCallback((hour: number, block?: ScheduleBlock | null, endHour?: number) => {
     setEditingHour(hour);
     setEditingEndHour(endHour !== undefined ? endHour : (hour + 1) % 24 === 0 ? 24 : hour + 1);
     setEditingBlock(block || null);
     setIsEditModalOpen(true);
-  };
+  }, []);
+
+  // BUG-26: a reminder tap asks for an hour while ANY screen is on top. Wait
+  // until this screen is actually visible and the requested day is loaded,
+  // then open the SAME window the three-dot menu uses, pre-filled with the
+  // block already on that hour (if any). Consuming the request is what keeps
+  // it from reopening on the next navigation.
+  const pendingHourEdit = useSyncExternalStore(
+    subscribeHourEdit,
+    getHourEditRequest,
+    () => null
+  );
+  const plannerActive = useIsRouteActive("/planner");
+  useEffect(() => {
+    if (!pendingHourEdit || !plannerActive) return;
+    if (pendingHourEdit.date !== selectedDate) {
+      setQueryParam("date", pendingHourEdit.date);
+      return;
+    }
+    if (loadedDate !== selectedDate) return;
+    // Deferred one microtask: opening the window sets state in four places,
+    // and doing that inside the effect would cascade a synchronous render.
+    queueMicrotask(() => {
+      handleOpenHour(pendingHourEdit.hour, findOccupantAtHour(dayBlocks, pendingHourEdit.hour));
+      clearHourEditRequest();
+    });
+  }, [pendingHourEdit, plannerActive, selectedDate, loadedDate, dayBlocks, handleOpenHour]);
 
   // Read the two boxes the hand-off travels between, before the state update that
   // takes the card off its hour. Nothing here writes data: if either box is
