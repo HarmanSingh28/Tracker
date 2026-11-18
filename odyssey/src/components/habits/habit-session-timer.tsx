@@ -16,6 +16,7 @@ import { type Habit } from "@/lib/db";
 import { formatStopwatch } from "@/lib/utils/session-timer";
 import { getHabitColor } from "@/lib/utils/habit-colors";
 import { Check, Pause, Play, RotateCcw } from "lucide-react";
+import { SessionStartRipple } from "./session-start-ripple";
 
 interface HabitSessionTimerProps {
   /** Null = the block-entry free session (D1/ADR 0009): no habit, so the
@@ -30,6 +31,8 @@ interface HabitSessionTimerProps {
   paused: boolean;
   /** Running minutes already logged for the day (the overshoot caption). */
   loggedValue: number;
+  /** D8: increments on every Start/Resume, re-keying the one-shot radar burst. */
+  startPulse: number;
   onToggle: () => void;
   onRestart: () => void;
 }
@@ -44,6 +47,7 @@ export function HabitSessionTimer({
   running,
   paused,
   loggedValue,
+  startPulse,
   onToggle,
   onRestart,
 }: HabitSessionTimerProps) {
@@ -88,6 +92,7 @@ export function HabitSessionTimer({
             {reached ? "Focused  -  target reached" : targetMs === 0 ? "Focused time" : "Remaining"}
           </span>
         </div>
+        {startPulse > 0 && <SessionStartRipple key={startPulse} />}
       </div>
 
       {reached && (

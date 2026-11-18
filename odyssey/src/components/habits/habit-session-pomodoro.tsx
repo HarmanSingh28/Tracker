@@ -20,6 +20,7 @@ import { type Habit } from "@/lib/db";
 import { formatStopwatch, PomodoroSettings } from "@/lib/utils/session-timer";
 import { getHabitColor } from "@/lib/utils/habit-colors";
 import { Check, Pause, Play, RotateCcw } from "lucide-react";
+import { SessionStartRipple } from "./session-start-ripple";
 
 interface HabitSessionPomodoroProps {
   /** Null = the block-entry free session (D1/ADR 0009): neutral ring colour. */
@@ -35,6 +36,8 @@ interface HabitSessionPomodoroProps {
   bankedMinutes: number;
   /** How many focus minutes are needed to mark the habit done for the day. */
   targetMinutes: number;
+  /** D8: increments on every Start/Resume, re-keying the one-shot radar burst. */
+  startPulse: number;
   onToggle: () => void;
   onRestart: () => void;
   /** Called when user edits the current phase duration while paused. */
@@ -53,6 +56,7 @@ export function HabitSessionPomodoro({
   paused,
   bankedMinutes,
   targetMinutes,
+  startPulse,
   onToggle,
   onRestart,
   onEditPhaseDuration,
@@ -140,6 +144,8 @@ export function HabitSessionPomodoro({
             {formatStopwatch(remaining)}
           </span>
         )}
+
+        {startPulse > 0 && <SessionStartRipple key={startPulse} />}
       </div>
 
       {/* tap to edit hint */}

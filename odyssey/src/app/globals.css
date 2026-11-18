@@ -1061,6 +1061,70 @@ button, a, input, select {
   }
 }
 
+/* D8: the focus-start radar burst (2026-11-18). Three rings radiate once from
+   the session clock when the user presses Start, then settle to opacity 0.
+   It is one shot, not a loop: the element is re-mounted per start and holds its
+   final frame, so nothing needs a timer, an animationend listener or cleanup.
+
+   Transform and opacity only, deliberately: `keystonePulse` (M2) animates
+   `box-shadow`, which PERF-9 records as a paint violation, and a focus start
+   must not add a second one on the screen that is about to hold steady for 25
+   minutes. Keyframes live inside `no-preference` for the same reason as
+   `holdRimPulse` above. */
+.session-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.session-ripple-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, var(--primary) 65%, transparent);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sessionRipple {
+    0% {
+      transform: scale(0.78);
+      opacity: 0;
+    }
+    14% {
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
+
+  .session-ripple-ring {
+    animation: sessionRipple 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .session-ripple-ring:nth-child(2) {
+    animation-delay: 170ms;
+  }
+
+  .session-ripple-ring:nth-child(3) {
+    animation-delay: 340ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-ripple {
+    display: none;
+  }
+}
+
+/* Low-end devices get the same answer as every other decorative motion: none. */
+html[data-lowend] .session-ripple {
+  display: none;
+}
+
 /* ===== PERF-9c — reduced motion for everything the gated pattern above =====
    The house convention is deliberate and good: each custom animation puts its
    @keyframes inside a `no-preference` query and adds a `reduce` rule by hand,

@@ -145,6 +145,17 @@ export function HabitSessionModal({
   // Session mode (simple timer vs Pomodoro).
   const [sessionMode, setSessionMode] = useState<SessionMode>("simple");
 
+  // D8: bumped by every Start/Resume. It is the ripple's React key, so a second
+  // start re-mounts the element and replays the burst from frame 0.
+  const [startPulse, setStartPulse] = useState(0);
+
+  // Switching modes mounts the other view, which would mount the ripple with a
+  // stale pulse and replay a burst that no Start press asked for.
+  const changeMode = (mode: SessionMode) => {
+    setSessionMode(mode);
+    setStartPulse(0);
+  };
+
   // Load persisted session on mount , survives page reloads and app closes.
   // useLayoutEffect: the session must be restored before paint so the timer
   // resumes at the correct time, not at 00:00 for one frame.
@@ -275,6 +286,8 @@ export function HabitSessionModal({
         const next = startPomodoro(pomodoro, Date.now());
         setPomodoro(next);
         setNowMs(next.startedAt ?? Date.now());
+        // D8: the radar burst fires on the moment focus begins, not on phases.
+        setStartPulse((n) => n + 1);
         // Immediately persist so the running session survives an app close.
         savePomodoroSession(next, pomodoroSettings);
       }
@@ -288,6 +301,7 @@ export function HabitSessionModal({
       const next = startTimer(timer, Date.now());
       setTimer(next);
       setNowMs(next.startedAt ?? Date.now());
+      setStartPulse((n) => n + 1);
     }
   };
 
@@ -464,7 +478,7 @@ export function HabitSessionModal({
             <div className="inline-flex rounded-xl bg-surface-container-low border border-outline/10 p-1">
               <button
                 type="button"
-                onClick={() => setSessionMode("simple")}
+                onClick={() => changeMode("simple")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                   sessionMode === "simple"
                     ? "bg-primary/15 text-primary shadow-sm"
@@ -476,7 +490,7 @@ export function HabitSessionModal({
               </button>
               <button
                 type="button"
-                onClick={() => setSessionMode("pomodoro")}
+                onClick={() => changeMode("pomodoro")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                   sessionMode === "pomodoro"
                     ? "bg-primary/15 text-primary shadow-sm"
@@ -503,6 +517,7 @@ export function HabitSessionModal({
               paused={!pomRunning && pomodoro.phaseElapsedMs > 0}
               bankedMinutes={pomodoro.bankedMinutes}
               targetMinutes={0}
+              startPulse={startPulse}
               onToggle={handleToggle}
               onRestart={handleRestart}
               onEditPhaseDuration={handleEditPhaseDuration}
@@ -515,6 +530,7 @@ export function HabitSessionModal({
               running={running}
               paused={!running && timer.accumulatedMs > 0}
               loggedValue={0}
+              startPulse={startPulse}
               onToggle={handleToggle}
               onRestart={handleRestart}
             />
@@ -540,6 +556,7 @@ export function HabitSessionModal({
               paused={!pomRunning && pomodoro.phaseElapsedMs > 0}
               bankedMinutes={pomodoro.bankedMinutes}
               targetMinutes={targetMinutes}
+              startPulse={startPulse}
               onToggle={handleToggle}
               onRestart={handleRestart}
               onEditPhaseDuration={handleEditPhaseDuration}
@@ -552,6 +569,7 @@ export function HabitSessionModal({
               running={running}
               paused={!running && timer.accumulatedMs > 0}
               loggedValue={currentValue}
+              startPulse={startPulse}
               onToggle={handleToggle}
               onRestart={handleRestart}
             />

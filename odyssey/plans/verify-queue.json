@@ -113,6 +113,12 @@
       "brief": "Hourly reminder's Update Task button opens the hour editor as promised",
       "status": "SHIPPED",
       "added": "2026-11-18"
+    },
+    {
+      "id": "D8",
+      "brief": "focus start radar ripple on the session clock",
+      "status": "SHIPPED",
+      "added": "2026-11-18"
     }
   ]
 }

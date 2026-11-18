@@ -1219,6 +1219,22 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 
 **Not checked:** the real phone (confirm after the next push/deploy). A stale notification tapped hours later opens that hour on today's date — a native change + APK rebuild would be needed to carry the notification's date, deliberately out of scope.
 
+### 2026-11-18 - D8: the focus session announces its own start (radar/ripple, decoration only)
+
+**Owner instruction:** D8 was scoped down and approved as "just animation and nothing functional", then "do it, approved". The animation was put on **Start**, not on opening the session.
+
+**What the owner sees.** Pressing Start or Resume on a focus session sends three thin rings outward from the clock; they fade out over about a second and stop. Nothing else changes: no data is read or written, no timer is created, nothing is logged, and no copy or artwork suggests other people are training somewhere — the research line D8 came from bundled the radar with a "finding focus peers" reading, and D4 (presence) is still `NOT BUILT`, so that half was deliberately not followed.
+
+**How it is built.** Three spans inside the clock's 200px circle, `aria-hidden`, animating transform and opacity only (a `box-shadow` pulse is the paint cost PERF-9 already recorded against `keystonePulse`). Keyframes live inside a `prefers-reduced-motion: no-preference` query; under `reduce`, and on a device flagged `html[data-lowend]`, the element is `display:none`. One shot, no timer and no `animationend` listener: the element is re-mounted through a changing React key on each start and simply holds its final (invisible) frame, so there is nothing to clean up and no state to get out of sync.
+
+**When it fires.** Only in the two branches where focus actually begins: the stopwatch's start path and the Pomodoro's start path (which also covers Resume, because a paused session is "not running"). It does not fire on Restart, on Pause/Stop, on a Pomodoro phase change, on a session restored from storage, or when switching Simple <-> Pomodoro — the pulse counter resets on the mode switch, because mounting the other view would otherwise replay a burst nobody asked for. That last one was caught in the browser, not in review.
+
+**Browser-verified** on my own 3100 server at 390x844 (production build): rings appear and stagger on Start (roughly 0.29 / 0.45 / 0 opacity across the three at ~220ms) and on Resume; the element stays mounted but inert after Stop; Restart does not re-key it; a second Start does; `prefers-reduced-motion: reduce` and `data-lowend` both compute `display:none`. Screenshots in the workspace root: `ripple-slow.png` (animation slowed via CDP so the rings are visible) and `ripple-real.png` (real speed).
+
+**Gates:** `npm run verify` EXIT 0 — typecheck clean, lint 0 errors, **52 suites / 708 tests**, build 13 routes. No new unit test: this is CSS plus one prop thread, and the repo has no component-test harness, so the browser pass is the evidence. My 3100 server is stopped; 3000 untouched.
+
+**Disclosed gaps:** no device test — the phone's WebView is the one place where a 1.55 scale over a 200px clock could read differently, and it was not checked. The `/verify` queue is **20/5** (over-full since 2026-11-12); `/verify` only handles exactly 5, so the batch audit is overdue and no longer covers what it holds.
+
 ## §10 Git + task state (the ONE live entry — overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1226,19 +1242,20 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-18 (working tree = BUG-26 fixed: hourly reminder's "Update Task" opens the hour editor, ready to commit):**
-  The phone's hour-edit signal is now delivered to the Planner's existing edit window (one-shot
-  request; cold-start URL fallback; duplicate guard). BUG-26 → SHIPPED; `npm run verify` EXIT 0,
-  52 suites / 708 tests, build clean; browser-simulated APK event verified from Stats, Quick
-  Schedule and cold start, 0 console errors. `/verify` queue is 19/5 (over-full) — the owner
-  should run `/verify`.
-- **HEAD:** `247ebf54 fix(BUG-25): Quick Schedule snapped back...` plus this commit. Both BUG-25
-  and BUG-26 are local commits waiting to be pushed so the phone gets the fixes.
+- **2026-11-18 (working tree = D8 shipped: the focus session's start animation, ready to commit):**
+  Starting (or resuming) a focus session now sends three thin rings out from the clock once,
+  then they disappear. Decoration only: no data, no timer, no logging, nothing about other
+  people. Hidden under reduced motion and on low-end devices. D8 → SHIPPED; `npm run verify`
+  EXIT 0, 52 suites / 708 tests, build clean; browser-verified at 390x844 (Start, Resume,
+  no replay on Restart / mode switch / restored session, reduced-motion and low-end both
+  `display:none`). No device test (disclosed). `/verify` queue is 20/5 (over-full).
+- **HEAD:** `035b862a fix(BUG-26): hourly reminder's Update Task opens the hour editor` plus this
+  commit. BUG-25, BUG-26 and D8 are local commits waiting to be pushed so the phone gets the fixes.
 - **Servers:** my 3100 server is stopped before commit; port 3000 untouched (owner), 3001/3100 free.
 - **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`.
   Phase 1 is closed. Plan tool still names `A4` as "next" although its own line defers it to
   Phase 7 — do not treat that as the next build. Open Phase 2 options in plain terms: computer
-  keyboard shortcuts (`C10`), focus-start animation (`D8`), time-of-day stats (`E5`), calendar
+  keyboard shortcuts (`C10`), time-of-day stats (`E5`), calendar
   sync (`C7`, large), extra habit reminders (`HD6`, needs APK rebuild). `DS-2` (Astryx token
   alignment) still blocks Astryx adoption and awaits owner go-ahead + brief.
 

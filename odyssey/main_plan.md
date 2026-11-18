@@ -345,7 +345,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 90 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 38 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 37 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 12 open |
@@ -503,7 +503,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **D2** -- Timer choices: stopwatch / countdown / Pomodoro layouts. `SHIPPED` · spec: `plans/phase-2.md L71`
 - [ ] **D3** -- Subject/category analytics for sessions. `NOT BUILT` · spec: `plans/phase-2.md L72`
 - [x] **D5** -- Focus Guard nudge. `SHIPPED` · spec: `plans/phase-2.md L73`
-- [ ] **D8** -- Focus start animation (radar/ripple). `NOT BUILT` · spec: `plans/phase-2.md L74`
+- [x] **D8** -- Focus start animation (radar/ripple). `SHIPPED` · spec: `plans/phase-2.md L74`
 - [ ] **D4** -- Focus rooms/presence. `NOT BUILT` · spec: `plans/phase-2.md L75`
 - [ ] **D6** -- App/site blocking + Study Mode (allow-list YouTube). `NOT BUILT` · spec: `plans/phase-2.md L76`
 - [ ] **D7** -- Social unlock with avatar consequences. `NOT BUILT` · spec: `plans/phase-2.md L77`
