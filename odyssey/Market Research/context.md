@@ -1303,6 +1303,14 @@ surface was added, so no screenshot pair was needed.
 "one notification, not two" behaviour are build-verified only. `/verify` queue is
 23/5 - owner should run `/verify`.
 
+### 2026-11-19 - Release: rebuilt debug APK published
+
+`public/downloads/odyssey-latest.apk` replaced with the fresh `:app:assembleDebug`
+output (SHA-256 `35a9473c02c910d...`), so HD6 and HD9 are in the installable build.
+Version code/name were left at 13 / 1.3.8, following the 2026-11-18 release commit
+which refreshed the APK without a version bump - the owner installs this APK
+directly. No device test.
+
 ## §10 Git + task state (the ONE live entry - overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1310,15 +1318,13 @@ surface was added, so no screenshot pair was needed.
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-19 (working tree = HD9 shipped, pending this commit):**
-  `feat(HD9)` extends the HD6 alarm worker with a fixed-time gate and a missed-
-  yesterday flag; the two features share one alarm and one notification, with
-  different wording. ADR 0011 covers both. `plan.js done HD9` + queue + this
-  write-back land in the same commit. Previous commit `56bb421e` shipped HD6;
-  `5e136130` applied the earlier plan decisions. Unrelated `.mcp-servers` /
-  `scroll*` left unstaged.
-- **HEAD:** `56bb421e feat(HD6): per-habit reminder time in the habit edit page, with Android alarms` plus this HD9 commit.
-- **Servers:** my server is on 3100 until the final browser check; it must be down before the session ends. Port 3000 untouched (owner).
+- **2026-11-19 (working tree = rebuilt APK published, pending this commit):**
+  Commits `56bb421e` (HD6) and `125490c5` (HD9) shipped the per-habit reminder
+  and fixed-time nudge; the fresh debug APK is now copied to
+  `public/downloads/odyssey-latest.apk`. No version bump, per the 2026-11-18
+  release precedent. Unrelated `.mcp-servers` / `scroll*` left unstaged.
+- **HEAD:** `125490c5 feat(HD9): never-miss-twice nudge only for habits with a fixed time` plus this APK commit.
+- **Servers:** my 3100 server is down and the browser is closed; port 3000 untouched (owner).
 - **Next feature:** **HD7** still awaits the owner's requested wording (they said they wanted to modify it but have not said how). `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next. `/verify` queue is 23/5 - owner should run `/verify`.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
