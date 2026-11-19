@@ -43,7 +43,8 @@ src: `MASTER_TODO_REVISED.md §19 L1108–1116`
 
 - [ ] **AI-17** — Natural-language habit creation. `NOT BUILT` · also: `I17`
 - [ ] **AI-18** — Natural-language schedule command. `NOT BUILT` · also: `I17`
-- [ ] **AI-19** — Conversational AI onboarding profiler. `NOT BUILT` · also: `A4`, `I18`
+- [ ] **A4** — Optional AI assessment/coach (onboarding). `NOT BUILT` · moved from Phase 2. Optional, skippable AI-style assessment/coach in first run to personalize setup; must not obscure price or require payment. No AI exists in the app today (this is Phase 7 scope).
+- [ ] **AI-19** — Conversational AI onboarding profiler. `NOT BUILT` · also: `I18`
 - [ ] **AI-20** — AI habit & routine architect (multi-week blueprints). `NOT BUILT`
 - [ ] **AI-21** — Personalized AI weekly coach narrative. `NOT BUILT` · also: `I22`
 - [ ] **AI-22** — Habit recommendation engine. `NOT BUILT` · also: `I22`, `SCI-7`
