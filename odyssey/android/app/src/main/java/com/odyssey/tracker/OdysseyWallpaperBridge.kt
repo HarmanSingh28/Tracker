@@ -49,6 +49,7 @@ class OdysseyWallpaperBridge(
             if (success) {
                 try {
                     OdysseyCadenceNotificationWorker.scheduleNextCadenceNotification(context)
+                    OdysseyHabitReminderWorker.armHabitReminders(context)
                 } catch (e: Exception) {
                     Log.w("OdysseyBridge", "Could not arm cadence notification: ${e.message}")
                 }
@@ -85,6 +86,7 @@ class OdysseyWallpaperBridge(
             if (success) {
                 try {
                     OdysseyCadenceNotificationWorker.scheduleNextCadenceNotification(context)
+                    OdysseyHabitReminderWorker.armHabitReminders(context)
                 } catch (e: Exception) {
                     Log.w("OdysseyBridge", "Could not arm cadence notification: ${e.message}")
                 }
@@ -126,6 +128,7 @@ class OdysseyWallpaperBridge(
         return try {
             prefs.edit().putBoolean("cadence_notifications_enabled", true).apply()
             OdysseyCadenceNotificationWorker.scheduleNextCadenceNotification(context)
+            OdysseyHabitReminderWorker.armHabitReminders(context)
             true
         } catch (e: Exception) {
             Log.e("OdysseyBridge", "Failed to enable cadence notifications: ${e.message}")
@@ -137,6 +140,7 @@ class OdysseyWallpaperBridge(
     fun disableCadenceNotifications(): Boolean {
         return try {
             OdysseyCadenceNotificationWorker.cancelCadenceNotification(context)
+            OdysseyHabitReminderWorker.cancelHabitReminders(context)
             prefs.edit().putBoolean("cadence_notifications_enabled", false).apply()
             true
         } catch (e: Exception) {
@@ -165,6 +169,7 @@ class OdysseyWallpaperBridge(
     fun armCadenceNotification(): Boolean {
         return try {
             OdysseyCadenceNotificationWorker.scheduleNextCadenceNotification(context)
+            OdysseyHabitReminderWorker.armHabitReminders(context)
             true
         } catch (e: Exception) {
             Log.e("OdysseyBridge", "Failed to arm cadence notification: ${e.message}", e)

@@ -12,22 +12,30 @@ import { FormLabel } from "./form-section";
 interface HabitTimeFieldProps {
   value: string;
   onChange: (value: string) => void;
+  /** Defaults keep the original habit-planning wording; the reminder reuses this control. */
+  label?: string;
+  hint?: string | null;
+  ariaLabel?: string;
 }
 
-export function HabitTimeField({ value, onChange }: HabitTimeFieldProps) {
+export function HabitTimeField({
+  value,
+  onChange,
+  label = "What time?",
+  hint = "Optional  -  leave empty if the habit can happen anytime.",
+  ariaLabel = "What time of day",
+}: HabitTimeFieldProps) {
   return (
     <div className="space-y-1.5">
-      <FormLabel>What time?</FormLabel>
+      <FormLabel>{label}</FormLabel>
       <input
         type="time"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        aria-label="What time of day"
+        aria-label={ariaLabel}
         className="w-full bg-surface-container-lowest text-on-surface rounded-2xl py-3.5 px-4 border border-outline/15 focus:border-primary focus:ring-1 focus:ring-primary shadow-sm text-sm font-semibold transition-all"
       />
-      <p className="text-[11px] text-on-surface-variant/70 px-1">
-        Optional  -  leave empty if the habit can happen anytime.
-      </p>
+      {hint ? <p className="text-[11px] text-on-surface-variant/70 px-1">{hint}</p> : null}
     </div>
   );
 }

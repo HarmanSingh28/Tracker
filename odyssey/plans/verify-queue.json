@@ -125,6 +125,12 @@
       "brief": "1-4 switch main screens, Escape closes the topmost panel",
       "status": "SHIPPED",
       "added": "2026-11-18"
+    },
+    {
+      "id": "HD6",
+      "brief": "per-habit reminder time in habit edit settings (Android alert, empty = off)",
+      "status": "SHIPPED",
+      "added": "2026-11-19"
     }
   ]
 }

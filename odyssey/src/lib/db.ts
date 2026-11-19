@@ -352,6 +352,8 @@ export interface Habit {
   color?: string; // optional override for habit color
   emergencyVersion?: string; // minimal fall-back, e.g. "Read 1 page"
   timeOfDay?: string; // e.g. "06:30 AM"
+  /** HD6: HH:MM from a time input. Empty/absent means no reminder is armed. */
+  reminderTime?: string;
   frequency: 'daily' | 'weekly';
   targetDaysPerWeek?: number;
   targetDays?: number[]; // [1..7] where 1=Mon, 2=Tue, ..., 7=Sun

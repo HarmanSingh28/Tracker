@@ -7,6 +7,16 @@ import { isHabitComplete } from '../utils/habit-completion';
 import { buildDaysDoneMap, countDaysDoneForHabit } from '../utils/compliance';
 import { readHabitCache, writeHabitCache, clearHabitCache } from '../habit-cache';
 import { triggerStreaksConfetti } from '../utils/confetti';
+import { syncCurrentScheduleToNative } from '../utils/android-bridge';
+
+/**
+ * HD6: the phone's alarms read completion flags from the synced schedule, so a
+ * habit ticked after the last push would otherwise still nag at its reminder
+ * time. The bridge debounces, so a burst of edits costs one push.
+ */
+function refreshNativeReminders(date: string) {
+  if (date === getLocalTodayStr()) void syncCurrentScheduleToNative();
+}
 
 interface HabitState {
   habits: Habit[];
@@ -244,6 +254,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
     set((state) => ({
       habits: state.habits.map((h) => (h.id === id ? { ...h, ...updates } : h)),
     }));
+    refreshNativeReminders(getLocalTodayStr());
   },
 
   toggleHabitLog: async (userId, habitId, date) => {
@@ -382,6 +393,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
       }));
     }
 
+    refreshNativeReminders(date);
     return isCompleted;
   },
 
@@ -501,6 +513,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
         } : h)
       }));
     }
+    refreshNativeReminders(date);
   },
 
   markHabitSlip: async (userId, habitId, date, slipped) => {
@@ -576,6 +589,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
         }));
       }
     }
+    refreshNativeReminders(date);
   },
 
   deleteHabit: async (id) => {
@@ -583,6 +597,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
     set((state) => ({
       habits: state.habits.filter(h => h.id !== id)
     }));
+    refreshNativeReminders(getLocalTodayStr());
   },
 
   pauseHabit: async (id, days) => {
@@ -600,6 +615,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
     set((state) => ({
       habits: state.habits.map((h) => (h.id === id ? { ...h, ...updates } : h)),
     }));
+    refreshNativeReminders(getLocalTodayStr());
   },
 
   resumeHabit: async (id) => {
@@ -624,6 +640,7 @@ const valuesMap: Record<string, Record<string, number>> = {};
         ),
       }));
     }
+    refreshNativeReminders(today);
   },
 
   restoreHabit: async (id) => {

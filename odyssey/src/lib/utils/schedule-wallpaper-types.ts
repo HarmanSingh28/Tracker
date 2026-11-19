@@ -16,6 +16,8 @@ export interface WallpaperData {
   topClockOffset?: number;
   userStreak?: number;
   completedHabitIds?: string[];
+  /** HD6: ids planned on `dateStr`. Absent means no habit reminders are armed. */
+  scheduledHabitIds?: string[];
 }
 
 export interface HourlyBlock {

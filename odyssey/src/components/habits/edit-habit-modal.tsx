@@ -13,6 +13,7 @@ import { UnitPicker } from "@/components/habits/unit-picker";
 import { IconGridPicker } from "@/components/habits/icon-grid-picker";
 import { SchedulePicker } from "@/components/habits/schedule-picker";
 import { HabitTimeField } from "@/components/habits/habit-time-field";
+import { HabitReminderSection } from "@/components/habits/habit-reminder-section";
 import { periodFromTime } from "@/lib/utils/time-period";
 import { FormSection, FormLabel } from "@/components/habits/form-section";
 import { HabitFormPreview } from "@/components/habits/habit-form-preview";
@@ -57,6 +58,8 @@ interface EditHabitModalProps {
       targetDays?: number[];
       /** The wall-clock time the user typed ("HH:MM"); empty means anytime. */
       timeOfDay?: string;
+      /** HD6: "HH:MM" for the phone alert; empty means no reminder. */
+      reminderTime?: string;
       period?: "morning" | "afternoon" | "evening";
       priority?: "critical" | "focus" | "optional";
       cue?: string;
@@ -104,6 +107,7 @@ export function EditHabitModal({
   const [icon, setIcon] = useState("🧘");
   const [selectedDays, setSelectedDays] = useState<number[]>([1, 2, 3, 4, 5]);
   const [habitTime, setHabitTime] = useState<string>("");
+  const [reminderTime, setReminderTime] = useState<string>("");
   const [priority, setPriority] = useState<"critical" | "focus" | "optional">("focus");
   const [cue, setCue] = useState("");
   const [reward, setReward] = useState("");
@@ -116,6 +120,7 @@ export function EditHabitModal({
   // the form calm: nothing optional is open until asked for.
   const [openMotivation, setOpenMotivation] = useState(false);
   const [openLook, setOpenLook] = useState(false);
+  const [openReminder, setOpenReminder] = useState(false);
 
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   // B13 , the sheet's pause picker is folded by default.
@@ -166,6 +171,8 @@ export function EditHabitModal({
       // those must not appear as a bogus time in the field.
       const storedTime = habit.timeOfDay ?? "";
       setHabitTime(/^\d{2}:\d{2}$/.test(storedTime) ? storedTime : "");
+      const storedReminder = habit.reminderTime ?? "";
+      setReminderTime(/^\d{2}:\d{2}$/.test(storedReminder) ? storedReminder : "");
       if (habit.priority) {
         setPriority(habit.priority);
       }
@@ -221,6 +228,7 @@ export function EditHabitModal({
       targetDaysPerWeek: selectedDays.length,
       targetDays: selectedDays,
       timeOfDay: habitTime || undefined,
+      reminderTime: reminderTime || undefined,
       period: periodFromTime(habitTime),
       priority,
       cue: cue.trim() || undefined,
@@ -586,6 +594,13 @@ export function EditHabitModal({
               <PriorityPicker value={priority} onChange={setPriority} />
               <ColorPicker value={color} onChange={setColor} />
             </FormSection>
+
+            <HabitReminderSection
+              value={reminderTime}
+              onChange={setReminderTime}
+              open={openReminder}
+              onToggle={() => setOpenReminder((v) => !v)}
+            />
 
             {/* Live preview  -  the row you are about to save, as edited. */}
             <HabitFormPreview

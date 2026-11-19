@@ -56,6 +56,17 @@
             </intent-filter>
         </receiver>
 
+        <!-- HD6: per-habit reminder alarms, also re-armed after a reboot -->
+        <receiver
+            android:name=".OdysseyHabitReminderWorker"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.odyssey.tracker.ACTION_HABIT_REMINDER" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Odyssey Notification Action Receiver ("Roger that") -->
         <receiver
             android:name=".OdysseyNotificationActionReceiver"

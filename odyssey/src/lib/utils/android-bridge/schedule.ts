@@ -1,6 +1,8 @@
 import { type WallpaperData, build24HourlyBlocks } from "../schedule-wallpaper-types";
+import { db, type Habit, type HabitLog } from "../../db";
+import { isHabitComplete } from "../habit-completion";
+import { isHabitScheduledOnDate } from "../habit-colors";
 import { logWarn, writeString } from "@/lib/utils/logger";
-import { db } from "../../db";
 import { calculateRank, getRankInfo } from "../gamification";
 import {
   nativeBridge,
@@ -21,10 +23,37 @@ import {
  */
 
 /**
+ * HD6: the readiness sets the native habit alarm reads. Both are computed here,
+ * with the same scheduled/completion predicates the app uses everywhere else, so
+ * Kotlin only ever checks membership instead of re-deriving the rules.
+ */
+export function buildHabitReminderIds(
+  habits: Habit[],
+  logs: HabitLog[],
+  dateStr: string
+): { scheduledHabitIds: string[]; completedHabitIds: string[] } {
+  const logByHabit = new Map<string, HabitLog>();
+  for (const log of logs) {
+    if (log.date === dateStr) logByHabit.set(log.habitId, log);
+  }
+
+  const scheduledHabitIds: string[] = [];
+  const completedHabitIds: string[] = [];
+  for (const habit of habits) {
+    if (habit.archivedAt) continue;
+    if (isHabitScheduledOnDate(habit, dateStr)) scheduledHabitIds.push(habit.id);
+    if (isHabitComplete(habit, logByHabit.get(habit.id))) completedHabitIds.push(habit.id);
+  }
+  return { scheduledHabitIds, completedHabitIds };
+}
+
+/**
  * Generates the standardized 24-hour and habit payload for native wallpaper sync.
  */
 export function buildNativeSchedulePayload(data: WallpaperData): string {
   const full24 = build24HourlyBlocks(data.blocks);
+  const scheduled = new Set(data.scheduledHabitIds ?? []);
+  const completed = new Set(data.completedHabitIds ?? []);
 
   // Pass all active habits with period & timeOfDay so both JS and native Android can dynamically switch them
   const habitsList = (data.habits && data.habits.length > 0)
@@ -36,6 +65,9 @@ export function buildNativeSchedulePayload(data: WallpaperData): string {
         category: h.category || "Habit Track",
         period: h.period || "",
         timeOfDay: h.timeOfDay || "",
+        reminderTime: h.reminderTime || "",
+        scheduledToday: scheduled.has(h.id),
+        completedToday: completed.has(h.id),
       }))
     : [
         // Placeholders for a user who has not created a habit yet. They
@@ -258,6 +290,18 @@ export async function syncCurrentScheduleToNative(targetDateStr?: string): Promi
           .equals(user.id)
           .toArray();
 
+        // HD6: log writes for both the target day and today, so the payload
+        // pushed to the phone knows which habits are planned and already done.
+        const logsForDate = async (dateStr: string) =>
+          (await db.habitLogs.where("date").equals(dateStr).toArray())
+            .filter((log) => log.userId === user.id);
+        const activeFlags = buildHabitReminderIds(
+          habits, await logsForDate(activeDateStr), activeDateStr
+        );
+        const todayFlags = activeDateStr === todayStr
+          ? activeFlags
+          : buildHabitReminderIds(habits, await logsForDate(todayStr), todayStr);
+
         const rankInfo = getRankInfo(calculateRank(user.streak ?? 0));
         const plannedHours = blocks.length;
         const activeDay = user.streak > 0 ? user.streak : 1;
@@ -279,6 +323,8 @@ export async function syncCurrentScheduleToNative(targetDateStr?: string): Promi
           habits,
           showClockGuide: false,
           includeHobbies: true,
+          completedHabitIds: activeFlags.completedHabitIds,
+          scheduledHabitIds: activeFlags.scheduledHabitIds,
         };
 
         const res = await syncScheduleDataToNative(wallpaperData);
@@ -297,6 +343,8 @@ export async function syncCurrentScheduleToNative(targetDateStr?: string): Promi
             dateStr: todayStr,
             formattedDate: now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }),
             blocks: todayBlocks,
+            completedHabitIds: todayFlags.completedHabitIds,
+            scheduledHabitIds: todayFlags.scheduledHabitIds,
           };
           await syncScheduleDataToNative(todayWallpaperData);
         }

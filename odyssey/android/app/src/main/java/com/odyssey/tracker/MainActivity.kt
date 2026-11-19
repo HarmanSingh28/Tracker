@@ -69,8 +69,9 @@ class MainActivity : AppCompatActivity() {
         window.statusBarColor = Color.BLACK
         window.navigationBarColor = Color.BLACK
 
-        // Ensure notification channel is created
+        // Ensure notification channels are created
         OdysseyCadenceNotificationWorker.ensureNotificationChannel(this)
+        OdysseyHabitReminderWorker.ensureChannel(this)
 
         // Request POST_NOTIFICATIONS permission on Android 13+ (API 33+)
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
@@ -84,6 +85,7 @@ class MainActivity : AppCompatActivity() {
         val notificationsEnabled = prefs.getBoolean("cadence_notifications_enabled", true)
         if (notificationsEnabled) {
             OdysseyCadenceNotificationWorker.scheduleNextCadenceNotification(this)
+            OdysseyHabitReminderWorker.armHabitReminders(this)
         }
 
         // One-time migration (runs once, first launch after the wallpaper
@@ -246,6 +248,7 @@ class MainActivity : AppCompatActivity() {
         if (requestCode == PERMISSION_REQUEST_CODE) {
             if (grantResults.isNotEmpty() && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 OdysseyCadenceNotificationWorker.scheduleNextCadenceNotification(this)
+                OdysseyHabitReminderWorker.armHabitReminders(this)
             }
         }
     }

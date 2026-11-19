@@ -626,6 +626,8 @@ export default function HabitsPage() {
       targetDays?: number[];
       /** The wall-clock time the user typed ("HH:MM"); empty means anytime. */
       timeOfDay?: string;
+      /** HD6: "HH:MM" for the phone alert; empty means no reminder. */
+      reminderTime?: string;
       period?: "morning" | "afternoon" | "evening";
       priority?: "critical" | "focus" | "optional";
        cue?: string;
@@ -648,6 +650,7 @@ export default function HabitsPage() {
       targetDaysPerWeek: updates.targetDaysPerWeek,
       targetDays: updates.targetDays,
       timeOfDay: updates.timeOfDay,
+      reminderTime: updates.reminderTime,
       period: updates.period,
       priority: updates.priority,
        cue: updates.cue,
