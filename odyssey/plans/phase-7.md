@@ -25,7 +25,7 @@ src: `MASTER_TODO_REVISED.md §19 L1088–1100`
 - [ ] **AI-8** - Dynamic recovery path after missed days. `NOT BUILT` · retitled 2026-10-26 from `streak recovery` per owner note · also: `I8`, `FD2`
 - [ ] **AI-9** — Smart auto-reschedule on miss. `NOT BUILT` · also: `I10`
 - [ ] **AI-10** — Weekly routine optimizer. `NOT BUILT` · also: `I11`
-- [ ] **AI-11** — Monthly habit pruning recommendations. `NOT BUILT` · also: `I20`, `E13`
+- [ ] **AI-11** — Monthly habit pruning recommendations. `NOT BUILT` · also: `I20`, `E13` · status 2026-11-19: NOT BUILT -- E13 declined 2026-11-19; this Phase 7 pruning idea stands alone
 
 ### 9.2 Tier B — Statistical ML / correlation (local math)
 

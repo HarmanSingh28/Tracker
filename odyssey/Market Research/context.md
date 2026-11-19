@@ -1258,6 +1258,14 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 
 **Not checked:** nested panels with two real overlays open at once (the stack order is covered by a unit test, not an end-to-end double-overlay); the focus-session inline Escape path is wired the same way but was not driven in the browser; light/dark screenshot pair (no visual surface added).
 
+### 2026-11-19 - Plan decisions: E13/HD8/HD10 declined, HD28 moved to the widget phase
+
+**Owner instruction:** "declined: e13, hd8, hd10, put hd28 into widget phase, i want to modify hd6, hd7, hd9."
+
+**Applied now (docs-only, no code):** E13 (monthly habit review), HD8 (20:00 evening defence alert) and HD10 (Sunday digest) → `DECLINED` via `plan.js status` with reasons. HD28 (timetable image export) moved from Phase 2 to **Phase 5 §7.4 Widgets & ambient surfaces** by relocating its line and reindexing — the CLI has no `move` command (same mechanism as the earlier M18 move). Cross-reference sweep: C8's stale "HD8 remains open" note, C9's declined share half, FD11 and AI-11 (now stand without E13) all updated. `plan.js check` clean.
+
+**Still open from the same message:** the owner wants to **modify HD6, HD7, HD9** — the exact changes have not been specified yet, so no plan line for those three has been touched. Ask before editing them.
+
 ## §10 Git + task state (the ONE live entry — overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1265,11 +1273,14 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-18 (working tree = wallpaper removed + battery/cadence/webview improvements, pending this commit):**
-  Committed `35e91014` (wallpaper removal + APK rebuild) earlier; this commit adds the battery follow-ups: cadence inexact alarm + quiet hours 23:00–06:00 + daily cap (14), `MainActivity` pauseTimers/resumeTimers + one-time wallpaper restore migration (`wallpaper_migration_done`), habit session 500 ms tick pauses while hidden, low-end threshold raised to ≤4 GB/cores, heads-up card wires native enable/disable, schedule sync change detection (skip unchanged payload). Plan updates via `plan.js` (many wallpaper/PERF entries → DECLINED). `npm run verify` green; `:app:assembleDebug` green. `.mcp-servers`/`scroll*` changes left unstaged.
-- **HEAD:** `35e91014 chore: remove wallpaper stack, keep schedule sync and cadence reminders, rebuild debug APK` (plus uncommitted changes being committed now).
+- **2026-11-19 (working tree = plan decisions only: E13/HD8/HD10 declined, HD28 moved to Phase 5 widgets, pending this commit):**
+  No app code changed today. E13, HD8, HD10 → `DECLINED` after briefs; HD28 relocated from
+  Phase 2 to Phase 5 §7.4 (widgets) by owner decision, with cross-refs swept (C8, C9,
+  FD11, AI-11). `plan.js check` clean. **HD6/HD7/HD9: owner wants them modified — exact
+  changes not yet given; do not touch those lines until specified.**
+- **HEAD:** `35e91014 chore: remove wallpaper stack, keep schedule sync and cadence reminders, rebuild debug APK` plus this docs commit.
 - **Servers:** no dev server of mine running; port 3000 untouched (owner).
-- **Next feature:** owner's pick via `node scripts/plan.js next` or `node scripts/plan.js show <ID>`. `plan.js next` currently points to `A4` (deferred contextually) — ask owner what to do next. Widgets (XL12, Phase 5) are the natural follow-up to the wallpaper removal direction if desired.
+- **Next feature:** **HD6 / HD7 / HD9 modifications** from the owner's latest message — ask what to change before editing any plan line or code. `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next. All earlier shipped work is pushed to origin/main.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

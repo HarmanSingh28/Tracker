@@ -345,11 +345,11 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 90 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 96 lines, 36 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 95 lines, 32 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 10 open |
-| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 13 open |
+| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 28 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 26 lines, 26 open |
 
@@ -519,7 +519,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **E9** -- Identity + compound effect projection. `NOT BUILT` · spec: `plans/phase-2.md L89`
 - [ ] **E10** -- Parallel Self weekly actual-vs-perfect. `NOT BUILT` · spec: `plans/phase-2.md L90`
 - [ ] **E11** -- Habit Weather forecast with reasons + uncertainty. `NOT BUILT` · spec: `plans/phase-2.md L91`
-- [ ] **E13** -- Monthly Essentialism audit (Commit/Pause/Archive). `NOT BUILT` · spec: `plans/phase-2.md L93`
+- [ ] **E13** -- Monthly Essentialism audit (Commit/Pause/Archive). `DECLINED` · spec: `plans/phase-2.md L93`
 **4.6 Medium implementations — Tier 3 (4–8 hrs each)**
 - [x] **HD1** -- Tri-mode habit view switcher. `SHIPPED` · spec: `plans/phase-2.md L99`
 - [ ] **HD2** -- Left-rail structured timeline layout. `PARTIAL` · spec: `plans/phase-2.md L100`
@@ -528,9 +528,9 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **HD31** -- Neon-violet radiant app background: the app's canvas becomes a code-drawn vertical violet light beam (owner.... `SHIPPED` · spec: `plans/phase-2.md L103`
 - [ ] **HD6** -- Multi-trigger habit notifications (exact / −5 / −15 / on end). `NOT BUILT` · spec: `plans/phase-2.md L104`
 - [ ] **HD7** -- Morning blueprint push 07:00. `NOT BUILT` · spec: `plans/phase-2.md L105`
-- [ ] **HD8** -- Evening defence alert 20:00 - nudge while a habit with a long days-done history is still uncompleted late i.... `NOT BUILT` · spec: `plans/phase-2.md L106`
+- [ ] **HD8** -- Evening defence alert 20:00 - nudge while a habit with a long days-done history is still uncompleted late i.... `DECLINED` · spec: `plans/phase-2.md L106`
 - [ ] **HD9** -- "Never miss twice" alert. `NOT BUILT` · spec: `plans/phase-2.md L107`
-- [ ] **HD10** -- Sunday weekly digest. `NOT BUILT` · spec: `plans/phase-2.md L108`
+- [ ] **HD10** -- Sunday weekly digest. `DECLINED` · spec: `plans/phase-2.md L108`
 - [ ] **HD11** -- Guided morning planning flow. `ON HOLD — 2026-11-04, do not build` · spec: `plans/phase-2.md L109`
 - [ ] **HD12** -- Evening shutdown & reflection modal. `PARTIAL` · spec: `plans/phase-2.md L110`
 - [ ] **HD13** -- Contextual Pomodoro engine. `NOT BUILT` · spec: `plans/phase-2.md L120`
@@ -546,17 +546,16 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **HD29** -- Searchable template library. `NOT BUILT` · spec: `plans/phase-2.md L130`
 - [ ] **HD30** -- Sequenced routine runner with audio cues. `SHIPPED` · spec: `plans/phase-2.md L131`
 - [ ] **HD5** -- Habit & category colour picker. `NOT BUILT` · spec: `plans/phase-2.md L132`
-- [ ] **HD28** -- Shareable timetable image exporter. `NOT BUILT` · spec: `plans/phase-2.md L133`
-- [ ] **HD25** -- Profession-tailored onboarding + paywall. `NOT APPROVED` · spec: `plans/phase-2.md L134`
-- [ ] **HD26** -- Modular feature pricing. `NOT BUILT` · spec: `plans/phase-2.md L135`
-- [ ] **HD27** -- 7-day trial conversion hook. `NOT BUILT` · spec: `plans/phase-2.md L136`
+- [ ] **HD25** -- Profession-tailored onboarding + paywall. `NOT APPROVED` · spec: `plans/phase-2.md L133`
+- [ ] **HD26** -- Modular feature pricing. `NOT BUILT` · spec: `plans/phase-2.md L134`
+- [ ] **HD27** -- 7-day trial conversion hook. `NOT BUILT` · spec: `plans/phase-2.md L135`
 **4.7 BrainPal-inspired features — Phase 2**
-- [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-2.md L142`
-- [ ] **BP-2** -- Landing-page particle motion. `NOT BUILT` · spec: `plans/phase-2.md L143`
+- [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-2.md L141`
+- [ ] **BP-2** -- Landing-page particle motion. `NOT BUILT` · spec: `plans/phase-2.md L142`
 **4.8 UI platform — design-system adoption (owner decision 2026-11-10)**
-- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L163`
-- [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L164`
-- [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L165`
+- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L162`
+- [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L163`
+- [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L164`
 
 ### phase-3
 
@@ -678,10 +677,11 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **XL12** -- Android Glance home-screen widgets (2×2 and 4×1). `NOT BUILT` · spec: `plans/phase-5.md L79`
 - [ ] **XL13** -- Persistent notification-shade progress HUD. `NOT BUILT` · spec: `plans/phase-5.md L80`
 - [ ] **XL15** -- Daily schedule replay video generator. `NOT BUILT` · spec: `plans/phase-5.md L81`
-- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `DECLINED` · spec: `plans/phase-5.md L82`
+- [ ] **HD28** -- Shareable timetable image exporter. `NOT BUILT` · spec: `plans/phase-5.md L82`
+- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `DECLINED` · spec: `plans/phase-5.md L83`
 **7.5 Wallpaper items relocated from Phases 1–2**
-- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `DECLINED` · spec: `plans/phase-5.md L95`
-- [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L97`
+- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `DECLINED` · spec: `plans/phase-5.md L96`
+- [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L98`
 
 ### phase-6
 

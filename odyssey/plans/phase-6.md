@@ -50,7 +50,7 @@ src: `MASTER_TODO_REVISED.md §19 Tier 4 L1046–1065`
 - [ ] **FD8** — Habit Weather daily forecast. `NOT BUILT` · → **Phase 7** · also: `E11`
 - [ ] **FD9** — Compound effect visualiser. `NOT BUILT` · also: `E9`
 - [ ] **FD10** — Minimum Viable Habit (MVH) emergency switch. `NOT BUILT` · src: `§12 L614`
-- [ ] **FD11** — Monthly essentialism audit. `NOT BUILT` · also: `E13`
+- [ ] **FD11** — Monthly essentialism audit. `NOT BUILT` · also: `E13` · status 2026-11-19: NOT BUILT -- E13 declined 2026-11-19; this Phase 6 audit idea stands alone with no monthly review to feed it
 - [ ] **FD12** — Habit debt clearing system. `NOT BUILT` · src: `§12 L622` — **keep optional, capped, non-compounding; consider excluding from v1**
 - [ ] **FD13** — Memento Mori / Life Weeks dot grid. `NOT BUILT` · also: `G9`
 - [ ] **FD14** — Decision Fatigue Triage mode (collapse to one active task). `NOT BUILT` · src: `§12 L631`
