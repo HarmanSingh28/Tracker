@@ -131,6 +131,12 @@
       "brief": "per-habit reminder time in habit edit settings (Android alert, empty = off)",
       "status": "SHIPPED",
       "added": "2026-11-19"
+    },
+    {
+      "id": "HD9",
+      "brief": "never-miss-twice nudge only for time-anchored habits, replaces the plain reminder",
+      "status": "SHIPPED",
+      "added": "2026-11-19"
     }
   ]
 }

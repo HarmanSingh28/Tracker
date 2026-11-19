@@ -103,7 +103,7 @@ src: `MASTER_TODO_REVISED.md §19 L1008–1042`
 - [x] **HD6** — Per-habit reminder time in the edit page's advanced settings (owner-redesigned 2026-11-19; no exact/−5/−15/on-end triggers). `SHIPPED` · done 2026-11-19: owner-redesigned 2026-11-19: one optional HH:MM reminder in the habit edit page's advanced settings; empty = no alert, clearing cancels; scheduled weekdays only, skips done/paused/archived habits, quiet hours 23:00-06:00, inexact alarms re-armed on sync/boot
 - [ ] **HD7** — Morning blueprint push 07:00. `NOT BUILT`
 - [ ] **HD8** - Evening defence alert 20:00 - nudge while a habit with a long days-done history is still uncompleted late in its window. `DECLINED` · reworded from `streak defence` 2026-10-26 per owner note (the system has no streak; wording is on days done, `B25`) · status 2026-11-19: DECLINED -- owner declined the 20:00 evening defence alert after brief 2026-11-19; the existing 20:00 reminder modal stays as-is, no new alert
-- [ ] **HD9** — "Never miss twice" alert. `NOT BUILT`
+- [x] **HD9** — "Never miss twice" nudge for fixed-time habits only (owner-redesigned 2026-11-19). `SHIPPED` · done 2026-11-19: owner-redesigned 2026-11-19: one nudge only for habits with a fixed time (reminder time, else planned time), on a scheduled day when yesterday was missed; replaces the plain reminder at the same moment instead of stacking; same quiet hours, skip and off-switch rules
 - [ ] **HD10** — Sunday weekly digest. `DECLINED` · status 2026-11-19: DECLINED -- owner declined the Sunday weekly digest after brief 2026-11-19
 - [ ] **HD11** — Guided morning planning flow. `ON HOLD — 2026-11-04, do not build` · also: `C8`
 - [ ] **HD12** — Evening shutdown & reflection modal. `PARTIAL` — nudge exists, not a ritual · also: `C8`

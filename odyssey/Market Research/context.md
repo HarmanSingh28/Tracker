@@ -1276,6 +1276,33 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 
 **Not checked:** no on-device alarm fired (no adb device connected), so the Kotlin fire/skip branch is build-verified only. The `/verify` queue is over-full (22/5) - owner should run `/verify`.
 
+### 2026-11-19 - HD9 shipped: the nudge only goes to fixed-time habits
+
+**Owner decision:** HD9 is no longer a blanket "never miss twice" alert. It fires only
+when the habit has a decided time - the new Reminder time, otherwise the planned
+"What time?" - on a scheduled day when yesterday was planned and missed. An anytime
+habit is never nudged. If the plain reminder is due at the same moment, the missed-
+yesterday wording REPLACES it; there is never a second notification. No streak or
+guilt copy.
+
+**What shipped.** Web computes `missedYesterday` from the shared schedule/completion
+predicates and sends it with a normalized `nudgeTime` (HH:mm from either field;
+legacy `7:30 AM` is understood, unclear values arm nothing). The same single Android
+alarm now serves both features: an explicit reminder arms it unconditionally, while
+a planned time alone arms it only when yesterday was missed. The fire-time check
+re-reads the payload and picks the wording; missing/stale state still means no alert.
+
+**Verified:** `npm run verify` EXIT 0 - 52 suites / 700 tests, lint 0 errors / 71
+pre-existing warnings, clean build; `:app:assembleDebug` `BUILD SUCCESSFUL` (32 s).
+Browser at 390px: the payload cache showed `nudgeTime: "07:00"` with
+`missedYesterday: true` for a planned-but-missed habit, then `false` after seeding a
+completed yesterday log (test log removed afterwards); 0 console errors. No new UI
+surface was added, so no screenshot pair was needed.
+
+**Not checked:** no phone fired the alarm (no adb device); the wording and the
+"one notification, not two" behaviour are build-verified only. `/verify` queue is
+23/5 - owner should run `/verify`.
+
 ## §10 Git + task state (the ONE live entry - overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1283,16 +1310,16 @@ Light + dark screenshots at 390px on the selected-date state; **0 console errors
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-19 (working tree = HD6 shipped, pending this commit):**
-  `feat(HD6)` adds a per-habit reminder time in the habit edit page (empty = no alert),
-  the shared payload/sync flags and a new Android alarm worker; ADR 0011 records the
-  additive `Habit.reminderTime` field and the battery answer. `plan.js done HD6` +
-  queue + this write-back land in the same commit. Earlier today: E13/HD8/HD10 →
-  `DECLINED`, HD28 → Phase 5 widgets (commit `5e136130`). Unrelated `.mcp-servers` /
+- **2026-11-19 (working tree = HD9 shipped, pending this commit):**
+  `feat(HD9)` extends the HD6 alarm worker with a fixed-time gate and a missed-
+  yesterday flag; the two features share one alarm and one notification, with
+  different wording. ADR 0011 covers both. `plan.js done HD9` + queue + this
+  write-back land in the same commit. Previous commit `56bb421e` shipped HD6;
+  `5e136130` applied the earlier plan decisions. Unrelated `.mcp-servers` /
   `scroll*` left unstaged.
-- **HEAD:** `5e136130 docs(plan): decline E13/HD8/HD10 and move HD28 to the Phase 5 widget section` plus this HD6 commit.
-- **Servers:** my server is on 3100 for the current task; it must be down before the session ends. Port 3000 untouched (owner).
-- **Next feature:** HD9, the "never miss twice" nudge, redesigned and approved in the same owner message: only habits with a fixed time (the new reminder time, else the planned "What time?") get it, on a scheduled day when yesterday went uncompleted, one nudge that replaces the plain reminder at the same moment. HD7 still awaits the owner's wording. `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next.
+- **HEAD:** `56bb421e feat(HD6): per-habit reminder time in the habit edit page, with Android alarms` plus this HD9 commit.
+- **Servers:** my server is on 3100 until the final browser check; it must be down before the session ends. Port 3000 untouched (owner).
+- **Next feature:** **HD7** still awaits the owner's requested wording (they said they wanted to modify it but have not said how). `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next. `/verify` queue is 23/5 - owner should run `/verify`.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

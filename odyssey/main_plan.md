@@ -345,7 +345,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 90 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 30 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 29 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 10 open |
@@ -528,7 +528,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **HD6** -- Per-habit reminder time in the edit page's advanced settings (owner-redesigned 2026-11-19; no exact/−5/−15/.... `SHIPPED` · spec: `plans/phase-2.md L103`
 - [ ] **HD7** -- Morning blueprint push 07:00. `NOT BUILT` · spec: `plans/phase-2.md L104`
 - [ ] **HD8** -- Evening defence alert 20:00 - nudge while a habit with a long days-done history is still uncompleted late i.... `DECLINED` · spec: `plans/phase-2.md L105`
-- [ ] **HD9** -- "Never miss twice" alert. `NOT BUILT` · spec: `plans/phase-2.md L106`
+- [x] **HD9** -- "Never miss twice" nudge for fixed-time habits only (owner-redesigned 2026-11-19). `SHIPPED` · spec: `plans/phase-2.md L106`
 - [ ] **HD10** -- Sunday weekly digest. `DECLINED` · spec: `plans/phase-2.md L107`
 - [ ] **HD11** -- Guided morning planning flow. `ON HOLD — 2026-11-04, do not build` · spec: `plans/phase-2.md L108`
 - [ ] **HD12** -- Evening shutdown & reflection modal. `PARTIAL` · spec: `plans/phase-2.md L109`

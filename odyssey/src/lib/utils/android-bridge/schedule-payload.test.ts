@@ -144,3 +144,39 @@ describe("HD6  -  the habit reminder contract", () => {
     expect(payload.habits[0]).toMatchObject({ scheduledToday: false, completedToday: false });
   });
 });
+
+describe("HD9  -  the never-miss-twice gate", () => {
+  const yesterday = "2026-10-28";
+
+  it("counts only habits planned yesterday and left uncompleted", () => {
+    const flags = buildHabitReminderIds(
+      [
+        habit("missed"),
+        habit("done-yesterday"),
+        habit("rest-day", { targetDays: [4] }),
+        habit("paused", { pausedFrom: yesterday, pausedUntil: "2026-10-30" }),
+      ],
+      [log("done-yesterday", { date: yesterday })],
+      "2026-10-29"
+    );
+    expect(flags.missedYesterdayHabitIds).toEqual(["missed"]);
+  });
+
+  it("takes the reminder time first, then the planned time, then nothing", () => {
+    const payload = JSON.parse(
+      buildNativeSchedulePayload({
+        ...data([]),
+        habits: [
+          habit("both", { reminderTime: "07:30", timeOfDay: "08:00" }),
+          habit("planned", { timeOfDay: "7:30 AM" }),
+          habit("anytime"),
+        ],
+        scheduledHabitIds: ["both", "planned", "anytime"],
+        completedHabitIds: [],
+        missedYesterdayHabitIds: ["planned"],
+      })
+    ) as { habits: Array<Record<string, unknown>> };
+    expect(payload.habits.map((h) => h.nudgeTime)).toEqual(["07:30", "07:30", ""]);
+    expect(payload.habits.map((h) => h.missedYesterday)).toEqual([false, true, false]);
+  });
+});

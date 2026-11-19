@@ -37,5 +37,11 @@ testable TypeScript predicate.
   switch (`cadence_notifications_enabled`) also cancels every habit alarm.
   Clearing a single habit's time cancels that habit's alarm on the next sync.
 
+HD9 (the "never miss twice" nudge) reuses this single alarm: the payload also
+carries a normalized `nudgeTime` (reminder time, else the planned time) and a
+`missedYesterday` flag. A habit with no explicit reminder is armed only when it
+was planned yesterday and missed; the alert then changes wording instead of
+adding a second notification. Unclear or absent times arm nothing.
+
 Skipped: exact alarms, per-habit snooze, repeat intervals, browser notifications
 (a closed web page cannot wake a phone), and any change to `timeOfDay`.

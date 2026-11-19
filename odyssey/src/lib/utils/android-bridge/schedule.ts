@@ -2,6 +2,8 @@ import { type WallpaperData, build24HourlyBlocks } from "../schedule-wallpaper-t
 import { db, type Habit, type HabitLog } from "../../db";
 import { isHabitComplete } from "../habit-completion";
 import { isHabitScheduledOnDate } from "../habit-colors";
+import { addDays } from "../habit-lifecycle";
+import { normalizeHabitTime } from "../habit-reminder";
 import { logWarn, writeString } from "@/lib/utils/logger";
 import { calculateRank, getRankInfo } from "../gamification";
 import {
@@ -31,20 +33,35 @@ export function buildHabitReminderIds(
   habits: Habit[],
   logs: HabitLog[],
   dateStr: string
-): { scheduledHabitIds: string[]; completedHabitIds: string[] } {
-  const logByHabit = new Map<string, HabitLog>();
+): {
+  scheduledHabitIds: string[];
+  completedHabitIds: string[];
+  missedYesterdayHabitIds: string[];
+} {
+  const yesterday = addDays(dateStr, -1);
+  const todayLogs = new Map<string, HabitLog>();
+  const yesterdayLogs = new Map<string, HabitLog>();
   for (const log of logs) {
-    if (log.date === dateStr) logByHabit.set(log.habitId, log);
+    if (log.date === dateStr) todayLogs.set(log.habitId, log);
+    if (log.date === yesterday) yesterdayLogs.set(log.habitId, log);
   }
 
   const scheduledHabitIds: string[] = [];
   const completedHabitIds: string[] = [];
+  const missedYesterdayHabitIds: string[] = [];
   for (const habit of habits) {
     if (habit.archivedAt) continue;
     if (isHabitScheduledOnDate(habit, dateStr)) scheduledHabitIds.push(habit.id);
-    if (isHabitComplete(habit, logByHabit.get(habit.id))) completedHabitIds.push(habit.id);
+    if (isHabitComplete(habit, todayLogs.get(habit.id))) completedHabitIds.push(habit.id);
+    // HD9: only a day the habit was actually planned for can be "missed".
+    if (
+      isHabitScheduledOnDate(habit, yesterday) &&
+      !isHabitComplete(habit, yesterdayLogs.get(habit.id))
+    ) {
+      missedYesterdayHabitIds.push(habit.id);
+    }
   }
-  return { scheduledHabitIds, completedHabitIds };
+  return { scheduledHabitIds, completedHabitIds, missedYesterdayHabitIds };
 }
 
 /**
@@ -54,6 +71,7 @@ export function buildNativeSchedulePayload(data: WallpaperData): string {
   const full24 = build24HourlyBlocks(data.blocks);
   const scheduled = new Set(data.scheduledHabitIds ?? []);
   const completed = new Set(data.completedHabitIds ?? []);
+  const missed = new Set(data.missedYesterdayHabitIds ?? []);
 
   // Pass all active habits with period & timeOfDay so both JS and native Android can dynamically switch them
   const habitsList = (data.habits && data.habits.length > 0)
@@ -66,6 +84,9 @@ export function buildNativeSchedulePayload(data: WallpaperData): string {
         period: h.period || "",
         timeOfDay: h.timeOfDay || "",
         reminderTime: h.reminderTime || "",
+        // HD9: the reminder time wins, otherwise the planned time qualifies.
+        nudgeTime: normalizeHabitTime(h.reminderTime) || normalizeHabitTime(h.timeOfDay),
+        missedYesterday: missed.has(h.id),
         scheduledToday: scheduled.has(h.id),
         completedToday: completed.has(h.id),
       }))
@@ -290,17 +311,21 @@ export async function syncCurrentScheduleToNative(targetDateStr?: string): Promi
           .equals(user.id)
           .toArray();
 
-        // HD6: log writes for both the target day and today, so the payload
-        // pushed to the phone knows which habits are planned and already done.
+        // HD6/HD9: the payload answers "planned today, done today, missed
+        // yesterday" from log rows, so Kotlin never re-derives those rules.
         const logsForDate = async (dateStr: string) =>
           (await db.habitLogs.where("date").equals(dateStr).toArray())
             .filter((log) => log.userId === user.id);
+        const logsAround = async (dateStr: string) => [
+          ...(await logsForDate(dateStr)),
+          ...(await logsForDate(addDays(dateStr, -1))),
+        ];
         const activeFlags = buildHabitReminderIds(
-          habits, await logsForDate(activeDateStr), activeDateStr
+          habits, await logsAround(activeDateStr), activeDateStr
         );
         const todayFlags = activeDateStr === todayStr
           ? activeFlags
-          : buildHabitReminderIds(habits, await logsForDate(todayStr), todayStr);
+          : buildHabitReminderIds(habits, await logsAround(todayStr), todayStr);
 
         const rankInfo = getRankInfo(calculateRank(user.streak ?? 0));
         const plannedHours = blocks.length;
@@ -325,6 +350,7 @@ export async function syncCurrentScheduleToNative(targetDateStr?: string): Promi
           includeHobbies: true,
           completedHabitIds: activeFlags.completedHabitIds,
           scheduledHabitIds: activeFlags.scheduledHabitIds,
+          missedYesterdayHabitIds: activeFlags.missedYesterdayHabitIds,
         };
 
         const res = await syncScheduleDataToNative(wallpaperData);
@@ -345,6 +371,7 @@ export async function syncCurrentScheduleToNative(targetDateStr?: string): Promi
             blocks: todayBlocks,
             completedHabitIds: todayFlags.completedHabitIds,
             scheduledHabitIds: todayFlags.scheduledHabitIds,
+            missedYesterdayHabitIds: todayFlags.missedYesterdayHabitIds,
           };
           await syncScheduleDataToNative(todayWallpaperData);
         }

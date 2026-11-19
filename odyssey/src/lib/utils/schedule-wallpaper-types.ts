@@ -18,6 +18,8 @@ export interface WallpaperData {
   completedHabitIds?: string[];
   /** HD6: ids planned on `dateStr`. Absent means no habit reminders are armed. */
   scheduledHabitIds?: string[];
+  /** HD9: ids that were planned yesterday but not completed. */
+  missedYesterdayHabitIds?: string[];
 }
 
 export interface HourlyBlock {

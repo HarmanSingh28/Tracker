@@ -19,12 +19,13 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * HD6: one alarm per habit whose edit page has a Reminder time.
+ * HD6/HD9: one alarm per habit with a fixed time and a reason to alert - an
+ * explicit reminder (HD6), or a planned time missed yesterday (HD9).
  *
- * The web owns the rules (planned today, not done, not paused/archived) and
+ * The web owns the rules (planned today, done today, missed yesterday) and
  * sends the answers in the schedule payload. This receiver only checks that the
  * stored answer is still the one the alarm was armed for, then posts a single
- * notification. There is no polling and nothing runs while the app is idle.
+ * notification - the two features never stack. No polling, nothing idle.
  */
 @SuppressLint("NewApi")
 class OdysseyHabitReminderWorker : BroadcastReceiver() {
@@ -77,8 +78,14 @@ class OdysseyHabitReminderWorker : BroadcastReceiver() {
                         if (habits != null) {
                             for (i in 0 until habits.length()) {
                                 val habit = habits.getJSONObject(i)
-                                val time = habit.optString("reminderTime", "").trim()
+                                val explicitReminder = habit.optString("reminderTime", "").trim()
+                                val time = habit.optString("nudgeTime", "").trim()
                                 val match = TIME_FORMAT.matchEntire(time) ?: continue
+                                // HD9: without an explicit reminder time, only a
+                                // habit with a fixed plan time that was missed
+                                // yesterday earns the "don't miss twice" nudge.
+                                if (explicitReminder.isEmpty() &&
+                                    !habit.optBoolean("missedYesterday", false)) continue
                                 val hour = match.groupValues[1].toInt()
                                 // Quiet hours: never arm an alert that would be dropped anyway.
                                 if (hour >= QUIET_START || hour < QUIET_END) continue
@@ -184,6 +191,7 @@ class OdysseyHabitReminderWorker : BroadcastReceiver() {
                 val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
                 var habitName = ""
                 var stillDue = false
+                var missedYesterday = false
                 if (!raw.isNullOrBlank()) {
                     val json = JSONObject(raw)
                     // A schedule from a previous day cannot answer today's question.
@@ -194,9 +202,10 @@ class OdysseyHabitReminderWorker : BroadcastReceiver() {
                                 val habit = habits.getJSONObject(i)
                                 if (habit.optString("id", "") != habitId) continue
                                 habitName = habit.optString("name", "").ifBlank { "a habit" }
-                                stillDue = habit.optString("reminderTime", "") == reminderTime &&
+                                stillDue = habit.optString("nudgeTime", "") == reminderTime &&
                                     habit.optBoolean("scheduledToday", false) &&
                                     !habit.optBoolean("completedToday", true)
+                                missedYesterday = habit.optBoolean("missedYesterday", false)
                                 break
                             }
                         }
@@ -204,7 +213,9 @@ class OdysseyHabitReminderWorker : BroadcastReceiver() {
                 }
 
                 if (stillDue) {
-                    postNotification(context, slot, habitName)
+                    // One alarm, one notification. A missed yesterday only
+                    // changes the wording; it never stacks a second alert.
+                    postNotification(context, slot, habitName, missedYesterday)
                 } else {
                     Log.d(TAG, "Reminder for $habitId is no longer due; skipping")
                 }
@@ -218,7 +229,7 @@ class OdysseyHabitReminderWorker : BroadcastReceiver() {
         }.start()
     }
 
-    private fun postNotification(context: Context, slot: Int, habitName: String) {
+    private fun postNotification(context: Context, slot: Int, habitName: String, missedYesterday: Boolean) {
         ensureChannel(context)
         val openIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -229,10 +240,14 @@ class OdysseyHabitReminderWorker : BroadcastReceiver() {
             openIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        val body = "Time for $habitName. Open Odyssey when you're ready."
+        val body = if (missedYesterday) {
+            "$habitName was due yesterday. One missed day is fine - give it another go today."
+        } else {
+            "Time for $habitName. Open Odyssey when you're ready."
+        }
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("Habit reminder")
+            .setContentTitle(if (missedYesterday) "Don't miss twice" else "Habit reminder")
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
