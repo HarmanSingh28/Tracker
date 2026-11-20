@@ -345,7 +345,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 91 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 26 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 25 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 10 open |
@@ -522,7 +522,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **E13** -- Monthly Essentialism audit (Commit/Pause/Archive). `DECLINED` · spec: `plans/phase-2.md L92`
 **4.6 Medium implementations — Tier 3 (4–8 hrs each)**
 - [x] **HD1** -- Tri-mode habit view switcher. `SHIPPED` · spec: `plans/phase-2.md L98`
-- [ ] **HD2** -- Left-rail structured timeline layout. `PARTIAL` · spec: `plans/phase-2.md L99`
+- [x] **HD2** -- Left-rail structured timeline layout. `SHIPPED` · spec: `plans/phase-2.md L99`
 - [ ] **HD3** -- Inbox drawer for unscheduled backlog. `NOT BUILT` · spec: `plans/phase-2.md L100`
 - [ ] **HD4** -- Consistent light theme polish (Lifestack-inspired palette). `PARTIAL` · spec: `plans/phase-2.md L101`
 - [x] **HD31** -- Neon-violet radiant app background: the app's canvas becomes a code-drawn vertical violet light beam (owner.... `SHIPPED` · spec: `plans/phase-2.md L102`

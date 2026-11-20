@@ -149,6 +149,12 @@
       "brief": "removed the four Stats KPI cards (Days Done, Active Streak, Longest Streak, Adherence)",
       "status": "SHIPPED",
       "added": "2026-11-20"
+    },
+    {
+      "id": "HD2",
+      "brief": "Planner left-rail: category icon strip spans block duration in timeline cards",
+      "status": "SHIPPED",
+      "added": "2026-11-20"
     }
   ]
 }

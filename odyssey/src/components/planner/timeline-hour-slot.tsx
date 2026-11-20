@@ -314,12 +314,7 @@ export function TimelineHourSlot({
           if (!ds.moved) {
             ds.isSwipe = Math.abs(dx) > Math.abs(dy);
             ds.isDrag = !ds.isSwipe;
-            // A sideways swipe opens the editor (left) or cycles review (right) and
-            // never fought the page's scroll, so it needs no hold. A vertical drag
-            // is the one that competes with scrolling, so it still waits for the grab.
             if (ds.isDrag && !ds.armed) {
-              // Don't cancel the hold -- the veto will suppress scroll drift
-              // up to HOLD_DRIFT_PX. Let the hold timer finish arming.
               return;
             }
             ds.moved = true;
@@ -341,8 +336,6 @@ export function TimelineHourSlot({
             const targetEl = hourSlotFromPoint(e.clientX, e.clientY);
             const h = hourFromSlot(targetEl);
             if (targetEl !== ds.prevTargetEl) {
-              // Off the rail entirely: the ring comes off rather than staying on an
-              // hour the release would not use.
               setHourHighlight(ds.prevTargetEl, false);
               setHourHighlight(targetEl, true);
               ds.prevTargetEl = targetEl;
@@ -360,12 +353,9 @@ export function TimelineHourSlot({
             justDraggedRef.current = true;
             setTimeout(() => { justDraggedRef.current = false; }, 100);
             if (ds?.isSwipe && rootRef.current) {
-              const swipeThreshold = 40; // min pixels to trigger action
+              const swipeThreshold = 40;
               const didCommit = Math.abs(ds.dx) > swipeThreshold;
-              
               if (didCommit) {
-                // Swipe left: open edit modal
-                // Swipe right: cycle review status
                 if (ds.dx < 0) {
                   rootRef.current.style.transition = "transform 0.18s ease";
                   rootRef.current.style.transform = "translateX(-18px)";
@@ -379,7 +369,6 @@ export function TimelineHourSlot({
                     setTimeout(() => onOpenHour(slot.hour, slot.block, slot.hour + 1), 120);
                   }
                 } else {
-                  // Swipe right: cycle review status
                   rootRef.current.style.transition = "transform 0.18s ease";
                   rootRef.current.style.transform = "translateX(18px)";
                   setTimeout(() => {
@@ -388,13 +377,11 @@ export function TimelineHourSlot({
                       rootRef.current.style.transform = "";
                     }
                   }, 180);
-                  // Cycle review status for all slots (custom or empty)
                   setTimeout(() => {
                     onToggleStatus(e as unknown as React.MouseEvent, slot.hour, slot.block, slot.status);
                   }, 120);
                 }
               } else {
-                // Didn't commit: snap back
                 rootRef.current.style.transition = "transform 0.18s ease";
                 rootRef.current.style.transform = "translateX(0)";
                 setTimeout(() => {
@@ -412,8 +399,6 @@ export function TimelineHourSlot({
               }
             }
           } else if (ds?.armed) {
-            // Grabbed but never moved: nothing to drop, and the tap that follows
-            // a grab must not be swallowed by it.
             setTimeout(() => {
               justDraggedRef.current = false;
             }, 0);
@@ -431,7 +416,7 @@ export function TimelineHourSlot({
           setIsDragging(false);
           setDragTarget(null);
         }}
-        className={`item-enter group relative flex items-center gap-2 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${isDragging ? "opacity-50 scale-95" : ""} ${cat.cardBg} my-1 shadow-sm ${
+        className={`item-enter group relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${isDragging ? "opacity-50 scale-95" : ""} ${cat.cardBg} my-1 shadow-sm ${
           isRecentlySaved
             ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)] scale-[1.01] bg-surface-container-low relative z-20"
             : isCurrent
@@ -442,13 +427,11 @@ export function TimelineHourSlot({
           ...(heightPx !== undefined
             ? { height: `${heightPx}px`, overflow: "hidden" }
             : {}),
-          // P0-T9: top-to-bottom entrance stagger, capped so the last visible
-          // slots never wait behind a long list.
           animationDelay: `${Math.min(slot.hour, 10) * 25}ms`,
         }}
       >
         {/* Structured Left Spine Time Stamp */}
-        <div className="flex flex-col items-center justify-center shrink-0 w-12 text-center">
+        <div className="flex flex-col items-center justify-center shrink-0 w-10 sm:w-12 text-center">
           <span
             className={`text-xs font-mono font-bold leading-tight ${
               isCurrent ? "text-primary font-extrabold" : "text-on-surface"
@@ -461,30 +444,19 @@ export function TimelineHourSlot({
           </span>
         </div>
 
-        {/* Structured Node Glyph on Rail. For a Deep Focus (`work`) block the
-            glyph is the focus entry (D1/ADR 0009): tap it to open the focus
-            session for that block. stopPropagation keeps the row's editor tap
-            from also firing. Every other category keeps the plain badge. */}
-        <div className="relative shrink-0">
+        {/* Structured left rail: category icon pinned and vertically stretched across duration */}
+        <div className="relative shrink-0 self-stretch flex items-center">
           {isCurrent && (
             <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
           )}
           {slot.block && cat.key === "work" && onOpenFocus ? (
             <button
               type="button"
-              // onPointerDown handles touch + pen + mouse: opens focus, stops
-              // the card's drag from arming on touch, and preventDefault blocks
-              // the synthetic click on mobile so the focus session stays open
-              // without the card also opening.
               onPointerDown={(e) => {
                 e.stopPropagation();
                 e.preventDefault();
                 onOpenFocus(slot.block as ScheduleBlock);
               }}
-              // onClick: the merged card's real editor tap runs on click, so this
-              // must stop the bubble or both the session and the editor open.
-              // Keyboard/AT activation arrives as a click with detail 0 and no
-              // pointerdown, so that is the one case that must open the session here.
               onClick={(e) => {
                 e.stopPropagation();
                 console.log('[SLOT FOCUS BTN] click on slot block, detail=', e.detail);
@@ -492,15 +464,15 @@ export function TimelineHourSlot({
               }}
               onKeyDown={(e) => e.stopPropagation()}
               title="Open focus session for this block"
-              className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner cursor-pointer hover:brightness-110 active:scale-95 transition-all`}
+              className={`relative h-full min-h-[2.25rem] w-9 sm:w-10 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner cursor-pointer hover:brightness-110 active:scale-[0.98] transition-all ${cat.accentGlow}`}
             >
-              <CatIcon className="w-4 h-4" />
+              <CatIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
             </button>
           ) : (
             <div
-              className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
+              className={`relative h-full min-h-[2.25rem] w-9 sm:w-10 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner ${cat.accentGlow}`}
             >
-              <CatIcon className="w-4 h-4" />
+              <CatIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
             </div>
           )}
         </div>
@@ -587,7 +559,7 @@ export function TimelineHourSlot({
       data-hour={slot.hour}
       onClick={handleSlotClick}
       onContextMenu={(e) => e.preventDefault()}
-      className={`item-enter group relative flex items-center gap-2 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border ${cat.cardBorder} ${cat.cardBg} my-0.5 ${
+      className={`item-enter group relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${cat.cardBg} my-0.5 ${
         isRecentlySaved
           ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)] scale-[1.01] bg-surface-container-low relative z-20"
           : isCurrent
@@ -596,7 +568,7 @@ export function TimelineHourSlot({
       }`}
       style={{ animationDelay: `${Math.min(slot.hour, 10) * 25}ms` }}
     >
-      <div className="flex flex-col items-center justify-center shrink-0 w-12 text-center">
+      <div className="flex flex-col items-center justify-center shrink-0 w-10 sm:w-12 text-center">
         <span
           className={`text-xs font-mono font-bold leading-tight ${
             isCurrent ? "text-primary font-bold" : "text-on-surface-variant/50"
@@ -606,13 +578,15 @@ export function TimelineHourSlot({
         </span>
       </div>
 
-      <div
-        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg}`}
-      >
-        <CatIcon className="w-4 h-4" />
+      <div className={`relative shrink-0 self-stretch flex items-center`}>
+        <div
+          className={`relative h-full min-h-[2.25rem] w-9 sm:w-10 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner ${cat.accentGlow || ""}`}
+        >
+          <CatIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+        </div>
       </div>
 
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 py-0.5">
         <h4 className="text-xs font-mono text-on-surface-variant/40 italic">
           {isPastHour ? "Passed Slot" : "Empty Slot"}
         </h4>

@@ -90,7 +90,7 @@ export function AnimatedBlockGroup({
       : 1440 - group.startMin + group.endMin;
   const proportionalHeight = useMemo(
     () => calculateBlockHeight(durationMinutes),
-    [group.startMin, group.endMin],
+    [durationMinutes],
   );
 
   // Format minutes-since-midnight as HH:MM, keeping the planner's `24:00`
@@ -144,7 +144,7 @@ export function AnimatedBlockGroup({
     <div
       data-hour={group.startHour}
       onClick={handleClick}
-      className={`merge-in relative flex items-center gap-3 p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${cat.cardBg} my-1 shadow-sm ${
+      className={`merge-in relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${cat.cardBg} my-1 shadow-sm ${
         isRecentlySaved
           ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)]"
           : isCurrent
@@ -164,8 +164,8 @@ export function AnimatedBlockGroup({
         <div className="merge-flash absolute inset-0 rounded-2xl pointer-events-none z-10" />
       )}
 
-      {/* Time range badge: start → end of the merged span */}
-      <div className="flex flex-col items-center justify-center shrink-0 w-12 text-center">
+      {/* Time range (far left column) */}
+      <div className="flex flex-col items-center justify-center shrink-0 w-10 sm:w-12 text-center">
         <span
           className={`text-xs font-mono font-bold leading-tight ${
             isCurrent ? "text-primary font-extrabold" : "text-on-surface"
@@ -178,49 +178,40 @@ export function AnimatedBlockGroup({
         </span>
       </div>
 
-      {/* Category icon. For a Deep Focus (`work`) group the glyph opens the
-          focus session for the group's primary block (D1/ADR 0009)  -  a 2-hour
-          Deep Work card is exactly the case this feature exists for. */}
-      <div className="relative shrink-0">
+      {/* Structured left rail: category icon pinned and vertically stretched across duration */}
+      <div className="relative shrink-0 self-stretch flex items-center">
         {isCurrent && (
           <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
         )}
         {cat.key === "work" && group.primaryBlock && onOpenFocus ? (
           <button
             type="button"
-            // onPointerDown: touch/pen/mouse entry + keeps the card's gesture
-            // handlers from arming; preventDefault suppresses the synthetic
-            // touch click so the session does not open twice.
             onPointerDown={(e) => {
               e.stopPropagation();
               e.preventDefault();
               onOpenFocus(group.primaryBlock as ScheduleBlock);
             }}
-            // onClick: stops this tap from bubbling into the card's handleClick,
-            // which would otherwise open the block editor on top of the session.
-            // Also the keyboard/AT activation path (Enter/Space fire click only,
-            // detail 0 , pointerdown + pointerup + click has detail ≥ 1).
             onClick={(e) => {
               e.stopPropagation();
               if (e.detail === 0) onOpenFocus(group.primaryBlock as ScheduleBlock);
             }}
             onKeyDown={(e) => e.stopPropagation()}
             title="Open focus session for this block"
-            className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner cursor-pointer hover:brightness-110 active:scale-95 transition-all`}
+            className={`relative h-full min-h-[2.25rem] w-9 sm:w-10 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner cursor-pointer hover:brightness-110 active:scale-[0.98] transition-all ${cat.accentGlow}`}
           >
-            <CatIcon className="w-4 h-4" />
+            <CatIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
           </button>
         ) : (
           <div
-            className={`relative w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner`}
+            className={`relative h-full min-h-[2.25rem] w-9 sm:w-10 rounded-xl flex items-center justify-center shrink-0 border ${cat.badgeBg} shadow-inner ${cat.accentGlow}`}
           >
-            <CatIcon className="w-4 h-4" />
+            <CatIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
           </div>
         )}
       </div>
 
       {/* Title, category and live duration */}
-      <div className="flex-1 min-w-0 overflow-hidden">
+      <div className="flex-1 min-w-0 overflow-hidden py-0.5">
         <div className="flex items-center gap-2">
           <h4
             className={`text-sm font-semibold break-words whitespace-normal leading-snug ${

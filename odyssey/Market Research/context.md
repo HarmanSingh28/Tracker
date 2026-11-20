@@ -687,6 +687,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
 
+### 2026-11-20 — HD2: planner left-rail structured timeline layout (SHIPPED)
+
+**What changed:** Planner timeline cards now use a Structured-style left rail: category icon sits in a vertical strip that stretches across the block duration (merged groups in `animated-block-group.tsx`, single-hour/open slots in `timeline-hour-slot.tsx`). Styling stays on existing category tokens (`getPlannerCatStyle`) for light/dark parity. `plan.js done HD2` + queued for /verify. `npm run verify` green.
+
 ### 2026-11-18 — Wallpaper removed; battery/cadence improvements shipped
 
 **Committed (this batch):** Removed wallpaper/live-wallpaper stack (Android service/worker/bridge, web routes/UI, wallpaper modules/tests), extracted `schedule-wallpaper-types.ts`, kept `syncSchedule*` + cadence reminders. Cadence no longer gates on `wallpaper_enabled`; web `syncCurrentScheduleToNative` skips redundant native pushes when the payload (minus `syncedAt`) is unchanged.
@@ -1361,22 +1365,17 @@ Browser at 390px in light (`#f8f5fb`) and dark (`#0b1326`): none of the four
 labels appear, the focus card and heatmap still render, 0 console errors. A
 20:00 evening-plan popup was dismissed during the light pass and is unrelated.
 
-## §10 Git + task state (the ONE live entry - overwrite it, never append)
+## §10 Git + task state (the ONE live entry — overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
 > Overwrite it every session; do NOT append history here. Commit history lives in
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-20 (working tree = BUG-27 card removal, pending this commit):**
-  Commits `6991fdce` (E7 focus hours) and this deletion are the latest work.
-  E7's additive focus ledger + Stats card are web-only; the four old KPI cards
-  are now gone from Stats. Earlier `56bb421e`/`125490c5` (HD6/HD9) and the
-  rebuilt APK remain **unpushed** - owner must push + redeploy for the phone.
-  Unrelated `.mcp-servers` / `scroll*` left unstaged.
-- **HEAD:** `6991fdce feat(E7): measured focus hours on Stats with a paged daily chart` plus this BUG-27 commit.
-- **Servers:** my 3100 server and browser must be down before the session ends. Port 3000 untouched (owner).
-- **Next feature:** **HD7** still awaits the owner's requested wording. `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next. `/verify` queue is 25/5 - owner should run `/verify`.
+- **2026-11-20 (working tree = HD2 shipped, pending this commit):** Planner left-rail (Structured-style) implemented: category icon strip stretched across block duration in merged/single-hour timeline cards (`animated-block-group.tsx`, `timeline-hour-slot.tsx`), using existing category theme styles. `plan.js done HD2`, queued for `/verify`. `npm run verify` green. Unrelated `.mcp-servers`/`scroll*` left unstaged.
+- **HEAD:** `6991fdce` (before this commit).
+- **Servers:** no dev server of mine running; port 3000 untouched (owner).
+- **Next feature:** owner pick via `node scripts/plan.js next` / `show <ID>`. `/verify` queue is full (5/5) — owner may run `/verify`.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 
