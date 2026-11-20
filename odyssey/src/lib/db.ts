@@ -420,6 +420,22 @@ export interface HabitLog {
   loggedAt: string;
 }
 
+/**
+ * E7: measured focus time, banked by the focus session timer. One row per
+ * session; the day's hours are the SUM of its rows. Additive by design, unlike
+ * the counted habit's "best run" value - this is a ledger, not a high-water mark.
+ */
+export interface FocusLog {
+  id: string;
+  userId: string;
+  date: string; // YYYY-MM-DD local date the session was opened on
+  minutes: number;
+  /** Absent for a free session started from a schedule block. */
+  habitId?: string;
+  blockId?: string;
+  loggedAt: string;
+}
+
 export interface WeeklyReport {
   id: string;
   userId: string;
@@ -457,6 +473,7 @@ class OdysseyDB extends Dexie {
   // table stays (schema is additive-only, rule 19): existing rows are never
   // destroyed by removing a reader, and a future capture surface may reuse it.
   inboxItems!: Table<InboxItem>;
+  focusLogs!: Table<FocusLog>;
 
   constructor() {
     super('OdysseyDB');
@@ -505,6 +522,12 @@ class OdysseyDB extends Dexie {
     // that build keeps working.
     this.version(4).stores({
       energyLogs: null,
+    });
+
+    // E7 (ADR 0012): measured focus time. Additive table only - no existing
+    // table or row is modified, so there is nothing to migrate back.
+    this.version(5).stores({
+      focusLogs: 'id, userId, date, [userId+date]',
     });
   }
 }

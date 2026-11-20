@@ -18,7 +18,16 @@ import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUserStore } from "@/lib/stores/user-store";
-import { db, type Habit, type HabitLog, type ScheduleBlock } from "@/lib/db";
+import { db, type FocusLog, type Habit, type HabitLog, type ScheduleBlock } from "@/lib/db";
+import {
+  FOCUS_LOGGED_EVENT,
+  focusBarSeries,
+  focusHoursByDate,
+  getFocusLogs,
+  weekDates,
+} from "@/lib/utils/focus-time";
+import { FocusHoursCard } from "@/components/stats/focus-hours-card";
+import { FocusHoursSheet } from "@/components/stats/focus-hours-sheet";
 import { HabitsStatsSection } from "@/components/stats/habits-stats-section";
 import { WeeklyReviewCard } from "@/components/stats/weekly-review-card";
 import { WeeklyReviewSheet } from "@/components/stats/weekly-review-sheet";
@@ -92,6 +101,9 @@ export function StatsContent() {
   const [viewMonth, setViewMonth] = useState<number>(() => new Date().getMonth());
   const [popupDate, setPopupDate] = useState<string | null>(null);
   useEscapeDismiss(!!popupDate, () => setPopupDate(null));
+  // E7: focus history is client-only data, re-read when the timer writes a row.
+  const [focusLogs, setFocusLogs] = useState<FocusLog[]>([]);
+  const [focusSheetOpen, setFocusSheetOpen] = useState(false);
   const [reviewSheetOpen, setReviewSheetOpen] = useState(false);
 
   // Long press / tap-and-hold timer refs
@@ -124,6 +136,32 @@ export function StatsContent() {
       cancelled = true;
     };
   }, [user?.id]);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    let cancelled = false;
+    const load = () => {
+      void getFocusLogs(user.id as string).then((rows) => {
+        if (!cancelled) setFocusLogs(rows);
+      });
+    };
+    load();
+    window.addEventListener(FOCUS_LOGGED_EVENT, load);
+    return () => {
+      cancelled = true;
+      window.removeEventListener(FOCUS_LOGGED_EVENT, load);
+    };
+  }, [user?.id]);
+
+  const focusByDate = useMemo(() => focusHoursByDate(focusLogs), [focusLogs]);
+  const focusWeekHours = useMemo(
+    () => weekDates(todayStr).reduce((sum, date) => sum + (focusByDate[date] ?? 0), 0),
+    [focusByDate, todayStr]
+  );
+  const focusPoints = useMemo(
+    () => focusBarSeries(focusLogs, todayStr),
+    [focusLogs, todayStr]
+  );
 
   const weekComparison = useMemo(
     () => getWeekComparison(habits, habitLogs, todayStr),
@@ -459,6 +497,16 @@ export function StatsContent() {
           </div>
         </div>
       </div>
+
+      {/* E7: measured focus time. Tap for the paged daily chart. */}
+      <FocusHoursCard
+        todayHours={focusByDate[todayStr] ?? 0}
+        weekHours={focusWeekHours}
+        onOpen={() => setFocusSheetOpen(true)}
+      />
+      {focusSheetOpen && (
+        <FocusHoursSheet points={focusPoints} onClose={() => setFocusSheetOpen(false)} />
+      )}
 
       {/* MONTHLY HEATMAP CALENDAR (Akiflow Dark Glassmorphism) */}
       <div className="item-enter p-4 sm:p-5 rounded-3xl bg-surface-container-low/95 border border-outline/[0.08] space-y-4 shadow-sm" style={{ animationDelay: "40ms" }}>

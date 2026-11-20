@@ -345,7 +345,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 90 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 29 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 26 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 10 open |
@@ -482,7 +482,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **B17** -- Counted habits fill their heatmap in proportion to progress ("water in the bucket"). `SHIPPED` · spec: `plans/phase-2.md L45`
 - [x] **B25** -- Count cumulative **days done** instead of a streak (web). `SHIPPED` · spec: `plans/phase-2.md L46`
 **4.3 Schedule & planner — `§5 C L234–254`**
-- [ ] **C1** -- Single-day visual timeline, current-time line, period colours. `PARTIAL` · spec: `plans/phase-2.md L50`
+- [ ] **C1** -- Single-day visual timeline, current-time line, period colours. `DECLINED` · spec: `plans/phase-2.md L50`
 - [x] **C2** -- Duration sizing + drag/reschedule + edit modal. `SHIPPED` · spec: `plans/phase-2.md L51`
 - [x] **C2 refinement - 2026-11-04 (SHIPPED):** -- Review controls remain disabled until the block's entire end time has passed; the `xh` duration badge is re.... `SHIPPED` · spec: `plans/phase-2.md L52`
 - [x] **C2 refinement - 2026-11-05 (SHIPPED):** -- Enter now advances the cursor **after** the save-merge settles and targets the next row by START MINUTE, no.... `SHIPPED` · spec: `plans/phase-2.md L53`
@@ -513,7 +513,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **E4** -- Weekly comparison/report. `SHIPPED` · spec: `plans/phase-2.md L83`
 - [ ] **E5** -- Time/day performance by period and weekday. `NOT BUILT` · spec: `plans/phase-2.md L84`
 - [ ] **E6** -- Optional 1–5 morning energy log. `NOT BUILT` · spec: `plans/phase-2.md L85`
-- [ ] **E7** -- Deep Work hours/target and time allocation. `NOT BUILT` · spec: `plans/phase-2.md L86`
+- [x] **E7** -- Measured focus hours on Stats (owner-adjusted 2026-11-20; no target, no category split). `SHIPPED` · spec: `plans/phase-2.md L86`
 - [ ] **E8** -- Goals/habit linking (week/month/year). `NOT BUILT` · spec: `plans/phase-2.md L87`
 - [ ] **E9** -- Identity + compound effect projection. `NOT BUILT` · spec: `plans/phase-2.md L88`
 - [ ] **E10** -- Parallel Self weekly actual-vs-perfect. `NOT BUILT` · spec: `plans/phase-2.md L89`
@@ -539,7 +539,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **HD19** -- Auto-archive inactive habits (14+ days). `SHIPPED` · spec: `plans/phase-2.md L123`
 - [x] **HD20** -- Temptation bundling tag. `DECLINED 2026-11-09 by owner decision: do not build; also:` · spec: `plans/phase-2.md L124`
 - [ ] **HD21** -- 52-week annual heatmap. `NOT BUILT` · spec: `plans/phase-2.md L125`
-- [ ] **HD22** -- Deep work hour accumulator. `NOT BUILT` · spec: `plans/phase-2.md L126`
+- [x] **HD22** -- Deep work hour accumulator. `SHIPPED` · spec: `plans/phase-2.md L126`
 - [ ] **HD23** -- Time-of-day performance graph. `NOT BUILT` · spec: `plans/phase-2.md L127`
 - [ ] **HD24** -- Best vs worst day analysis. `NOT BUILT` · spec: `plans/phase-2.md L128`
 - [ ] **HD29** -- Searchable template library. `NOT BUILT` · spec: `plans/phase-2.md L129`

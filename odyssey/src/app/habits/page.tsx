@@ -1370,6 +1370,8 @@ AnimatePresence, which suppresses the enter transition and leaves the
       {sessionHabit && (
         <HabitSessionModal
           key={sessionHabit.id}
+          userId={userId ?? ""}
+          sessionDate={selectedDate}
           habit={sessionHabit}
           currentValue={sessionValue}
           isFutureSelectedDate={isFutureSelectedDate}

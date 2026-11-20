@@ -1416,6 +1416,8 @@ export function PlannerContent() {
       {focusBlock && (
         <HabitSessionModal
           key={focusBlock.id}
+          userId={user?.id ?? ""}
+          sessionDate={selectedDate}
           habit={focusLinkedHabit}
           block={{ id: focusBlock.id, title: focusBlock.title || "Focus session" }}
           currentValue={focusValue}

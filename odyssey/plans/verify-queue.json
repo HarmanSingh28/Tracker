@@ -137,6 +137,12 @@
       "brief": "never-miss-twice nudge only for time-anchored habits, replaces the plain reminder",
       "status": "SHIPPED",
       "added": "2026-11-19"
+    },
+    {
+      "id": "E7",
+      "brief": "measured focus-hours card on Stats with a paged daily bar chart",
+      "status": "SHIPPED",
+      "added": "2026-11-20"
     }
   ]
 }

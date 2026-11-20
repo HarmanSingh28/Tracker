@@ -1311,6 +1311,40 @@ Version code/name were left at 13 / 1.3.8, following the 2026-11-18 release comm
 which refreshed the APK without a version bump - the owner installs this APK
 directly. No device test.
 
+### 2026-11-20 - E7 shipped: measured focus hours on Stats
+
+**Owner-adjusted brief:** E7 is NOT a target card, a separate page, or a category
+split. It is one Stats card: **today's measured focus hours** as the headline,
+**this week's total** in smaller text below. Tapping the card opens a panel with
+a bar chart - **hours on Y, dates on X, paged with arrow buttons**. The owner
+chose **measured** focus time over scheduled blocks, from **all** sessions
+(habit-linked and free), with **no target**.
+
+**What shipped.** ADR 0012 adds an additive `focusLogs` table (Dexie v5): one row
+per finished session portion, day = SUM of rows. The focus timer writes only the
+delta since it last banked, so pause/resume/close/reload/restart cannot double
+count; the existing MAX model for counted-habit values is untouched. Stats shows
+`today` + `week` from those rows and re-reads on an `odyssey:focus-logged` event
+instead of polling. The chart reuses the counted-habit chart's 14-bar window,
+7-day step and clamp helper; the card/panel reuse existing Stats surfaces and
+tokens. `HD22` (deep-work hour accumulator) is the same capability and was
+closed with E7, not as a second feature.
+
+**Verified:** `npm run verify` EXIT 0 - 53 suites / 705 tests, lint 0 errors /
+71 pre-existing warnings, clean build. Browser at 390px on 3100: card showed
+0h before any history; seeded ledger rows produced 1h today / 2.5h week and
+bars on 11/19 + 11/20; arrows paged a 7-day window and stopped at the ends; a
+seeded Pomodoro session written through the real timer path produced one 5-min
+row, and a pause + close produced the SAME 5 minutes, not 10; light and dark
+checked; 0 console errors. All test rows and the seeded timer snapshot were
+removed afterwards.
+
+**Not checked:** no real-time multi-minute session was watched end to end (the
+write path was driven with a seeded 5-minute snapshot), and no device test.
+`/verify` queue is 24/5 - owner should run `/verify`. Hindsight recall worked,
+but `sync_retain` failed: the service reports its API key is revoked, so no new
+memory was stored.
+
 ## §10 Git + task state (the ONE live entry - overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1318,14 +1352,16 @@ directly. No device test.
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-19 (working tree = rebuilt APK published, pending this commit):**
-  Commits `56bb421e` (HD6) and `125490c5` (HD9) shipped the per-habit reminder
-  and fixed-time nudge; the fresh debug APK is now copied to
-  `public/downloads/odyssey-latest.apk`. No version bump, per the 2026-11-18
-  release precedent. Unrelated `.mcp-servers` / `scroll*` left unstaged.
-- **HEAD:** `125490c5 feat(HD9): never-miss-twice nudge only for habits with a fixed time` plus this APK commit.
-- **Servers:** my 3100 server is down and the browser is closed; port 3000 untouched (owner).
-- **Next feature:** **HD7** still awaits the owner's requested wording (they said they wanted to modify it but have not said how). `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next. `/verify` queue is 23/5 - owner should run `/verify`.
+- **2026-11-20 (working tree = E7 shipped, pending this commit):**
+  `feat(E7)` adds the additive focus-time ledger (ADR 0012, Dexie v5), the Stats
+  card and paged daily bar chart, and closes HD22 as the same accumulator.
+  `plan.js done E7` + `done HD22` + queue + this write-back land in the same
+  commit. Earlier commits `56bb421e`/`125490c5` (HD6/HD9) and the rebuilt APK
+  are still **unpushed** - owner must push + redeploy for the phone. Unrelated
+  `.mcp-servers` / `scroll*` left unstaged.
+- **HEAD:** `9582290c chore(release): publish debug APK with per-habit reminders and fixed-time nudge` plus this E7 commit.
+- **Servers:** my 3100 server and browser are still up for the final check; both must be down before the session ends. Port 3000 untouched (owner).
+- **Next feature:** **HD7** still awaits the owner's requested wording (they said they wanted to modify it but have not said how). `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next. `/verify` queue is 24/5 - owner should run `/verify`.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

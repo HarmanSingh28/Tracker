@@ -42,6 +42,7 @@ import {
   PomodoroSnapshot,
 } from "@/lib/utils/session-timer";
 import { timeUnitMinuteFactor } from "@/lib/utils/habit-units";
+import { addFocusLog } from "@/lib/utils/focus-time";
 import { getHabitColor } from "@/lib/utils/habit-colors";
 import { readJson, remove, writeJson } from "@/lib/utils/logger";
 import { useSheetDrag, CLOSE_DRAG_PX } from "@/components/common/use-sheet-drag";
@@ -53,7 +54,11 @@ import { HabitSessionPomodoro } from "./habit-session-pomodoro";
 export type SessionMode = "simple" | "pomodoro";
 
 interface HabitSessionModalProps {
-  /** Null = the block-entry free session: pure focus timer, banks nothing. */
+  /** Owner of the measured focus-time ledger (E7). */
+  userId: string;
+  /** Local YYYY-MM-DD the session is running for, not necessarily today. */
+  sessionDate: string;
+  /** Null = the block-entry free session: pure focus timer, banks no value. */
   habit: Habit | null;
   /** Present when opened from a planner block (D1/ADR 0009); names the block. */
   block?: { id: string; title: string } | null;
@@ -108,6 +113,8 @@ function clearPomodoroSession() {
 }
 
 export function HabitSessionModal({
+  userId,
+  sessionDate,
   habit,
   block,
   currentValue,
@@ -129,6 +136,9 @@ export function HabitSessionModal({
   const [nowMs, setNowMs] = useState(0);
   // Latches the target-reached milestone once per run (cleared by Restart).
   const celebratedRef = useRef(false);
+  // E7: cumulative minutes already written to the focus ledger this run. Only
+  // the delta is written, so pause/resume/close cannot count the same time twice.
+  const recordedMinutesRef = useRef(0);
   const running = isTimerRunning(timer);
 
   // Pomodoro state (D2, 2026-11-09).
@@ -171,6 +181,12 @@ export function HabitSessionModal({
       phaseElapsedMs: stored.phaseElapsedMs ?? 0,
     };
     pomodoroRef.current = restored;
+    // A snapshot restored after a reload already contains minutes written by
+    // the previous mount; start the delta from there so they are not repeated.
+    recordedMinutesRef.current = Math.max(
+      recordedMinutesRef.current,
+      stored.bankedMinutes
+    );
     /* eslint-disable-next-line react-hooks/set-state-in-effect -- mount-only init, never re-runs */
     _setPomodoro(restored);
     setPomodoroSettings(stored.settings);
@@ -261,23 +277,36 @@ export function HabitSessionModal({
    */
   const bankElapsed = useCallback(
     (value?: number) => {
-      // A free session (block entry, no habit linked) banks nowhere , ADR 0009.
-      // Deliberate no-op, not a dropped guard: the linked-habit path below is
-      // the guard, and removing the whole branch would strand the habit model.
-      if (!habit) return;
       if (isFutureSelectedDate) return;
-      if (factor === null || target <= 0) return; // counter writes land directly
 
+      // E7: every session, free or linked, contributes MEASURED minutes. This
+      // is separate from the habit's MAX-model value (ADR 0012).
       const minutes = value !== undefined
         ? Math.floor(value / 60000)
         : 0;
+      const delta = minutes - recordedMinutesRef.current;
+      if (delta > 0 && userId) {
+        recordedMinutesRef.current = minutes;
+        void addFocusLog({
+          userId,
+          date: sessionDate,
+          minutes: delta,
+          habitId: habit?.id,
+          blockId: block?.id,
+        });
+      }
+
+      // A free session (block entry, no habit linked) banks no habit value ,
+      // ADR 0009. The focus ledger above still records its measured time.
+      if (!habit) return;
+      if (factor === null || target <= 0) return; // counter writes land directly
 
       if (minutes > 0 && minutes > currentValue) {
         onSetValue(Math.max(currentValue, minutes));
       }
       return minutes;
     },
-    [habit, factor, target, currentValue, isFutureSelectedDate, onSetValue]
+    [habit, factor, target, currentValue, isFutureSelectedDate, onSetValue, userId, sessionDate, block?.id]
   );
 
   const handleToggle = () => {
@@ -326,6 +355,7 @@ export function HabitSessionModal({
     // Restart resets the CLOCK, never the day: a target already banked stays
     // banked (un-completing a logged day would destroy data, not reset a run).
     celebratedRef.current = false;
+    recordedMinutesRef.current = 0;
     if (sessionMode === "pomodoro") {
       clearPomodoroSession();
       setPomodoro(freshPomodoro(pomodoroSettings.focusMin, pomodoroSettings.relaxMin));
