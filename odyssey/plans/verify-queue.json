@@ -143,6 +143,12 @@
       "brief": "measured focus-hours card on Stats with a paged daily bar chart",
       "status": "SHIPPED",
       "added": "2026-11-20"
+    },
+    {
+      "id": "BUG-27",
+      "brief": "removed the four Stats KPI cards (Days Done, Active Streak, Longest Streak, Adherence)",
+      "status": "SHIPPED",
+      "added": "2026-11-20"
     }
   ]
 }

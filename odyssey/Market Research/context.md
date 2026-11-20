@@ -1345,6 +1345,22 @@ write path was driven with a seeded 5-minute snapshot), and no device test.
 but `sync_retain` failed: the service reports its API key is revoked, so no new
 memory was stored.
 
+### 2026-11-20 - BUG-27: four Stats KPI cards removed
+
+**Owner instruction:** "delete these cards" on a screenshot of the 2x2 grid —
+**Days Done, Active Streak, Longest Streak, Adherence**. The whole grid is gone
+from `/stats`; the rank hero, the E7 focus card, the month heatmap and the
+weekly review card are untouched. The now-orphaned `computeAdherence` helper,
+its `AdherenceSummary` type and its six tests were deleted too (rule 24). No new
+UI surface and no data change. `daysDoneCount` stays because the rank hero still
+prints it.
+
+**Verified:** typecheck clean, 53 suites / 699 tests green (six adherence tests
+removed), lint 0 errors / 71 pre-existing warnings, production build clean.
+Browser at 390px in light (`#f8f5fb`) and dark (`#0b1326`): none of the four
+labels appear, the focus card and heatmap still render, 0 console errors. A
+20:00 evening-plan popup was dismissed during the light pass and is unrelated.
+
 ## §10 Git + task state (the ONE live entry - overwrite it, never append)
 
 > This section holds exactly ONE current-state entry: HEAD, working tree, next feature.
@@ -1352,16 +1368,15 @@ memory was stored.
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-20 (working tree = E7 shipped, pending this commit):**
-  `feat(E7)` adds the additive focus-time ledger (ADR 0012, Dexie v5), the Stats
-  card and paged daily bar chart, and closes HD22 as the same accumulator.
-  `plan.js done E7` + `done HD22` + queue + this write-back land in the same
-  commit. Earlier commits `56bb421e`/`125490c5` (HD6/HD9) and the rebuilt APK
-  are still **unpushed** - owner must push + redeploy for the phone. Unrelated
-  `.mcp-servers` / `scroll*` left unstaged.
-- **HEAD:** `9582290c chore(release): publish debug APK with per-habit reminders and fixed-time nudge` plus this E7 commit.
-- **Servers:** my 3100 server and browser are still up for the final check; both must be down before the session ends. Port 3000 untouched (owner).
-- **Next feature:** **HD7** still awaits the owner's requested wording (they said they wanted to modify it but have not said how). `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next. `/verify` queue is 24/5 - owner should run `/verify`.
+- **2026-11-20 (working tree = BUG-27 card removal, pending this commit):**
+  Commits `6991fdce` (E7 focus hours) and this deletion are the latest work.
+  E7's additive focus ledger + Stats card are web-only; the four old KPI cards
+  are now gone from Stats. Earlier `56bb421e`/`125490c5` (HD6/HD9) and the
+  rebuilt APK remain **unpushed** - owner must push + redeploy for the phone.
+  Unrelated `.mcp-servers` / `scroll*` left unstaged.
+- **HEAD:** `6991fdce feat(E7): measured focus hours on Stats with a paged daily chart` plus this BUG-27 commit.
+- **Servers:** my 3100 server and browser must be down before the session ends. Port 3000 untouched (owner).
+- **Next feature:** **HD7** still awaits the owner's requested wording. `plan.js next` still points to `A4` (deferred to Phase 7); do not treat it as next. `/verify` queue is 25/5 - owner should run `/verify`.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

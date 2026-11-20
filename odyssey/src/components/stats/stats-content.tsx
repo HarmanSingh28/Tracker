@@ -38,7 +38,6 @@ import { calculateRank, getRankInfo, getNextRank } from "@/lib/utils/gamificatio
 import { getJourneyStartDate, getJourneyDayNumberForDate } from "@/lib/utils/journey";
 
 import {
-  computeAdherence,
   evaluateDayCompletion,
   getHeatmapCellStyles,
   resolveHourOwners,
@@ -46,8 +45,6 @@ import {
 } from "@/lib/utils/day-status";
 import {
   Flame,
-  Award,
-  TrendingUp,
   Clock,
   ShieldCheck,
   ArrowRight,
@@ -206,13 +203,6 @@ export function StatsContent() {
   const daysDoneCount = useMemo(() => {
     return Object.values(dayStatsByDate).filter((s) => s.isCompletelyDone).length;
   }, [dayStatsByDate]);
-
-  // BUG-20: this tile used to print a hardcoded 93%. Real figure, derived from
-  // the same per-hour stats the heatmap paints, over finished days only.
-  const adherence = useMemo(
-    () => computeAdherence(dayStatsByDate, todayStr),
-    [dayStatsByDate, todayStr]
-  );
 
   const currentRankName = calculateRank(daysDoneCount);
   const rankInfo = useMemo(() => {
@@ -638,79 +628,6 @@ export function StatsContent() {
 
 
 
-      {/* 2x2 KPI Matrix (Akiflow Obsidian Glass) */}
-      <div className="grid grid-cols-2 gap-3">
-        {/* Days Done */}
-        <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "120ms" }}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-            <Flame className="w-4 h-4 shrink-0" />
-            <span>Days Done</span>
-          </div>
-          <div>
-            <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold font-mono text-on-surface">{daysDoneCount}</span>
-              <span className="text-xs text-on-surface-variant font-mono">days</span>
-            </div>
-            <p className="text-[11px] font-mono text-on-surface-variant mt-0.5 truncate">
-              Fully written &amp; reviewed
-            </p>
-          </div>
-        </div>
-
-        {/* Active Streak */}
-        <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "150ms" }}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
-            <Flame className="w-4 h-4 shrink-0" />
-            <span>Active Streak</span>
-          </div>
-          <div>
-            <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold font-mono text-on-surface">{user?.streak || 0}</span>
-              <span className="text-xs text-on-surface-variant">🔥</span>
-            </div>
-            <p className="text-[11px] font-mono text-on-surface-variant mt-0.5 truncate">
-              Consecutive days
-            </p>
-          </div>
-        </div>
-
-        {/* Longest Streak */}
-        <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "180ms" }}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-            <Award className="w-4 h-4 shrink-0" />
-            <span>Longest Streak</span>
-          </div>
-          <div>
-            <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold font-mono text-on-surface">{user?.highestStreak || 0}</span>
-              <span className="text-xs text-on-surface-variant font-mono">days</span>
-            </div>
-            <p className="text-[11px] font-mono text-on-surface-variant mt-0.5 truncate">
-              Personal best
-            </p>
-          </div>
-        </div>
-
-        {/* Adherence */}
-        <div className="item-enter p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 overflow-hidden" style={{ animationDelay: "210ms" }}>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
-            <TrendingUp className="w-4 h-4 shrink-0" />
-            <span>Adherence</span>
-          </div>
-          <div>
-            <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold font-mono text-on-surface">
-                {adherence.percent === null ? " - " : `${adherence.percent}%`}
-              </span>
-            </div>
-            <p className="text-[11px] font-mono text-on-surface-variant mt-0.5 truncate">
-              {adherence.percent === null
-                ? "No finished days yet"
-                : `${adherence.completedHours}h of ${adherence.plannedHours}h`}
-            </p>
-          </div>
-        </div>
-      </div>
 
       {/* Day Overview Pop-up Modal (Opens on Tap) */}
       {popupDate && popupDayStats && (
