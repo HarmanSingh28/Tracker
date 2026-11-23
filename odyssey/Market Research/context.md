@@ -362,6 +362,12 @@ to v2.0 (ECON-2, contradiction C3).
   are still useful; its status columns are not.
 - **`inefficiencies.md`** (repo `odyssey/`): the audit whose findings became the
   P8 guard rails.
+- **`docs/FIGMA_AND_STITCH_WORKFLOW.md`**: how to use the design MCP servers for
+  UI work. Mandatory reading before any task that creates or changes a UI
+  surface (owner instruction 2026-11-23 after the Focus sheet was rejected
+  twice). It records that this Stitch MCP has **no image-upload tool**, so
+  reference images go into Figma via `upload_assets`, and that Figma nodes must
+  be appended to their frame (`parent.appendChild`) or they float at (0,0).
 
 ### The phases (`main_plan.md` order — overrides all other phase numbering, C1)
 
@@ -692,6 +698,29 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > **Rolling window: the newest entries live here.** Older entries are preserved in
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
+
+### 2026-11-23 — Design MCP workflow documented as a permanent rule
+
+**Owner:** "before building ahead i didn't want this thing to happen again so
+properly document how you should use the stitch and figma mcp to get the best
+out of them." Added `docs/FIGMA_AND_STITCH_WORKFLOW.md` and linked it from §6,
+so it is read before any UI task. It is written from the tool schemas and the
+Figma skills loaded through MCP resources this session, not from recall.
+
+**Key corrections recorded:** (1) this Stitch MCP exposes no image-upload tool;
+`projectType: IMAGE_TO_UI` does not make image input available, so my earlier
+claim to the owner about using Stitch's image-to-UI path was wrong. Reference
+images go into Figma with `upload_assets`; Stitch is used for layout structure
+from a text prompt with its design system pinned to Odyssey's tokens.
+(2) Figma `use_figma` requires `create_session`, skills
+`resource:figma-use,resource:figma-generate-design`, nodes appended into their
+frame, auto-layout for related children, 0–1 colours, font loads before text
+mutation, and all node IDs returned. My first mockup left children floating at
+(0,0). (3) Stitch output is a reference, never the deliverable; compare against
+the owner's images and the generated screenshot before writing app code.
+
+**Not done:** no UI rebuilt yet. Waiting on the owner's reference images; do not
+start P8F-2 again until they arrive and this document has been re-read.
 
 ### 2026-11-23 — P8F-2 UI deleted; waiting on owner reference images (PARTIAL)
 
@@ -1566,8 +1595,8 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-23 (P8F-2 UI deleted, pending this commit):** timer UI, picker and pure timer logic removed; `/focus` tab kept as an empty shell; `plan.js status P8F-2 PARTIAL`; typecheck + build green. Waiting on owner reference images before rebuilding via Stitch image-to-UI. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
-- **HEAD:** `ea27d9d4` before this commit (P8F-2 UI rebuild).
+- **2026-11-23 (design MCP workflow documented, pending this commit):** `docs/FIGMA_AND_STITCH_WORKFLOW.md` added and linked from §6 as mandatory UI reading; P8F-2 UI remains deleted and PARTIAL. Waiting on owner reference images. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
+- **HEAD:** `756a8a5e` before this commit (P8F-2 UI deletion).
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
 - **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 
