@@ -5,6 +5,12 @@
 > output as a loose hint, then rebuilt from memory. This document records what
 > the tools actually do, what they cannot do, and the order of operations.
 > Read it before any task that creates or changes a UI surface.
+>
+> **Read `Market Research/stitch.md` first.** That file is the authoritative
+> Stitch operational guide (ID formats, timeout recovery, download rules). It
+> existed in the repo before this document and I failed to read it, which is
+> why the first Stitch calls were wasteful. Section 1 below is a short
+> reminder, not a replacement.
 
 ## 0. The two rules that would have prevented the failure
 
@@ -19,6 +25,20 @@
 ## 1. What each server actually provides here
 
 ### Stitch (verified from the tool schemas in this session)
+
+**ID formats (from `stitch.md`, non-negotiable):** `projectId` is always the
+raw numeric ID; `get_project` / `get_screen` / `download_file` always take the
+full `projects/...` resource name; `designSystem` is a full `assets/...` name;
+`selectedScreenIds` are raw IDs without a `screens/` prefix. Never fetch a
+`download_url` over HTTP — it needs internal credentials and returns a JSON
+envelope. Use `download_file`.
+
+**Generation calls take 1–3 minutes.** On timeout or connection loss, do **not**
+retry: the server job usually finishes. Wait 30 s, call
+`list_screens(projectId=<numeric>)`, then poll
+`get_screen(name="projects/<id>/screens/<screen>")` up to 10 times. I called
+`generate_screen_from_text` five times in one session instead; that wasted
+quota and is exactly what this rule prevents.
 
 | Tool | What it does | What it does NOT do |
 |---|---|---|
@@ -130,6 +150,7 @@ briefing and keep the first implementation cheap and reversible.
 |---|---|---|
 | First Focus sheet was a three-row list, no selection indicator | I invented the "wheel" from memory and never inspected a real picker | §3 steps 1–5 before code |
 | Stitch was called but its HTML was used as a loose hint | I downloaded the HTML, then overrode the layout with my own choices | §0 rule 1; §3 step 5 |
+| `Market Research/stitch.md` was never read before calling Stitch | I assumed the tool schemas were enough; the guide was already in the repo | Read `stitch.md` first; §1 ID formats and timeout recovery |
 | Figma mockup had children floating at (0,0), themes overlapping | Created nodes without `appendChild` to the frame | §2 rule 1 |
 | Several `use_figma` scripts failed to parse | Long ad-hoc scripts with inconsistent constructs; no small, checked build | §2 rules 1–7 |
 | I told the owner Stitch image-to-UI was available | I assumed a project type implied an MCP upload tool | §1 correction |

@@ -362,12 +362,18 @@ to v2.0 (ECON-2, contradiction C3).
   are still useful; its status columns are not.
 - **`inefficiencies.md`** (repo `odyssey/`): the audit whose findings became the
   P8 guard rails.
+- **`Market Research/stitch.md`**: the authoritative Stitch MCP operational
+  guide — ID formats (`projectId` raw numeric, `get_project`/`get_screen`/
+  `download_file` full `projects/...`), 1–3 minute generation with no retry on
+  timeout, and `download_file` instead of HTTP on `download_url`. **Read this
+  before any Stitch call.** It was already in the repo and I skipped it.
 - **`docs/FIGMA_AND_STITCH_WORKFLOW.md`**: how to use the design MCP servers for
   UI work. Mandatory reading before any task that creates or changes a UI
   surface (owner instruction 2026-11-23 after the Focus sheet was rejected
-  twice). It records that this Stitch MCP has **no image-upload tool**, so
-  reference images go into Figma via `upload_assets`, and that Figma nodes must
-  be appended to their frame (`parent.appendChild`) or they float at (0,0).
+  twice). It points at `stitch.md` first, and records that this Stitch MCP has
+  **no image-upload tool**, so reference images go into Figma via
+  `upload_assets`, and that Figma nodes must be appended to their frame
+  (`parent.appendChild`) or they float at (0,0).
 
 ### The phases (`main_plan.md` order — overrides all other phase numbering, C1)
 
@@ -698,6 +704,22 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > **Rolling window: the newest entries live here.** Older entries are preserved in
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
+
+### 2026-11-23 — stitch.md read; workflow doc reconciled with it
+
+The owner asked me to read `Market Research/stitch.md`. I had never opened it,
+even though it is the authoritative Stitch operational guide and existed before
+this session. It corrected two things in my new workflow doc: the exact ID
+formats (raw numeric `projectId` vs full `projects/...` resource names, and
+`download_file` instead of fetching `download_url` over HTTP), and the rule
+that generation calls take 1–3 minutes and must never be retried on timeout —
+poll `list_screens` / `get_screen` instead. I had called
+`generate_screen_from_text` five times. Updated
+`docs/FIGMA_AND_STITCH_WORKFLOW.md` to link `stitch.md` first and record the
+ID-format and timeout rules, added the skip to the failure ledger, and linked
+`stitch.md` from §6. This is the second time a repo document was sitting there
+unread; the fix is to search `Market Research/` for an existing guide before
+using any MCP server.
 
 ### 2026-11-23 — Design MCP workflow documented as a permanent rule
 
