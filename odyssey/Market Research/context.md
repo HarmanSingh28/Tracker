@@ -693,6 +693,31 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
 
+### 2026-11-23 — P8F-2 UI rebuilt after owner rejection (still SHIPPED)
+
+**Owner:** "what is this shit UI ... use the MCP servers properly." The first
+"wheel" was a three-row scroll list with the selected value stuck at the bottom
+and no centre indicator, so it read as a broken list. Rebuilt from scratch:
+`wheel-column.tsx` now renders five rows with the selection centred in a
+highlight band, faded/scaled neighbours and top/bottom fade masks; break count
+is a stepper and break length a chip row (`5/10/15/30m`). `duration-wheel.tsx`
+was deleted (rule 24). The Stitch design system was actually inspected this
+time: its HTML for "Start Focus Setup" gave the centred-band/faded-neighbour
+structure; only the structure was adapted, every colour still comes from
+`globals.css` tokens. The earlier Figma attempt that produced floating nodes
+was not reused.
+
+**Gates:** `npm run verify` EXIT 0 - 55 suites / 705 tests, lint 0 errors /
+70 warnings, build with `/focus` prerendered. Browser on the agent's own server
+(3100, started/stopped; 3000 left alone): dark and light at 390 px, eight wheel
+options with `00`/`25` selected, tapping `Minutes 30` moves the selection to
+`30`, all three tabs show their correct fields, Continue starts a `35:00`
+countdown, 0 console errors. Screenshots `focus-setup-v3-dark-390.png` and
+`focus-setup-v3-light-390.png`.
+
+**Not done:** native background running is still `P8F-9`; no device test; the
+`/verify` queue is still 26/5.
+
 ### 2026-11-23 — P8F-2: the Focus timer page is live (SHIPPED, web half)
 
 **What shipped:** `/focus` is now a real timer page, owner-redesigned this
@@ -1520,8 +1545,8 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-23 (P8F-2 web half shipped, pending this commit):** Focus timer page with three-tab setup sheet, one-time target, connect-habit row, animated result and Planner focus-icon routing; pure `focus-timer.ts` + 5 tests; `writeNumber` logger helper. `plan.js done P8F-2`; P8F-9 added for the native background half. Packages committed earlier: Regain `1edb525f`, BrainPal `f1170265`; priority note `fca152c8`; P8F-1 `730ce8b0`. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
-- **HEAD:** `730ce8b0` before this commit (P8F-1).
+- **2026-11-23 (P8F-2 UI rebuilt, pending this commit):** setup sheet rebuilt from the Stitch reference: centred wheel with highlight band, faded neighbours, stepper + chips; old `duration-wheel.tsx` deleted. `npm run verify` green; browser light/dark 390 verified. P8F-9 (native background) still open. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
+- **HEAD:** `0c881d46` before this commit (P8F-2 first half).
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
 - **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 
