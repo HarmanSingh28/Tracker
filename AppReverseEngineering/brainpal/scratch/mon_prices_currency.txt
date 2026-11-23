@@ -1,0 +1,75 @@
+[172] 0,25-fach
+[174] 0,75-fach
+[176] 1,25-fach
+[584] أسرع بـ 0.25 مرة
+[586] أسرع بـ 0.75 مرة
+[588] أسرع بـ 1.25 مرة
+[591] x 0,25
+[593] x 0,75
+[594] x 1,25
+[4763] per year
+[4769] per year after trial
+[5275] reels per month
+[5276] reels per week
+[5277] reels per year
+[5492] per month
+[5912] %1$02d:%2$02d
+[5959] ₹1
+[5998] Try for ₹1
+[6070] Block Shorts with Pro at ₹1
+[6312] Start your ₹1 trial and get
+[6327] ₹1 paid. Your UPI app shows AutoPay, nothing more is taken today.
+[7824] ลองในราคา ₹1
+[7893] บล็อก Shorts ด้วย Pro ที่ ₹1
+[8129] เริ่มทดลอง ₹1 แล้วได้เวลา
+[8144] จ่าย ₹1 แล้ว แอป UPI จะแสดง AutoPay วันนี้ไม่หักเพิ่ม
+[9406] Thử với ₹1
+[9476] Chặn Shorts với Pro giá ₹1
+[9713] Dùng thử ₹1 và lấy lại
+[9729] Đã trả ₹1. Ứng dụng UPI hiển thị AutoPay, hôm nay không trừ thêm gì.
+[11346] جرّب بـ ₹1
+[11422] احظر Shorts مع Pro بـ ₹1
+[11663] ابدأ تجربة ₹1 واحصل على
+[11678] انخصم ₹1. تطبيق UPI يعرض AutoPay، وما ينخصم شي ثاني اليوم.
+[12286] Her gece 23.00–07.00
+[12288] 23.00 – 07.00
+[13068] ₹1'e dene
+[13141] ₹1'e Pro ile Shorts'u engelle
+[13397] ₹1 ödendi. UPI uygulaman AutoPay gösterir, bugün başka ödeme alınmaz.
+[14128] Tiap malam 23.00–07.00
+[14854] Coba cuma ₹1
+[14926] Blokir Shorts dengan Pro cuma ₹1
+[15167] ₹1 dibayar. Aplikasi UPI menampilkan AutoPay, nggak ada potongan lagi hari ini.
+[16332] Für ₹1 testen
+[16404] Shorts mit Pro für ₹1 blockieren
+[16646] ₹1 bezahlt. Deine UPI-App zeigt AutoPay, heute wird nichts weiter abgebucht.
+[17812] Wypróbuj za ₹1
+[17887] Zablokuj Shorts z Pro za ₹1
+[18111] Włącz trial za ₹1 i zyskaj
+[18126] Zapłacono ₹1. Twoja aplikacja UPI pokazuje AutoPay, dziś nic więcej nie pobierzemy.
+[19337] ₹1-க்கு ட்ரை செய்யுங்கள்
+[19416] ₹1-க்கு Pro மூலம் Shorts ப்ளாக் செய்யுங்கள்
+[19661] ₹1 ட்ரயல் தொடங்கிட்டு பெறுங்கள்
+[19677] ₹1 செலுத்தப்பட்டது. உங்கள் UPI ஆப்பில் AutoPay தெரியும், இன்று வேறு எதுவும் பிடிக்கப்படாது.
+[20828] R$1
+[20859] Testar por ₹1
+[20928] Bloquear Shorts com Pro por ₹1
+[21153] Comece seu teste de ₹1 e ganhe
+[21169] ₹1 pago. Seu app de UPI mostra o AutoPay, nada mais é cobrado hoje.
+[22304] 1 ₹
+[22335] Essayer pour ₹1
+[22413] Bloquer les Shorts avec Pro pour ₹1
+[22638] Lance ton essai à 1 ₹ et profite
+[22654] ₹1 payé. Ton app UPI affiche AutoPay, rien d'autre n'est prélevé aujourd'hui.
+[23801] ₹1에 체험하기
+[23875] ₹1에 Pro로 Shorts 차단하기
+[24104] ₹1 체험 시작하고
+[24120] ₹1 결제 완료. UPI 앱에 AutoPay가 표시되지만 오늘 추가로 빠져나가는 금액은 없어요.
+[25228] Prueba por ₹1
+[25297] Bloquear Shorts con Pro por ₹1
+[25505] Empieza tu prueba de ₹1 y consigue
+[25520] ₹1 pagado. Tu app de UPI muestra AutoPay; hoy no se cobra nada más.
+[26661] Prova a ₹1
+[26734] Blocca Shorts con Pro a ₹1
+[26956] Attiva la prova da ₹1 e ottieni
+[26972] ₹1 pagato. La tua app UPI mostra AutoPay, oggi non ti viene addebitato altro.

@@ -1,0 +1,62 @@
+[37] Find peace in the moment…
+[57] Do you want to scroll, or take control back?
+[1375] Retrouve le calme maintenant…
+[1399] Une minute de calme ou un nouveau scroll sans fin ?
+[1485] On se calmerait bien
+[1499] On se calme ?
+[1630] Busca calma, no caos…
+[1632] Encuentra calma ahora…
+[1762] Ritrova calma adesso…
+[4710] Back offer reset
+[4736] Rating prompt test reset
+[4737] Reset back offer
+[4738] Reset rating prompt test
+[4919] You can mindfully
+[5273] And a **calm, focused** mind
+[5281] And a **calm mind** to work on
+[5282] And a **calm mind** to find
+[5283] And a **calm mind** to grow
+[5323] What's your average **screen time**?
+[5366] And a **calm mind**
+[5726] your peace
+[5751] Peace of mind
+[5810] Improved Sleep
+[5927] Build calmness, patience, and self-control
+[6062] Block reels and take control
+[6229] Your brain was Drained yesterday. Reset before it stacks.
+[6302] Finally get your evenings back
+[6355] Improved mental health
+[6356] Sleep calmly
+[13806] Penawaran direset
+[13830] Reset uji pop-up rating
+[13831] Reset tawaran balik
+[13832] Tes reset prompt rating
+[15081] Kemarin otakmu udah tekor. Reset dulu sebelum numpuk lagi.
+[15295] Zurück-Reset-Angebot
+[15296] Bewertungs-Reset-Test
+[16556] Dein Gehirn war gestern platt. Reset, bevor es sich stapelt.
+[16753] Cofnij reset oferty
+[16778] Reset testu oceny
+[16779] Resetuj ofertę powrotu
+[16780] Test resetu prośby o ocenę
+[18036] Wczoraj wyssało ci mózg. Zresetuj się, zanim się nawarstwi.
+[19809] Reset do teste de avaliação
+[19811] Teste de reset do aviso de avaliação
+[20294] E uma mente **calma e focada**
+[20798] Cultive calma, paciência e autocontrole
+[21082] Seu cérebro foi drenado ontem. Reseta antes de acumular.
+[21763] Et un esprit **calme et concentré**
+[21770] Et un **esprit calme** pour travailler
+[21771] Et un **esprit calme** pour trouver
+[21772] Et un **esprit calme** pour faire grandir
+[21852] Et un **esprit calme**
+[22274] Cultive calme, patience et maîtrise de toi
+[24407] Mira solo un número limitado de reels con calma
+[25170] Gana calma, paciencia y autocontrol
+[25647] Reset test invito a valutare
+[25648] Offerta reset indietro
+[25649] Test reset invito valutazione
+[25815] Guarda i reel con calma, ma solo fino a un certo punto
+[26103] E una mente **calma e concentrata**
+[26604] Allena calma, pazienza e autocontrollo
+[26883] Ieri il cervello era ko. Resetta prima che si accumuli.

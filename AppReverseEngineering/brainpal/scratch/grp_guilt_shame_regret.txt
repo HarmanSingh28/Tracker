@@ -1,0 +1,309 @@
+[46] Is this worth feeling drained later?
+[49] Are you sure you won’t regret this later?
+[52] Are you choosing this, or just slipping again?
+[59] Do you want your focus back, or waste time again?
+[62] Are you really missing reels, or just craving the habit?
+[82] Not much damage
+[93] I'm losing cells here
+[94] The damage is real
+[122] I've lost count of the damage
+[160] You might regret this later
+[417] Giờ mình là ly sinh tố
+[608] Bu yine bir saate dönmesin?
+[613] Sonra pişman olmayacaksın, emin misin?
+[615] Gerçekten bir saatinizi buna mı vereceksiniz?
+[621] Kaydırmaya mı devam, yoksa kontrolü geri mi alacaksın?
+[622] Şimdi mi duracaksın, yine mi kaybolacaksın?
+[623] Odağını geri mi alacaksın, yine mi harcayacaksın?
+[624] Bu sen misin, yoksa can sıkıntın mı konuşuyor?
+[627] Şimdi mi kıracaksın, yoksa dünü mü tekrar edeceksin?
+[634] Hedefe yakınsın
+[649] Epey oldu buradasın
+[684] Zararın sayısını unuttum
+[700] Çürümekte zirvedesin
+[716] Sınırı zorluyorsun
+[719] Artık çok derindesin
+[720] Tehlike bölgesine yarı yol
+[722] Sonra pişman olabilirsin
+[787] Aku kehilangan banyak sel otak di sini
+[817] Udah nggak ada yang tersisa di sini
+[916] Jetzt sind wir drin
+[941] Wir sind längst drüber
+[1387] Tu ne vas pas le regretter après ?
+[1496] Tu pourrais le regretter
+[1666] Sin pasarse
+[1743] Subiendo sin parar
+[3074] Limitinin %d reel üstündesin
+[3093] Şu ana kadar dünden %1$d reels daha az izledim. Beni geçebilir misin?
+[3127] Bugün %1$d reels kaldı. Sonra gece yarısına kadar kapalı.
+[3139] %1$d reelde · gece yarısına kadar
+[3144] Bu hafta %1$d reel kaydırdım. Haftamı geçebilir misin? %2$s
+[3269] %1$d kunjungan singkat
+[3344] Sonst sind es %d.
+[3386] Das sind %1$d Tag im Jahr.
+[3387] Das sind %1$d Tage im Jahr.
+[4278] día sin entrar
+[4279] días sin entrar
+[4324] %1$d reel sin guardar
+[4325] %1$d reels sin guardar
+[4394] Tu %1$d reel de hoy, sin abrir la app.
+[4395] Tus %1$d reels de hoy, sin abrir la app.
+[4398] %1$d reel sin levantar la vista, de %2$s a %3$s.
+[4399] %1$d reels sin levantar la vista, de %2$s a %3$s.
+[4930] Permission missing
+[4948] Every reel drains
+[5023] %1$s won't run without Google Play services, which are missing from your device.
+[5370] my business
+[5381] Business
+[5396] your business
+[5573] since %1$s.
+[5574] since %1$s. That's %2$s.
+[5575] since yesterday.
+[5576] since yesterday. That's %1$s.
+[5667] Uh-oh! Some permissions are missing
+[5668] Grant all permissions to continue using BrainPal
+[5741] Guilty
+[5824] I feel guilty
+[5861] Pay Using
+[5868] Pay using link
+[5880] Scan and pay using any UPI app
+[5896] Scan and set-up pay using any UPI app
+[5914] Payment Processing…
+[5962] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please complete the payment using the link?
+[6066] Processing...
+[6229] Your brain was Drained yesterday. Reset before it stacks.
+[6253] Reels drained
+[6571] Zur Nutzung von %1$s sind die Google Play-Dienste erforderlich, die auf deinem Gerät nicht installiert sind.
+[6576] Zur Nutzung von %1$s sind Google Play-Dienste erforderlich, die auf deinem Gerät nicht unterstützt werden.
+[6580] Zur Nutzung von %1$s sind Google Play-Dienste erforderlich, die gerade aktualisiert werden.
+[9249] Sinh viên
+[9250] Học sinh
+[9386] Mình nói thật. Rất hợp với học sinh cấp ba muốn thoát khỏi lướt vô thức. [[Nó thật sự hiệu quả, bạn sẽ thấy khác biệt rất nhanh.]] Còn chờ gì nữa? Thử một lần đi.
+[11904] Bu izinden emin değil misin?
+[11908] Kısa videoları algılamak, izlediğin reels sayısını görmek, bunları engellemek ve sana kendi dilinde meme göstermek için BrainPal’in erişilebilirlik verilerine ihtiyacı var.
+[11910] Reels sayısını görmek için Erişilebilirlik izni ver
+[11911] BrainPal, kısa video içeriklerini algılamak, izlediğin reel sayısını görmek, bunları engellemek ve sana kendi dilinde meme göstermek için erişilebilirlik verilerine ihtiyaç duyar.
+[11918] Hangi uygulamada gezdiğimi arkadaşlar söylesin
+[11925] Bu işlem tüm verilerini sunucudan kalıcı olarak siler ve uygulamayı sıfırlar. Geri alamazsın.
+[11927] Tüm veriler silinsin mi?
+[11936] Çıkış yapmak istediğinden emin misin?
+[11955] BrainPal Pro'n devam etsin diye %2$s için UPI'ye bağlı banka hesabında %1$s bulundur.
+[11986] %1$s arkadaş listesinden silinsin mi?
+[11994] Reels bağımlısını çağır ������
+[12002] Bugün geri alır mısın?
+[12005] Dün %1$s kişisini yendin ������
+[12006] Bugün bir basamak çıkar mısın?
+[12008] En az reels sende. Taç sende kalsın.
+[12010] %2$s karşısında %1$d öndesin
+[12011] %2$s karşısında %1$d reel geridesin
+[12012] %2$s karşısında %1$d geride
+[12026] %1$d öndesin. Dayan!
+[12027] %1$d geridesin. Bırak telefonu!
+[12034] %1$d farkla öndesin
+[12036] %1$s karşısında kazandın!
+[12047] %1$d reel izleyebilirsin
+[12058] Engeli kaldırır. İstersen sonra tekrar ekleyebilirsin.
+[12059] Engeli silinsin mi?
+[12069] Her türlü NFC ya da temassız kartı kullanabilirsin
+[12123] Akıllı limitlerle doomscrolling’i bitirebilirsin.
+[12124] Sınırlı sayıda reels’i bilinçli izle
+[12130] Mola Süresini Ayarla
+[12138] Ne kadar süre kapalı kalsın?
+[12144] Fiziksel görevleri tamamlayarak Reels/Shorts kilidini açıp izleyebilirsin
+[12145] Reel Kilidi’ni açmak istediğinden emin misin?
+[12149] Sonra kaydırmaya başlarsın.
+[12156] Hazır mısın?
+[12198] %1$s içinde AutoPay'i bir kez onayla. İstediğin zaman oradan durdurabilirsin.
+[12201] <b>facebook.com/device</b> adresini ziyaret et ve yukarıda gösterilen kodu gir.
+[12205] Hesabını bağlamak için, mobil cihazında Facebook uygulamasını aç ve bildirimleri kontrol et.
+[12207] Siz değil misiniz?
+[12224] Google Play hizmetlerinin yeni sürümü gerekiyor. Kendisini kısa süre içinde güncelleyecektir.
+[12254] Günün kalanında reels kilitlensin mi?
+[12257] Bugün sayılmaz. Yarın onarabilirsin.
+[12264] %1$d kalsın
+[12296] Her gece kilitlensin mi?
+[12315] Gelecek yılın %2$s değil, %1$s. %3$s tasarruf edersin.
+[12318] Pro ile hepsini gör
+[12331] Bir kilit kur, reels kendiliğinden kapansın.
+[12333] İşi Pro yapsın
+[12337] Ayda %2$s yerine yılda %1$s. Yılda %3$s tasarruf edersin.
+[12353] BrainPal yeniden saysın diye bir kez dokun.
+[12357] %1$d günlük serini kurtarabilirsin
+[12412] Dün %2$d reel'den %1$d tanesini izledin
+[12460] Böylece her yıl **%1$s** geri kazanırsın,
+[12461] Böylece her yıl **%1$s** geri kazanırsın,
+[12462] Böylece **%1$s** geri kazanırsın,
+[12483] **Yalnız değilsin**
+[12497] Ders ya da iş sırasında
+[12531] Reels izlemek **ilgi alanının gelişmesine** yardım ediyor mu?
+[12532] Shorts izlemek **ilgi alanının gelişmesine** yardım ediyor mu?
+[12533] Kısa video izlemek **ilgi alanının gelişmesine** yardım ediyor mu?
+[12595] Hepsinde
+[12653] Sorunu biraz daha anlatır mısın?
+[12657] Fırsatın bitmesine
+[12680] Şanslısın, sana
+[12697] İşte %1$d sınırın
+[12708] Sınırın üstündesin
+[12710] %1$d dener misin?
+[12713] Kilitli kalsın
+[12714] Erken bitirilsin mi?
+[12725] Sınıra ulaştın
+[12726] %2$d sınırını %1$d aştın
+[12727] Günlük sınır koy
+[12777] BrainPal ile daha az kaydırıyorum. Katılır mısın?
+[12814] Bugün %1$d reel izledin. Engelin açık. Daha sıkı bir limit ister misin?
+[12824] Bugün %1$d reel izledin. Shorts'u engellemek ister misin?
+[12826] Evet, Reels kilitlensin
+[12861] Sen %d’desin.
+[12864] Yarın yorgun olacaksın.
+[12866] Reels bugünlük kilitlensin mi?
+[12868] Reels 1 saat kilitlensin mi?
+[12869] Reels bu gece kilitlensin mi?
+[12920] Uygun olanların hepsini seç
+[12935] İçine sinen günlük bir sayı seç. Her reels'ı seninle sayıyoruz.
+[12946] Bir tanesini bile
+[12948] İzlediğin son 3 reels'i sayabilir misin?
+[12987] Öğrenci misin? Kazanmayı beklediğin tutarı seç.
+[13023] %%%1$d hediyem kalsın
+[13040] Selam! BrainPal ile doomscrolling alışkanlığımı bırakmaya çalışıyorum. Ödemeyi şu linkten tamamlar mısın? %1$s Tutar: %2$s Teşekkürler!
+[13041] Selam! BrainPal ile doomscrolling alışkanlığımı bırakmaya çalışıyorum. QR kodu okutup ödemeyi tamamlar mısın? Tutar: %1$s Teşekkürler!
+[13064] Deneme biter ve %1$s alınır. Öncesinde iptal edebilirsin.
+[13065] %1$s öde, tam erişim açılsın. Reels kilitlenir, zamanın sana kalır.
+[13084] Uygulama arka planda çalışsın
+[13089] Reels sayısını göstermek için
+[13104] Radyo düğmesini seçip Tamama dokun
+[13110] Anahtara değil, “Arka planda kullanım izni ver” yazısına dokun
+[13125] Kullanım erişimi uygulama listesinde BrainPal'ı seç.
+[13132] Sınırlı süreli teklif açıldı!
+[13148] Başkalarının da BrainPal'ı bulmasına yardım et
+[13160] İlk kilit: gece yarısından sonra %1$s. Açılış %2$s · %3$s
+[13170] Sıradaki: gece yarısından sonra %1$s
+[13180] Daha çok kişinin doomscrolling’den kaçmasına yardım ediyor.
+[13203] Bugünkü reels hesabım: %1$d. BrainPal ile daha az kaydırıyorum. Katılır mısın?
+[13206] BrainPal izlediğin reels sayısını gösterip kontrolü sana verir.
+[13207] Sonra gece yarısına kadar kapalı
+[13215] Bugün %1$d sınırını geçtin. Yarın başlar.
+[13217] Katı mod açık, bu yüzden reel kilidi açılamaz. Yine de Tüm günü kapatabilirsin.
+[13234] Hepsini bitir
+[13263] %1$s uygulamasını kapat
+[13284] Yarının sayısını yazdım.
+[13289] Erişilebilirlik: BrainPal’in izlediğin Reels’leri tespit edip saymasını sağlar.
+[13291] Arka plan: BrainPal arka planda açık kalsın ki reel sayın hep güncellensin.
+[13296] Açılır pencere: BrainPal, fazla kaydırdığında sana zamanında hatırlatmalar göndersin.
+[13297] Bu izni istediğin zaman kaldırabilirsin.
+[13299] Reels sayısını tutmak için izinleri aç
+[13302] Dün beyin suyunu çekmişsin. Birikmeden toparla.
+[13303] Dün beynin aşırı yorulmuştu. Bugün biraz dinlensin.
+[13348] Gitmene üzüldük! İptal etme sebebini bizimle paylaşır mısın?
+[13357] Herkesin doomscrolling’i bırakmasına yardım etme misi­yonunda BrainPal’e destek olduğun için teşekkürler.
+[13360] Hazırsın ������
+[13393] Pro, %2$s itibarıyla %1$s ile devam eder. Öncesinde BrainPal'dan istediğin zaman iptal et.
+[13395] %1$s başlar. Öncesinde Hesap'tan istediğin zaman iptal et.
+[13400] %1$s uygulamasını aç.
+[13405] Neden kaldırıyorsun, bizimle paylaşır mısın?
+[13408] Haftamı geçebilir misin?
+[13413] İçerik üreticisinin adı veya kodu (isteğe bağlı)
+[13429] Bir haftaya daha az kaydıracaksın.
+[13440] Saate göre haftan, gece yarısından gece yarısına. Her işaret bir reel serisi.
+[13467] BrainPal kullanıcıları arasında, günlük
+[13529] No es posible ejecutar la aplicación %1$s sin los Servicios de Google Play, que no son compatibles con tu dispositivo.
+[13843] %1$s pada %2$s, kami ingatkan pada %3$s. Batal kapan saja di sini.
+[13844] %1$s pada %2$s. Batal kapan saja di sini.
+[14509] Berhenti di sini hari ini
+[14647] Udahan di sini
+[14789] Reels ke-pause — Neha beresin tugas ✅
+[14831] Aplikasinya keren banget. Dulu aku nonton 500 reels sehari. Cuma dalam [[dua minggu, turun jadi 45 reels sehari]]. Beneran berguna buat berhenti doomscrolling.
+[14911] Baca konfirmasinya. Kalau setuju, centang kotaknya, tunggu hitung mundur, lalu ketuk OK.
+[15633] Reels sind wieder offen. Wieder einschalten?
+[15648] Sperr-Erinnerungen sind aus
+[15655] Deine Bubble und Sperren sind pausiert
+[15855] mein Business
+[15871] Nur **ein paar** sind geblieben
+[15875] sind das **%1$s** deines Lebens
+[15878] dein Business
+[15971] Das sind deine %1$d
+[16009] seit %1$s. Das sind %2$s.
+[16011] seit gestern. Das sind %1$s.
+[16070] Geh online und versuch's neu – oder abmelden, dann sind sie weg.
+[16170] Wie viele Reels am Tag sind okay für dich?
+[16435] Deine Sperren sind an
+[16480] Reels sind zu
+[16483] Reels sind zu · nächste Entsperrung %1$s
+[16484] Reels sind den ganzen Tag zu
+[16485] Reels sind zu · in BrainPal entsperren
+[16502] Sperren sind Pro. Dein Geschenk mit %1$d%% schaltet sie frei.
+[16503] Sperren sind Pro.
+[16521] Reels sind zu · %1$s
+[16589] Das sind weniger als
+[17966] Dodaj harmonogram
+[17977] Nowy harmonogram
+[19804] Gerenciar assinatura
+[19813] Assinar o Plus
+[19848] Desinstalado
+[20245] Assine o Pro e repare
+[20457] Problema na assinatura
+[20641] Lembretes de contagem regressiva para ofertas de assinatura por tempo limitado
+[20767] Me sinto culpado
+[20803] Sinceramente, não
+[20837] Sinceramente, [[mudou minha vida, parei de rolar o feed]] e virei um trader lucrativo, ganhando bem melhor. Os reels tavam destruindo meu foco, sou muito grato ������������
+[20840] Falando sério: é perfeito pra quem tá no ensino médio e quer fugir do doomscroll. [[Funciona de verdade, e você sente a diferença rapidinho.]] Então, vai ficar enrolando? Testa uma vez.
+[20845] Abra Configurações → Assinaturas → Cancelar. Leva menos de 1 min.
+[20862] Nenhuma assinatura ativa
+[21098] Assinar o Pro
+[21118] Cancelar assinatura
+[21119] Não foi possível cancelar a assinatura. Tente de novo.
+[21125] Assinatura cancelada com sucesso
+[21131] Assinatura Premium ativa
+[21175] Enviar e desinstalar
+[21176] Desinstalar
+[21177] Estou desinstalando o app porque…
+[21178] Conta pra gente por que você vai desinstalar?
+[21338] Désinstallée
+[21856] mon business
+[21867] Le business
+[21882] ton business
+[22659] Envoyer & désinstaller
+[22660] Désinstaller
+[22661] Je désinstalle l'application parce que…
+[22662] Tu peux nous dire pourquoi tu désinstalles ?
+[24284] Desinstalada
+[24315] Sin batalla esta semana
+[24361] Puedes usar cualquier tarjeta sin contacto o NFC
+[24483] Sin pagar. Cuenta cada reel que ves.
+[24484] Sin tarjeta
+[24552] Sin terminar antes.
+[24553] Sin terminar antes hasta que acabe el bloqueo.
+[24591] Sin contar
+[24737] Me siento sin ganas de nada
+[24952] Sin enlace profundo detectado
+[24953] Todavía sin amigos
+[24983] Sin conexión. Comprueba tu red e inténtalo de nuevo.
+[24993] Hay reels sin guardar
+[25001] Protege tu sueño del scroll sin sentido.
+[25005] BrainPal no puede contar reels sin estos permisos
+[25156] Paga %1$s una vez por 1 año. Sin renovación.
+[25159] Sin AutoPay · Google Play
+[25160] Un solo pago · sin renovación
+[25175] Sinceramente, no
+[25206] De verdad me cambió la vida: dejé de hacer scroll sin parar y empecé a ser un trader rentable, ganando mejor. Los reels me destrozaban la concentración y estoy muy agradecido ������������
+[25221] ¿No es para ti? Cancela cuando quieras antes del día 3. Sin sorpresas.
+[25270] Pulsa en Sin restricciones
+[25291] Acuéstate sin hacer scroll
+[25345] SIN REEMBOLSOS.
+[25391] Sin terminar antes
+[25393] Estricto: sin terminar antes
+[25443] Sin reels este día
+[25463] Sin **energía**
+[25464] Sin **concentración**
+[25524] Enviar y desinstalar
+[25525] Estoy desinstalando la app porque…
+[25526] ¿Nos cuentas por qué la desinstalas?
+[25685] Disinstallata
+[26197] il mio business
+[26208] Il business
+[26223] il tuo business
+[26885] Cervello ormai in pappa. Disintossicalo oggi.
+[26977] Invia e disinstalla
+[26978] Disinstalla
+[26979] Sto disinstallando l'app perché…
+[26980] Ci dici perché la stai disinstallando?

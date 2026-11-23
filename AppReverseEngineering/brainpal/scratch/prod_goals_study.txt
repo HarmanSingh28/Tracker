@@ -1,0 +1,40 @@
+[2548] %1$d study day a year lost
+[2549] %1$d study days a year lost
+[2556] **%1$d day** of study time, every year.
+[2557] **%1$d days** of study time, every year.
+[4693] Works only inside Instagram, Facebook and YouTube
+[4706] Brainpal stopped working
+[5020] %1$s won't work unless you enable Google Play services.
+[5146] Let Pro do the work
+[5163] Turn on 1 setting so it works.
+[5281] And a **calm mind** to work on
+[5285] Set my goal
+[5309] Not working right now
+[5310] Studying
+[5316] During study or work
+[5464] Block/Feature not working
+[5630] No internet connection. Please check your network and try again.
+[5687] Alerts when Brainpal stops working because a required permission was turned off
+[5725] workout time
+[5728] study time
+[5729] work time
+[5753] Work
+[5754] College student
+[5755] School student
+[5757] Working
+[5807] Focus on study
+[5823] I delay work/study
+[5829] Work/study
+[5838] Student? Pick what you expect to earn.
+[5867] Autopay may not work here. GPay or PhonePe works best.
+[5921] Scrolling stopped — Riya started studying ������
+[5922] Shorts blocked — Aman got back to work ������
+[5972] I’m serious. It’s perfect for high school students who want to escape doom scrolling. [[It actually works, and you’ll notice the difference fast.]] So what are you waiting for? Just try it once.
+[5997] How your free trial works
+[6063] Work on meaningful tasks instead of scrolling
+[22226] Matins productives
+[26643] Parlo serio: è perfetta per gli studenti delle superiori che vogliono smettere di doomscrollare. [[Funziona davvero e ti accorgi subito della differenza.]] Allora, che aspetti? Provala una volta.
+[26854] Hai battuto la mia previsione di %1$d.
+[26858] La mia previsione
+[26859] %1$d oltre la mia previsione.
+[26861] La mia previsione è pronta

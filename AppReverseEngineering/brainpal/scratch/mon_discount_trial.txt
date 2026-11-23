@@ -1,0 +1,72 @@
+[2590] %1$d reel this trial
+[2591] %1$d reels this trial
+[3255] %1$d reel selama trial
+[4710] Back offer reset
+[4713] Claim %1$d%% Off
+[4714] Claim your offer
+[4737] Reset back offer
+[4750] Your BrainPal trial
+[4765] %1$d%% discount
+[4768] Claim %1$d%% off
+[4769] per year after trial
+[5058] Unlock with %1$d%% off
+[5486] Offer ends in
+[5488] %1$d%% off today
+[5493] %1$d%% OFF
+[5511] a one-time offer.
+[5684] Limited Time Offers
+[5685] Countdown reminders for limited time subscription offers
+[5792] %1$d%% offer
+[5795] %1$d%% off ends in %2$d min. %3$s/year instead of %4$s.
+[5859] Claim Offer
+[5864] %1$s (3 days trial)
+[5945] %1$d%% off
+[5961] Discount
+[5987] 3 days free, then %1$s
+[5988] 3-day trial · %1$s
+[5989] Start my free trial
+[5994] Trial ends and you’re charged %1$s. Cancel anytime before.
+[5997] How your free trial works
+[6000] Failed to load offerings
+[6005] %1$s after your %2$s trial
+[6006] %1$s after your free trial
+[6061] You unlocked limited time offer!
+[6176] Lock with Pro · %1$d%% off
+[6279] Free Trial
+[6312] Start your ₹1 trial and get
+[6315] Cancel trial
+[6319] %1$d a day before your trial, %2$d a day now
+[6322] Before your trial ends
+[6324] Your trial ends tomorrow
+[6328] Your trial is on
+[13842] Trial BrainPal kamu
+[13859] per tahun setelah trial
+[14464] Promo berakhir dalam
+[14637] Promo Waktu Terbatas
+[14638] Notifikasi hitung mundur untuk promo langganan terbatas
+[14850] Trial berakhir dan kamu dikenai %1$s. Bisa batal kapan saja sebelum itu.
+[14861] %1$s setelah trial %2$s
+[14862] %1$s setelah trial gratis
+[15155] Batalkan trial
+[15159] %1$d sehari sebelum trial, sekarang %2$d sehari
+[15162] Sebelum trial kamu berakhir
+[15164] Trial kamu berakhir besok
+[15168] Trial kamu aktif
+[16108] Countdown-Erinnerungen für zeitlich begrenzte Abo-Deals
+[16862] Idealny remis
+[17594] Przypomnienia o kończących się promocjach na subskrypcję
+[17792] Mówię serio. To idealne dla licealistów, którzy chcą wyrwać się z doomscrollingu. [[To naprawdę działa i szybko zobaczysz różnicę.]] Na co jeszcze czekasz? Po prostu spróbuj.
+[18111] Włącz trial za ₹1 i zyskaj
+[19787] Garanta %1$d%% OFF
+[20465] %1$d%% OFF hoje
+[22306] Promo
+[25623] Offerta ripristinata
+[25627] Riscatta la tua offerta
+[25648] Offerta reset indietro
+[26273] L’offerta finisce tra
+[26296] un'offerta unica.
+[26448] Offerte a tempo
+[26449] Promemoria conto alla rovescia per offerte limitate sull’abbonamento
+[26549] Offerta %1$d%%
+[26663] Impossibile caricare le offerte
+[26724] Offerta a tempo sbloccata!

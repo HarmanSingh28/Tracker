@@ -1,0 +1,2 @@
+[27053] res/xml/_generated_res_locale_config.xml
+[27065] res/xml-v35/_generated_res_locale_config.xml

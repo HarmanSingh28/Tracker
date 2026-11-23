@@ -1,0 +1,180 @@
+[2445] %1$d reel counted today, the rest are not.
+[2446] %1$d reels counted today, the rest are not.
+[2447] Counting stopped %1$d day ago
+[2448] Counting stopped %1$d days ago
+[2449] Counting stopped %1$d hour ago
+[2450] Counting stopped %1$d hours ago
+[2451] %1$d reel blocked so far.
+[2452] %1$d reels blocked so far.
+[2453] %1$d reel counted so far.
+[2454] %1$d reels counted so far.
+[2455] %1$d Win
+[2456] %1$d Wins
+[2457] %1$d hour
+[2458] %1$d hours
+[2459] reel today
+[2460] reels today
+[2461] day away
+[2462] days away
+[2463] %d reel left
+[2464] %d reels left
+[2465] %d reel left today
+[2466] %d reels left today
+[2467] %d reel over your limit
+[2468] %d reels over your limit
+[2469] %d reel a day
+[2470] %d reels a day
+[2471] %d short a day
+[2472] %d shorts a day
+[2473] %d short video a day
+[2474] %d short videos a day
+[2475] %1$d reel
+[2476] %1$d reels
+[2477] %1$d reel while locked.
+[2478] %1$d reels while locked.
+[2479] %1$d reel in that hour.
+[2480] %1$d reels in that hour.
+[2481] You have %d repair left.
+[2482] You have %d repairs left.
+[2483] Yesterday: %d reel.
+[2484] Yesterday: %d reels.
+[2485] %d day
+[2486] %d days
+[2487] %d repair left this month.
+[2488] %d repairs left this month.
+[2489] %d repair left
+[2490] %d repairs left
+[2491] %1$d more day to a %2$d-day streak
+[2492] %1$d more days to a %2$d-day streak
+[2493] %d left today
+[2494] %d over today
+[2495] %1$d month
+[2496] %1$d months
+[2497] Fast forward %d second
+[2498] Fast forward %d seconds
+[2499] Rewind %d second
+[2500] Rewind %d seconds
+[2501] %1$s: %2$d reel
+[2502] %1$s: %2$d reels
+[2503] %1$d fewer than yesterday at this time
+[2504] %1$d more than yesterday at this time
+[2505] I've scrolled %1$d fewer reel than yesterday so far. Think you can beat me?
+[2506] I've scrolled %1$d fewer reels than yesterday so far. Think you can beat me?
+[2507] day in a row
+[2508] days in a row
+[2509] night · reels closed
+[2510] nights · reels closed
+[2511] reel · %1$s had %2$d
+[2512] reels · %1$s had %2$d
+[2513] %1$d reel isn't saved yet
+[2514] %1$d reels aren't saved yet
+[2515] You left %d minute ago.
+[2516] You left %d minutes ago.
+[2517] %d fewer than the day before.
+[2518] %d reel yesterday.
+[2519] %d reels yesterday.
+[2520] %d more than the day before.
+[2521] You stopped at %d last time.
+[2522] You usually watch %d.
+[2523] %d reel today.
+[2524] %d reels today.
+[2525] %d step left.
+[2526] %d steps left.
+[2527] %d reel on day one.
+[2528] %d reels on day one.
+[2529] %1$s is at %2$d reel today.
+[2530] %1$s is at %2$d reels today.
+[2531] %d reel left.
+[2532] %d reels left.
+[2533] Reels lock in %d minute.
+[2534] Reels lock in %d minutes.
+[2535] %d minute in one sitting.
+[2536] %d minutes in one sitting.
+[2537] %1$d fewer than %2$s.
+[2538] %1$d more than %2$s.
+[2539] Yesterday: %d reel
+[2540] Yesterday: %d reels
+[2541] %d time in 10 minutes.
+[2542] %d times in 10 minutes.
+[2543] %d reel this Sunday.
+[2544] %d reels this Sunday.
+[2545] %d reel, then you stopped.
+[2546] %d reels, then you stopped.
+[2547] Usually %d.
+[2548] %1$d study day a year lost
+[2549] %1$d study days a year lost
+[2550] **%1$d day** a year
+[2551] **%1$d days** a year
+[2552] From your answer: %1$d hour a day, every day.
+[2553] From your answer: %1$d hours a day, every day.
+[2554] **%1$d hour** a week
+[2555] **%1$d hours** a week
+[2556] **%1$d day** of study time, every year.
+[2557] **%1$d days** of study time, every year.
+[2558] %1$d more than this time yesterday. Take a break?
+[2559] %1$d more than this time yesterday. Put it down for the night?
+[2560] %1$d reel so far today
+[2561] %1$d reels so far today
+[2562] %1$d reel left today. Then closed till midnight.
+[2563] %1$d reels left today. Then closed till midnight.
+[2564] %1$d reel left today
+[2565] %1$d reels left today
+[2566] That's %1$d day a year.
+[2567] That's %1$d days a year.
+[2568] %1$d reel · every %2$s
+[2569] %1$d reels · every %2$s
+[2570] At %1$d reel
+[2571] At %1$d reels
+[2572] %1$d left
+[2573] %1$d reel left
+[2574] %1$d reels left
+[2575] Unlock %1$d reel. Then reels close again and the next unlock waits %2$s.
+[2576] Unlock %1$d reels. Then reels close again and the next unlock waits %2$s.
+[2577] Unlock %1$d reel
+[2578] Unlock %1$d reels
+[2579] %1$d reel left, then %2$s off
+[2580] %1$d reels left, then %2$s off
+[2581] %1$d reel, then %2$s off
+[2582] %1$d reels, then %2$s off
+[2583] At %1$d reel · till midnight
+[2584] At %1$d reels · till midnight
+[2585] %1$d min
+[2586] %d reel
+[2587] %d reels
+[2588] %1$d reel blocked
+[2589] %1$d reels blocked
+[2590] %1$d reel this trial
+[2591] %1$d reels this trial
+[2592] reels (%1$d hour)
+[2593] reels (%1$d hours)
+[2594] This week I scrolled %1$d reel. Beat my week? %2$s
+[2595] This week I scrolled %1$d reels. Beat my week? %2$s
+[2596] Your %1$d reel today, without opening the app.
+[2597] Your %1$d reels today, without opening the app.
+[2598] %1$d reel. See how your week went.
+[2599] %1$d reels. See how your week went.
+[2600] %1$d reel without looking up, from %2$s to %3$s.
+[2601] %1$d reels without looking up, from %2$s to %3$s.
+[2602] %1$d mins
+[2603] time you opened reels
+[2604] times you opened reels
+[2605] Back in 5 minutes · %1$d time
+[2606] Back in 5 minutes · %1$d times
+[2607] %1$d reel in one sitting
+[2608] %1$d reels in one sitting
+[2609] %1$d%% before 10am
+[2610] %1$d jump between apps
+[2611] %1$d jumps between apps
+[2612] Only %1$d reel
+[2613] Only %1$d reels
+[2614] %1$d%% late at night
+[2615] %1$d quick visit
+[2616] %1$d quick visits
+[2617] %1$d reel, spread out
+[2618] %1$d reels, spread out
+[2619] reel
+[2620] reels
+[2621] reel in %1$s
+[2622] reels in %1$s
+[2627] %d Sekunde vorspulen
+[2628] %d Sekunden vorspulen

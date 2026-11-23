@@ -1,0 +1,50 @@
+﻿    CREATE TABLE IF NOT EXISTS `SystemIdInfo` (`work_spec_id` TEXT NOT NULL, `system_id`
+    CREATE TABLE IF NOT EXISTS `WorkProgress` (`work_spec_id` TEXT NOT NULL, `progress`
+CREATE TABLE IF NOT EXISTS 
+CREATE TABLE IF NOT EXISTS ExoPlayerVersions (feature INTEGER NOT NULL,instance_uid TEXT NOT NULL,version INTEGER NOT NULL,PRIMARY KEY (feature, instance_uid))
+CREATE TABLE IF NOT EXISTS `Dependency` (`work_spec_id` TEXT NOT NULL, `prerequisite_id` TEXT NOT NULL, PRIMARY KEY(`work_spec_id`, `prerequisite_id`), FOREIGN KEY(`work_spec_id`) REFERENCES `WorkSpec
+CREATE TABLE IF NOT EXISTS `SystemIdInfo` (`work_spec_id` TEXT NOT NULL, `generation` INTEGER NOT NULL DEFAULT 0, `system_id` INTEGER NOT NULL, PRIMARY KEY(`work_spec_id`, `generation`), FOREIGN KEY(`
+CREATE TABLE IF NOT EXISTS `WorkName` (`name` TEXT NOT NULL, `work_spec_id` TEXT NOT NULL, PRIMARY KEY(`name`, `work_spec_id`), FOREIGN KEY(`work_spec_id`) REFERENCES `WorkSpec`(`id`) ON UPDATE CASCAD
+CREATE TABLE IF NOT EXISTS `WorkProgress` (`work_spec_id` TEXT NOT NULL, `progress` BLOB NOT NULL, PRIMARY KEY(`work_spec_id`), FOREIGN KEY(`work_spec_id`) REFERENCES `WorkSpec`(`id`) ON UPDATE CASCAD
+CREATE TABLE IF NOT EXISTS `WorkSpec` (`id` TEXT NOT NULL, `state` INTEGER NOT NULL, `worker_class_name` TEXT NOT NULL, `input_merger_class_name` TEXT NOT NULL, `input` BLOB NOT NULL, `output` BLOB NO
+CREATE TABLE IF NOT EXISTS `WorkTag` (`tag` TEXT NOT NULL, `work_spec_id` TEXT NOT NULL, PRIMARY KEY(`tag`, `work_spec_id`), FOREIGN KEY(`work_spec_id`) REFERENCES `WorkSpec`(`id`) ON UPDATE CASCADE O
+CREATE TABLE IF NOT EXISTS `_new_SystemIdInfo` (
+CREATE TABLE IF NOT EXISTS `_new_WorkSpec` (
+CREATE TABLE IF NOT EXISTS `_new_WorkSpec` (`id` TEXT NOT NULL, `state` INTEGER NOT NULL, `worker_class_name` TEXT NOT NULL, `input_merger_class_name` TEXT NOT NULL, `input` BLOB NOT NULL, `output` BL
+CREATE TABLE IF NOT EXISTS `_new_WorkSpec` (`id` TEXT NOT NULL, `state` INTEGER NOT NULL, `worker_class_name` TEXT NOT NULL, `input_merger_class_name` TEXT, `input` BLOB NOT NULL, `output` BLOB NOT NU
+CREATE TABLE IF NOT EXISTS `app_installation_history` (`install_time` INTEGER NOT NULL, `created_at` INTEGER NOT NULL, `modified_at` INTEGER NOT NULL, PRIMARY KEY(`install_time`))
+CREATE TABLE IF NOT EXISTS `app_open_daily_split` (`androidDeviceId` TEXT NOT NULL, `statsDate` TEXT NOT NULL, `appId` TEXT NOT NULL, `displayName` TEXT NOT NULL, `openCount` INTEGER NOT NULL, `update
+CREATE TABLE IF NOT EXISTS `cached_response` (`cache_key` TEXT NOT NULL, `response_body` TEXT NOT NULL, `response_code` INTEGER NOT NULL, `content_type` TEXT, `cached_at_ms` INTEGER NOT NULL, `ttl_ms`
+CREATE TABLE IF NOT EXISTS `daily_reels_app_split` (`androidDeviceId` TEXT NOT NULL, `statsDate` TEXT NOT NULL, `appId` TEXT NOT NULL, `displayName` TEXT NOT NULL, `reelCount` INTEGER NOT NULL, `viewD
+CREATE TABLE IF NOT EXISTS `hourly_reels_split` (`statsDate` TEXT NOT NULL, `hour` INTEGER NOT NULL, `appId` TEXT NOT NULL, `reelCount` INTEGER NOT NULL, `viewDurationMs` INTEGER NOT NULL, `updatedAt`
+CREATE TABLE IF NOT EXISTS `invite_links` (`inviteLink` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`inviteLink`))
+CREATE TABLE IF NOT EXISTS `migration_status` (`migration_key` TEXT NOT NULL, `is_done` INTEGER NOT NULL, PRIMARY KEY(`migration_key`))
+CREATE TABLE IF NOT EXISTS `pending_invites` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `invited_by_br_user_id` TEXT NOT NULL, `utm_source` TEXT, `utm_campaign` TEXT, `created_at` INTEGER NOT N
+CREATE TABLE IF NOT EXISTS `permission_logs` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `permission_type` TEXT NOT NULL, `asked_at` INTEGER NOT NULL)
+CREATE TABLE IF NOT EXISTS `phone_unlock_daily` (`androidDeviceId` TEXT NOT NULL, `statsDate` TEXT NOT NULL, `unlockCount` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`androidDeviceId`
+CREATE TABLE IF NOT EXISTS `reels_events` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `androidDeviceId` TEXT NOT NULL, `brUserId` TEXT, `eventTimestamp` INTEGER NOT NULL, `appId` TEXT NOT NULL, 
+CREATE TABLE IF NOT EXISTS `user_blocking_config` (`br_user_id` TEXT NOT NULL, `pinnedFriendBrUserId` TEXT, `isBlockEnabled` INTEGER NOT NULL, `cooldownTimeInMillis` INTEGER NOT NULL, `hardBlockValidT
+CREATE TABLE IF NOT EXISTS `user_pref_boolean` (`user_pref_key` TEXT NOT NULL, `value` INTEGER NOT NULL, PRIMARY KEY(`user_pref_key`))
+CREATE TABLE IF NOT EXISTS apps ( app_id TEXT NOT NULL, app_instance_id TEXT, gmp_app_id TEXT, resettable_device_id_hash TEXT, last_bundle_index INTEGER NOT NULL, last_bundle_end_timestamp INTEGER NOT
+CREATE TABLE IF NOT EXISTS audience_filter_values ( app_id TEXT NOT NULL, audience_id INTEGER NOT NULL, current_results BLOB, PRIMARY KEY (app_id, audience_id));
+CREATE TABLE IF NOT EXISTS conditional_properties ( app_id TEXT NOT NULL, origin TEXT NOT NULL, name TEXT NOT NULL, value BLOB NOT NULL, creation_timestamp INTEGER NOT NULL, active INTEGER NOT NULL, t
+CREATE TABLE IF NOT EXISTS event_filters ( app_id TEXT NOT NULL, audience_id INTEGER NOT NULL, filter_id INTEGER NOT NULL, event_name TEXT NOT NULL, data BLOB NOT NULL, PRIMARY KEY (app_id, event_name
+CREATE TABLE IF NOT EXISTS events ( app_id TEXT NOT NULL, name TEXT NOT NULL, lifetime_count INTEGER NOT NULL, current_bundle_count INTEGER NOT NULL, last_fire_timestamp INTEGER NOT NULL, PRIMARY KEY 
+CREATE TABLE IF NOT EXISTS events_snapshot ( app_id TEXT NOT NULL, name TEXT NOT NULL, lifetime_count INTEGER NOT NULL, current_bundle_count INTEGER NOT NULL, last_fire_timestamp INTEGER NOT NULL, las
+CREATE TABLE IF NOT EXISTS main_event_params ( app_id TEXT NOT NULL, event_id TEXT NOT NULL, children_to_process INTEGER NOT NULL, main_event BLOB NOT NULL, PRIMARY KEY (app_id));
+CREATE TABLE IF NOT EXISTS no_data_mode_events ( app_id TEXT NOT NULL, name TEXT NOT NULL, data BLOB NOT NULL, timestamp_millis INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS property_filters ( app_id TEXT NOT NULL, audience_id INTEGER NOT NULL, filter_id INTEGER NOT NULL, property_name TEXT NOT NULL, data BLOB NOT NULL, PRIMARY KEY (app_id, prop
+CREATE TABLE IF NOT EXISTS raw_events ( app_id TEXT NOT NULL, name TEXT NOT NULL, timestamp INTEGER NOT NULL, metadata_fingerprint INTEGER NOT NULL, data BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS raw_events_metadata ( app_id TEXT NOT NULL, metadata_fingerprint INTEGER NOT NULL, metadata BLOB NOT NULL, PRIMARY KEY (app_id, metadata_fingerprint));
+CREATE TABLE IF NOT EXISTS trigger_uris ( app_id TEXT NOT NULL, trigger_uri TEXT NOT NULL, timestamp_millis INTEGER NOT NULL, source INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS upload_queue ( app_id TEXT NOT NULL, upload_uri TEXT NOT NULL, upload_headers TEXT NOT NULL, upload_type INTEGER NOT NULL, measurement_batch BLOB NOT NULL, retry_count INTEG
+CREATE TABLE IF NOT EXISTS user_attributes ( app_id TEXT NOT NULL, name TEXT NOT NULL, set_timestamp INTEGER NOT NULL, value BLOB NOT NULL, PRIMARY KEY (app_id, name)) ;
+Qcreate table if not exists messages ( type INTEGER NOT NULL, entry BLOB NOT NULL)
+XCREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)
+gCREATE TABLE IF NOT EXISTS `Preference` (`key` TEXT NOT NULL, `long_value` INTEGER, PRIMARY KEY(`key`))
+qCREATE TABLE IF NOT EXISTS app2 ( app_id TEXT NOT NULL, first_open_count INTEGER NOT NULL, PRIMARY KEY (app_id));
+tCREATE TABLE IF NOT EXISTS queue ( app_id TEXT NOT NULL, bundle_end_timestamp INTEGER NOT NULL, data BLOB NOT NULL);
+wCREATE TABLE IF NOT EXISTS consent_settings ( app_id TEXT NOT NULL, consent_state TEXT NOT NULL, PRIMARY KEY (app_id));
+xCREATE TABLE IF NOT EXISTS default_event_params ( app_id TEXT NOT NULL, parameters BLOB NOT NULL, PRIMARY KEY (app_id));
+yCREATE TABLE IF NOT EXISTS `user_pref_string` (`user_pref_key` TEXT NOT NULL, `value` TEXT, PRIMARY KEY(`user_pref_key`))
+zCREATE TABLE IF NOT EXISTS `user_pref_long` (`user_pref_key` TEXT NOT NULL, `value` INTEGER, PRIMARY KEY(`user_pref_key`))

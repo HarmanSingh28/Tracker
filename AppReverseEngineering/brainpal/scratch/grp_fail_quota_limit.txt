@@ -1,0 +1,323 @@
+[36] Choose happiness over scrolling…
+[125] It's over for me
+[137] Game over for brain cells
+[142] Congratulations, you broke me
+[415] Game over cho tế bào não
+[699] Beyin hücrelerine game over
+[935] Ich bin am Limit
+[960] Game over fürs Hirn
+[1216] மூளை செல்லுக்கு game over
+[1280] Você tá no limite
+[1301] Já passou do limite
+[1316] Você passou dos limites
+[1321] Tô no limite
+[1345] Game over pros neurônios
+[1474] Game over pour tes neurones
+[1731] Game over para tus neuronas
+[1859] Game over per i neuroni
+[2451] %1$d reel blocked so far.
+[2452] %1$d reels blocked so far.
+[2467] %d reel over your limit
+[2468] %d reels over your limit
+[2494] %d over today
+[2588] %1$d reel blocked
+[2589] %1$d reels blocked
+[3074] Limitinin %d reel üstündesin
+[3278] Bisher %1$d Reel blockiert.
+[3279] Bisher %1$d Reels blockiert.
+[3294] %d Reel über deinem Limit
+[3295] %d Reels über deinem Limit
+[3410] %1$d Reel blockiert
+[3411] %1$d Reels blockiert
+[3470] %d rolka ponad limit
+[3471] %d rolki ponad limit
+[3472] %d rolek ponad limit
+[3860] %d reel acima do limite
+[3861] %d reels acima do limite
+[4026] %d reel au-dessus de ta limite
+[4027] %d reels au-dessus de ta limite
+[4434] %d reel oltre il limite
+[4699] BrainPal requires access to accessibility data to detect short-form content, count reels, block them, and show memes in your language.
+[4711] Pause Brainpal blocking: Off
+[4712] Pause Brainpal blocking: On
+[4731] Old Reels Block: Off
+[4732] Old Reels Block: On
+[4843] Block added
+[4844] Block deleted
+[4845] Blocking turned off
+[4846] Blocking turned on
+[4850] Delete Block
+[4852] This removes the block rule. You can add it again later.
+[4853] Delete block?
+[4917] Set My Limit
+[4933] Turn Off Block
+[4938] How long do you want to turn off blocking?
+[4939] Turn On Block
+[5053] Your free day is over. Unlock to see your count.
+[5066] limit %1$d
+[5070] Set limit
+[5072] Set your daily limit
+[5073] Change daily limit
+[5083] Daily limit
+[5087] You hit your limit. Back tomorrow.
+[5088] Set a daily limit first.
+[5089] At my limit
+[5112] Lock over
+[5138] It blocked %1$s reels for you. Turn it back on?
+[5143] Tell us what broke
+[5174] High-fives for under the limit, tomatoes for over.
+[5178] You went over your limit today.
+[5180] You stayed under your limit.
+[5216] Over %1$d. Save your %2$d-day streak?
+[5223] Start over
+[5229] Limit reached
+[5285] Set my goal
+[5290] What's your **reel limit**?
+[5291] What's your **shorts limit**?
+[5292] What's your **short video limit**?
+[5392] Over the next **10 years**
+[5464] Block/Feature not working
+[5543] Over your limit
+[5553] Overnight
+[5560] Limit hit
+[5561] %1$d over %2$d
+[5562] Set a daily limit
+[5565] Blocks
+[5626] Sign-in failed. Please try again.
+[5650] You’ve watched %1$d reels today. Your block is on. Want a stricter limit?
+[5651] Turn block on
+[5652] You’ve watched %1$d reels today. Your block is paused. Turn it back on?
+[5659] Block Shorts
+[5660] You’ve watched %1$d reels today. Want to block Shorts?
+[5675] Daily leaderboard updates
+[5684] Limited Time Offers
+[5685] Countdown reminders for limited time subscription offers
+[5699] Your limit starts tomorrow.
+[5706] Your limit is %d.
+[5735] Your limit: %1$d reels a day
+[5769] How much time do you spend on Reels/Shorts daily?
+[5778] Pick a daily number that feels okay. We count every reel with you.
+[5920] Reels blocked — Karan slept early ������ ⭐
+[5922] Shorts blocked — Aman got back to work ������
+[5926] Block doom scrolling with smart limits
+[5929] Reels Blocked from
+[5930] Block doom scrolling.
+[5995] Pay %1$s and full access unlocks. Reels get blocked, your time comes back.
+[5996] Full access unlocks. Reels get blocked, your time comes back.
+[6000] Failed to load offerings
+[6004] Purchase failed
+[6017] To send daily reels count
+[6020] Display over other apps
+[6043] Tap on “Unrestricted”
+[6044] Tap on “No restrictions”
+[6050] Turn on “Display over other apps”
+[6051] Turn on the “Allow display over other apps” toggle
+[6061] You unlocked limited time offer!
+[6062] Block reels and take control
+[6069] Block Shorts with Pro
+[6070] Block Shorts with Pro at ₹1
+[6085] Turn on limit lock
+[6157] Set a daily limit to use this
+[6203] %1$d over my guess.
+[6219] Display over other apps: Lets BrainPal show your reel count on top of apps.
+[6236] Daily avg.
+[6249] Daily
+[6307] Daily average
+[12122] Limitimi Ayarla
+[12123] Akıllı limitlerle doomscrolling’i bitirebilirsin.
+[12125] Limite gelince reels kilitlenir, mola bitene kadar açılmaz.
+[12261] Günlük limitini belirle
+[12262] Günlük limiti değiştir
+[12272] Günlük limit
+[12276] Limitine ulaştın. Yarın geri gelir.
+[12277] Önce günlük limit belirle.
+[12278] Limitime gelince
+[12365] Bugün limitini aştın.
+[12367] Limitinin altında kaldın.
+[12415] Limite ulaştın
+[12472] **Reels limitin** ne?
+[12473] **Shorts limitin** ne?
+[12474] **Kısa video limitin** ne?
+[12814] Bugün %1$d reel izledin. Engelin açık. Daha sıkı bir limit ister misin?
+[12860] Limitin yarın başlıyor.
+[12867] Limitin %d.
+[12897] Limitin: günde %1$d reel
+[13006] Doomscrolling’i akıllı limitlerle durdur
+[13155] Limit kilidini aç
+[13232] Bunu kullanmak için günlük limit belirle
+[14001] Begitu kena limit, reels bakal ke-lock sampai cooldown selesai.
+[15261] BrainPal braucht Zugriff auf Bedienungshilfen, um Kurzvideos zu erkennen, Reels zu zählen, sie zu blockieren und dir Memes in deiner Sprache zu zeigen.
+[15290] Alter Reels-Block: Aus
+[15291] Alter Reels-Block: An
+[15390] Block aktiviert
+[15391] Block gelöscht
+[15392] Blocken deaktiviert
+[15393] Blockieren aktiviert
+[15397] Block löschen
+[15399] Dadurch wird die Block-Regel entfernt. Du kannst sie später wieder hinzufügen.
+[15400] Block löschen?
+[15459] Limit festlegen
+[15460] Mit smarten Limits hörst du mit Doomscrolling auf.
+[15462] Wenn du dein Limit erreichst, werden Reels bis zum Ende der Abkühlzeit gesperrt.
+[15475] Block aus
+[15480] Wie lange soll die Blockierung pausieren?
+[15481] Block aktivieren
+[15565] Limit %1$d
+[15571] Leg dein Tageslimit fest
+[15572] Tageslimit ändern
+[15582] Tageslimit
+[15586] Limit erreicht. Morgen wieder.
+[15587] Leg zuerst ein Tageslimit fest.
+[15588] Bei meinem Limit
+[15632] Es hat %1$s Reels für dich blockiert. Wieder einschalten?
+[15673] Du bist heute über dein Limit.
+[15675] Du bist unter deinem Limit geblieben.
+[15723] Limit erreicht
+[15776] Welches **Reel-Limit** setzt du dir?
+[15777] Welches **Shorts-Limit** setzt du dir?
+[15778] Welches **Kurzvideo-Limit** setzt du dir?
+[15908] Block/Funktion funktioniert nicht
+[15981] Über deinem Limit
+[15998] Tageslimit setzen
+[16076] Du hast heute %1$d Reels geschaut. Deine Sperre ist an. Willst du ein strengeres Limit?
+[16086] Shorts blockieren
+[16087] Du hast heute %1$d Reels geschaut. Willst du Shorts blockieren?
+[16107] Limitierte Angebote
+[16120] Dein Limit startet morgen.
+[16126] Dein Limit ist %d.
+[16155] Dein Limit: %1$d Reels am Tag
+[16265] Reels geblockt – Karan geht früh pennen ������ ⭐
+[16271] Stop Doomscrolling mit smarten Limits
+[16274] Reels blockiert seit
+[16329] Zahl %1$s, schalte alles frei. Reels werden geblockt, deine Zeit kommt zurück.
+[16397] Reels blocken, Kontrolle zurückholen
+[16403] Shorts mit Pro blockieren
+[16404] Shorts mit Pro für ₹1 blockieren
+[16419] Limitsperre einschalten
+[16491] Leg ein Tageslimit fest, um das zu nutzen
+[16948] Ustaw limit
+[16949] Odetnij doomscrolling sprytnymi limitami.
+[16951] Gdy dobijesz limitu, rolki blokują się do końca cooldownu.
+[16955] Limit rolek zaktualizowany
+[16957] Ustaw limit dozwolonych reelsów
+[17058] Ustaw dzienny limit
+[17059] Zmień dzienny limit
+[17069] Dzienny limit
+[17073] Limit osiągnięty. Wracają jutro.
+[17074] Najpierw ustaw dzienny limit.
+[17158] Piątka za poniżej limitu, pomidory za ponad.
+[17162] Dziś przekroczyłeś limit.
+[17164] Zostałeś poniżej limitu.
+[17209] Limit osiągnięty
+[17264] Jaki jest twój **limit rolek**?
+[17265] Jaki jest twój **limit shortsów**?
+[17266] Jaki jest twój **limit krótkich filmów**?
+[17468] Ponad limitem
+[17561] Zaostrz limit
+[17562] Dziś już %1$d rolek. Blokada jest włączona. Chcesz ostrzejszy limit?
+[17606] Twój limit zaczyna się jutro.
+[17612] Twój limit to %d.
+[17641] Twój limit: %1$d rolek dziennie
+[17749] Odetnij doomscrolling sprytnymi limitami
+[17878] Odblokowałeś limitowaną ofertę!
+[17899] Włącz blokadę limitu
+[17969] Ustaw dzienny limit, by tego użyć
+[19385] Unrestricted ஐ தட்டவும்
+[19386] No restrictions-ஐ தட்டவும்
+[19842] Remover amigo
+[19846] Remover %1$s da sua lista de amigos?
+[19978] Definir limite
+[19979] Pare o doomscroll com limites inteligentes.
+[19981] Quando bater o limite, os reels travam até acabar o cooldown.
+[19985] Limite de reels atualizado
+[20095] limite %1$d
+[20101] Defina seu limite diário
+[20102] Mudar limite diário
+[20112] Limite diário
+[20116] Você chegou no limite. Voltam amanhã.
+[20117] Defina um limite diário primeiro.
+[20118] No meu limite
+[20144] Remover toda noite
+[20204] Você passou do limite hoje.
+[20206] Você ficou abaixo do limite.
+[20254] Limite atingido
+[20310] Qual é o seu **limite de reels**?
+[20311] Qual é o seu **limite de shorts**?
+[20312] Qual é o seu **limite de vídeos curtos**?
+[20514] Acima do limite
+[20531] Defina um limite diário
+[20609] Você já viu %1$d reels hoje. Seu bloqueio está ativo. Quer um limite mais rígido?
+[20640] Ofertas por tempo limitado
+[20641] Lembretes de contagem regressiva para ofertas de assinatura por tempo limitado
+[20653] Seu limite começa amanhã.
+[20659] Seu limite é %d.
+[20689] Seu limite: %1$d reels por dia
+[20797] Pare o doomscroll com limites inteligentes
+[20919] Oferta por tempo limitado liberada!
+[20940] Ativar bloqueio no limite
+[21012] Defina um limite diário para usar isso
+[21077] Você pode remover essa permissão quando quiser.
+[21134] Reembolsar e remover o acesso Pro
+[21468] Fixer ma limite
+[21469] Stoppe le doomscrolling avec des limites futées.
+[21471] Une fois ton quota atteint, les reels se bloquent jusqu’à la fin du cooldown.
+[21574] Fixe ta limite quotidienne
+[21575] Changer la limite
+[21585] Limite quotidienne
+[21589] Limite atteinte. Retour demain.
+[21590] Fixe d'abord une limite par jour.
+[21591] À ma limite
+[21673] Un high-five sous la limite, des tomates au-dessus.
+[21677] Tu as dépassé ta limite aujourd'hui.
+[21679] Tu es resté sous ta limite.
+[21701] Reste sous la limite pendant
+[21725] Limite atteinte
+[21778] Quelle est ta **limite de reels** ?
+[21779] Quelle est ta **limite de shorts** ?
+[21780] Quelle est ta **limite de vidéos courtes** ?
+[21973] C’est ta limite de %1$d
+[21985] Au-dessus de ta limite
+[22003] Fixer une limite
+[22080] Tu as regardé %1$d reels aujourd'hui. Ton blocage est actif. Une limite plus stricte ?
+[22111] Offres limitées
+[22124] Ta limite commence demain.
+[22130] Ta limite est de %d.
+[22160] Ta limite : %1$d reels par jour
+[22273] Stoppe le doomscrolling avec des limites malines
+[22383] Touchez « Sans restriction »
+[22384] Touchez « Aucune restriction »
+[22404] Offre limitée débloquée !
+[22425] Activer le blocage à la limite
+[22497] Fixe une limite par jour pour l'utiliser
+[24407] Mira solo un número limitado de reels con calma
+[25021] Ofertas por tiempo limitado
+[25022] Avisos con cuenta atrás para ofertas de suscripción limitadas
+[25288] ¡Has desbloqueado una oferta por tiempo limitado!
+[25683] Rimuovere %1$s dalla lista amici?
+[25813] Imposta limite
+[25814] Puoi fermare il doomscrolling con limiti smart.
+[25816] Quando arrivi al limite, i reel si bloccano finché non finisce il cooldown.
+[25919] Imposta il tuo limite
+[25920] Cambia limite giornaliero
+[25929] Limite giornaliero
+[25933] Hai raggiunto il limite. Di nuovo domani.
+[25934] Imposta prima un limite giornaliero.
+[25935] Al mio limite
+[26017] Oggi hai superato il limite.
+[26019] Sei rimasto sotto il limite.
+[26066] Limite raggiunto
+[26119] Qual è il tuo **limite di reel**?
+[26120] Qual è il tuo **limite di Shorts**?
+[26121] Qual è il tuo **limite di video brevi**?
+[26283] BrainPal si limita a
+[26324] Oltre il limite
+[26341] Imposta un limite
+[26417] Oggi hai guardato %1$d reel. Il blocco è attivo. Vuoi un limite più severo?
+[26449] Promemoria conto alla rovescia per offerte limitate sull’abbonamento
+[26461] Il tuo limite parte domani.
+[26467] Il tuo limite è %d.
+[26497] Il tuo limite: %1$d reel al giorno
+[26603] Stoppa il doomscrolling con limiti smart
+[26706] Tocca Senza limiti
+[26745] Attiva blocco al limite
+[26816] Imposta un limite giornaliero per usarlo

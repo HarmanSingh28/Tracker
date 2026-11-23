@@ -1,0 +1,1807 @@
+[jhmcp] loading APK: C:\AppReverseEngineering\brainpal\apk\base.apk (threads=4 resources=lite)
+[main] INFO jadx.api.JadxDecompiler - loading ...
+[main] INFO jadx.core.utils.android.AndroidResourcesUtils - Found several 'R' class candidates: [com.couchbase.lite.R, com.couchbase.lite.kotlin.R, com.razorpay.R, com.razorpay.customui.lib.R, com.revenuecat.purchases.api.R, dagger.hilt.android.R]
+[main] INFO jadx.core.utils.android.AndroidResourcesUtils - App 'R' class not found, put all resources ids into : 'com.brainrot.android.R'
+[main] INFO jadx.core.dex.nodes.RootNode - Loaded classes: 17092, methods: 82191, instructions: 4506596
+[jhmcp] loaded in 4476ms, classes=14935
+[jhmcp] package filter include=[com.brainrot.android, wi.f, vi.j, wi, vi] exclude=[] (jadx still parsed all 14935 top-level classes; dropped ones are unloaded)
+[jhmcp] Streamable-HTTP MCP endpoint: http://127.0.0.1:8091/mcp (dns-rebinding-protection=true)
+[main] INFO io.ktor.server.Application - Autoreload is disabled because the development mode is off.
+kotlin-logging: initializing... active logger factory: Slf4jLoggerFactory
+[main] INFO io.ktor.server.Application - Application started in 0.45 seconds.
+[DefaultDispatcher-worker-1] INFO io.ktor.server.Application - Responding at http://127.0.0.1:8091
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "status"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "status"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "load_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "load_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "unload_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "unload_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_app_info"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_app_info"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_android_manifest"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_android_manifest"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "list_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "list_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_source"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_class_source"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_summary"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_class_summary"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_inner_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_inner_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "resolve_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "resolve_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_body"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_body"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_smali"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_smali"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "search_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "search_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_strings"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_strings"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "list_resource_files"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "list_resource_files"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_resource_file"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_resource_file"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.shared.Protocol - Starting transport
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.ServerSessionRegistry - Adding session: fadf3eff-7665-49eb-a841-80900a3c69b9
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribing session for notifications sessionId: fadf3eff-7665-49eb-a841-80900a3c69b9
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.SessionNotificationJob - Starting notification job from timestamp 1795429272926 for sessionId: fadf3eff-7665-49eb-a841-80900a3c69b9 
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribed session for notifications sessionId: fadf3eff-7665-49eb-a841-80900a3c69b9
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.KtorServer - New StreamableHttp connection established and stored with sessionId: 8ada7570-89c2-4b90-889a-afe179a5a48c
+[DefaultDispatcher-worker-5] INFO FeatureRegistry[Tool] - Getting Tool: "get_class_source"
+[DefaultDispatcher-worker-5] INFO FeatureRegistry[Tool] - Got Tool: "get_class_source"
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:34:0x0098, code lost:
+
+    if (r0.a("anti_cancel_trial_blocks_baseline_v1", r4, r1) == r7) goto L35;
+ in method: lk.t4.J(long, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: nq.p.r(long, int, ph.f, java.util.List, boolean, boolean, tu.c):java.lang.Object, file: classes2.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:21:0x0049, code lost:
+
+    if (r6 == r4) goto L22;
+ in method: nq.p.j(tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:33:0x0088, code lost:
+
+    if (r0.b(r4, true, r2) == r10) goto L52;
+ in method: nq.p.k(tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:22:0x004f, code lost:
+
+    if (r6 == r4) goto L23;
+ in method: nq.p.v(tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:24:0x0063, code lost:
+
+    if (r10.a(r8, r0) == r4) goto L25;
+ in method: nq.p.y(long, java.lang.Long, tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - StackOverflowError in pass: RegionMakerVisitor in method: qv.f1.a(qv.j, ru.d):java.lang.Object, file: classes2.dex, error: StackOverflowError
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:32:0x0083, code lost:
+
+    if (r1.emit(r9, r0) == r4) goto L33;
+ in method: qv.t0.m(qv.j, pv.i, boolean, ru.d):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:32:0x009b, code lost:
+
+    if (r3.e(r0) == r8) goto L33;
+ in method: bd.n0.a(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:61:0x014e, code lost:
+
+    if (r1 == r14) goto L76;
+ in method: ah.f0.a(boolean, boolean, tu.c):java.io.Serializable, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:28:0x006f, code lost:
+
+    if (r8 == r5) goto L29;
+ in method: com.brainrot.android.workers.SaveProPushWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: ah.p.a(qv.j, ru.d):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxRuntimeException in pass: IfRegionVisitor in method: com.brainrot.android.services.ReelsAccessibilityService.a(com.brainrot.android.services.ReelsAccessibilityService, java.lang.String, tu.c):java.lang.Object, file: classes.dex
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r10v8 java.lang.Object, still in use, count: 2, list:
+  (r10v8 java.lang.Object) from 0x05c1: PHI (r10 I:??) = (r10v5 java.lang.Object), (r10v8 java.lang.Object) binds: [B:305:0x05bf, B:534:0x05c1] A[DONT_GENERATE, DONT_INLINE]
+  (r10v8 java.lang.Object) from 0x05b6: CHECK_CAST (android.view.accessibility.AccessibilityNodeInfo) (r10v8 java.lang.Object)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
+	at jadx.core.utils.InsnRemover.unbindInsn(InsnRemover.java:93)
+	at jadx.core.dex.visitors.regions.TernaryMod.makeTernaryInsn(TernaryMod.java:132)
+	at jadx.core.dex.visitors.regions.TernaryMod.processRegion(TernaryMod.java:67)
+	at jadx.core.dex.visitors.regions.TernaryMod.enterRegion(TernaryMod.java:50)
+	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:96)
+	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:27)
+	at jadx.core.dex.visitors.regions.TernaryMod.process(TernaryMod.java:36)
+	at jadx.core.dex.visitors.regions.IfRegionVisitor.process(IfRegionVisitor.java:44)
+	at jadx.core.dex.visitors.regions.IfRegionVisitor.visit(IfRegionVisitor.java:30)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:25)
+	at jadx.core.dex.visitors.DepthTraversal.lambda$visit$1(DepthTraversal.java:13)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:13)
+	at jadx.core.ProcessClass.process(ProcessClass.java:83)
+	at jadx.core.ProcessClass.generateCode(ProcessClass.java:119)
+	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:311)
+	at jadx.api.JavaClass.load(JavaClass.java:142)
+	at jadx.api.JavaClass.getInnerClasses(JavaClass.java:316)
+	at com.atxx.jhmcp.JadxSession.allClasses_delegate$lambda$0(JadxSession.kt:99)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getAllClasses(JadxSession.kt:93)
+	at com.atxx.jhmcp.JadxSession.classByFqn_delegate$lambda$0(JadxSession.kt:106)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getClassByFqn(JadxSession.kt:105)
+	at com.atxx.jhmcp.JadxSession.resolveClassDetailed(JadxSession.kt:154)
+	at com.atxx.jhmcp.ToolSupportKt.resolveClassArg(ToolSupport.kt:139)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invokeSuspend(ClassTools.kt:92)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.handleCallTool(Server.kt:658)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.access$handleCallTool(Server.kt:110)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invokeSuspend(Server.kt:225)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invokeSuspend(Protocol.kt:954)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invokeSuspend(Protocol.kt:614)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.onRequest(Protocol.kt:612)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.dispatchRequest(Protocol.kt:455)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.access$dispatchRequest(Protocol.kt:239)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invokeSuspend(Protocol.kt:412)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invokeSuspend(AbstractTransport.kt:54)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handlePostRequest(StreamableHttpServerTransport.kt:552)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handleRequest(StreamableHttpServerTransport.kt:414)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invokeSuspend(KtorServer.kt:203)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invokeSuspend(RoutingNode.kt:127)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.routing.RoutingRoot.executeResult(RoutingRoot.kt:220)
+	at io.ktor.server.routing.RoutingRoot.interceptor(RoutingRoot.kt:73)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invokeSuspend(RoutingRoot.kt:164)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invokeSuspend(DefaultEnginePipeline.kt:152)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invokeSuspend(BaseApplicationResponse.kt:351)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2.invokeSuspend(CIOApplicationEngine.kt:267)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:22:0x0052, code lost:
+
+    if (r7.invoke(am.v0.f2823a, r0) == r5) goto L23;
+ in method: com.brainrot.android.services.ReelsAccessibilityService.k(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:26:0x00bc, code lost:
+
+    if (nv.b0.M(r8, r9, r0) == r1) goto L27;
+ in method: com.brainrot.android.services.ReelsAccessibilityService.m(java.lang.String, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:34:0x0080, code lost:
+
+    if (r15 == r11) goto L35;
+ in method: oi.b.a(long, tu.c):java.io.Serializable, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: oi.f.c(long, tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: vm.e.q(g3.e0, tu.a):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:34:0x009d, code lost:
+
+    if (r14 == r5) goto L35;
+ in method: vm.e.s(g3.e0, h1.z0, g3.j, tu.a):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:39:0x008b, code lost:
+
+    if (r3.b(r2, java.lang.System.currentTimeMillis(), r0) == r9) goto L45;
+ in method: com.brainrot.android.workers.PaceNudgeWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:31:0x0074, code lost:
+
+    if (d(r0) == r9) goto L45;
+ in method: com.brainrot.android.workers.PaceNudgeWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: cd.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:24:0x00ac, code lost:
+
+    if (r5 == r6) goto L29;
+ in method: bf.h1.a(long, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:27:0x0063, code lost:
+
+    if (g(r2, r6, r0) == r5) goto L28;
+ in method: bf.h1.c(long, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:42:0x00ac, code lost:
+
+    if (r14 == r6) goto L43;
+ in method: bf.h1.d(long, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:29:0x0073, code lost:
+
+    if (r14 == r6) goto L43;
+ in method: bf.h1.d(long, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:24:0x008a, code lost:
+
+    if (r3 == r10) goto L89;
+ in method: com.brainrot.android.floating_bubble.ReelsCounterFloatingService.N(int, long, boolean, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:20:0x0060, code lost:
+
+    if (r11.a("last_celebrated_milestone_day", r9, r0) == r4) goto L21;
+ in method: com.brainrot.android.floating_bubble.ReelsCounterFloatingService.V(int, long, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:31:0x0066, code lost:
+
+    if (r8.b(r2, false, r0) == r6) goto L32;
+ in method: com.brainrot.android.floating_bubble.ReelsCounterFloatingService.x(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - Types fix failed in method: qv.s0.u(long):ru.d[], file: classes2.dex
+jadx.core.utils.exceptions.JadxRuntimeException: Type update failed for variable: r3v2 ??, new type: long
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.apply(TypeUpdate.java:109)
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.apply(TypeUpdate.java:59)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryPossibleTypes(FixTypesVisitor.java:186)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.deduceType(FixTypesVisitor.java:245)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryDeduceTypes(FixTypesVisitor.java:224)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:25)
+	at jadx.core.dex.visitors.DepthTraversal.lambda$visit$1(DepthTraversal.java:13)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:13)
+	at jadx.core.ProcessClass.process(ProcessClass.java:83)
+	at jadx.core.ProcessClass.generateCode(ProcessClass.java:119)
+	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:311)
+	at jadx.api.JavaClass.load(JavaClass.java:142)
+	at jadx.api.JavaClass.getInnerClasses(JavaClass.java:316)
+	at com.atxx.jhmcp.JadxSession.allClasses_delegate$lambda$0(JadxSession.kt:99)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getAllClasses(JadxSession.kt:93)
+	at com.atxx.jhmcp.JadxSession.classByFqn_delegate$lambda$0(JadxSession.kt:106)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getClassByFqn(JadxSession.kt:105)
+	at com.atxx.jhmcp.JadxSession.resolveClassDetailed(JadxSession.kt:154)
+	at com.atxx.jhmcp.ToolSupportKt.resolveClassArg(ToolSupport.kt:139)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invokeSuspend(ClassTools.kt:92)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.handleCallTool(Server.kt:658)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.access$handleCallTool(Server.kt:110)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invokeSuspend(Server.kt:225)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invokeSuspend(Protocol.kt:954)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invokeSuspend(Protocol.kt:614)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.onRequest(Protocol.kt:612)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.dispatchRequest(Protocol.kt:455)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.access$dispatchRequest(Protocol.kt:239)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invokeSuspend(Protocol.kt:412)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invokeSuspend(AbstractTransport.kt:54)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handlePostRequest(StreamableHttpServerTransport.kt:552)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handleRequest(StreamableHttpServerTransport.kt:414)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invokeSuspend(KtorServer.kt:203)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invokeSuspend(RoutingNode.kt:127)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.routing.RoutingRoot.executeResult(RoutingRoot.kt:220)
+	at io.ktor.server.routing.RoutingRoot.interceptor(RoutingRoot.kt:73)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invokeSuspend(RoutingRoot.kt:164)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invokeSuspend(DefaultEnginePipeline.kt:152)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invokeSuspend(BaseApplicationResponse.kt:351)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2.invokeSuspend(CIOApplicationEngine.kt:267)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+Caused by: java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.InsnArg.getType()" because "arg" is null
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.verifyType(TypeUpdate.java:210)
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.queueTypeUpdate(TypeUpdate.java:171)
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.sameFirstArgListener(TypeUpdate.java:454)
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.requestUpdate(TypeUpdate.java:310)
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.runUpdate(TypeUpdate.java:124)
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.apply(TypeUpdate.java:91)
+	... 109 more
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: qv.s0.j(qv.s0, qv.j, ru.d):void, file: classes2.dex, details: Regions count limit reached at block B:35:0x007f
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:46:0x00dd, code lost:
+
+    if (r1 == r15) goto L67;
+ in method: com.brainrot.android.workers.DailyWrapNotificationWorker.a(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - StackOverflowError in pass: RegionMakerVisitor in method: af.b0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, error: StackOverflowError
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - StackOverflowError in pass: RegionMakerVisitor in method: androidx.lifecycle.y0.C(tu.c):java.lang.Object, file: classes.dex, error: StackOverflowError
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - StackOverflowError in pass: RegionMakerVisitor in method: androidx.lifecycle.y0.O(long, tu.c):java.lang.Object, file: classes.dex, error: StackOverflowError
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - StackOverflowError in pass: RegionMakerVisitor in method: androidx.lifecycle.y0.R(long, int, java.lang.Long, tu.c):java.lang.Enum, file: classes.dex, error: StackOverflowError
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:39:0x009b, code lost:
+
+    if (r8.b(zc.n.f43795y, true, r0) == r6) goto L40;
+ in method: androidx.lifecycle.y0.B(jk.i, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:22:0x005b, code lost:
+
+    if (r7 == r5) goto L23;
+ in method: androidx.lifecycle.y0.h(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:41:0x00c4, code lost:
+
+    if (r9 == r5) goto L42;
+ in method: androidx.lifecycle.y0.v(tu.c):java.io.Serializable, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: ah.n.D(long, tu.c):java.lang.Object, file: classes.dex, details: Regions count limit reached at block B:42:0x0222
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:14:0x006b, code lost:
+
+    if (r5.e(r7, r11) == r6) goto L15;
+ in method: am.c.k(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:19:0x0097, code lost:
+
+    if (q0.b.c(r0, r1, r2, null, r14, 12) == r13) goto L20;
+ in method: am.c.n(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:14:0x0065, code lost:
+
+    if (qv.t0.h((qv.i) r14, r1, r13) == r5) goto L15;
+ in method: am.c.q(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:14:0x007e, code lost:
+
+    if (q0.b.c(r6, r7, r8, null, r10, 12) == r5) goto L15;
+ in method: am.c.w(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:25:0x009a, code lost:
+
+    if (r1 == r3) goto L26;
+ in method: am.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:111:0x0222, code lost:
+
+    if (r3.emit(r0, r24) == r9) goto L118;
+ in method: am.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:117:0x024f, code lost:
+
+    if (r3.emit(r1, r24) == r9) goto L118;
+ in method: am.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:359:0x0784, code lost:
+
+    if (com.brainrot.android.services.ReelsAccessibilityService.j(r0, r24) == r3) goto L423;
+ in method: am.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:486:?, code lost:
+
+    return r3;
+ in method: am.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:369:0x0815, code lost:
+
+    if (com.brainrot.android.services.ReelsAccessibilityService.j(r0, r24) == r3) goto L423;
+ in method: am.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:392:0x08c3, code lost:
+
+    if (r1 == r3) goto L423;
+ in method: am.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:422:0x09bd, code lost:
+
+    if (nv.b0.M(r0, r1, r24) == r3) goto L423;
+ in method: am.c.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:41:0x0073, code lost:
+
+    if (android.os.Build.VERSION.SDK_INT >= 26) goto L45;
+ in method: b.a.l(v6.p):int, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:44:0x007a, code lost:
+
+    if (android.os.Build.VERSION.SDK_INT >= 34) goto L45;
+ in method: b.a.l(v6.p):int, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:22:0x0059, code lost:
+
+    if (r7 == r2) goto L27;
+ in method: np.d1.j(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:26:0x0066, code lost:
+
+    if (r7 == r2) goto L27;
+ in method: np.d1.j(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:36:0x00e0, code lost:
+
+    if (r4.b(r1, r2) == r8) goto L37;
+ in method: zd.e.d(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxRuntimeException in pass: IfRegionVisitor in method: af.v.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r12v5 java.lang.Object, still in use, count: 2, list:
+  (r12v5 java.lang.Object) from 0x0539: PHI (r12 I:??) = (r12v1 java.lang.Object), (r12v5 java.lang.Object) binds: [B:179:0x0538, B:253:0x0539] A[DONT_GENERATE, DONT_INLINE]
+  (r12v5 java.lang.Object) from 0x052d: CHECK_CAST (zg.a) (r12v5 java.lang.Object)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
+	at jadx.core.utils.InsnRemover.unbindInsn(InsnRemover.java:93)
+	at jadx.core.dex.visitors.regions.TernaryMod.makeTernaryInsn(TernaryMod.java:132)
+	at jadx.core.dex.visitors.regions.TernaryMod.processRegion(TernaryMod.java:67)
+	at jadx.core.dex.visitors.regions.TernaryMod.enterRegion(TernaryMod.java:50)
+	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:96)
+	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:27)
+	at jadx.core.dex.visitors.regions.TernaryMod.process(TernaryMod.java:36)
+	at jadx.core.dex.visitors.regions.IfRegionVisitor.process(IfRegionVisitor.java:44)
+	at jadx.core.dex.visitors.regions.IfRegionVisitor.visit(IfRegionVisitor.java:30)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:25)
+	at jadx.core.dex.visitors.DepthTraversal.lambda$visit$1(DepthTraversal.java:13)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:13)
+	at jadx.core.ProcessClass.process(ProcessClass.java:83)
+	at jadx.core.ProcessClass.generateCode(ProcessClass.java:124)
+	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:311)
+	at jadx.api.JavaClass.load(JavaClass.java:142)
+	at jadx.api.JavaClass.getInnerClasses(JavaClass.java:316)
+	at com.atxx.jhmcp.JadxSession.allClasses_delegate$lambda$0(JadxSession.kt:99)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getAllClasses(JadxSession.kt:93)
+	at com.atxx.jhmcp.JadxSession.classByFqn_delegate$lambda$0(JadxSession.kt:106)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getClassByFqn(JadxSession.kt:105)
+	at com.atxx.jhmcp.JadxSession.resolveClassDetailed(JadxSession.kt:154)
+	at com.atxx.jhmcp.ToolSupportKt.resolveClassArg(ToolSupport.kt:139)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invokeSuspend(ClassTools.kt:92)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.handleCallTool(Server.kt:658)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.access$handleCallTool(Server.kt:110)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invokeSuspend(Server.kt:225)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invokeSuspend(Protocol.kt:954)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invokeSuspend(Protocol.kt:614)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.onRequest(Protocol.kt:612)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.dispatchRequest(Protocol.kt:455)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.access$dispatchRequest(Protocol.kt:239)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invokeSuspend(Protocol.kt:412)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invokeSuspend(AbstractTransport.kt:54)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handlePostRequest(StreamableHttpServerTransport.kt:552)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handleRequest(StreamableHttpServerTransport.kt:414)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invokeSuspend(KtorServer.kt:203)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invokeSuspend(RoutingNode.kt:127)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.routing.RoutingRoot.executeResult(RoutingRoot.kt:220)
+	at io.ktor.server.routing.RoutingRoot.interceptor(RoutingRoot.kt:73)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invokeSuspend(RoutingRoot.kt:164)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invokeSuspend(DefaultEnginePipeline.kt:152)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invokeSuspend(BaseApplicationResponse.kt:351)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2.invokeSuspend(CIOApplicationEngine.kt:267)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:26:0x005e, code lost:
+
+    if (r7 != 9) goto L31;
+ in method: fm.y1.h(fm.r, fm.r, fm.q):android.graphics.Matrix, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:27:0x006e, code lost:
+
+    if (r11.a("notification_permission_denied_count", r7, r0) == r4) goto L28;
+ in method: qv.w0.m(boolean, tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:26:0x006b, code lost:
+
+    if (r10.b(r7, true, r0) == r3) goto L27;
+ in method: uh.b.n(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:20:0x0053, code lost:
+
+    if (r10 == r3) goto L27;
+ in method: uh.b.n(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:20:0x004d, code lost:
+
+    if (r7 == r4) goto L21;
+ in method: uh.b.o(boolean, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:27:0x0073, code lost:
+
+    if (r11.a(r1, r6, r0) == r5) goto L28;
+ in method: uh.b.t(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:119:0x029e, code lost:
+
+    if (r2.T(r86) == r11) goto L120;
+ in method: y1.v.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:29:0x007b, code lost:
+
+    if (r11.e(r0, r10) == r4) goto L30;
+ in method: yl.f0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:61:0x00f3, code lost:
+
+    if (r11.e(r0, r10) == r4) goto L62;
+ in method: yl.f0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:448:0x07b8, code lost:
+
+    if (r4.e(r3, r27) == r9) goto L458;
+ in method: yl.h0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:377:0x0608, code lost:
+
+    if (r2 == r9) goto L458;
+ in method: yl.h0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:66:0x018c, code lost:
+
+    if (r14.I(r13) == r6) goto L67;
+ in method: yl.k0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:56:0x0149, code lost:
+
+    if (r14 == r6) goto L67;
+ in method: yl.k0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:45:0x010e, code lost:
+
+    if (r14 == r6) goto L67;
+ in method: yl.k0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:59:0x0153, code lost:
+
+    if (r0.e(r13, r2) == r10) goto L60;
+ in method: com.brainrot.android.navigation.AppNavigationViewModel.a(com.brainrot.android.navigation.AppNavigationViewModel, android.net.Uri, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:41:0x00e0, code lost:
+
+    if (r0.e(r13, r2) == r10) goto L60;
+ in method: com.brainrot.android.navigation.AppNavigationViewModel.a(com.brainrot.android.navigation.AppNavigationViewModel, android.net.Uri, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:31:0x00ab, code lost:
+
+    if (r3 == null) goto L32;
+ in method: rl.p.d(int[], boolean, boolean, rl.e, java.lang.Boolean, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:26:0x007d, code lost:
+
+    if (r9.e(r7, r8, r0) == r5) goto L27;
+ in method: d1.c0.t(d1.c0, s0.t0, cv.o, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: u0.d2.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:21:0x0078, code lost:
+
+    if (r15 == r5) goto L22;
+ in method: sl.z.f(float, float, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:32:0x009d, code lost:
+
+    if (r1 == r10) goto L43;
+ in method: af.t0.e(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:36:0x008a, code lost:
+
+    if (r9.j(r0, "alarm", r8) == r7) goto L37;
+ in method: af.t0.f(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:110:0x027a, code lost:
+
+    if (r1.e(r2, r4) == r0) goto L111;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:139:0x0344, code lost:
+
+    if (r0.e(r2, r4) == r1) goto L140;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:166:0x03f4, code lost:
+
+    if (r0.e(r2, r4) == r1) goto L167;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:195:0x04ee, code lost:
+
+    if (r0.e(r2, r4) == r1) goto L196;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:230:0x05ba, code lost:
+
+    if (q0.b.c(r2, r1, r0, null, r4, 12) == r6) goto L234;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:533:?, code lost:
+
+    return r6;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:233:0x05c8, code lost:
+
+    if (r2.e(r1, r4) == r6) goto L234;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:252:0x064c, code lost:
+
+    if (r0.e(r1, r4) == r8) goto L253;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:391:0x09fc, code lost:
+
+    if (q0.b.c(r0, r1, r2, null, r4, 12) == r12) goto L392;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:455:0x0b20, code lost:
+
+    if (r0.a(r1, r4) == r2) goto L459;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:557:?, code lost:
+
+    return r2;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:458:0x0b2e, code lost:
+
+    if (nv.b0.M(r1, r5, r4) == r2) goto L459;
+ in method: af.t0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:40:0x0116, code lost:
+
+    if (o.h.w(r7, r0) == r4) goto L41;
+ in method: lm.j.u(yt.d, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: or.c.i(long, tu.c):java.lang.Object, file: classes2.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:32:0x00bd, code lost:
+
+    if (r8 == r11) goto L42;
+ in method: or.c.h(jk.i, com.revenuecat.purchases.Offerings, com.revenuecat.purchases.Offering, tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:22:0x0058, code lost:
+
+    if (r9.a("br_widget_ask_declined_at_v1", r7, r0) == r5) goto L23;
+ in method: or.c.m(long, tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: kc.y0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: s1.a0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:13:0x003c, code lost:
+
+    if (r6 == r2) goto L18;
+ in method: s1.a0.k(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:22:0x004f, code lost:
+
+    if (r6 == r4) goto L23;
+ in method: uj.m.j(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:23:0x0050, code lost:
+
+    if (r10 == r4) goto L24;
+ in method: uj.m.k(tu.c):java.lang.Enum, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: s.s.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, details: Regions count limit reached at block B:366:0x079f
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:26:0x007b, code lost:
+
+    if (r10 == r7) goto L36;
+ in method: com.brainrot.android.feature_reels_counter.data.RoastGifCatalogSyncWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:92:0x01a1, code lost:
+
+    if (r0.a(r10, false, r4) == r11) goto L93;
+ in method: g7.g0.k(g7.g0, jc.a, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: uc.t0.b(uc.t0, tu.c):java.lang.Object, file: classes.dex, details: Regions count limit reached at block B:46:0x00df
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:20:0x004e, code lost:
+
+    if (b(r7, r0, false) == r5) goto L21;
+ in method: qh.p.a(long, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: ri.j.b(boolean, tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:31:0x006c, code lost:
+
+    if (r8 == r1) goto L41;
+ in method: ri.j.a(qi.f, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:68:0x019d, code lost:
+
+    if (r15.b(r7, r0, true) == r1) goto L69;
+ in method: com.brainrot.android.feature_nudges.push.FinishSetupPushWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:14:0x0055, code lost:
+
+    if (r0.emit((java.util.List) r14, r13) == r4) goto L15;
+ in method: ai.q2.d(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:35:0x008f, code lost:
+
+    if (r0.emit(r9, r8) == r6) goto L39;
+ in method: ai.q2.e(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:38:0x009f, code lost:
+
+    if (r0.emit(r9, r8) == r6) goto L39;
+ in method: ai.q2.e(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:39:0x00aa, code lost:
+
+    if (nv.b0.M((ru.i) r4, r5, r21) == r0) goto L40;
+ in method: ai.q2.j(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:423:0x090f, code lost:
+
+    if (nv.b0.m(r2, r33) == r10) goto L424;
+ in method: ai.q2.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:43:0x0169, code lost:
+
+    if (r0 == null) goto L49;
+ in method: bg.f.compare(java.lang.Object, java.lang.Object):int, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:48:0x0174, code lost:
+
+    return -1;
+ in method: bg.f.compare(java.lang.Object, java.lang.Object):int, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:93:?, code lost:
+
+    return 1;
+ in method: bg.f.compare(java.lang.Object, java.lang.Object):int, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:47:0x0172, code lost:
+
+    if (r0 != false) goto L48;
+ in method: bg.f.compare(java.lang.Object, java.lang.Object):int, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: com.brainrot.android.feature_feedback.worker.FeedbackUploadWorker.a(java.util.List, tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:95:0x0390, code lost:
+
+    if (r1 == r7) goto L96;
+ in method: com.brainrot.android.feature_feedback.worker.FeedbackUploadWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:96:0x0392, code lost:
+
+    return r7;
+ in method: com.brainrot.android.feature_feedback.worker.FeedbackUploadWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:37:0x015b, code lost:
+
+    if (r0.a(r6, r2) == r7) goto L96;
+ in method: com.brainrot.android.feature_feedback.worker.FeedbackUploadWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:42:0x00e8, code lost:
+
+    if (e(java.lang.System.currentTimeMillis(), r5) == r12) goto L43;
+ in method: am.p0.i(java.lang.String, java.lang.String, java.lang.String, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:20:0x0081, code lost:
+
+    if (r15.b(r2, r1, r0) == r5) goto L21;
+ in method: hs.o.h(long, tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:45:0x00c5, code lost:
+
+    if (r13 == r10) goto L46;
+ in method: hs.o.k(boolean, tu.c):java.lang.Object, file: classes2.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:32:0x0082, code lost:
+
+    if (r7.b(r6) == r0) goto L33;
+ in method: lf.d.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - Types fix failed in method: zw.g.c(float, int, int, b2.s, d1.k, d1.c0, f3.a, j2.c, n2.g, n2.p, s0.i, v0.h, v0.m, y0.a1, boolean):void, file: classes2.dex
+jadx.core.utils.exceptions.JadxRuntimeException: Type update failed for variable: r6v1 ??, new type: int
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.apply(TypeUpdate.java:109)
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.apply(TypeUpdate.java:59)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryPossibleTypes(FixTypesVisitor.java:186)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.deduceType(FixTypesVisitor.java:245)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryDeduceTypes(FixTypesVisitor.java:224)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:25)
+	at jadx.core.dex.visitors.DepthTraversal.lambda$visit$1(DepthTraversal.java:13)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:13)
+	at jadx.core.ProcessClass.process(ProcessClass.java:83)
+	at jadx.core.ProcessClass.generateCode(ProcessClass.java:119)
+	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:311)
+	at jadx.api.JavaClass.load(JavaClass.java:142)
+	at jadx.api.JavaClass.getInnerClasses(JavaClass.java:316)
+	at com.atxx.jhmcp.JadxSession.allClasses_delegate$lambda$0(JadxSession.kt:99)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getAllClasses(JadxSession.kt:93)
+	at com.atxx.jhmcp.JadxSession.classByFqn_delegate$lambda$0(JadxSession.kt:106)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getClassByFqn(JadxSession.kt:105)
+	at com.atxx.jhmcp.JadxSession.resolveClassDetailed(JadxSession.kt:154)
+	at com.atxx.jhmcp.ToolSupportKt.resolveClassArg(ToolSupport.kt:139)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invokeSuspend(ClassTools.kt:92)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.handleCallTool(Server.kt:658)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.access$handleCallTool(Server.kt:110)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invokeSuspend(Server.kt:225)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invokeSuspend(Protocol.kt:954)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invokeSuspend(Protocol.kt:614)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.onRequest(Protocol.kt:612)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.dispatchRequest(Protocol.kt:455)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.access$dispatchRequest(Protocol.kt:239)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invokeSuspend(Protocol.kt:412)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invokeSuspend(AbstractTransport.kt:54)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handlePostRequest(StreamableHttpServerTransport.kt:552)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handleRequest(StreamableHttpServerTransport.kt:414)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invokeSuspend(KtorServer.kt:203)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invokeSuspend(RoutingNode.kt:127)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.routing.RoutingRoot.executeResult(RoutingRoot.kt:220)
+	at io.ktor.server.routing.RoutingRoot.interceptor(RoutingRoot.kt:73)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invokeSuspend(RoutingRoot.kt:164)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invokeSuspend(DefaultEnginePipeline.kt:152)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invokeSuspend(BaseApplicationResponse.kt:351)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2.invokeSuspend(CIOApplicationEngine.kt:267)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+Caused by: java.lang.NullPointerException
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: com.brainrot.android.feature_fallback_counter.FallbackReelsCounterService.a(com.brainrot.android.feature_fallback_counter.FallbackReelsCounterService, tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: com.brainrot.android.feature_fallback_counter.FallbackReelsCounterService.m(tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:20:0x004d, code lost:
+
+    if (r8.b(r0) == r4) goto L21;
+ in method: com.brainrot.android.feature_fallback_counter.FallbackReelsCounterService.i(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:26:0x007b, code lost:
+
+    if (r8 == r5) goto L27;
+ in method: bd.v0.a(int, tu.c):java.lang.Enum, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:35:0x0078, code lost:
+
+    if (r2 == r6) goto L36;
+ in method: com.brainrot.android.core.worker.ReelsSyncWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - Types fix failed in method: com.google.android.gms.internal.measurement.i4.e(java.lang.String, java.lang.String, java.lang.String, cv.k, gh.h, b2.s, int):void, file: classes.dex
+jadx.core.utils.exceptions.JadxRuntimeException: Type update failed for variable: r0v14 ??, new type: boolean
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.apply(TypeUpdate.java:109)
+	at jadx.core.dex.visitors.typeinference.TypeUpdate.apply(TypeUpdate.java:59)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryPossibleTypes(FixTypesVisitor.java:186)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.deduceType(FixTypesVisitor.java:245)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryDeduceTypes(FixTypesVisitor.java:224)
+	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:25)
+	at jadx.core.dex.visitors.DepthTraversal.lambda$visit$1(DepthTraversal.java:13)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:13)
+	at jadx.core.ProcessClass.process(ProcessClass.java:83)
+	at jadx.core.ProcessClass.generateCode(ProcessClass.java:119)
+	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:311)
+	at jadx.api.JavaClass.load(JavaClass.java:142)
+	at jadx.api.JavaClass.getInnerClasses(JavaClass.java:316)
+	at com.atxx.jhmcp.JadxSession.allClasses_delegate$lambda$0(JadxSession.kt:99)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getAllClasses(JadxSession.kt:93)
+	at com.atxx.jhmcp.JadxSession.classByFqn_delegate$lambda$0(JadxSession.kt:106)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getClassByFqn(JadxSession.kt:105)
+	at com.atxx.jhmcp.JadxSession.resolveClassDetailed(JadxSession.kt:154)
+	at com.atxx.jhmcp.ToolSupportKt.resolveClassArg(ToolSupport.kt:139)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invokeSuspend(ClassTools.kt:92)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.handleCallTool(Server.kt:658)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.access$handleCallTool(Server.kt:110)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invokeSuspend(Server.kt:225)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invokeSuspend(Protocol.kt:954)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invokeSuspend(Protocol.kt:614)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.onRequest(Protocol.kt:612)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.dispatchRequest(Protocol.kt:455)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.access$dispatchRequest(Protocol.kt:239)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invokeSuspend(Protocol.kt:412)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invokeSuspend(AbstractTransport.kt:54)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handlePostRequest(StreamableHttpServerTransport.kt:552)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handleRequest(StreamableHttpServerTransport.kt:414)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invokeSuspend(KtorServer.kt:203)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invokeSuspend(RoutingNode.kt:127)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.routing.RoutingRoot.executeResult(RoutingRoot.kt:220)
+	at io.ktor.server.routing.RoutingRoot.interceptor(RoutingRoot.kt:73)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invokeSuspend(RoutingRoot.kt:164)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invokeSuspend(DefaultEnginePipeline.kt:152)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invokeSuspend(BaseApplicationResponse.kt:351)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2.invokeSuspend(CIOApplicationEngine.kt:267)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+Caused by: java.lang.NullPointerException
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:33:0x00ab, code lost:
+
+    if (r13 == r9) goto L34;
+ in method: com.brainrot.android.core.worker.ReelsEventsPruneWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:69:0x016e, code lost:
+
+    if (r9.b(r12, r1, r2) == r11) goto L76;
+ in method: com.brainrot.android.core.worker.PermissionMonitorWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:49:0x0115, code lost:
+
+    if (r18.f8470g.a(r2) == r11) goto L76;
+ in method: com.brainrot.android.core.worker.PermissionMonitorWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:29:0x007a, code lost:
+
+    if (r1 == r5) goto L30;
+ in method: ol.q.a(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: pc.l.b(long, java.lang.String, tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:20:0x0055, code lost:
+
+    if (r7.f8458b.a(java.lang.System.currentTimeMillis(), r0) == r4) goto L21;
+ in method: com.brainrot.android.core.worker.DailyDeviceImpactAnalyticsWorker.doWork(ru.d):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:38:0x00b6, code lost:
+
+    if (r2.e(r1, r29) == r6) goto L39;
+ in method: i6.b.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:28:0x0090, code lost:
+
+    if (r2.e(r1, r29) == r6) goto L39;
+ in method: i6.b.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:166:0x033a, code lost:
+
+    if (r6.e(r0, r29) == r2) goto L167;
+ in method: i6.b.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:161:0x0327, code lost:
+
+    if (r0 == r2) goto L167;
+ in method: i6.b.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:207:0x043d, code lost:
+
+    if (r2 == r0) goto L208;
+ in method: i6.b.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:235:0x04b0, code lost:
+
+    if (r0.e(r2, r29) == r1) goto L236;
+ in method: i6.b.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:330:0x0649, code lost:
+
+    if (r0.e(r2, r29) == r1) goto L331;
+ in method: i6.b.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: lk.u.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:57:0x0153, code lost:
+
+    if (r1 == r15) goto L58;
+ in method: ah.g.c(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:42:0x0103, code lost:
+
+    if (r1 == r15) goto L58;
+ in method: ah.g.c(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:27:0x007a, code lost:
+
+    if (r9.f4883c.b(r2, true, r0) == r7) goto L28;
+ in method: bd.c.a(tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:125:0x02e5, code lost:
+
+    if (r0.C(java.lang.System.currentTimeMillis(), r30) == r14) goto L126;
+ in method: kc.i.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:292:0x05eb, code lost:
+
+    if (r0.a("", false, r30) == r14) goto L293;
+ in method: kc.i.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:372:0x077e, code lost:
+
+    if (r0.r(r30) == r14) goto L373;
+ in method: kc.i.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] ERROR jadx.core.utils.ErrorsCounter - JadxRuntimeException in pass: ModVisitor in method: n.i.u(nb.g, ob.i):nb.m, file: classes.dex
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r1v0 nb.m, still in use, count: 3, list:
+  (r1v0 nb.m) from 0x0096: MOVE (r18v0 nb.m) = (r1v0 nb.m) (LINE:151)
+  (r1v0 nb.m) from 0x007b: MOVE (r18v3 nb.m) = (r1v0 nb.m) (LINE:124)
+  (r1v0 nb.m) from 0x0084: MOVE (r18v5 nb.m) = (r1v0 nb.m) (LINE:133)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
+	at jadx.core.utils.InsnRemover.unbindInsn(InsnRemover.java:93)
+	at jadx.core.utils.InsnRemover.addAndUnbind(InsnRemover.java:59)
+	at jadx.core.dex.visitors.ModVisitor.removeStep(ModVisitor.java:463)
+	at jadx.core.dex.visitors.ModVisitor.visit(ModVisitor.java:97)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:25)
+	at jadx.core.dex.visitors.DepthTraversal.lambda$visit$1(DepthTraversal.java:13)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at jadx.core.dex.visitors.DepthTraversal.visit(DepthTraversal.java:13)
+	at jadx.core.ProcessClass.process(ProcessClass.java:83)
+	at jadx.core.ProcessClass.generateCode(ProcessClass.java:119)
+	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
+	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:311)
+	at jadx.api.JavaClass.load(JavaClass.java:142)
+	at jadx.api.JavaClass.getInnerClasses(JavaClass.java:316)
+	at com.atxx.jhmcp.JadxSession.allClasses_delegate$lambda$0(JadxSession.kt:99)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getAllClasses(JadxSession.kt:93)
+	at com.atxx.jhmcp.JadxSession.classByFqn_delegate$lambda$0(JadxSession.kt:106)
+	at kotlin.SynchronizedLazyImpl.getValue(LazyJVM.kt:86)
+	at com.atxx.jhmcp.JadxSession.getClassByFqn(JadxSession.kt:105)
+	at com.atxx.jhmcp.JadxSession.resolveClassDetailed(JadxSession.kt:154)
+	at com.atxx.jhmcp.ToolSupportKt.resolveClassArg(ToolSupport.kt:139)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invokeSuspend(ClassTools.kt:92)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at com.atxx.jhmcp.ClassToolsKt$registerClassTools$6.invoke(ClassTools.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.handleCallTool(Server.kt:658)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server.access$handleCallTool(Server.kt:110)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invokeSuspend(Server.kt:225)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.Server$createSession$3.invoke(Server.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invokeSuspend(Protocol.kt:954)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$setRequestHandlerInternal$1$1.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invokeSuspend(Protocol.kt:614)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$onRequest$5.invoke(Protocol.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:497)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.onRequest(Protocol.kt:612)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.dispatchRequest(Protocol.kt:455)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol.access$dispatchRequest(Protocol.kt:239)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invokeSuspend(Protocol.kt:412)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.Protocol$connect$8.invoke(Protocol.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invokeSuspend(AbstractTransport.kt:54)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.shared.AbstractTransport$onMessage$1.invoke(AbstractTransport.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handlePostRequest(StreamableHttpServerTransport.kt:552)
+	at io.modelcontextprotocol.kotlin.sdk.server.StreamableHttpServerTransport.handleRequest(StreamableHttpServerTransport.kt:414)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invokeSuspend(KtorServer.kt:203)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.modelcontextprotocol.kotlin.sdk.server.KtorServerKt$mcpStreamableHttp$1$1$3.invoke(KtorServer.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invokeSuspend(RoutingNode.kt:127)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.server.routing.RoutingNode$buildPipeline$1$1.invoke(RoutingNode.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.routing.RoutingRoot$executeResult$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.routing.RoutingRoot.executeResult(RoutingRoot.kt:220)
+	at io.ktor.server.routing.RoutingRoot.interceptor(RoutingRoot.kt:73)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invokeSuspend(RoutingRoot.kt:164)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.server.routing.RoutingRoot$Plugin$install$1.invoke(RoutingRoot.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invokeSuspend(DefaultEnginePipeline.kt:152)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.server.engine.DefaultEnginePipelineKt$defaultEnginePipeline$1.invoke(DefaultEnginePipeline.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invokeSuspend(BaseApplicationResponse.kt:351)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.server.engine.BaseApplicationResponse$Companion$setupFallbackResponse$1.invoke(BaseApplicationResponse.kt)
+	at io.ktor.util.pipeline.PipelineJvmKt.pipelineStartCoroutineUninterceptedOrReturn(PipelineJvm.kt:15)
+	at io.ktor.util.pipeline.SuspendFunctionGun.loop(SuspendFunctionGun.kt:168)
+	at io.ktor.util.pipeline.SuspendFunctionGun.proceed(SuspendFunctionGun.kt:120)
+	at io.ktor.util.pipeline.SuspendFunctionGun.execute$ktor_utils(SuspendFunctionGun.kt:139)
+	at io.ktor.util.pipeline.Pipeline.execute(Pipeline.kt:92)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invokeSuspend(Pipeline.kt:510)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2$invokeSuspend$$inlined$execute$1.invoke(Pipeline.kt)
+	at io.ktor.util.debug.ContextUtilsKt.initContextInDebugMode(ContextUtils.kt:19)
+	at io.ktor.server.cio.CIOApplicationEngine$handleRequest$2.invokeSuspend(CIOApplicationEngine.kt:267)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:53:0x00a1, code lost:
+
+    if (r13 <= 0) goto L55;
+ in method: wc.b.a(java.lang.String, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:54:0x00a3, code lost:
+
+    r21 = r21 + r13;
+ in method: wc.b.a(java.lang.String, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:56:0x00a7, code lost:
+
+    r11 = r11 + r13;
+ in method: wc.b.a(java.lang.String, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:55:0x00a6, code lost:
+
+    r13 = -r13;
+ in method: wc.b.a(java.lang.String, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-5] WARN jadx.core.dex.trycatch.ExceptionHandler - No support yet for finding bottom block of try body with multipe inner trys
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "status"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "status"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "load_apk"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "load_apk"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "unload_apk"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "unload_apk"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_app_info"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_app_info"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_android_manifest"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_android_manifest"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "list_classes"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "list_classes"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_source"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_class_source"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_summary"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_class_summary"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_inner_classes"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_inner_classes"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "resolve_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "resolve_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_by_name"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_method_by_name"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_body"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_method_body"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_smali"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_method_smali"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "search_method_by_name"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "search_method_by_name"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_strings"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_strings"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "list_resource_files"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "list_resource_files"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Adding Tool: "get_resource_file"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Added Tool: "get_resource_file"
+[DefaultDispatcher-worker-4] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-4] INFO io.modelcontextprotocol.kotlin.sdk.shared.Protocol - Starting transport
+[DefaultDispatcher-worker-4] INFO io.modelcontextprotocol.kotlin.sdk.server.ServerSessionRegistry - Adding session: d50466ce-1b9e-4b2c-8c02-e419e5939feb
+[DefaultDispatcher-worker-4] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribing session for notifications sessionId: d50466ce-1b9e-4b2c-8c02-e419e5939feb
+[DefaultDispatcher-worker-4] INFO io.modelcontextprotocol.kotlin.sdk.server.SessionNotificationJob - Starting notification job from timestamp 1795429295134 for sessionId: d50466ce-1b9e-4b2c-8c02-e419e5939feb 
+[DefaultDispatcher-worker-4] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribed session for notifications sessionId: d50466ce-1b9e-4b2c-8c02-e419e5939feb
+[DefaultDispatcher-worker-4] INFO io.modelcontextprotocol.kotlin.sdk.server.KtorServer - New StreamableHttp connection established and stored with sessionId: 20ea816d-025b-4ffb-b1d5-8eb253413734
+[DefaultDispatcher-worker-7] INFO FeatureRegistry[Tool] - Getting Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-7] INFO FeatureRegistry[Tool] - Got Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "status"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "status"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "load_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "load_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "unload_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "unload_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_app_info"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_app_info"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_android_manifest"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_android_manifest"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "list_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "list_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_source"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_class_source"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_summary"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_class_summary"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_inner_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_inner_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "resolve_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "resolve_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_body"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_body"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_smali"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_smali"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "search_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "search_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_strings"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_strings"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "list_resource_files"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "list_resource_files"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_resource_file"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_resource_file"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.shared.Protocol - Starting transport
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.ServerSessionRegistry - Adding session: 4c9d55f7-ce96-4b17-8391-f76ee419c25e
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribing session for notifications sessionId: 4c9d55f7-ce96-4b17-8391-f76ee419c25e
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.SessionNotificationJob - Starting notification job from timestamp 1795429309064 for sessionId: 4c9d55f7-ce96-4b17-8391-f76ee419c25e 
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribed session for notifications sessionId: 4c9d55f7-ce96-4b17-8391-f76ee419c25e
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.KtorServer - New StreamableHttp connection established and stored with sessionId: b1cdf426-2dab-4b65-a0d0-7a7eb7bdcc0a
+[DefaultDispatcher-worker-14] INFO FeatureRegistry[Tool] - Getting Tool: "get_class_summary"
+[DefaultDispatcher-worker-14] INFO FeatureRegistry[Tool] - Got Tool: "get_class_summary"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "status"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "status"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "load_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "load_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "unload_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "unload_apk"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_app_info"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_app_info"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_android_manifest"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_android_manifest"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "list_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "list_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_source"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_class_source"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_summary"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_class_summary"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_inner_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_inner_classes"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "resolve_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "resolve_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_body"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_body"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_smali"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_method_smali"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "search_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "search_method_by_name"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_strings"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_strings"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "list_resource_files"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "list_resource_files"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Adding Tool: "get_resource_file"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Added Tool: "get_resource_file"
+[DefaultDispatcher-worker-2] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.shared.Protocol - Starting transport
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.ServerSessionRegistry - Adding session: 149343d8-998c-4f8e-a5d0-9ce780f71572
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribing session for notifications sessionId: 149343d8-998c-4f8e-a5d0-9ce780f71572
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.SessionNotificationJob - Starting notification job from timestamp 1795429322992 for sessionId: 149343d8-998c-4f8e-a5d0-9ce780f71572 
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribed session for notifications sessionId: 149343d8-998c-4f8e-a5d0-9ce780f71572
+[DefaultDispatcher-worker-2] INFO io.modelcontextprotocol.kotlin.sdk.server.KtorServer - New StreamableHttp connection established and stored with sessionId: 9fa86d52-c422-4659-b0d4-b620e873a398
+[DefaultDispatcher-worker-6] INFO FeatureRegistry[Tool] - Getting Tool: "get_method_body"
+[DefaultDispatcher-worker-6] INFO FeatureRegistry[Tool] - Got Tool: "get_method_body"
+[jhmcp-decompile] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: am.b0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[jhmcp-decompile] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: am.c0.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex, details: Regions count limit reached at block B:103:0x0220
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:17:0x004d, code lost:
+
+    if (r2.e(r6, r1, r17) == r7) goto L18;
+ in method: am.m.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:40:0x0111, code lost:
+
+    if (r2 == r6) goto L41;
+ in method: am.m.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:160:0x0318, code lost:
+
+    if (r8.e(r0, r35) == r1) goto L171;
+ in method: am.q.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:225:?, code lost:
+
+    return r1;
+ in method: am.q.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:164:0x0327, code lost:
+
+    if (r8.e(md.l0.f24663a, r35) == r1) goto L171;
+ in method: am.q.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:167:0x0332, code lost:
+
+    if (r8.e(md.h1.f24625a, r35) == r1) goto L171;
+ in method: am.q.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:170:0x0342, code lost:
+
+    if (r8.e(r0, r35) == r1) goto L171;
+ in method: am.q.invokeSuspend(java.lang.Object):java.lang.Object, file: classes.dex
+[jhmcp-decompile] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: bd.o.c(tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[jhmcp-decompile] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: bd.o.e(tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:89:0x0184, code lost:
+
+    if (ou.m.f1(r4).size() >= 2) goto L90;
+ in method: bm.b.a(android.view.accessibility.AccessibilityNodeInfo, java.lang.String):bm.a, file: classes.dex
+[jhmcp-decompile] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: com.brainrot.android.feature_fallback_counter.FallbackReelsCounterService.a(com.brainrot.android.feature_fallback_counter.FallbackReelsCounterService, tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[jhmcp-decompile] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: com.brainrot.android.feature_fallback_counter.FallbackReelsCounterService.m(tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:20:0x004d, code lost:
+
+    if (r8.b(r0) == r4) goto L21;
+ in method: com.brainrot.android.feature_fallback_counter.FallbackReelsCounterService.i(tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: ef.d.i(tu.c):java.lang.Object, file: classes.dex, details: Regions stack size limit reached
+[jhmcp-decompile] ERROR jadx.core.utils.ErrorsCounter - JadxOverflowException in pass: RegionMakerVisitor in method: ef.d.k(long, tu.c):java.lang.Enum, file: classes.dex, details: Regions stack size limit reached
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:28:0x00f0, code lost:
+
+    if (r1 == r9) goto L67;
+ in method: ef.d.c(long, tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:87:0x01dd, code lost:
+
+    if (r2.y(r0, java.lang.System.currentTimeMillis(), r12) == r6) goto L67;
+ in method: ef.d.d(tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:50:0x00f1, code lost:
+
+    if (r5.invoke(r13, r0) == r7) goto L51;
+ in method: ef.d.g(lk.l1, tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:30:0x00ae, code lost:
+
+    if (r8.invoke(r0, r9) == r11) goto L58;
+ in method: ef.d.j(lk.l1, long, java.util.List, tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:27:0x0071, code lost:
+
+    if (r13 == r1) goto L28;
+ in method: jj.f.c(int, long, tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:34:0x00ba, code lost:
+
+    if (r8 == r4) goto L35;
+ in method: nj.w.f(tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:35:0x00bc, code lost:
+
+    return r4;
+ in method: nj.w.f(tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:21:0x005b, code lost:
+
+    if (r8 == r4) goto L35;
+ in method: nj.w.f(tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:34:0x00f6, code lost:
+
+    if (r25 == r8) goto L56;
+ in method: nj.w.h(java.lang.String, java.util.List, tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:67:0x00fa, code lost:
+
+    if (r9 != r8) goto L36;
+ in method: nj.w.h(java.lang.String, java.util.List, tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:55:0x0184, code lost:
+
+    if (r1 == r8) goto L56;
+ in method: nj.w.h(java.lang.String, java.util.List, tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:23:0x00a9, code lost:
+
+    if (r3 == r8) goto L56;
+ in method: nj.w.h(java.lang.String, java.util.List, tu.c):java.lang.Object, file: classes.dex
+[jhmcp-decompile] WARN jadx.core.utils.ErrorsCounter - Code restructure failed: missing block: B:215:0x04f8, code lost:
+
+    if (r2 == r15) goto L216;
+ in method: sj.m0.a(java.lang.String, tu.c):java.lang.Object, file: classes.dex
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "status"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "status"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "load_apk"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "load_apk"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "unload_apk"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "unload_apk"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_app_info"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_app_info"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_android_manifest"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_android_manifest"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_main_activity_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "list_classes"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "list_classes"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_main_application_classes_names"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_source"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_class_source"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_class_summary"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_class_summary"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_smali_of_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_fields_of_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_inner_classes"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_inner_classes"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "resolve_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "resolve_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_methods_of_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_by_name"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_method_by_name"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_body"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_method_body"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_method_smali"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_method_smali"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "search_method_by_name"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "search_method_by_name"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "search_classes_by_keyword"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_class"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_method"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_xrefs_to_field"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_strings"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_strings"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "list_resource_files"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "list_resource_files"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Adding Tool: "get_resource_file"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Added Tool: "get_resource_file"
+[DefaultDispatcher-worker-12] INFO FeatureRegistry[Tool] - Notifying listeners on feature update
+[DefaultDispatcher-worker-12] INFO io.modelcontextprotocol.kotlin.sdk.shared.Protocol - Starting transport
+[DefaultDispatcher-worker-12] INFO io.modelcontextprotocol.kotlin.sdk.server.ServerSessionRegistry - Adding session: c1ac8109-a71c-45c6-8f2b-ce9955f86ad7
+[DefaultDispatcher-worker-12] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribing session for notifications sessionId: c1ac8109-a71c-45c6-8f2b-ce9955f86ad7
+[DefaultDispatcher-worker-12] INFO io.modelcontextprotocol.kotlin.sdk.server.SessionNotificationJob - Starting notification job from timestamp 1795429335841 for sessionId: c1ac8109-a71c-45c6-8f2b-ce9955f86ad7 
+[DefaultDispatcher-worker-12] INFO io.modelcontextprotocol.kotlin.sdk.server.FeatureNotificationService - Subscribed session for notifications sessionId: c1ac8109-a71c-45c6-8f2b-ce9955f86ad7
+[DefaultDispatcher-worker-12] INFO io.modelcontextprotocol.kotlin.sdk.server.KtorServer - New StreamableHttp connection established and stored with sessionId: dbf8f3ee-9060-40b1-91b2-a625710f0aed
+[DefaultDispatcher-worker-3] INFO FeatureRegistry[Tool] - Getting Tool: "get_class_source"
+[DefaultDispatcher-worker-3] INFO FeatureRegistry[Tool] - Got Tool: "get_class_source"
+[DefaultDispatcher-worker-6] INFO FeatureRegistry[Tool] - Getting Tool: "get_class_source"
+[DefaultDispatcher-worker-6] INFO FeatureRegistry[Tool] - Got Tool: "get_class_source"

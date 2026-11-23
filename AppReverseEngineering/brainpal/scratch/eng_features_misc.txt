@@ -1,0 +1,38 @@
+[4684] Accept Battle
+[4687] %1$s invited you to a Scroll Battle
+[4688] Battle started with %1$s
+[4744] Widgets
+[4776] Battle data with %1$s will be deleted and you'll have to send an invite to add again.
+[4790] Challenge Your Friend
+[4792] Challenge
+[4811] Stats
+[4812] No battle this week
+[4816] Battle stats
+[4817] Scroll Battle
+[4824] Invite a friend to battle
+[4833] BrainPal Battle
+[4886] Enable NFC to use Tap a card challenge
+[4903] To turn off, you will have to complete a challenge
+[4912] Choose a challenge to unlock
+[4940] You can unlock it to watch Reels/Shorts by completing physical challenges
+[5052] Leaderboard
+[5433] Current mode: Repeat all. Toggle repeat mode.
+[5434] Current mode: Repeat none. Toggle repeat mode.
+[5435] Current mode: Repeat one. Toggle repeat mode.
+[5438] Enable shuffle mode
+[5439] Disable shuffle mode
+[5441] VR mode
+[5499] %1$s joined the battle
+[5569] Fewest reels in your battle.
+[5620] Login or Create an account to join battle
+[5670] Battle
+[5675] Daily leaderboard updates
+[5797] Add Widget
+[5800] Battle started!
+[5814] Add widget
+[5831] Small challenges make you think twice
+[5832] These challenges make you ask, **“Do I want to scroll?”**
+[6071] Battle a friend to scroll less
+[6349] Couldn't confirm widget was added. Long-press home screen, open Widgets, then add BrainPal.
+[6350] Couldn't open add-widget prompt. Long-press home screen, open Widgets, then add BrainPal.
+[6351] Widget added to home screen.

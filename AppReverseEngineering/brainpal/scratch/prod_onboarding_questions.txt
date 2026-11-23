@@ -1,0 +1,1620 @@
+[43] Do you really want to fall into this again?
+[44] Are you sure this won’t turn into an hour?
+[45] Do you actually want to watch reels?
+[46] Is this worth feeling drained later?
+[47] Are you opening this, or is the habit opening it?
+[48] Do you want a break, or another doom spiral?
+[49] Are you sure you won’t regret this later?
+[50] Do you want your focus back, or more scrolling?
+[51] Do you really want to give this your next hour?
+[52] Are you choosing this, or just slipping again?
+[53] Is your brain tired, or asking for more junk?
+[54] Do you want to relax, or feel worse after?
+[55] Are you here for fun, or just stuck in the loop?
+[56] Is this a real break, or the same trap?
+[57] Do you want to scroll, or take control back?
+[58] Do you want to stop now, or lose track again?
+[59] Do you want your focus back, or waste time again?
+[60] Is this your choice, or your boredom talking?
+[61] Do you want silence for a second, or another scroll spiral?
+[62] Are you really missing reels, or just craving the habit?
+[63] Do you want to break it now, or repeat yesterday?
+[104] Can we stop now?
+[163] Slow down maybe?
+[189] อยากจมกับมันอีกรอบจริงเหรอ?
+[190] แน่ใจนะว่าจะไม่ลากยาวเป็นชั่วโมง?
+[191] อยากดูรีลจริงๆ เหรอ?
+[192] คุ้มไหมกับการหมดแรงทีหลัง?
+[193] คุณเปิดเอง หรือความเคยชินเปิดให้?
+[194] อยากพัก หรืออยากไถวนไม่จบอีกรอบ?
+[195] แน่ใจนะว่าจะไม่เสียใจทีหลัง?
+[196] อยากได้สมาธิคืน หรืออยากไถต่อ?
+[197] จะยกชั่วโมงถัดไปให้มันจริงเหรอ?
+[198] คุณเลือกเอง หรือแค่หลุดอีกแล้ว?
+[199] สมองเหนื่อย หรืออยากได้ขยะเพิ่ม?
+[200] อยากผ่อนคลาย หรืออยากแย่กว่าเดิม?
+[201] มาเพราะสนุก หรือแค่ติดอยู่ในวงวน?
+[202] นี่คือการพักจริงๆ หรือกับดักเดิม?
+[203] อยากไถ หรืออยากกลับมาคุมตัวเอง?
+[204] จะหยุดตอนนี้ หรือจะเพลินจนลืมเวลาอีก?
+[205] อยากได้สมาธิคืน หรือจะเสียเวลาอีก?
+[206] นี่คุณเลือกเอง หรือแค่เบื่อ?
+[207] อยากเงียบสักแป๊บ หรืออยากไถวนอีกรอบ?
+[208] คิดถึงรีลจริงๆ หรือแค่ติดความเคยชิน?
+[209] จะเลิกตอนนี้ หรือจะซ้ำรอยเมื่อวาน?
+[250] หยุดได้หรือยัง?
+[309] ช้าลงหน่อยไหม?
+[321] Bạn thật sự muốn sa vào lần nữa à?
+[322] Bạn chắc nó không thành cả tiếng chứ?
+[323] Bạn có thật sự muốn xem reel không?
+[324] Có đáng để lát nữa mệt rã rời không?
+[325] Bạn đang mở, hay thói quen đang mở?
+[326] Bạn muốn nghỉ ngơi, hay lại lướt không dứt?
+[327] Bạn chắc lát nữa không hối hận chứ?
+[328] Bạn muốn lấy lại tập trung, hay lướt tiếp?
+[329] Bạn thật sự muốn dành cả giờ tới cho nó à?
+[330] Bạn đang chọn, hay lại trượt lần nữa?
+[331] Não bạn đang mệt, hay đòi thêm đồ rác?
+[332] Bạn muốn thư giãn, hay tệ hơn sau đó?
+[333] Bạn vào cho vui, hay chỉ kẹt trong vòng lặp?
+[334] Đây là nghỉ thật, hay vẫn cái bẫy cũ?
+[335] Bạn muốn lướt, hay giành lại quyền kiểm soát?
+[336] Bạn muốn dừng ngay, hay lại quên giờ?
+[337] Bạn muốn lấy lại tập trung, hay lại phí thời gian?
+[338] Đây là bạn chọn, hay do chán mà ra?
+[339] Bạn muốn yên tĩnh một giây, hay lại lướt không dứt?
+[340] Bạn nhớ reel thật, hay chỉ thèm thói quen?
+[341] Bạn muốn phá vỡ ngay, hay lặp lại hôm qua?
+[382] Dừng được chưa?
+[440] Chậm lại chút nhé?
+[607] Yine bu tuzağa düşmek mi istiyorsun?
+[608] Bu yine bir saate dönmesin?
+[609] Gerçekten Reels izlemek istiyor musun?
+[610] Sonra böyle bitkin hissetmeye değer mi?
+[611] Sen mi açıyorsun, yoksa alışkanlığın mı?
+[612] Mola mı, yoksa bir doom spiral daha mı?
+[613] Sonra pişman olmayacaksın, emin misin?
+[614] Odağına mı dönüyorsun, yine mi kayıyorsun?
+[615] Gerçekten bir saatinizi buna mı vereceksiniz?
+[616] Bunu sen mi seçiyorsun, yoksa yine kayıyor musun?
+[617] Beynin yorgun mu, yoksa daha çok abur cubur mu istiyor?
+[618] Rahatlamak mı istiyorsun, yoksa daha da kötü hissetmek mi?
+[619] Eğleniyor musun, yoksa yine aynı döngüde mi takıldın?
+[620] Gerçek mola mı, aynı tuzak mı?
+[621] Kaydırmaya mı devam, yoksa kontrolü geri mi alacaksın?
+[622] Şimdi mi duracaksın, yine mi kaybolacaksın?
+[623] Odağını geri mi alacaksın, yine mi harcayacaksın?
+[624] Bu sen misin, yoksa can sıkıntın mı konuşuyor?
+[625] Biraz sessizlik mi, yoksa yeni bir kaydırma girdabı mı?
+[626] Gerçekten reels mi özlüyorsun, yoksa sadece alışkanlığı mı?
+[627] Şimdi mi kıracaksın, yoksa dünü mü tekrar edeceksin?
+[666] Artık duralım mı?
+[725] Bi’ yavaşla?
+[737] Yakin mau kejebak lagi?
+[738] Yakin nggak bakal jadi sejam?
+[739] Yakin masih mau nonton reels?
+[740] Worth capek nanti?
+[741] Kamu yang buka, atau kebiasaanmu?
+[742] Mau rehat bentar, atau lanjut spiral gelap lagi?
+[743] Yakin nggak bakal nyesel nanti?
+[744] Mau balik fokus, atau lanjut scroll?
+[745] Yakin mau ngasih sejam lagi buat ini?
+[746] Kamu milih ini, atau kepleset lagi?
+[747] Otak kamu capek, atau masih nagih junk lagi?
+[748] Mau santai beneran, atau malah makin hancur?
+[749] Lagi cari hiburan, atau cuma kejebak scroll terus?
+[750] Ini istirahat beneran atau jebakan lagi?
+[751] Mau lanjut scroll, atau ambil kendali lagi?
+[752] Mau berhenti sekarang, atau hilang fokus lagi?
+[753] Mau fokus balik, atau buang waktu lagi?
+[754] Ini pilihanmu, atau cuma bosan aja?
+[755] Mau hening bentar, atau nyemplung lagi ke spiral scroll?
+[756] Kamu kangen reelsnya, atau cuma nagih kebiasaannya?
+[757] Mau putus sekarang, atau ngulang kemarin lagi?
+[798] Bisa berhenti sekarang?
+[857] Pelan-pelan dulu kali?
+[868] Willst du da echt wieder reinrutschen?
+[869] Sicher, dass das nicht wieder ’ne Stunde wird?
+[870] Willst du echt Reels schauen?
+[871] Ist das den Kater später wert?
+[872] Öffnest du das – oder dein Automatismus?
+[873] Kurze Pause oder nächste Doomspirale?
+[874] Sicher, dass du das nicht bereust?
+[875] Willst du deinen Fokus zurück – oder weiter scrollen?
+[876] Willst du da echt die nächste Stunde reinstecken?
+[877] Entscheidest du das – oder rutschst du wieder rein?
+[878] Ist dein Gehirn müde oder will noch mehr Müll?
+[879] Willst du runterkommen – oder dich danach mies fühlen?
+[880] Bist du hier zum Spaß – oder nur im Endlos-Loop gefangen?
+[881] Echte Pause oder wieder dieselbe Falle?
+[882] Weiter scrollen oder Kontrolle zurückholen?
+[883] Aufhören oder wieder komplett versacken?
+[884] Willst du deinen Fokus zurück – oder wieder Zeit verballern?
+[885] Deine Entscheidung – oder nur Langeweile?
+[886] Kurz Ruhe oder noch ein Scroll-Abgrund?
+[887] Vermisst du echt Reels – oder nur den Kick?
+[888] Brich den Kreislauf – oder wiederholst du gestern?
+[927] Können wir aufhören?
+[985] Mal kurz bremsen?
+[996] Serio, chcesz znowu w to wpaść?
+[997] Na pewno to nie będzie godzinka?
+[998] Serio chcesz oglądać rolki?
+[999] Warto się tak później wyssać z energii?
+[1000] To ty to odpalasz, czy nawyk za ciebie?
+[1001] Przerwa czy kolejna dół-spirala?
+[1002] Na pewno nie będziesz tego żałować?
+[1003] Chcesz odzyskać fokus czy dalej scrollować?
+[1004] Serio chcesz oddać na to następną godzinę?
+[1005] Wybierasz to, czy znowu się wymyka?
+[1006] Mózg zmęczony czy chce jeszcze więcej śmieci?
+[1007] Chcesz odpocząć czy czuć się gorzej?
+[1008] Przyszedłeś tu po fun, czy znów wpadłeś w pętlę?
+[1009] Prawdziwa przerwa czy znowu ta sama pułapka?
+[1010] Chcesz scrollować czy odzyskać kontrolę?
+[1011] Kończysz teraz czy znowu odpływasz?
+[1012] Chcesz odzyskać fokus czy znowu go zmarnować?
+[1013] Twój wybór czy nuda steruje?
+[1014] Chcesz chwilę ciszy czy kolejny scrollowy wir?
+[1015] Tęsknisz za rolkami czy tylko za nawykiem?
+[1016] Przerywasz to dziś czy powtarzasz wczoraj?
+[1057] Możemy już skończyć?
+[1100] Może zwolnisz?
+[1114] Zwolnij trochę?
+[1125] இன்னும் ஒருமுறை இதுல விழ போறியா?
+[1126] இது ஒரு மணி நேர ஸ்க்ரோல்லாக மாறப் போகுதே?
+[1127] இப்போ ரீல்ஸ் தான் பார்க்கணுமா?
+[1128] இப்போ ஸ்க்ரோல் பண்ணுறதுக்கே இவ்வளவு களைப்பு வேணுமா?
+[1129] நீ தான் இதை திறக்கிறியா, இல்ல பழக்கம்தானா?
+[1130] ஒரு பிரேக் வேணுமா, இல்ல இன்னொரு டூம் ஸ்க்ரோல் ரெடி?
+[1131] இப்போ பண்ண்றதைப் பிறகு பசப்பே வராதா?
+[1132] ஃபோக்கஸ் வேணுமா, இன்னும் ஸ்க்ரோல் பண்ணலாமா?
+[1133] இப்போ இதுக்காக நீ அடுத்த மணி நேரம் குடுக்கப் போறியா?
+[1134] இது நீயே தேர்வு பண்ணுறியா, இல்ல மீண்டும் வழுக்குறியா?
+[1135] உன் மூளை சோர்வா, இல்ல இன்னும் ஜங்க் வேணும்னு கத்துறதா?
+[1136] சும்மா ரிலாக்ஸ் பண்ணணுமா, இல்லே இன்னும் மோசமா ஃபீல் ஆகணுமா?
+[1137] ஜாலிக்கா வந்திருக்கியா, இல்ல லூப்புல சிக்கிட்டியா?
+[1138] இது உண்மையிலான பிரேக்கா, அதே ட்ராப்பா?
+[1139] ஸ்க்ரோல் பண்ணலாமா, இல்ல கட்டுப்பாட்டை நீங்கவே எடுக்கலாமா?
+[1140] இப்போ நிறுத்தலாமா, இல்ல மீண்டும் தள்ளாடப் போறியா?
+[1141] ஃபோகஸ் திரும்ப வேண்டுமா, இல்லேனா மீண்டும் ஸ்க்ரோல் பண்ணி நேரம் போகட்டுமா?
+[1142] இது நீங்க தான் முடிவு பண்ணுறீங்களா, இல்ல சலிப்பா பேசுது?
+[1143] ஒரு நிமிஷம் அமைதியா? இல்ல இன்னொரு ஸ்க்ரோல் சுழலா?
+[1144] உனக்கு ரீல்ஸ் தான் மிஸ் ஆகுதா, இல்ல பழக்கத்துக்குத்தான் கிக் வேணுமா?
+[1145] இப்போ உடைச்சிடலாமா, இல்ல நேத்தைய மாதிரி மீண்டும் போகட்டுமா?
+[1183] இப்போ நிறுத்தலாமா?
+[1242] கொஞ்சம் ஸ்லோ பண்ணலாமா?
+[1253] Tem certeza que quer cair nessa de novo?
+[1254] Tem certeza que isso não vira 1 hora?
+[1255] Você realmente quer ver reels?
+[1256] Vale se sentir esgotado depois?
+[1257] É você que tá abrindo isso ou é o vício?
+[1258] Pausa agora ou mais um mergulho no abismo?
+[1259] Certeza que não vai se arrepender depois?
+[1260] Quer foco de volta ou mais rolagem?
+[1261] Você quer mesmo dar sua próxima hora pra isso?
+[1262] Você tá escolhendo isso ou só caindo de novo?
+[1263] Seu cérebro tá cansado ou pedindo mais lixo?
+[1264] Quer relaxar ou sair pior depois?
+[1265] Você tá se divertindo ou só preso no loop?
+[1266] Pausa de verdade ou a mesma armadilha?
+[1267] Vai seguir rolando ou retomar o controle?
+[1268] Vai parar agora ou se perder de novo?
+[1269] Quer foco de volta ou perder tempo de novo?
+[1270] É você escolhendo ou só o tédio mandando?
+[1271] Um minuto de paz ou mais um rolê infinito?
+[1272] Você sente falta dos reels ou só do vício?
+[1273] Vai quebrar o ciclo agora ou repetir ontem?
+[1313] Já dá pra parar?
+[1370] Bora desacelerar?
+[1381] Tu veux vraiment replonger là-dedans ?
+[1382] Tu es sûr·e que ça ne va pas durer une heure ?
+[1383] Tu veux vraiment mater des reels ?
+[1384] Ça vaut la peine d’être rincé après ?
+[1385] C’est toi qui l’ouvres, ou ton habitude ?
+[1386] Pause bien méritée ou nouveau doomscroll ?
+[1387] Tu ne vas pas le regretter après ?
+[1388] Tu veux retrouver ta concentration ou continuer à scroller ?
+[1389] Tu veux vraiment y laisser la prochaine heure ?
+[1390] Tu choisis ça ou tu replonges encore ?
+[1391] Ton cerveau est crevé ou il réclame encore du junk ?
+[1392] Tu veux te détendre ou finir encore plus mal ?
+[1393] Tu t’amuses encore ou tu tournes en boucle ?
+[1394] Vraie pause ou même piège ?
+[1395] Tu veux scroller ou reprendre le contrôle ?
+[1396] Tu t’arrêtes là ou tu replonges ?
+[1397] Tu veux retrouver ta focus, ou reperdre ton temps ?
+[1398] C’est toi qui choisis, ou juste l’ennui ?
+[1399] Une minute de calme ou un nouveau scroll sans fin ?
+[1400] Les reels te manquent vraiment ou c’est juste le réflexe ?
+[1401] Tu veux casser le cycle ou revivre hier ?
+[1441] On s’arrête là ?
+[1499] On se calme ?
+[1510] 또 이 늪에 빠지고 싶어?
+[1511] 이러다 또 한 시간 순삭 아니지?
+[1512] 진짜 릴스 더 볼 거야?
+[1513] 나중에 퍼질 만큼 가치 있어?
+[1514] 지금 너야, 아니면 습관이야?
+[1515] 잠깐 쉴래, 아니면 또 딥다이브 갈래?
+[1516] 나중에 후회 안 할 자신 있어?
+[1517] 집중 되찾을래, 더 스크롤할래?
+[1518] 진짜 이 한 시간을 여기에 쓸 거야?
+[1519] 네가 선택한 거야, 또 미끄러진 거야?
+[1520] 뇌가 진짜 피곤한 거야, 아니면 또 자극 찾는 거야?
+[1521] 진짜 쉬고 싶어, 끝나고 더 찝찝해지고 싶어?
+[1522] 지금 즐기는 거야, 아니면 그냥 무한 루프야?
+[1523] 진짜 쉬는 중이야, 또 같은 늪이야?
+[1524] 계속 스크롤할래, 이제 내가 컨트롤할까?
+[1525] 지금 그만할래, 또 정신 놓고 볼래?
+[1526] 다시 집중할래, 또 시간 버릴래?
+[1527] 네 선택이야, 아니면 그냥 심심해서야?
+[1528] 잠깐만 숨 돌릴래, 아니면 또 끝없는 스크롤 갈래?
+[1529] 릴이 진짜 보고 싶은 거야, 아니면 그냥 습관이 당기는 거야?
+[1530] 오늘 끊을래, 어제처럼 또 갈래?
+[1569] 이제 그만할까?
+[1627] 좀 천천히 할까?
+[1638] ¿De verdad quieres caer otra vez?
+[1639] ¿Seguro que esto no se va a ir a una hora?
+[1640] ¿De verdad quieres ver reels?
+[1641] ¿De verdad merece la pena acabar agotado?
+[1642] ¿Lo abres tú o lo abre la costumbre?
+[1643] ¿Parar un rato o seguir en la espiral?
+[1644] ¿Seguro que luego no te vas a arrepentir?
+[1645] ¿Quieres recuperar el foco o seguir haciendo scroll?
+[1646] ¿De verdad quieres regalarle tu próxima hora?
+[1647] ¿Lo eliges tú o vuelves a caer?
+[1648] ¿Tu cerebro está agotado o quiere más basura?
+[1649] ¿Quieres desconectar o acabar peor?
+[1650] ¿Vienes a pasarlo bien o sigues atrapado en el bucle?
+[1651] ¿Descanso de verdad o la misma trampa?
+[1652] ¿Quieres seguir haciendo scroll o recuperar el control?
+[1653] ¿Paras ya o vuelves a perder el control?
+[1654] ¿Quieres recuperar el foco o volver a perder el tiempo?
+[1655] ¿Lo eliges tú o es puro aburrimiento?
+[1656] ¿Un poco de silencio o otra espiral de scroll?
+[1657] ¿Echas de menos los reels o solo la costumbre?
+[1658] ¿Lo cortas hoy o repites lo de ayer?
+[1699] ¿Paramos ya?
+[1757] ¿Bajamos el ritmo?
+[1768] Vuoi davvero cascarci di nuovo?
+[1769] Sicuro che non diventi un’ora?
+[1770] Vuoi davvero guardare reel?
+[1771] Vale la pena sentirti svuotatə dopo?
+[1772] Lo apri tu o lo apre l’abitudine?
+[1773] Pausa vera o un altro giro nel baratro?
+[1774] Sicuro che non te ne pentirai dopo?
+[1775] Vuoi riprendere il focus o continuare a scrollare?
+[1776] Vuoi davvero buttare via la prossima ora?
+[1777] Lo stai scegliendo tu o stai ricadendo?
+[1778] Cervello stanco o in craving di altra spazzatura?
+[1779] Vuoi staccare o stare peggio dopo?
+[1780] Sei qui per svago o bloccato nel loop?
+[1781] Pausa vera o solita trappola?
+[1782] Vuoi continuare a scrollare o riprendere il controllo?
+[1783] Vuoi fermarti ora o perderti di nuovo?
+[1784] Vuoi riprendere il focus o buttare via tempo?
+[1785] Sei tu a scegliere o è solo noia?
+[1786] Un attimo di silenzio o un altro giro di scroll infinito?
+[1787] Ti mancano davvero i reel o solo la tua abitudine?
+[1788] La spezzi adesso o replichi ieri?
+[1827] Ci fermiamo?
+[1885] Rallenta un po’?
+[2505] I've scrolled %1$d fewer reel than yesterday so far. Think you can beat me?
+[2506] I've scrolled %1$d fewer reels than yesterday so far. Think you can beat me?
+[2558] %1$d more than this time yesterday. Take a break?
+[2559] %1$d more than this time yesterday. Put it down for the night?
+[2767] Tới giờ mình xem ít hơn hôm qua %1$d reels. Bạn thắng nổi không?
+[2799] Nhiều hơn %1$d so với giờ này hôm qua. Nghỉ chút nhé?
+[2800] Nhiều hơn %1$d so với giờ này hôm qua. Tối nay buông máy nhé?
+[3093] Şu ana kadar dünden %1$d reels daha az izledim. Beni geçebilir misin?
+[3124] Dün bu saatten %1$d fazla. Biraz mola verelim mi?
+[3125] Dün bu saatten %1$d fazla. Bu gecelik bırakalım mı?
+[3201] Sejauh ini aku nonton %1$d reels lebih sedikit dari kemarin. Bisa kalahin aku?
+[3233] %1$d lebih banyak dari kemarin jam segini. Istirahat dulu?
+[3234] %1$d lebih banyak dari kemarin jam segini. Udahan dulu malam ini?
+[3328] Bis jetzt %1$d Reel weniger als gestern. Schlägst du das?
+[3329] Bis jetzt %1$d Reels weniger als gestern. Schlägst du das?
+[3378] %1$d mehr als gestern um diese Zeit. Kurze Pause?
+[3379] %1$d mehr als gestern um diese Zeit. Handy weg für heute?
+[3525] Na razie obejrzałem %1$d rolkę mniej niż wczoraj. Pobijesz mnie?
+[3526] Na razie obejrzałem %1$d rolki mniej niż wczoraj. Pobijesz mnie?
+[3527] Na razie obejrzałem %1$d rolek mniej niż wczoraj. Pobijesz mnie?
+[3602] %1$d więcej niż wczoraj o tej porze. Robisz przerwę?
+[3603] %1$d więcej niż wczoraj o tej porze. Odkładasz telefon na noc?
+[3734] இதுவரை நேற்றை விட %1$d reels குறைவா பாத்தேன். என்னை ஜெயிக்க முடியுமா?
+[3778] நேத்து இதே நேரத்தை விட %1$d அதிகம். கொஞ்சம் ஓய்வு எடுக்கலாமா?
+[3779] நேத்து இதே நேரத்தை விட %1$d அதிகம். இன்னிக்கு இதோட நிறுத்தலாமா?
+[3893] Até agora vi %1$d reel a menos que ontem. Consegue me vencer?
+[3894] Até agora vi %1$d reels a menos que ontem. Consegue me vencer?
+[3944] %1$d a mais que ontem nesse horário. Bora dar uma pausa?
+[3945] %1$d a mais que ontem nesse horário. Larga o celular por hoje?
+[4057] Pour l’instant, %1$d reel de moins qu’hier. Tu fais mieux ?
+[4058] Pour l’instant, %1$d reels de moins qu’hier. Tu fais mieux ?
+[4106] %1$d de plus qu’hier à cette heure. Une pause ?
+[4107] %1$d de plus qu’hier à cette heure. On lâche le tel ce soir ?
+[4199] 지금까지 어제보다 릴스 %1$d개 덜 봤어. 나 이길 수 있어?
+[4229] 어제 이 시간보다 %1$d개 더. 잠깐 쉬어 갈까요?
+[4230] 어제 이 시간보다 %1$d개 더. 오늘은 그만 내려놓을까요?
+[4316] Llevo %1$d reel menos que ayer a esta hora. ¿Me ganas?
+[4317] Llevo %1$d reels menos que ayer a esta hora. ¿Me ganas?
+[4364] %1$d más que ayer a esta hora. ¿Te tomas un descanso?
+[4365] %1$d más que ayer a esta hora. ¿Lo dejas por hoy?
+[4461] Finora ho visto %1$d reel in meno di ieri. Riesci a battermi?
+[4505] %1$d in più di ieri a quest’ora. Ti fai una pausa?
+[4506] %1$d in più di ieri a quest’ora. Molli il telefono per stasera?
+[4695] Not sure about this permission?
+[4718] Delete all data?
+[4727] Are you sure you want to logout?
+[4760] Have you given the above permission?
+[4778] Delete %1$s from your friend list?
+[4794] Win it back today?
+[4798] Climb a spot today?
+[4853] Delete block?
+[4863] What cards can I use?
+[4892] How many reels do you want to watch?
+[4920] When you reach your
+[4934] How long do you want to turn off?
+[4938] How long do you want to turn off blocking?
+[4941] Are you sure you want to turn on Reel Lock?
+[4954] Ready?
+[4956] Put it down?
+[4967] Take a break?
+[4969] Pause here?
+[4996] Payment didn't finish?
+[5011] Not you?
+[5054] ???
+[5064] Lock reels for the rest of today?
+[5076] Try %1$d next week?
+[5108] Lock every night?
+[5117] Still want reels?
+[5124] What to lock
+[5138] It blocked %1$s reels for you. Turn it back on?
+[5139] Reels are open again. Turn it back on?
+[5190] When do you sleep and wake?
+[5216] Over %1$d. Save your %2$d-day streak?
+[5244] ?
+[5290] What's your **reel limit**?
+[5291] What's your **shorts limit**?
+[5292] What's your **short video limit**?
+[5311] What do you **do**?
+[5314] When I'm bored
+[5317] When do you **usually** watch reels?
+[5318] When do you **usually** watch shorts?
+[5319] When do you **usually** watch short videos?
+[5323] What's your average **screen time**?
+[5331] What **health problems** do you face because of reels?
+[5332] What **health problems** do you face because of shorts?
+[5333] What **health problems** do you face because of short videos?
+[5337] Do you have a **dream** or interest you want to follow?
+[5340] Do you get enough time to **follow your dream**?
+[5341] Do you get enough time to **find your dream**?
+[5342] Do you get enough time to **grow your interest**?
+[5346] Does watching reels help you **achieve your dream**?
+[5347] Does watching reels help you **find your dream**?
+[5348] Does watching shorts help you **find your dream**?
+[5349] Does watching short videos help you **find your dream**?
+[5350] Does watching reels help **your interest grow**?
+[5351] Does watching shorts help **your interest grow**?
+[5352] Does watching short videos help **your interest grow**?
+[5353] Does watching shorts help you **achieve your dream**?
+[5354] Does watching short videos help you **achieve your dream**?
+[5356] What do you think, how many reels did you watch **yesterday**?
+[5357] What do you think, how many shorts did you watch **yesterday**?
+[5358] What do you think, how many short videos did you watch **yesterday**?
+[5387] What's your **dream**?
+[5388] What's your **interest**?
+[5416] Which app do you **scroll the most**?
+[5420] How often do you say
+[5470] How can we help you?
+[5482] What issue are you facing?
+[5483] What would you like to see in BrainPal?
+[5498] Why we need these
+[5545] Try %1$d?
+[5549] End early?
+[5607] Who comes with you?
+[5609] Who joins you next?
+[5612] I'm scrolling less with BrainPal. Join me?
+[5628] Need help?
+[5650] You’ve watched %1$d reels today. Your block is on. Want a stricter limit?
+[5652] You’ve watched %1$d reels today. Your block is paused. Turn it back on?
+[5656] %1$d reels are bad for your brain. Want to lock them?
+[5660] You’ve watched %1$d reels today. Want to block Shorts?
+[5688] Back already?
+[5705] Lock reels for today?
+[5707] Lock reels for 1 hour?
+[5708] Lock reels for tonight?
+[5710] You again?
+[5713] Switched to Shorts?
+[5744] After a long scroll, how do you feel?
+[5749] How many reels a day feels okay?
+[5752] What do you want that time back for?
+[5756] What do you do?
+[5759] Where do you scroll the most?
+[5762] When do you scroll the most?
+[5769] How much time do you spend on Reels/Shorts daily?
+[5791] Can you name the last 3 reels you watched?
+[5828] When bored
+[5839] What is your **monthly salary**?
+[5845] %1$s is on %2$d. Take a break?
+[5846] %1$s is on %2$d. Put it down for the night?
+[5878] Want to go without completing your purchase?
+[5879] Help?
+[5889] Sure you want to go back?
+[5892] Need Help?
+[5962] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please complete the payment using the link?
+[5963] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please scan the QR code and complete the payment?
+[5985] How do I cancel?
+[5997] How your free trial works
+[6114] Enjoying Brainpal with friends?
+[6132] My reels bill today: %1$d. I'm scrolling less with BrainPal. Join me?
+[6220] Why should I give this permission?
+[6222] Still got concerns?
+[6277] Sad to see you go! Can you tell us why you're cancelling?
+[6336] Can you please share why you’re uninstalling?
+[6339] Beat my week?
+[6348] Where did you find BrainPal?
+[6360] Where you scrolled
+[6373] How you got pulled back
+[6449] நீங்கள் அல்ல?
+[6564] Das bist du nicht?
+[6674] ไม่แน่ใจเรื่องสิทธิ์นี้?
+[6696] ลบข้อมูลทั้งหมด?
+[6704] แน่ใจนะว่าจะออกจากระบบ?
+[6733] ให้สิทธิ์ด้านบนแล้วหรือยัง?
+[6750] ลบ %1$s ออกจากรายชื่อเพื่อน?
+[6823] ลบบล็อก?
+[6897] อยากปิดนานแค่ไหน?
+[6901] อยากปิดการบล็อกนานแค่ไหน?
+[6904] แน่ใจนะว่าจะเปิดล็อกรีล?
+[6916] พร้อมไหม?
+[6918] วางมือถือไหม?
+[6928] พักหน่อยไหม?
+[6930] พักตรงนี้ไหม?
+[6953] จ่ายเงินไม่สำเร็จเหรอ?
+[7013] ล็อกรีลไปจนหมดวันไหม?
+[7025] สัปดาห์หน้าลอง %1$d ไหม?
+[7055] ล็อกทุกคืนไหม?
+[7063] ยังอยากดูรีลส์อยู่ไหม?
+[7135] คุณนอนและตื่นกี่โมง?
+[7160] เกิน %1$d แล้ว กู้สตรีค %2$d วันไหม?
+[7230] **ลิมิต**รีลของคุณคือเท่าไหร่?
+[7231] **ลิมิต** Shorts ของคุณคือเท่าไหร่?
+[7232] **ลิมิต**คลิปสั้นของคุณคือเท่าไหร่?
+[7251] คุณ**ทำอะไร**อยู่?
+[7257] **ปกติ**คุณดูรีลตอนไหน?
+[7258] **ปกติ**คุณดู Shorts ตอนไหน?
+[7259] **ปกติ**คุณดูคลิปสั้นตอนไหน?
+[7263] **เวลาหน้าจอ**เฉลี่ยของคุณเท่าไหร่?
+[7271] รีลทำให้คุณมี**ปัญหาสุขภาพ**อะไรบ้าง?
+[7272] Shorts ทำให้คุณมี**ปัญหาสุขภาพ**อะไรบ้าง?
+[7273] คลิปสั้นทำให้คุณมี**ปัญหาสุขภาพ**อะไรบ้าง?
+[7277] คุณมี**ความฝัน**หรือสิ่งที่สนใจที่อยากทำตามไหม?
+[7280] คุณมีเวลามากพอจะ**ทำตามความฝัน**ไหม?
+[7281] คุณมีเวลามากพอจะ**ค้นหาความฝัน**ไหม?
+[7282] คุณมีเวลามากพอจะ**พัฒนาสิ่งที่สนใจ**ไหม?
+[7286] การดูรีลช่วยให้คุณ**ทำความฝันให้เป็นจริง**ไหม?
+[7287] การดูรีลช่วยให้คุณ**ค้นพบความฝัน**ไหม?
+[7288] การดู Shorts ช่วยให้คุณ**ค้นพบความฝัน**ไหม?
+[7289] การดูคลิปสั้นช่วยให้คุณ**ค้นพบความฝัน**ไหม?
+[7290] การดูรีลช่วยให้**สิ่งที่คุณสนใจเติบโต**ไหม?
+[7291] การดู Shorts ช่วยให้**สิ่งที่คุณสนใจเติบโต**ไหม?
+[7292] การดูคลิปสั้นช่วยให้**สิ่งที่คุณสนใจเติบโต**ไหม?
+[7293] การดู Shorts ช่วยให้คุณ**ทำความฝันให้เป็นจริง**ไหม?
+[7294] การดูคลิปสั้นช่วยให้คุณ**ทำความฝันให้เป็นจริง**ไหม?
+[7295] คิดว่า**เมื่อวาน**คุณดูรีลไปกี่คลิป?
+[7296] คิดว่า**เมื่อวาน**คุณดู Shorts ไปกี่คลิป?
+[7297] คิดว่า**เมื่อวาน**คุณดูคลิปสั้นไปกี่คลิป?
+[7327] **ความฝัน**ของคุณคืออะไร?
+[7328] **สิ่งที่คุณสนใจ**คืออะไร?
+[7356] แอปไหนที่คุณ**ไถมากที่สุด**?
+[7405] ให้เราช่วยอะไรดี?
+[7416] เจอปัญหาอะไรอยู่?
+[7417] อยากเห็นอะไรใน BrainPal?
+[7474] ลอง %1$d ไหม?
+[7478] จบก่อนเวลาไหม?
+[7532] ใครจะมากับคุณ?
+[7534] ใครจะมาร่วมต่อ?
+[7536] ฉันเลื่อนน้อยลงด้วย BrainPal มาด้วยกันไหม?
+[7552] ต้องการความช่วยเหลือ?
+[7572] วันนี้คุณดูไปแล้ว %1$d รีล การบล็อกเปิดอยู่ อยากให้เข้มขึ้นไหม?
+[7574] วันนี้คุณดูไปแล้ว %1$d รีล การบล็อกหยุดชั่วคราวอยู่ เปิดอีกครั้งไหม?
+[7581] วันนี้คุณดูไปแล้ว %1$d รีล อยากบล็อก Shorts ไหม?
+[7608] กลับมาแล้วเหรอ?
+[7625] ล็อกรีลส์สำหรับวันนี้ไหม?
+[7627] ล็อกรีลส์ 1 ชั่วโมงไหม?
+[7628] ล็อกรีลส์คืนนี้ไหม?
+[7630] คุณอีกแล้วเหรอ?
+[7633] เปลี่ยนไปดู Shorts เหรอ?
+[7663] ไถฟีดนานๆ แล้วรู้สึกยังไง?
+[7668] วันละกี่รีลถึงจะโอเค?
+[7672] อยากได้เวลาคืนไปทำอะไร?
+[7676] ตอนนี้คุณทำอะไรอยู่?
+[7678] ไถฟีดที่ไหนบ่อยสุด?
+[7681] ไถฟีดช่วงไหนบ่อยสุด?
+[7688] ดู Reels/Shorts วันละกี่ชั่วโมง?
+[7710] บอกชื่อรีลส์ 3 อันล่าสุดที่ดูได้ไหม?
+[7746] **เงินเดือน** ของคุณเท่าไหร่?
+[7935] สนุกกับ Brainpal กับเพื่อนอยู่ไหม?
+[7953] บิลรีลของฉันวันนี้: %1$d ฉันเลื่อนน้อยลงด้วย BrainPal มาด้วยกันไหม?
+[8043] ทำไมต้องให้สิทธิ์นี้?
+[8045] ยังกังวลอยู่?
+[8152] ช่วยบอกหน่อยได้ไหมว่าทำไมถึงถอนการติดตั้ง?
+[8155] ชนะฉันได้ไหม?
+[8163] รู้จัก BrainPal จากไหน?
+[8254] Chưa yên tâm về quyền này?
+[8276] Xóa toàn bộ dữ liệu?
+[8285] Bạn có chắc muốn đăng xuất?
+[8314] Bạn đã cấp quyền ở trên chưa?
+[8331] Xóa %1$s khỏi danh sách bạn bè?
+[8346] Hôm nay gỡ lại nhé?
+[8350] Hôm nay leo thêm một hạng nhé?
+[8403] Xóa chặn?
+[8412] Dùng được thẻ nào?
+[8440] Bạn muốn xem bao nhiêu reel?
+[8480] Bạn muốn tắt trong bao lâu?
+[8484] Bạn muốn tắt chặn trong bao lâu?
+[8487] Bạn có chắc muốn bật Khóa reel?
+[8499] Sẵn sàng chưa?
+[8501] Đặt máy xuống nhé?
+[8512] Nghỉ chút nhé?
+[8514] Dừng ở đây nhé?
+[8537] Thanh toán chưa xong?
+[8550] Không phải bạn?
+[8596] Khóa reel đến hết hôm nay?
+[8608] Tuần sau thử %1$d nhé?
+[8636] Khóa mỗi đêm?
+[8644] Vẫn muốn xem reels?
+[8664] Pro đã chặn %1$s reels cho bạn. Bật lại nhé?
+[8665] Reels đã mở lại. Bật lại nhé?
+[8716] Bạn ngủ và thức dậy lúc nào?
+[8741] Vượt %1$d. Cứu chuỗi %2$d ngày?
+[8810] **Giới hạn reel** của bạn là bao nhiêu?
+[8811] **Giới hạn Shorts** của bạn là bao nhiêu?
+[8812] **Giới hạn video ngắn** của bạn là bao nhiêu?
+[8830] Bạn đang **làm gì**?
+[8836] Bạn **thường** xem reel khi nào?
+[8837] Bạn **thường** xem Shorts khi nào?
+[8838] Bạn **thường** xem video ngắn khi nào?
+[8842] **Thời gian dùng màn hình** trung bình của bạn là bao nhiêu?
+[8850] Reel gây ra **vấn đề sức khỏe** nào cho bạn?
+[8851] Shorts gây ra **vấn đề sức khỏe** nào cho bạn?
+[8852] Video ngắn gây ra **vấn đề sức khỏe** nào cho bạn?
+[8856] Bạn có **ước mơ** hay sở thích muốn theo đuổi không?
+[8859] Bạn có đủ thời gian để **theo đuổi ước mơ** không?
+[8860] Bạn có đủ thời gian để **tìm ra ước mơ** không?
+[8861] Bạn có đủ thời gian để **nuôi dưỡng sở thích** không?
+[8865] Xem reel có giúp bạn **đạt được ước mơ** không?
+[8866] Xem reel có giúp bạn **tìm ra ước mơ** không?
+[8867] Xem Shorts có giúp bạn **tìm ra ước mơ** không?
+[8868] Xem video ngắn có giúp bạn **tìm ra ước mơ** không?
+[8869] Xem reel có giúp **sở thích của bạn phát triển** không?
+[8870] Xem Shorts có giúp **sở thích của bạn phát triển** không?
+[8871] Xem video ngắn có giúp **sở thích của bạn phát triển** không?
+[8872] Xem Shorts có giúp bạn **đạt được ước mơ** không?
+[8873] Xem video ngắn có giúp bạn **đạt được ước mơ** không?
+[8874] Theo bạn, **hôm qua** bạn đã xem bao nhiêu reel?
+[8875] Theo bạn, **hôm qua** bạn đã xem bao nhiêu Shorts?
+[8876] Theo bạn, **hôm qua** bạn đã xem bao nhiêu video ngắn?
+[8906] **Ước mơ** của bạn là gì?
+[8907] **Sở thích** của bạn là gì?
+[8935] Bạn **lướt nhiều nhất** trên app nào?
+[8984] Chúng tôi giúp gì được cho bạn?
+[8995] Bạn đang gặp vấn đề gì?
+[8996] Bạn muốn BrainPal có thêm gì?
+[9053] Thử %1$d?
+[9057] Kết thúc sớm?
+[9110] Ai đi cùng bạn?
+[9112] Ai tham gia tiếp?
+[9114] Mình đang lướt ít hơn với BrainPal. Tham gia cùng nhé?
+[9130] Cần trợ giúp?
+[9152] Hôm nay bạn đã xem %1$d reel. Chặn đang bật. Muốn giới hạn chặt hơn không?
+[9153] Hôm nay bạn đã xem %1$d reel. Chặn đang tạm dừng. Bật lại không?
+[9156] %1$d reel là không tốt cho não bạn. Khóa lại nhé?
+[9159] Hôm nay bạn đã xem %1$d reel. Muốn chặn Shorts không?
+[9185] Quay lại rồi à?
+[9200] Khóa reels cho hôm nay?
+[9202] Khóa reels 1 giờ?
+[9203] Khóa reels tối nay?
+[9205] Lại là bạn?
+[9208] Chuyển sang Shorts à?
+[9237] Sau khi lướt lâu, bạn thấy thế nào?
+[9242] Mỗi ngày bao nhiêu reel là ổn?
+[9247] Bạn muốn lấy lại thời gian để làm gì?
+[9251] Bạn đang làm gì?
+[9253] Bạn lướt nhiều nhất ở đâu?
+[9256] Bạn lướt nhiều nhất khi nào?
+[9263] Mỗi ngày bạn dành bao lâu cho Reels/Shorts?
+[9285] Bạn kể được 3 reels gần nhất đã xem không?
+[9327] **Lương tháng** của bạn là bao nhiêu?
+[9329] %1$s mới %2$d. Nghỉ chút nhé?
+[9330] %1$s mới %2$d. Tối nay buông máy nhé?
+[9377] Chào! Mình đang cố bỏ thói lướt vô tận với BrainPal. Bạn thanh toán giúp mình qua link này nhé?
+[9378] Chào! Mình đang cố bỏ thói lướt vô tận với BrainPal. Bạn quét mã QR và thanh toán giúp mình nhé?
+[9393] Hủy bằng cách nào?
+[9518] Vui với Brainpal cùng bạn bè chứ?
+[9536] Hóa đơn reels hôm nay của mình: %1$d. Mình đang lướt ít hơn với BrainPal. Tham gia cùng nhé?
+[9623] Vì sao cần cấp quyền này?
+[9625] Vẫn còn băn khoăn?
+[9679] Tiếc khi bạn rời đi! Cho tụi mình biết lý do bạn hủy nhé?
+[9736] Bạn chia sẻ lý do gỡ cài đặt được không?
+[9739] Thắng được tuần của mình?
+[9747] Bạn biết BrainPal từ đâu?
+[9839] To nie Ty?
+[9946] Bukan Anda?
+[10044] 회원님이 아닌가요?
+[11795] Ce n’est pas vous ?
+[11904] Bu izinden emin değil misin?
+[11927] Tüm veriler silinsin mi?
+[11936] Çıkış yapmak istediğinden emin misin?
+[11968] Bu izni verdin mi?
+[11986] %1$s arkadaş listesinden silinsin mi?
+[12002] Bugün geri alır mısın?
+[12006] Bugün bir basamak çıkar mısın?
+[12059] Engeli silinsin mi?
+[12068] Hangi kartları kullanabilirim?
+[12096] Kaç reel izlemek istiyorsun?
+[12138] Ne kadar süre kapalı kalsın?
+[12142] Engellemeyi ne kadar süre kapatmak istiyorsun?
+[12145] Reel Kilidi’ni açmak istediğinden emin misin?
+[12156] Hazır mısın?
+[12158] Bıraksak mı?
+[12169] Mola verelim mi?
+[12171] Burada dursak mı?
+[12193] Ödeme tamamlanmadı mı?
+[12207] Siz değil misiniz?
+[12254] Günün kalanında reels kilitlensin mi?
+[12265] Gelecek hafta %1$d dene?
+[12296] Her gece kilitlensin mi?
+[12305] Hâlâ reels mi istiyorsun?
+[12325] Senin için %1$s reels engelledi. Tekrar açalım mı?
+[12326] Reels yeniden açık. Tekrar açalım mı?
+[12377] Ne zaman uyuyup ne zaman uyanıyorsun?
+[12403] %1$d üstü. %2$d günlük serini kurtar?
+[12472] **Reels limitin** ne?
+[12473] **Shorts limitin** ne?
+[12474] **Kısa video limitin** ne?
+[12492] Ne **yapıyorsun**?
+[12498] **Genelde** ne zaman reels izliyorsun?
+[12499] **Genelde** ne zaman Shorts izliyorsun?
+[12500] **Genelde** ne zaman kısa video izliyorsun?
+[12504] Ortalama **ekran süren** ne kadar?
+[12512] Reels yüzünden hangi **sağlık sorunlarını** yaşıyorsun?
+[12513] Shorts yüzünden hangi **sağlık sorunlarını** yaşıyorsun?
+[12514] Kısa videolar yüzünden hangi **sağlık sorunlarını** yaşıyorsun?
+[12518] Peşinden gitmek istediğin bir **hayalin** ya da ilgi alanın var mı?
+[12521] **Hayalinin peşinden gitmeye** yeterince vaktin oluyor mu?
+[12522] **Hayalini bulmaya** yeterince vaktin oluyor mu?
+[12523] **İlgi alanını geliştirmek** için yeterince vaktin oluyor mu?
+[12527] Reels izlemek **hayaline ulaşmana** yardım ediyor mu?
+[12528] Reels izlemek **hayalini bulmana** yardım ediyor mu?
+[12529] Shorts izlemek **hayalini bulmana** yardım ediyor mu?
+[12530] Kısa video izlemek **hayalini bulmana** yardım ediyor mu?
+[12531] Reels izlemek **ilgi alanının gelişmesine** yardım ediyor mu?
+[12532] Shorts izlemek **ilgi alanının gelişmesine** yardım ediyor mu?
+[12533] Kısa video izlemek **ilgi alanının gelişmesine** yardım ediyor mu?
+[12534] Shorts izlemek **hayaline ulaşmana** yardım ediyor mu?
+[12535] Kısa video izlemek **hayaline ulaşmana** yardım ediyor mu?
+[12536] Sence **dün** kaç reels izledin?
+[12537] Sence **dün** kaç Shorts izledin?
+[12538] Sence **dün** kaç kısa video izledin?
+[12567] **Hayalin** ne?
+[12568] **İlgi alanın** ne?
+[12596] En çok **hangi uygulamada kaydırıyorsun**?
+[12642] Merhaba, nasıl yardımcı olabiliriz?
+[12643] Size nasıl yardımcı olabiliriz?
+[12653] Sorunu biraz daha anlatır mısın?
+[12654] Ne sorun yaşıyorsun?
+[12655] BrainPal’de neler olsun isterdin?
+[12710] %1$d dener misin?
+[12714] Erken bitirilsin mi?
+[12773] Seninle kim geliyor?
+[12775] Sıradaki kim katılıyor?
+[12777] BrainPal ile daha az kaydırıyorum. Katılır mısın?
+[12793] Yardım lazım mı?
+[12814] Bugün %1$d reel izledin. Engelin açık. Daha sıkı bir limit ister misin?
+[12816] Bugün %1$d reel izledin. Engelin duraklatıldı. Tekrar açalım mı?
+[12820] %1$d reel beynine zararlı. Kilitleyelim mi?
+[12824] Bugün %1$d reel izledin. Shorts'u engellemek ister misin?
+[12850] Hemen döndün mü?
+[12866] Reels bugünlük kilitlensin mi?
+[12868] Reels 1 saat kilitlensin mi?
+[12869] Reels bu gece kilitlensin mi?
+[12871] Yine mi sen?
+[12874] Shorts’a mı geçtin?
+[12907] Uzun bir kaydırmadan sonra nasıl hissediyorsun?
+[12908] Günde kaç reel sana uygun?
+[12912] Bu zamanı **ne için** geri istiyorsun?
+[12916] **En çok** nerede kaydırıyorsun?
+[12919] **En çok** ne zaman kaydırıyorsun?
+[12926] Reels/Shorts'a günde ne kadar vakit harcıyorsun?
+[12948] İzlediğin son 3 reels'i sayabilir misin?
+[12988] **Aylık maaşın** ne kadar?
+[12991] %1$s şu an %2$d. Biraz mola verelim mi?
+[12992] %1$s şu an %2$d. Bu gecelik bırakalım mı?
+[13055] Nasıl iptal ederim?
+[13185] Brainpal’i arkadaşlarınla kullanıyor musun?
+[13203] Bugünkü reels hesabım: %1$d. BrainPal ile daha az kaydırıyorum. Katılır mısın?
+[13293] Bu izni neden vermeliyim?
+[13295] Hâlâ kafana takılanlar mı var?
+[13348] Gitmene üzüldük! İptal etme sebebini bizimle paylaşır mısın?
+[13405] Neden kaldırıyorsun, bizimle paylaşır mısın?
+[13408] Haftamı geçebilir misin?
+[13418] BrainPal’i nereden buldun?
+[13517] ¿No eres tú?
+[13629] Non sei tu?
+[13729] Não é você?
+[13793] Ragu sama izin ini?
+[13814] Hapus semua data?
+[13822] Yakin mau keluar akun?
+[13850] Sudah kasih izin di atas?
+[13868] Hapus %1$s dari daftar teman?
+[13884] Balikin hari ini?
+[13888] Naik peringkat hari ini?
+[13938] Hapus blok?
+[13947] Kartu apa yang bisa dipakai?
+[13974] Mau nonton berapa reel?
+[14015] Mau matiin berapa lama?
+[14019] Mau matiin blokirnya berapa lama?
+[14022] Yakin mau nyalakan Reel Lock?
+[14033] Siap?
+[14035] Taruh HP-nya?
+[14045] Istirahat dulu?
+[14047] Jeda dulu?
+[14065] Pembayaran belum selesai?
+[14097] Kunci reels sampai akhir hari?
+[14109] Coba %1$d minggu depan?
+[14137] Kunci tiap malam?
+[14145] Masih mau reels?
+[14165] Pro memblokir %1$s reels untukmu. Aktifkan lagi?
+[14166] Reels terbuka lagi. Aktifkan lagi?
+[14217] Kapan kamu tidur dan bangun?
+[14243] Lewat %1$d. Selamatkan streak %2$d hari?
+[14311] Berapa **batas reels** kamu?
+[14312] Berapa **batas shorts** kamu?
+[14313] Berapa **batas video pendek** kamu?
+[14331] Apa **kegiatanmu**?
+[14337] Kapan kamu **biasanya** nonton reels?
+[14338] Kapan kamu **biasanya** nonton shorts?
+[14339] Kapan kamu **biasanya** nonton video pendek?
+[14343] Berapa rata-rata **waktu layar** kamu?
+[14351] **Masalah kesehatan** apa yang kamu alami karena reels?
+[14352] **Masalah kesehatan** apa yang kamu alami karena shorts?
+[14353] **Masalah kesehatan** apa yang kamu alami karena video pendek?
+[14357] Kamu punya **mimpi** atau minat yang mau kamu kejar?
+[14360] Kamu punya cukup waktu buat **mengejar mimpimu**?
+[14361] Kamu punya cukup waktu buat **menemukan mimpimu**?
+[14362] Apa kamu punya cukup waktu buat **mengembangkan minatmu**?
+[14366] Apa nonton reels membantumu **meraih mimpimu**?
+[14367] Apa nonton reels membantumu **menemukan mimpimu**?
+[14368] Apa nonton shorts membantumu **menemukan mimpimu**?
+[14369] Apa nonton video pendek membantumu **menemukan mimpimu**?
+[14370] Apa nonton reels membantu **minatmu berkembang**?
+[14371] Apa nonton shorts membantu **minatmu berkembang**?
+[14372] Apa nonton video pendek membantu **minatmu berkembang**?
+[14373] Apa nonton shorts membantumu **meraih mimpimu**?
+[14374] Apa nonton video pendek membantumu **meraih mimpimu**?
+[14375] Menurutmu, berapa reels yang kamu tonton **kemarin**?
+[14376] Menurutmu, berapa shorts yang kamu tonton **kemarin**?
+[14377] Menurutmu, berapa video pendek yang kamu tonton **kemarin**?
+[14407] Apa **mimpimu**?
+[14408] Apa **minatmu**?
+[14436] Di aplikasi mana kamu **paling sering scroll**?
+[14450] Hai, Ada yang bisa kami bantu?
+[14451] Bisa dibantu apa?
+[14461] Lagi ada kendala apa?
+[14462] Kamu pengin lihat apa di BrainPal?
+[14517] Coba %1$d?
+[14520] Akhiri lebih awal?
+[14571] Siapa ikut kamu?
+[14573] Siapa ikut berikutnya?
+[14576] Aku lagi kurangin scroll pakai BrainPal. Ikut?
+[14592] Butuh bantuan?
+[14607] Kamu sudah nonton %1$d reels hari ini. Blokirmu aktif. Mau batas yang lebih ketat?
+[14609] Kamu sudah nonton %1$d reels hari ini. Blokirmu dijeda. Nyalakan lagi?
+[14612] %1$d reels bikin otak tumpul. Mau dikunci aja?
+[14616] Kamu sudah nonton %1$d reels hari ini. Mau blokir Shorts?
+[14641] Udah balik lagi?
+[14656] Kunci reels untuk hari ini?
+[14658] Kunci reels 1 jam?
+[14659] Kunci reels malam ini?
+[14661] Kamu lagi?
+[14664] Pindah ke Shorts?
+[14695] Habis scroll lama, apa yang kamu rasain?
+[14696] Berapa reels sehari yang masih oke?
+[14700] Waktunya mau dipakai buat apa?
+[14704] Apa kesibukanmu?
+[14706] Paling sering scroll di mana?
+[14709] Kapan paling sering scroll?
+[14716] Berapa lama kamu nonton Reels/Shorts tiap hari?
+[14738] Kamu bisa sebut 3 reels terakhir yang kamu tonton?
+[14771] Tantangan ini bikin kamu mikir, Mau lanjut scroll nggak?
+[14775] Berapa **gaji bulanan** kamu?
+[14777] %1$s baru %2$d. Istirahat dulu?
+[14778] %1$s baru %2$d. Udahan dulu malam ini?
+[14841] Cara batalkannya?
+[14968] Lagi seru pakai Brainpal bareng teman?
+[14985] Tagihan reels-ku hari ini: %1$d. Aku lagi kurangin scroll pakai BrainPal. Ikut?
+[15072] Kenapa harus kasih izin ini?
+[15074] Masih ragu?
+[15125] Sedih kamu pergi. Boleh tahu kenapa mau berhenti?
+[15175] Boleh tahu kenapa kamu hapus aplikasi ini?
+[15178] Bisa kalahin aku?
+[15186] Tahu BrainPal dari mana?
+[15258] Unsicher bei dieser Berechtigung?
+[15279] Alle Daten löschen?
+[15286] Willst du dich wirklich abmelden?
+[15311] Hast du die Berechtigung oben erlaubt?
+[15329] %1$s aus deiner Freundesliste entfernen?
+[15345] Holst du dir den Sieg zurück?
+[15349] Heute einen Platz gutmachen?
+[15400] Block löschen?
+[15408] Welche Karten gehen?
+[15435] Wie viele Reels willst du schauen?
+[15476] Wie lange willst du abschalten?
+[15480] Wie lange soll die Blockierung pausieren?
+[15483] Willst du Reel Lock wirklich einschalten?
+[15495] Bereit?
+[15497] Handy weglegen?
+[15508] Kurze Pause?
+[15510] Hier stoppen?
+[15529] Zahlung nicht fertig?
+[15563] Reels für den Rest des Tages sperren?
+[15575] Nächste Woche %1$d probieren?
+[15604] Jede Nacht sperren?
+[15612] Willst du wirklich Reels?
+[15632] Es hat %1$s Reels für dich blockiert. Wieder einschalten?
+[15633] Reels sind wieder offen. Wieder einschalten?
+[15685] Wann schläfst du und wann wachst du auf?
+[15711] Über %1$d. Deine %2$d-Tage-Serie retten?
+[15776] Welches **Reel-Limit** setzt du dir?
+[15777] Welches **Shorts-Limit** setzt du dir?
+[15778] Welches **Kurzvideo-Limit** setzt du dir?
+[15797] Was **machst** du?
+[15803] Wann schaust du **meistens** Reels?
+[15804] Wann schaust du **meistens** Shorts?
+[15805] Wann schaust du **meistens** Kurzvideos?
+[15809] Wie hoch ist deine durchschnittliche **Bildschirmzeit**?
+[15817] Welche **gesundheitlichen Probleme** hast du wegen Reels?
+[15818] Welche **gesundheitlichen Probleme** hast du wegen Shorts?
+[15819] Welche **gesundheitlichen Probleme** hast du wegen Kurzvideos?
+[15823] Hast du einen **Traum** oder ein Interesse, dem du folgen willst?
+[15826] Hast du genug Zeit, **deinem Traum zu folgen**?
+[15827] Hast du genug Zeit, **deinen Traum zu finden**?
+[15828] Hast du genug Zeit, **dein Interesse wachsen zu lassen**?
+[15832] Helfen dir Reels, **deinen Traum zu erreichen**?
+[15833] Helfen dir Reels, **deinen Traum zu finden**?
+[15834] Helfen dir Shorts, **deinen Traum zu finden**?
+[15835] Helfen dir Kurzvideos, **deinen Traum zu finden**?
+[15836] Helfen dir Reels, **dein Interesse wachsen zu lassen**?
+[15837] Helfen dir Shorts, **dein Interesse wachsen zu lassen**?
+[15838] Helfen dir Kurzvideos, **dein Interesse wachsen zu lassen**?
+[15839] Helfen dir Shorts, **deinen Traum zu erreichen**?
+[15840] Helfen dir Kurzvideos, **deinen Traum zu erreichen**?
+[15841] Was meinst du, wie viele Reels hast du **gestern** geschaut?
+[15842] Was meinst du, wie viele Shorts hast du **gestern** geschaut?
+[15843] Was meinst du, wie viele Kurzvideos hast du **gestern** geschaut?
+[15869] Was ist dein **Traum**?
+[15870] Was ist dein **Interesse**?
+[15898] In welcher App **scrollst du am meisten**?
+[15913] Hey, wie können wir dir helfen?
+[15914] Wobei können wir dir helfen?
+[15925] Was ist dein Problem?
+[15926] Was wünschst du dir in BrainPal?
+[15983] %1$d versuchen?
+[15987] Früher beenden?
+[16039] Wer kommt mit?
+[16041] Wer kommt als Nächstes dazu?
+[16044] Ich scrolle weniger mit BrainPal. Machst du mit?
+[16060] Brauchst du Hilfe?
+[16076] Du hast heute %1$d Reels geschaut. Deine Sperre ist an. Willst du ein strengeres Limit?
+[16078] Du hast heute %1$d Reels geschaut. Deine Sperre ist pausiert. Wieder einschalten?
+[16083] %1$d Reels schaden deinem Gehirn. Willst du sie sperren?
+[16087] Du hast heute %1$d Reels geschaut. Willst du Shorts blockieren?
+[16111] Schon wieder da?
+[16125] Reels für heute sperren?
+[16127] Reels für 1 Stunde sperren?
+[16128] Reels für heute Nacht sperren?
+[16130] Du schon wieder?
+[16133] Zu Shorts gewechselt?
+[16165] Wie fühlst du dich nach langem Scrollen?
+[16170] Wie viele Reels am Tag sind okay für dich?
+[16174] **Wofür** willst du die Zeit zurück?
+[16179] Wo scrollst du **am meisten**?
+[16182] Wann scrollst du **am meisten**?
+[16189] Wie viel Zeit verbringst du täglich mit Reels/Shorts?
+[16211] Kannst du die letzten 3 Reels nennen, die du gesehen hast?
+[16254] Wie hoch ist dein **Monatsgehalt**?
+[16256] %1$s steht bei %2$d. Kurze Pause?
+[16257] %1$s steht bei %2$d. Handy weg für heute?
+[16319] Wie kündige ich?
+[16447] Feierst du Brainpal mit Freunden?
+[16464] Meine Reels-Rechnung heute: %1$d. Ich scrolle weniger mit BrainPal. Machst du mit?
+[16547] Wofür braucht die App das?
+[16549] Noch unsicher?
+[16601] Schade, dass du gehst! Magst du uns sagen, warum du kündigst?
+[16654] Magst du kurz sagen, warum du deinstallierst?
+[16657] Schlägst du meine Woche?
+[16665] Wo hast du BrainPal entdeckt?
+[16739] Masz wątpliwości co do tej zgody?
+[16761] Usunąć wszystkie dane?
+[16770] Na pewno chcesz się wylogować?
+[16798] Nadałeś tę zgodę powyżej?
+[16815] Usunąć %1$s z listy znajomych?
+[16831] Odzyskasz to dziś?
+[16835] Spadłeś dziś w dół?
+[16888] Usunąć blokadę?
+[16897] Jakie karty mogę użyć?
+[16923] Ile rolek chcesz obejrzeć?
+[16965] Na jak długo chcesz wyłączyć?
+[16969] Na jak długo wyłączyć blokowanie?
+[16972] Na pewno chcesz włączyć blokadę Reelsów?
+[16984] Zaczynamy?
+[16986] Odłożyć telefon?
+[16997] Czas na przerwę?
+[16999] Może pauza?
+[17017] Płatność nie przeszła?
+[17051] Zablokować rolki do końca dnia?
+[17062] Spróbujesz %1$d w przyszłym tygodniu?
+[17092] Blokować co noc?
+[17101] Nadal chcesz rolki?
+[17121] Zablokowało dla ciebie %1$s rolek. Włączyć ponownie?
+[17122] Rolki znów są otwarte. Włączyć ponownie?
+[17173] Kiedy kładziesz się spać i wstajesz?
+[17197] Ponad %1$d. Ratujesz serię %2$d dni?
+[17264] Jaki jest twój **limit rolek**?
+[17265] Jaki jest twój **limit shortsów**?
+[17266] Jaki jest twój **limit krótkich filmów**?
+[17284] Czym się **zajmujesz**?
+[17290] Kiedy **zwykle** oglądasz rolki?
+[17291] Kiedy **zwykle** oglądasz shortsy?
+[17292] Kiedy **zwykle** oglądasz krótkie filmy?
+[17296] Jaki jest twój średni **czas przed ekranem**?
+[17304] Jakie **problemy ze zdrowiem** masz przez rolki?
+[17305] Jakie **problemy ze zdrowiem** masz przez shortsy?
+[17306] Jakie **problemy ze zdrowiem** masz przez krótkie filmy?
+[17310] Masz **marzenie** albo pasję, którą chcesz rozwijać?
+[17313] Masz wystarczająco czasu, by **realizować swoje marzenie**?
+[17314] Masz wystarczająco czasu, by **znaleźć swoje marzenie**?
+[17315] Masz dość czasu, by **rozwijać swoją pasję**?
+[17319] Czy oglądanie rolek pomaga ci **spełnić marzenie**?
+[17320] Czy oglądanie rolek pomaga ci **znaleźć marzenie**?
+[17321] Czy oglądanie shortsów pomaga ci **znaleźć marzenie**?
+[17322] Czy oglądanie krótkich filmów pomaga ci **znaleźć marzenie**?
+[17323] Czy oglądanie rolek pomaga **rozwijać twoją pasję**?
+[17324] Czy oglądanie shortsów pomaga **rozwijać twoją pasję**?
+[17325] Czy oglądanie krótkich filmów pomaga **rozwijać twoją pasję**?
+[17326] Czy oglądanie shortsów pomaga ci **spełnić marzenie**?
+[17327] Czy oglądanie krótkich filmów pomaga ci **spełnić marzenie**?
+[17328] Jak myślisz, ile rolek obejrzałeś **wczoraj**?
+[17329] Jak myślisz, ile shortsów obejrzałeś **wczoraj**?
+[17330] Jak myślisz, ile krótkich filmów obejrzałeś **wczoraj**?
+[17358] Jakie jest twoje **marzenie**?
+[17359] Jaka jest twoja **pasja**?
+[17387] W której apce **scrollujesz najwięcej**?
+[17402] Hej, jak możemy pomóc?
+[17403] Jak możemy pomóc?
+[17408] Masz pomysł?
+[17413] Z czym masz problem?
+[17414] Co chciałbyś zobaczyć w BrainPal?
+[17470] Spróbujesz %1$d?
+[17473] Zakończyć wcześniej?
+[17525] Kto idzie z tobą?
+[17527] Kto dołączy następny?
+[17530] Scrolluję mniej z BrainPal. Dołączysz?
+[17546] Potrzebujesz pomocy?
+[17562] Dziś już %1$d rolek. Blokada jest włączona. Chcesz ostrzejszy limit?
+[17563] Dziś już %1$d rolek. Blokada jest wstrzymana. Włączyć ją znowu?
+[17568] %1$d rolek szkodzi mózgowi. Zablokować je?
+[17572] Dziś już %1$d rolek. Chcesz zablokować Shorts?
+[17597] Już wracasz?
+[17611] Zablokować rolki na dziś?
+[17613] Robisz przerwę?
+[17614] Zablokować rolki na 1 godzinę?
+[17615] Zablokować rolki na noc?
+[17617] Znowu ty?
+[17620] Przerzuciłeś się na Shorts?
+[17649] Jak się czujesz po długim scrollowaniu?
+[17654] Ile rolek dziennie jest OK?
+[17657] **Na co** chcesz odzyskać ten czas?
+[17662] Gdzie scrollujesz **najwięcej**?
+[17665] Kiedy scrollujesz **najwięcej**?
+[17672] Ile czasu dziennie spędzasz na Reels/Shorts?
+[17693] Wymienisz 3 ostatnie rolki, które obejrzałeś?
+[17732] Ile wynosi Twoja **miesięczna pensja**?
+[17734] %1$s ma %2$d. Robisz przerwę?
+[17735] %1$s ma %2$d. Odkładasz telefon na noc?
+[17799] Jak anulować?
+[17925] Korzystasz z Brainpal ze znajomymi?
+[17942] Mój dzisiejszy rachunek za rolki: %1$d. Scrolluję mniej z BrainPal. Dołączysz?
+[18027] Po co mi to uprawnienie?
+[18029] Masz jeszcze wątpliwości?
+[18082] Szkoda, że odchodzisz! Powiesz, czemu rezygnujesz?
+[18134] Możesz powiedzieć, czemu odinstalowujesz?
+[18137] Pobijesz mój tydzień?
+[18146] Skąd znasz BrainPal?
+[18217] இந்த அனுமதி பற்றி சந்தேகமா?
+[18239] எல்லா டேட்டாவையும் அழிக்கவா?
+[18248] நீங்கள் லாக்அவுட் ஆகணும்னு நிச்சயமா?
+[18279] மேலே உள்ள அனுமதி கொடுத்தாச்சா?
+[18298] உன் நண்பர் லிஸ்ட்ல இருந்து %1$s-ஐ நீக்கலாமா?
+[18314] இன்று திரும்ப வெல்லலாமா?
+[18318] இன்று ஒரு ரேங்க் ஏறலாமா?
+[18372] ப்ளாக்கை நீக்கலாமா?
+[18381] என்னென்ன கார்டு use பண்ணலாம்?
+[18406] எத்தனை ரீல்ஸ் பார்க்கணும்?
+[18448] எவ்வளவு நேரம் ஆஃப் வைக்கணும்?
+[18452] எவ்வளவு நேரம் ப்ளாக்கை ஆஃப் வைக்கணும்?
+[18455] ரீல் லாக் ஆன் பண்ணலாமா?
+[18469] ரெடியா?
+[18471] போனைக் கீழே வைக்கலாமா?
+[18482] ஒரு பிரேக் எடுக்கலாமா?
+[18484] இங்கே நிறுத்தலாமா?
+[18504] பேமெண்ட் முடியலையா?
+[18538] இன்னிக்கு மீதி நேரம் ரீல்ஸை லாக் பண்ணலாமா?
+[18550] அடுத்த வாரம் %1$d டிரை பண்ணலாமா?
+[18580] ஒவ்வொரு இரவும் பூட்டவா?
+[18589] இன்னும் ரீல்ஸ் வேண்டுமா?
+[18609] உனக்காக %1$s ரீல்ஸைத் தடுத்தது. மீண்டும் இயக்கவா?
+[18610] ரீல்ஸ் மீண்டும் திறந்துவிட்டன. மீண்டும் இயக்கவா?
+[18662] எப்போது தூங்கி, எப்போது எழுகிறீர்கள்?
+[18688] %1$d-ஐ தாண்டிருச்சு. உங்க %2$d நாள் தொடரை காப்பாத்தலாமா?
+[18757] உங்கள் **ரீல்ஸ் லிமிட்** என்ன?
+[18758] உங்கள் **ஷார்ட்ஸ் லிமிட்** என்ன?
+[18759] உங்கள் **ஷார்ட் வீடியோ லிமிட்** என்ன?
+[18777] நீங்கள் என்ன **செய்கிறீர்கள்**?
+[18783] **பொதுவாக** எப்போது ரீல்ஸ் பார்ப்பீர்கள்?
+[18784] **பொதுவாக** எப்போது ஷார்ட்ஸ் பார்ப்பீர்கள்?
+[18785] **பொதுவாக** எப்போது ஷார்ட் வீடியோக்கள் பார்ப்பீர்கள்?
+[18789] உங்கள் சராசரி **ஸ்கிரீன் டைம்** எவ்வளவு?
+[18797] ரீல்ஸால் உங்களுக்கு என்ன **உடல்நலப் பிரச்சனைகள்** இருக்கின்றன?
+[18798] ஷார்ட்ஸால் உங்களுக்கு என்ன **உடல்நலப் பிரச்சனைகள்** இருக்கின்றன?
+[18799] ஷார்ட் வீடியோக்களால் உங்களுக்கு என்ன **உடல்நலப் பிரச்சனைகள்** இருக்கின்றன?
+[18803] நீங்கள் பின்தொடர விரும்பும் **கனவு** அல்லது ஆர்வம் ஏதாவது இருக்கிறதா?
+[18806] **உங்கள் கனவைத் துரத்த** போதுமான நேரம் கிடைக்கிறதா?
+[18807] **உங்கள் கனவைக் கண்டுபிடிக்க** போதுமான நேரம் கிடைக்கிறதா?
+[18808] **உங்கள் ஆர்வத்தை வளர்க்க** போதுமான நேரம் கிடைக்கிறதா?
+[18812] ரீல்ஸ் பார்ப்பது **உங்கள் கனவை அடைய** உதவுகிறதா?
+[18813] ரீல்ஸ் பார்ப்பது **உங்கள் கனவைக் கண்டுபிடிக்க** உதவுகிறதா?
+[18814] ஷார்ட்ஸ் பார்ப்பது **உங்கள் கனவைக் கண்டுபிடிக்க** உதவுகிறதா?
+[18815] ஷார்ட் வீடியோக்கள் பார்ப்பது **உங்கள் கனவைக் கண்டுபிடிக்க** உதவுகிறதா?
+[18816] ரீல்ஸ் பார்ப்பது **உங்கள் ஆர்வம் வளர** உதவுகிறதா?
+[18817] ஷார்ட்ஸ் பார்ப்பது **உங்கள் ஆர்வம் வளர** உதவுகிறதா?
+[18818] ஷார்ட் வீடியோக்கள் பார்ப்பது **உங்கள் ஆர்வம் வளர** உதவுகிறதா?
+[18819] ஷார்ட்ஸ் பார்ப்பது **உங்கள் கனவை அடைய** உதவுகிறதா?
+[18820] ஷார்ட் வீடியோக்கள் பார்ப்பது **உங்கள் கனவை அடைய** உதவுகிறதா?
+[18821] **நேற்று** எத்தனை ரீல்ஸ் பார்த்திருப்பீர்கள் என்று நினைக்கிறீர்கள்?
+[18822] **நேற்று** எத்தனை ஷார்ட்ஸ் பார்த்திருப்பீர்கள் என்று நினைக்கிறீர்கள்?
+[18823] **நேற்று** எத்தனை ஷார்ட் வீடியோக்கள் பார்த்திருப்பீர்கள் என்று நினைக்கிறீர்கள்?
+[18852] உங்கள் **கனவு** என்ன?
+[18853] உங்கள் **ஆர்வம்** என்ன?
+[18881] எந்த ஆப்பில் **அதிகம் ஸ்க்ரோல்** செய்கிறீர்கள்?
+[18896] ஹே, எப்படி help பண்ணலாம்?
+[18897] எப்படி உதவலாம்?
+[18908] என்ன பிரச்சனை இருக்கு?
+[18909] BrainPalல என்ன மாதிரி விஷயங்கள் வேணும் உனக்கு?
+[18967] %1$d முயற்சிக்கலாமா?
+[18971] முன்னதாக முடிக்கவா?
+[19028] உன்னுடன் யார் வர்றாங்க?
+[19030] அடுத்து யார் சேருவாங்க?
+[19033] BrainPal-ஓட குறைவா scroll பண்றேன். என்னோட சேர்றியா?
+[19049] உதவி வேண்டா?
+[19065] இன்று %1$d ரீல்ஸ் பார்த்துவிட்டீர்கள். உங்கள் ப்ளாக் ஆனில் உள்ளது. இன்னும் கடுமையான லிமிட் வேண்டுமா?
+[19066] இன்று %1$d ரீல்ஸ் பார்த்துவிட்டீர்கள். உங்கள் ப்ளாக் இடைநிறுத்தப்பட்டுள்ளது. மீண்டும் ஆன் செய்யலாமா?
+[19070] %1$d ரீல்ஸ் மூளைக்கு கேடு. லாக் பண்ணலாமா?
+[19074] இன்று %1$d ரீல்ஸ் பார்த்துவிட்டீர்கள். Shorts-ஐ ப்ளாக் செய்யலாமா?
+[19100] அதுக்குள்ள திரும்பி வந்தாச்சா?
+[19117] இன்னிக்கு ரீல்ஸை லாக் பண்ணலாமா?
+[19119] கொஞ்சம் ஓய்வு எடுக்கலாமா?
+[19120] 1 மணி நேரம் ரீல்ஸை லாக் பண்ணலாமா?
+[19121] இன்னிக்கு ராத்திரி ரீல்ஸை லாக் பண்ணலாமா?
+[19123] மறுபடியும் நீயா?
+[19126] Shorts-க்கு மாறிட்டியா?
+[19158] நீண்ட நேரம் ஸ்க்ரோல் செய்த பிறகு எப்படி உணர்கிறீர்கள்?
+[19163] ஒரு நாளைக்கு எத்தனை ரீல்ஸ் ஓகே?
+[19167] அந்த நேரத்தை **எதற்காக** திரும்பப் பெற விரும்புகிறீர்கள்?
+[19172] எங்கே **அதிகம்** ஸ்க்ரோல் செய்கிறீர்கள்?
+[19175] எப்போது **அதிகம்** ஸ்க்ரோல் செய்கிறீர்கள்?
+[19181] தினமும் Reels/Shorts-ல் எவ்வளவு நேரம் செலவிடுகிறீர்கள்?
+[19203] கடைசியாகப் பார்த்த 3 ரீல்ஸ் சொல்ல முடியுமா?
+[19248] உங்கள் **மாத சம்பளம்** எவ்வளவு?
+[19252] %1$s %2$d-ல தான் இருக்காங்க. கொஞ்சம் ஓய்வு எடுக்கலாமா?
+[19253] %1$s %2$d-ல தான் இருக்காங்க. இன்னிக்கு இதோட நிறுத்தலாமா?
+[19296] உதவி வேணுமா?
+[19324] எப்படி cancel பண்ணலாம்?
+[19464] Brainpal நண்பர்களோட சேர்ந்து use பண்ணுறீங்களா?
+[19484] இன்றைய என் ரீல்ஸ் பில்: %1$d. BrainPal-ஓட குறைவா scroll பண்றேன். என்னோட சேர்றியா?
+[19578] இந்த அனுமதி ஏன் வேணும்?
+[19580] இன்னும் டவுட்டா?
+[19631] நீங்க போறதுக்கு கொஞ்சம் வருத்தம் ������ ரத்து பண்ணறதுக்கு காரணம் சொல்லுவீங்களா?
+[19684] நீங்கள் ஏன் அன்‌இன்ஸ்டால் பண்ணுறீங்கன்னு சொல்லுவீங்களா?
+[19687] என் வாரத்தை முறியடிக்க முடியுமா?
+[19695] BrainPal-ஐ எங்கே கண்டுபிடித்தீர்கள்?
+[19770] Na dúvida sobre essa permissão?
+[19792] Apagar todos os dados?
+[19801] Tem certeza que quer sair?
+[19828] Você já deu essa permissão?
+[19846] Remover %1$s da sua lista de amigos?
+[19862] Vai recuperar hoje?
+[19866] Sobe uma posição hoje?
+[19917] Apagar bloqueio?
+[19926] Quais cartões posso usar?
+[19953] Quantos reels você quer ver?
+[19995] Por quanto tempo quer pausar?
+[19999] Por quanto tempo você quer pausar o bloqueio?
+[20002] Tem certeza de que quer ativar o Bloqueio de Reels?
+[20013] Bora?
+[20015] Largar o celular?
+[20026] Que tal uma pausa?
+[20028] Parar por aqui?
+[20046] O pagamento não foi?
+[20093] Bloquear reels pelo resto do dia?
+[20105] Tentar %1$d na próxima semana?
+[20135] Bloquear toda noite?
+[20143] Ainda quer reels?
+[20163] Ele bloqueou %1$s reels para você. Quer ativar de novo?
+[20164] Os reels estão liberados de novo. Quer ativar de novo?
+[20216] Quando você dorme e acorda?
+[20242] Acima de %1$d. Salvar sua sequência de %2$d dias?
+[20310] Qual é o seu **limite de reels**?
+[20311] Qual é o seu **limite de shorts**?
+[20312] Qual é o seu **limite de vídeos curtos**?
+[20330] O que você **faz**?
+[20336] Quando você **costuma** ver reels?
+[20337] Quando você **costuma** ver shorts?
+[20338] Quando você **costuma** ver vídeos curtos?
+[20342] Qual é o seu **tempo de tela** médio?
+[20350] Que **problemas de saúde** você tem por causa dos reels?
+[20351] Que **problemas de saúde** você tem por causa dos shorts?
+[20352] Que **problemas de saúde** você tem por causa dos vídeos curtos?
+[20356] Você tem um **sonho** ou interesse que quer seguir?
+[20359] Você tem tempo suficiente para **seguir seu sonho**?
+[20360] Você tem tempo suficiente para **encontrar seu sonho**?
+[20361] Você tem tempo suficiente para **fazer seu interesse crescer**?
+[20365] Ver reels te ajuda a **realizar seu sonho**?
+[20366] Ver reels te ajuda a **encontrar seu sonho**?
+[20367] Ver shorts te ajuda a **encontrar seu sonho**?
+[20368] Ver vídeos curtos te ajuda a **encontrar seu sonho**?
+[20369] Ver reels ajuda **seu interesse a crescer**?
+[20370] Ver shorts ajuda **seu interesse a crescer**?
+[20371] Ver vídeos curtos ajuda **seu interesse a crescer**?
+[20372] Ver shorts te ajuda a **realizar seu sonho**?
+[20373] Ver vídeos curtos te ajuda a **realizar seu sonho**?
+[20374] Quantos reels você acha que viu **ontem**?
+[20375] Quantos shorts você acha que viu **ontem**?
+[20376] Quantos vídeos curtos você acha que viu **ontem**?
+[20404] Qual é o seu **sonho**?
+[20405] Qual é o seu **interesse**?
+[20433] Em qual app você **mais rola a tela**?
+[20448] Oi, como a gente pode te ajudar?
+[20449] Como podemos te ajudar?
+[20460] Que problema você está tendo?
+[20461] O que você gostaria de ver no BrainPal?
+[20516] Tentar %1$d?
+[20520] Encerrar antes?
+[20574] Quem vem com você?
+[20576] Quem entra agora?
+[20578] Estou rolando menos com o BrainPal. Bora junto?
+[20594] Precisa de ajuda?
+[20609] Você já viu %1$d reels hoje. Seu bloqueio está ativo. Quer um limite mais rígido?
+[20610] Você já viu %1$d reels hoje. Seu bloqueio está pausado. Ativar de novo?
+[20615] %1$d reels fazem mal pro seu cérebro. Quer bloquear?
+[20619] Você já viu %1$d reels hoje. Quer bloquear os Shorts?
+[20644] Já voltou?
+[20658] Bloquear reels por hoje?
+[20660] Uma pausa?
+[20661] Bloquear reels por 1 hora?
+[20662] Bloquear reels hoje à noite?
+[20664] Você de novo?
+[20667] Mudou para o Shorts?
+[20698] Depois de rolar muito, como você se sente?
+[20699] Quantos reels por dia tá bom pra você?
+[20704] **Pra que** você quer esse tempo de volta?
+[20709] Onde você **mais** rola?
+[20713] Quando você **mais** rola?
+[20720] Quanto tempo você passa em Reels/Shorts por dia?
+[20741] Você consegue dizer os 3 últimos reels que viu?
+[20779] Qual é o seu **salário mensal**?
+[20782] %1$s está com %2$d. Bora dar uma pausa?
+[20783] %1$s está com %2$d. Larga o celular por hoje?
+[20846] Como cancelar?
+[20968] Curtindo o Brainpal com os amigos?
+[20984] Minha conta de reels hoje: %1$d. Estou rolando menos com o BrainPal. Bora junto?
+[21072] Por que liberar esse acesso?
+[21074] Ainda com dúvidas?
+[21123] Qual é o motivo?
+[21126] Poxa, que pena te ver indo! Conta pra gente por que você tá cancelando?
+[21178] Conta pra gente por que você vai desinstalar?
+[21181] Bate minha semana?
+[21189] Onde você conheceu o BrainPal?
+[21261] Un doute sur cette autorisation ?
+[21282] Supprimer toutes les données ?
+[21291] Tu veux vraiment te déconnecter ?
+[21318] Tu as bien accordé cette autorisation ?
+[21336] Retirer %1$s de ta liste d’amis ?
+[21353] Tu le reprends aujourd’hui ?
+[21357] Tu remontes aujourd’hui ?
+[21389] Défie tes amis : qui scrolle le moins de reels ?
+[21410] Supprimer le bloc ?
+[21419] Quelles cartes je peux utiliser ?
+[21444] Combien de reels tu veux regarder ?
+[21484] Pendant combien de temps tu coupes ?
+[21488] Pendant combien de temps veux-tu désactiver le blocage ?
+[21491] Activer le verrouillage des Reels ?
+[21502] Prêt·e ?
+[21504] On pose le tel ?
+[21515] Une petite pause ?
+[21517] On s'arrête là ?
+[21535] Paiement pas terminé ?
+[21567] Bloquer les reels pour le reste de la journée ?
+[21578] Essayer %1$d la semaine prochaine ?
+[21609] Verrouiller chaque nuit ?
+[21617] Encore envie de reels ?
+[21637] Il a bloqué %1$s reels pour toi. Tu le réactives ?
+[21638] Les reels sont de nouveau ouverts. Tu le réactives ?
+[21689] Quand dors-tu et quand te réveilles-tu ?
+[21713] Au-dessus de %1$d. Sauver ta série de %2$d jours ?
+[21778] Quelle est ta **limite de reels** ?
+[21779] Quelle est ta **limite de shorts** ?
+[21780] Quelle est ta **limite de vidéos courtes** ?
+[21798] Que **fais**-tu dans la vie ?
+[21804] **D'habitude**, tu regardes des reels quand ?
+[21805] **D'habitude**, tu regardes des shorts quand ?
+[21806] **D'habitude**, tu regardes des vidéos courtes quand ?
+[21810] Quel est ton **temps d'écran** moyen ?
+[21818] Quels **problèmes de santé** as-tu à cause des reels ?
+[21819] Quels **problèmes de santé** as-tu à cause des shorts ?
+[21820] Quels **problèmes de santé** as-tu à cause des vidéos courtes ?
+[21824] As-tu un **rêve** ou une passion que tu veux suivre ?
+[21827] As-tu assez de temps pour **suivre ton rêve** ?
+[21828] As-tu assez de temps pour **trouver ton rêve** ?
+[21829] As-tu assez de temps pour **faire grandir ta passion** ?
+[21833] Les reels t'aident-ils à **réaliser ton rêve** ?
+[21834] Les reels t'aident-ils à **trouver ton rêve** ?
+[21835] Les shorts t'aident-ils à **trouver ton rêve** ?
+[21836] Les vidéos courtes t'aident-elles à **trouver ton rêve** ?
+[21837] Les reels aident-ils **ta passion à grandir** ?
+[21838] Les shorts aident-ils **ta passion à grandir** ?
+[21839] Les vidéos courtes aident-elles **ta passion à grandir** ?
+[21840] Les shorts t'aident-ils à **réaliser ton rêve** ?
+[21841] Les vidéos courtes t'aident-elles à **réaliser ton rêve** ?
+[21842] À ton avis, combien de reels as-tu regardés **hier** ?
+[21843] À ton avis, combien de shorts as-tu regardés **hier** ?
+[21844] À ton avis, combien de vidéos courtes as-tu regardées **hier** ?
+[21873] Quel est ton **rêve** ?
+[21874] Quelle est ta **passion** ?
+[21902] Sur quelle appli **scrolles-tu le plus** ?
+[21917] Salut, comment on peut t’aider ?
+[21918] Comment peut-on t’aider ?
+[21929] Quel est le problème ?
+[21930] Qu’est-ce que tu aimerais voir dans BrainPal ?
+[21987] Essayer %1$d ?
+[21991] Finir plus tôt ?
+[22045] Qui vient avec toi ?
+[22047] Qui te rejoint ensuite ?
+[22050] Je scrolle moins avec BrainPal. Tu viens ?
+[22066] Besoin d'aide ?
+[22080] Tu as regardé %1$d reels aujourd'hui. Ton blocage est actif. Une limite plus stricte ?
+[22082] Tu as regardé %1$d reels aujourd'hui. Ton blocage est en pause. On le réactive ?
+[22086] %1$d reels, c’est toxique pour ton cerveau. On les bloque ?
+[22090] Tu as regardé %1$d reels aujourd'hui. On bloque les Shorts ?
+[22115] Déjà de retour ?
+[22129] Bloquer les reels pour aujourd’hui ?
+[22131] Une pause ?
+[22132] Bloquer les reels 1 heure ?
+[22133] Bloquer les reels ce soir ?
+[22135] Encore toi ?
+[22138] Passé sur Shorts ?
+[22169] Après une longue session de scroll, tu te sens comment ?
+[22170] Combien de reels par jour, ça te va ?
+[22176] **Pour quoi** veux-tu récupérer ce temps ?
+[22180] Tu **fais** quoi ?
+[22182] Où scrolles-tu **le plus** ?
+[22185] Quand scrolles-tu **le plus** ?
+[22192] Combien de temps passes-tu sur Reels/Shorts par jour ?
+[22213] Tu peux citer les 3 derniers reels que tu as vus ?
+[22254] Quel est ton **salaire mensuel** ?
+[22258] %1$s en est à %2$d. Une pause ?
+[22259] %1$s en est à %2$d. On lâche le tel ce soir ?
+[22301] Besoin d’aide ?
+[22322] Comment annuler ?
+[22453] Tu kiffes Brainpal avec tes potes ?
+[22469] Mon addition de reels aujourd'hui : %1$d. Je scrolle moins avec BrainPal. Tu viens ?
+[22558] Pourquoi autoriser cet accès ?
+[22560] Encore des doutes ?
+[22611] Triste de te voir partir… Tu peux nous dire pourquoi tu annules ?
+[22662] Tu peux nous dire pourquoi tu désinstalles ?
+[22665] Tu bats ma semaine ?
+[22673] Où as-tu découvert BrainPal ?
+[22747] 이 권한이 걱정되나요?
+[22770] 모든 데이터를 삭제할까요?
+[22778] 로그아웃하시겠어요?
+[22807] 위 설정, 다 완료했나요?
+[22823] 친구 목록에서 %1$s님을 삭제할까요?
+[22838] 오늘 다시 이겨볼까?
+[22842] 오늘 한 칸 올려볼까?
+[22895] 차단을 삭제할까요?
+[22905] 어떤 카드가 되나요?
+[22932] 릴 몇 개까지 볼래?
+[22973] 얼마 동안 꺼둘까요?
+[22977] 차단을 얼마나 오래 꺼 둘까요?
+[22980] 릴락을 켜시겠어요?
+[22994] 준비됐나요?
+[22996] 이제 내려놓을까요?
+[23006] 잠깐 쉴까요?
+[23008] 여기서 멈출까요?
+[23025] 결제가 안 끝났나요?
+[23057] 오늘 남은 시간 동안 릴스를 잠글까요?
+[23069] 다음 주엔 %1$d개 어때요?
+[23097] 매일 밤 잠글까요?
+[23106] 그래도 릴스 볼래요?
+[23126] 릴스 %1$s개를 막아줬어요. 다시 켤까요?
+[23127] 릴스가 다시 열렸어요. 다시 켤까요?
+[23180] 언제 자고 언제 일어나나요?
+[23205] %1$d개 초과. %2$d일 연속 기록을 지킬까요?
+[23272] 릴스 **한도**는 얼마인가요?
+[23273] 쇼츠 **한도**는 얼마인가요?
+[23274] 짧은 영상 **한도**는 얼마인가요?
+[23292] 지금 무엇을 **하고 있나요**?
+[23298] **보통** 언제 릴스를 봐요?
+[23299] **보통** 언제 쇼츠를 봐요?
+[23300] **보통** 언제 짧은 영상을 봐요?
+[23304] 평균 **스크린 타임**이 얼마나 돼요?
+[23311] 릴스 때문에 어떤 **건강 문제**가 있나요?
+[23312] 쇼츠 때문에 어떤 **건강 문제**가 있나요?
+[23313] 짧은 영상 때문에 어떤 **건강 문제**가 있나요?
+[23317] 좇고 싶은 **꿈**이나 관심사가 있나요?
+[23320] **꿈을 좇을** 시간이 충분한가요?
+[23321] **꿈을 찾을** 시간이 충분한가요?
+[23322] **관심사를 키울** 시간이 충분한가요?
+[23326] 릴스를 보는 게 **꿈을 이루는 데** 도움이 되나요?
+[23327] 릴스를 보는 게 **꿈을 찾는 데** 도움이 되나요?
+[23328] 쇼츠를 보는 게 **꿈을 찾는 데** 도움이 되나요?
+[23329] 짧은 영상을 보는 게 **꿈을 찾는 데** 도움이 되나요?
+[23330] 릴스를 보는 게 **관심사를 키우는 데** 도움이 되나요?
+[23331] 쇼츠를 보는 게 **관심사를 키우는 데** 도움이 되나요?
+[23332] 짧은 영상을 보는 게 **관심사를 키우는 데** 도움이 되나요?
+[23333] 쇼츠를 보는 게 **꿈을 이루는 데** 도움이 되나요?
+[23334] 짧은 영상을 보는 게 **꿈을 이루는 데** 도움이 되나요?
+[23335] **어제** 릴스를 몇 개나 본 것 같아요?
+[23336] **어제** 쇼츠를 몇 개나 본 것 같아요?
+[23337] **어제** 짧은 영상을 몇 개나 본 것 같아요?
+[23360] 당신의 **꿈**은 뭔가요?
+[23361] 당신의 **관심사**는 뭔가요?
+[23382] 어떤 앱에서 **가장 많이 스크롤**하나요?
+[23386] 얼마나 자주 말하나요?
+[23397] 안녕하세요! 무엇을 도와드릴까요?
+[23398] 어떻게 도와줄까?
+[23408] 어떤 문제가 있나요?
+[23409] BrainPal에서 뭐가 있었으면 좋겠어요?
+[23464] %1$d개로 해볼까요?
+[23467] 일찍 끝낼까요?
+[23518] 누구랑 함께할까?
+[23520] 다음엔 누가 함께할까?
+[23522] BrainPal로 스크롤을 줄이고 있어. 같이 할래?
+[23538] 도움 필요해?
+[23552] 오늘 릴스를 %1$d개 봤어요. 차단이 켜져 있어요. 더 엄격하게 할까요?
+[23554] 오늘 릴스를 %1$d개 봤어요. 차단이 일시 중지됐어요. 다시 켤까요?
+[23557] 릴스 %1$d개면 뇌에 안 좋아요. 잠가버릴까요?
+[23561] 오늘 릴스를 %1$d개 봤어요. Shorts를 차단할까요?
+[23586] 벌써 돌아왔어요?
+[23602] 오늘은 릴스를 잠글까요?
+[23604] 릴스를 1시간 잠글까요?
+[23605] 오늘 밤 릴스를 잠글까요?
+[23607] 또 왔어요?
+[23610] 쇼츠로 옮겼어요?
+[23639] 오래 스크롤하고 나면 기분이 어때요?
+[23644] 하루에 릴스 몇 개가 적당할까요?
+[23647] 그 시간을 **무엇에** 쓰고 싶나요?
+[23651] 무슨 일을 **하나요**?
+[23653] 어디서 **가장 많이** 스크롤하나요?
+[23656] 언제 **가장 많이** 스크롤하나요?
+[23662] 하루에 Reels/Shorts를 얼마나 보나요?
+[23684] 마지막으로 본 릴스 3개, 말할 수 있어요?
+[23714] 이 챌린지들, 나도 묻게 돼요. 지금도 계속 볼 건가?
+[23720] **월급**이 얼마인가요?
+[23724] %1$s님은 %2$d개. 잠깐 쉬어 갈까요?
+[23725] %1$s님은 %2$d개. 오늘은 그만 내려놓을까요?
+[23766] 도움 필요해요?
+[23788] 해지는 어떻게 해?
+[23916] 친구들이랑 브레인팔 잘 쓰고 있어요?
+[23934] 오늘 내 릴스 계산서: %1$d개. BrainPal로 스크롤을 줄이고 있어. 같이 할래?
+[24023] 왜 이 권한을 허용해야 해?
+[24025] 아직 걱정돼?
+[24076] 떠나신다니 아쉬워요. 왜 해지하시려는지 알려주실 수 있나요?
+[24127] 왜 삭제하려는지 알려줄 수 있을까요?
+[24130] 내 기록 이겨볼래요?
+[24138] BrainPal을 어디서 알게 됐나요?
+[24147] 시작해볼까?
+[24212] ¿Dudas con este permiso?
+[24232] ¿Borrar todos los datos?
+[24238] ¿Seguro que quieres cerrar sesión?
+[24263] ¿Has dado ya ese permiso?
+[24282] ¿Quitar a %1$s de tu lista de amigos?
+[24298] ¿Lo remontas hoy?
+[24302] ¿Subes un puesto hoy?
+[24351] ¿Borrar bloqueo?
+[24360] ¿Qué tarjetas puedo usar?
+[24382] ¿Cuántos reels quieres ver?
+[24420] ¿Durante cuánto tiempo quieres bloquearlo?
+[24424] ¿Durante cuánto tiempo quieres pausar el bloqueo?
+[24427] ¿Seguro que quieres activar el bloqueo de Reels?
+[24438] ¿Listo?
+[24440] ¿Lo dejamos?
+[24451] ¿Un descanso?
+[24453] ¿Paramos aquí?
+[24471] ¿El pago no terminó?
+[24504] ¿Bloqueas los reels el resto del día?
+[24516] ¿Pruebas con %1$d la semana que viene?
+[24541] ¿Bloquear cada noche?
+[24549] ¿Aún quieres reels?
+[24569] Te bloqueó %1$s reels. ¿Lo vuelves a activar?
+[24570] Los reels vuelven a estar abiertos. ¿Lo vuelves a activar?
+[24620] ¿Cuándo te duermes y te despiertas?
+[24644] Más de %1$d. ¿Salvas tu racha de %2$d días?
+[24708] ¿Cuál es tu **límite de reels**?
+[24709] ¿Cuál es tu **límite de shorts**?
+[24710] ¿Cuál es tu **límite de vídeos cortos**?
+[24727] ¿A qué te **dedicas**?
+[24733] ¿Cuándo ves reels **normalmente**?
+[24734] ¿Cuándo ves shorts **normalmente**?
+[24735] ¿Cuándo ves vídeos cortos **normalmente**?
+[24736] ¿Cuál es tu **tiempo de pantalla** medio?
+[24743] ¿Qué **problemas de salud** te causan los reels?
+[24744] ¿Qué **problemas de salud** te causan los shorts?
+[24745] ¿Qué **problemas de salud** te causan los vídeos cortos?
+[24749] ¿Tienes un **sueño** o un interés que quieras seguir?
+[24752] ¿Tienes suficiente tiempo para **seguir tu sueño**?
+[24753] ¿Tienes suficiente tiempo para **encontrar tu sueño**?
+[24754] ¿Tienes suficiente tiempo para **hacer crecer tu interés**?
+[24758] ¿Ver reels te ayuda a **cumplir tu sueño**?
+[24759] ¿Ver reels te ayuda a **encontrar tu sueño**?
+[24760] ¿Ver shorts te ayuda a **encontrar tu sueño**?
+[24761] ¿Ver vídeos cortos te ayuda a **encontrar tu sueño**?
+[24762] ¿Ver reels ayuda a que **tu interés crezca**?
+[24763] ¿Ver shorts ayuda a que **tu interés crezca**?
+[24764] ¿Ver vídeos cortos ayuda a que **tu interés crezca**?
+[24765] ¿Ver shorts te ayuda a **cumplir tu sueño**?
+[24766] ¿Ver vídeos cortos te ayuda a **cumplir tu sueño**?
+[24767] ¿Cuántos reels crees que viste **ayer**?
+[24768] ¿Cuántos shorts crees que viste **ayer**?
+[24769] ¿Cuántos vídeos cortos crees que viste **ayer**?
+[24795] ¿Cuál es tu **sueño**?
+[24796] ¿Cuál es tu **interés**?
+[24823] ¿En qué app **haces más scroll**?
+[24837] Hola, ¿en qué te ayudamos?
+[24838] ¿En qué podemos ayudarte?
+[24850] ¿Qué problema tienes?
+[24851] ¿Qué te gustaría ver en BrainPal?
+[24906] ¿Pruebas %1$d?
+[24910] ¿Terminar antes?
+[24961] ¿Quién viene contigo?
+[24963] ¿Quién se une ahora?
+[24966] Estoy scrolleando menos con BrainPal. ¿Te unes?
+[24981] ¿Necesitas ayuda?
+[24996] Hoy has visto %1$d reels. Tu bloqueo está activo. ¿Quieres un límite más estricto?
+[24997] Hoy has visto %1$d reels. Tu bloqueo está en pausa. ¿Lo vuelves a activar?
+[25000] %1$d reels le sientan fatal a tu cerebro. ¿Los bloqueamos?
+[25002] Hoy has visto %1$d reels. ¿Quieres bloquear Shorts?
+[25025] ¿Ya de vuelta?
+[25040] ¿Bloquear reels por hoy?
+[25042] ¿Bloquear reels 1 hora?
+[25043] ¿Bloquear reels esta noche?
+[25045] ¿Tú otra vez?
+[25048] ¿Te pasaste a Shorts?
+[25079] Después de mucho scroll, ¿cómo te sientes?
+[25080] ¿Cuántos reels al día te parecen bien?
+[25085] ¿**Para qué** quieres recuperar ese tiempo?
+[25089] ¿Dónde haces **más** scroll?
+[25092] ¿Cuándo haces **más** scroll?
+[25095] ¿Cuánto tiempo pasas al día en Reels/Shorts?
+[25116] ¿Puedes nombrar los 3 últimos reels que viste?
+[25148] Estos retos te hacen pensar: ¿Quiero seguir haciendo scroll?
+[25152] ¿Cuál es tu **sueldo mensual**?
+[25154] %1$s lleva %2$d. ¿Te tomas un descanso?
+[25155] %1$s lleva %2$d. ¿Lo dejas por hoy?
+[25215] ¿Cómo cancelo?
+[25333] ¿Disfrutando Brainpal con amigos?
+[25349] Mi cuenta de reels de hoy: %1$d. Estoy scrolleando menos con BrainPal. ¿Te unes?
+[25428] ¿Por qué tengo que dar este permiso?
+[25430] ¿Aún con dudas?
+[25479] Nos da pena que te vayas. ¿Nos cuentas por qué cancelas?
+[25526] ¿Nos cuentas por qué la desinstalas?
+[25529] ¿Superas mi semana?
+[25537] ¿Dónde conociste BrainPal?
+[25609] Hai dubbi su questo permesso?
+[25631] Eliminare tutti i dati?
+[25639] Vuoi davvero disconnetterti?
+[25665] Hai già attivato questo permesso?
+[25683] Rimuovere %1$s dalla lista amici?
+[25699] Te lo riprendi oggi?
+[25703] Risalire oggi?
+[25756] Eliminare blocco?
+[25764] Che carte posso usare?
+[25789] Quanti reel vuoi guardare?
+[25830] Per quanto tempo vuoi bloccarli?
+[25834] Per quanto tempo vuoi disattivare il blocco?
+[25837] Attivare il Reel Lock?
+[25849] Si parte?
+[25851] Lo metti giù?
+[25862] Fai una pausa?
+[25864] Ti fermi qui?
+[25881] Pagamento non finito?
+[25912] Blocchi i reel per il resto della giornata?
+[25923] Provi %1$d la prossima settimana?
+[25950] Bloccare ogni notte?
+[25958] Vuoi ancora i reel?
+[25977] Ha bloccato %1$s reel per te. Lo riattivi?
+[25978] I reel sono di nuovo aperti. Lo riattivi?
+[26029] Quando dormi e quando ti svegli?
+[26054] Sopra %1$d. Salvi la serie di %2$d giorni?
+[26119] Qual è il tuo **limite di reel**?
+[26120] Qual è il tuo **limite di Shorts**?
+[26121] Qual è il tuo **limite di video brevi**?
+[26139] Di cosa ti **occupi**?
+[26145] Quando guardi i reel **di solito**?
+[26146] Quando guardi gli Shorts **di solito**?
+[26147] Quando guardi i video brevi **di solito**?
+[26151] Qual è il tuo **tempo di utilizzo** medio?
+[26159] Quali **problemi di salute** hai a causa dei reel?
+[26160] Quali **problemi di salute** hai a causa degli Shorts?
+[26161] Quali **problemi di salute** hai a causa dei video brevi?
+[26165] Hai un **sogno** o una passione che vuoi seguire?
+[26168] Hai abbastanza tempo per **seguire il tuo sogno**?
+[26169] Hai abbastanza tempo per **trovare il tuo sogno**?
+[26170] Hai abbastanza tempo per **far crescere la tua passione**?
+[26174] Guardare reel ti aiuta a **realizzare il tuo sogno**?
+[26175] Guardare reel ti aiuta a **trovare il tuo sogno**?
+[26176] Guardare Shorts ti aiuta a **trovare il tuo sogno**?
+[26177] Guardare video brevi ti aiuta a **trovare il tuo sogno**?
+[26178] Guardare reel aiuta **la tua passione a crescere**?
+[26179] Guardare Shorts aiuta **la tua passione a crescere**?
+[26180] Guardare video brevi aiuta **la tua passione a crescere**?
+[26181] Guardare Shorts ti aiuta a **realizzare il tuo sogno**?
+[26182] Guardare video brevi ti aiuta a **realizzare il tuo sogno**?
+[26183] Secondo te, quanti reel hai guardato **ieri**?
+[26184] Secondo te, quanti Shorts hai guardato **ieri**?
+[26185] Secondo te, quanti video brevi hai guardato **ieri**?
+[26214] Qual è il tuo **sogno**?
+[26215] Qual è la tua **passione**?
+[26243] Su quale app **scrolli di più**?
+[26258] Ehi, come possiamo aiutarti?
+[26259] Come possiamo aiutarti?
+[26270] Che problema hai?
+[26271] Cosa ti piacerebbe vedere in BrainPal?
+[26326] Provi %1$d?
+[26330] Terminare prima?
+[26382] Chi viene con te?
+[26384] Chi si unisce adesso?
+[26387] Sto scrollando meno con BrainPal. Ti unisci?
+[26403] Serve aiuto?
+[26417] Oggi hai guardato %1$d reel. Il blocco è attivo. Vuoi un limite più severo?
+[26419] Oggi hai guardato %1$d reel. Il blocco è in pausa. Lo riattivi?
+[26423] %1$d reel fanno male al cervello. Li blocchiamo?
+[26426] Oggi hai guardato %1$d reel. Vuoi bloccare Shorts?
+[26452] Già di ritorno?
+[26466] Bloccare i reel per oggi?
+[26468] Una pausa?
+[26469] Bloccare i reel per 1 ora?
+[26470] Bloccare i reel stanotte?
+[26472] Ancora tu?
+[26475] Passato a Shorts?
+[26505] Dopo tanto scroll, come ti senti?
+[26506] Quanti reel al giorno ti sembrano ok?
+[26511] **Per cosa** vuoi riavere quel tempo?
+[26515] Cosa **fai**?
+[26516] Dove scrolli **di più**?
+[26519] Quando scrolli **di più**?
+[26526] Quanto tempo passi su Reels/Shorts ogni giorno?
+[26548] Sai dire gli ultimi 3 reel che hai visto?
+[26581] Queste sfide ti fanno chiedere: Voglio davvero continuare a scrollare?
+[26585] Qual è il tuo **stipendio mensile**?
+[26588] %1$s è a %2$d. Ti fai una pausa?
+[26589] %1$s è a %2$d. Molli il telefono per stasera?
+[26648] Come si annulla?
+[26773] Ti stai divertendo con Brainpal e gli amici?
+[26790] Il mio conto di reel di oggi: %1$d. Sto scrollando meno con BrainPal. Ti unisci?
+[26874] Perché devo dare questo permesso?
+[26876] Hai ancora dubbi?
+[26927] Ci dispiace che te ne vada! Ci dici perché stai annullando?
+[26980] Ci dici perché la stai disinstallando?
+[26983] Batti la mia settimana?
+[26992] Dove hai scoperto BrainPal?

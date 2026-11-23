@@ -1,0 +1,143 @@
+===== 4700-4725 =====
+[4700] Accessibility data never leaves your phone.
+[4701] Allow Accessibility permission to count reels
+[4702] φá╛φ╖á Keep this ON to count your reels φá╛φ╖á
+[4703] BrainPal φá╛φ╖á
+[4704] Tap here to enable
+[4705] Please give permission to start counting reels
+[4706] Brainpal stopped working
+[4707] Retry
+[4708] Language
+[4709] Ask friends which app I scroll
+[4710] Back offer reset
+[4711] Pause Brainpal blocking: Off
+[4712] Pause Brainpal blocking: On
+[4713] Claim %1$d%% Off
+[4714] Claim your offer
+[4715] Counter size
+[4716] This will permanently delete all your data from the server and clear the app. This action cannot be undone.
+[4717] Cancel
+[4718] Delete all data?
+[4719] Delete
+[4720] Event notifications: Off
+[4721] Event notifications: On
+[4722] Friends
+[4723] Legal
+[4724] Login
+[4725] Login/Create An Account
+===== 5495-5515 =====
+[5495] Never your bank, passwords or chats
+[5496] BrainPal only
+[5497] Turn these on to
+[5498] Why we need these
+[5499] %1$s joined the battle
+[5500] 646203309306
+[5501] Powered by GIPHY
+[5502] Via Tenor
+[5503] Meme language
+[5504] Try again · 1 chance
+[5505] choose one
+[5506] Let’s
+[5507] Tap a gift box to open it
+[5508] Choose gift box %1$d
+[5509] winner’s mindset
+[5510] You chose to scroll less
+[5511] a one-time offer.
+[5512] Lucky you received
+[5513] special for you
+[5514] So we have something
+[5515] Use BrainPal for 3 days and you and %1$s both get 7 days of Pro.
+===== 5605-5625 =====
+[5605] %1$s said yes
+[5606] Good sleep, for two
+[5607] Who comes with you?
+[5608] Bring a friend along
+[5609] Who joins you next?
+[5610] Later
+[5611] Send to a friend
+[5612] I'm scrolling less with BrainPal. Join me?
+[5613] Saving…
+[5614] Select preferred language
+[5615] Privacy Policy
+[5616] Refund Policy
+[5617] Terms of Use
+[5618] Add a Google account
+[5619] Welcome to BrainPal
+[5620] Login or Create an account to join battle
+[5621] Login or Create an account
+[5622] Login or Create an account
+[5623] You are Pro now.
+[5624] Create an account
+[5625] Continue With Google
+===== 6350-6420 =====
+[6350] Couldn't open add-widget prompt. Long-press home screen, open Widgets, then add BrainPal.
+[6351] Widget added to home screen.
+[6352] Add to home screen
+[6353] See my reels at a glance
+[6354] Focus better
+[6355] Improved mental health
+[6356] Sleep calmly
+[6357] Let's Do This!
+[6358] And your mind will feel clearer.
+[6359] Within a week, you'll scroll less.
+[6360] Where you scrolled
+[6361] %1$s %2$d%%
+[6362] BrainPal · Reels Wrapped
+[6363] No reels recorded yet. Your first wrap arrives on Sunday night.
+[6364] Your history could not be loaded. Try again.
+[6365] View
+[6366] Your Reels Wrapped is ready
+[6367] Lock them now. Please.
+[6368] Lock Reels and Shorts
+[6369] Your longest scrolling session
+[6370] midnight
+[6371] Your week in reels
+[6372] Your week by time of day, midnight to midnight. Each mark is one stretch of reels.
+[6373] How you got pulled back
+[6374] Your peak
+[6375] %1$d%% of your reels went into these two hours.
+[6376] %1$s–%2$s
+[6377] %1$d%%
+[6378] The Boomerang
+[6379] You put the phone down, then came straight back.
+[6380] The Deep Diver
+[6381] Once you are in, you stay in.
+[6382] The Early Bird
+[6383] Reels before the day has even started.
+[6384] The Feed Hopper
+[6385] One feed ends, the next one opens.
+[6386] The Light Touch
+[6387] The feed barely saw you.
+[6388] The Night Owl
+[6389] The feed is yours once everyone is asleep.
+[6390] The Snacker
+[6391] A few reels, then out. Again and again.
+[6392] The Steady Scroller
+[6393] A little at a time, all week long.
+[6394] Your scrolling personality
+[6395] See my Wrapped
+[6396] Your week in reels is ready.
+[6397] You scrolled less than
+[6398] Most brains had it worse than me
+[6399] %1$d%% of brains had a better week than me
+[6400] You scrolled more than
+[6401] of people on BrainPal, per day
+[6402] You vs everyone on BrainPal
+[6403] Refresh my history
+[6404]  · Sample week
+[6405] Reels Wrapped (sample week)
+[6406] My Reels Wrapped on BrainPal
+[6407]  · so far
+[6408] <1 min
+[6409] You decide when to stop.
+[6410] முகப்பிற்குச் செல்லும்
+[6411] மேலே செல்லும்
+[6412] மேலும் விருப்பங்கள்
+[6413] முடிந்தது
+[6414] அனைத்தையும் காட்டு
+[6415] ஆப்ஸைத் தேர்வுசெய்க
+[6416] ஆஃப்
+[6417] ஆன்
+[6418] Alt மற்றும்
+[6419] Ctrl மற்றும்
+[6420] Function மற்றும்

@@ -1,0 +1,1199 @@
+[53] Is your brain tired, or asking for more junk?
+[86] My neurons are fading
+[88] The rot is setting in
+[89] I can feel it melting
+[93] I'm losing cells here
+[98] My thoughts are getting fuzzy
+[100] The fog is rolling in
+[106] This is brain abuse
+[109] Everything is mush
+[110] The rot is advanced
+[115] My last brain cell is crying
+[126] Brain status: liquidated
+[127] You've completed the rot
+[128] I'm just a puddle now
+[130] Full brain meltdown
+[131] Achievement unlocked: brain dead
+[133] The rot won
+[134] You scrolled me into oblivion
+[137] Game over for brain cells
+[138] You've peaked in rotting
+[139] I'm a smoothie now
+[141] The brain has left the chat
+[143] I used to be a brain
+[161] The brain is noticing
+[747] Otak kamu capek, atau masih nagih junk lagi?
+[780] Neuronku mulai pudar
+[833] Sekarang aku jadi smoothie
+[910] Meine Neuronen sterben ab
+[912] Der Brainrot kickt rein
+[950] Rot komplett durchgespielt
+[956] Brain rot siegt
+[962] Ich bin jetzt ein Smoothie
+[1068] Mój ostatni neuron płacze
+[1080] Rot zaliczony
+[1089] Koniec gry dla neuronów
+[1091] Jestem smoothie
+[1298] O brainrot tá batendo
+[1336] Você zerou o rot
+[1341] O rot venceu
+[1346] Você zerou a brainrot
+[1347] Virei um smoothie
+[1391] Ton cerveau est crevé ou il réclame encore du junk ?
+[1424] Mes neurones lâchent
+[1431] Je perds des neurones là
+[1452] Mon dernier neurone pleure
+[1464] Rot terminé
+[1470] Le rot a gagné
+[1474] Game over pour tes neurones
+[1475] Tu as atteint le sommet du brainrot
+[1476] Je suis un smoothie
+[1681] Se me apagan las neuronas
+[1688] Se me están fundiendo las neuronas
+[1710] Mi última neurona está llorando
+[1722] Has completado el rot
+[1727] Ha ganado el rot
+[1731] Game over para tus neuronas
+[1733] Ahora soy un smoothie
+[1734] Cero neuronas, solo reels
+[1811] I miei neuroni svaniscono
+[1818] Qui sto bruciando neuroni
+[1838] La mia ultima neurone sta piangendo
+[1849] Hai finito il rot
+[1859] Game over per i neuroni
+[4699] BrainPal requires access to accessibility data to detect short-form content, count reels, block them, and show memes in your language.
+[4703] BrainPal ������
+[4706] Brainpal stopped working
+[4711] Pause Brainpal blocking: Off
+[4712] Pause Brainpal blocking: On
+[4745] See brain state in homepage
+[4747] Keep %1$s in your UPI-linked bank account for %2$s so your BrainPal Pro continues.
+[4748] BrainPal Pro payment soon
+[4750] Your BrainPal trial
+[4753] BrainPal
+[4821] %1$s hasn't opened BrainPal today
+[4825] Dead even
+[4833] BrainPal Battle
+[4890] brainpal.app
+[4946] Your brain starts
+[4961] Your brain reacts to your day
+[4963] Fresh brain!
+[4975] BrainPal Buddy
+[4991] Your BrainPal Plus is one tap away
+[5152] BrainPal stopped counting
+[5154] Turn BrainPal off and on in Accessibility
+[5166] Tap once so BrainPal counts again.
+[5240] Before BrainPal starts counting,
+[5293] Hi, I'm **BrainPal**
+[5294] Hi BrainPal
+[5300] BrainPal **stops the scroll**
+[5368] BrainPal **locks Reels**
+[5483] What would you like to see in BrainPal?
+[5496] BrainPal only
+[5515] Use BrainPal for 3 days and you and %1$s both get 7 days of Pro.
+[5516] Open BrainPal to see it.
+[5521] com-brainrot-android.firebasestorage.app
+[5528] Fresh brain today.
+[5588] Join me on BrainPal and let's find out who scrolls less!
+[5597] Inviter BrainPal User ID
+[5612] I'm scrolling less with BrainPal. Join me?
+[5619] Welcome to BrainPal
+[5655] Reels are eating your day. Lock them with BrainPal.
+[5656] %1$d reels are bad for your brain. Want to lock them?
+[5657] Protect your sleep from brainless scrolling.
+[5665] BrainPal cannot detect reels without these permissions
+[5666] Fix the permissions for BrainPal to detect reels.
+[5668] Grant all permissions to continue using BrainPal
+[5687] Alerts when Brainpal stops working because a required permission was turned off
+[5698] Your brain is half set up
+[5722] Rate BrainPal
+[5770] Your brain jumps
+[5840] BrainPal only counts reels.
+[5887] If you go back now, your payment will be cancelled if it's not completed yet
+[5939] BrainPal costs
+[5941] off BrainPal Pro
+[5962] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please complete the payment using the link?
+[5963] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please scan the QR code and complete the payment?
+[5983] with BrainPal
+[6003] Purchase cancelled
+[6022] Tap on BrainPal
+[6023] Open “BrainPal”
+[6024] Turn on “Use BrainPal”
+[6026] Tap on “BrainPal”
+[6030] Turn on the “Use BrainPal” toggle & tap “Allow”
+[6033] Turn on the “Use BrainPal” toggle
+[6035] Go back to BrainPal
+[6036] Enable auto start for BrainPal
+[6037] Select BrainPal and turn on the toggle
+[6049] Select BrainPal and Turn on the toggle
+[6053] Go back to BrainPal to finish setup.
+[6055] Select BrainPal in the Usage access app list.
+[6075] Help others find BrainPal
+[6078] com-brainrot-android
+[6080] Reels close now. Unlock %1$d in BrainPal. Next unlock %2$s later.
+[6096] Closed now · unlock in BrainPal
+[6114] Enjoying Brainpal with friends?
+[6125] BRAINPAL
+[6131] My reels bill today. Beat it, I dare you. brainpalapp.ai
+[6132] My reels bill today: %1$d. I'm scrolling less with BrainPal. Join me?
+[6135] BrainPal shows you the reels count to keep you in control.
+[6140] unlock in BrainPal
+[6145] Closed till %1$s · then unlock in BrainPal
+[6151] Reels are closed · unlock in BrainPal
+[6190] Open BrainPal
+[6216] Accessibility: Lets BrainPal detect and count the reels you watch.
+[6217] Auto Start: Makes sure BrainPal starts with your device so your reel count is always ready.
+[6218] Background: Lets BrainPal stay active in the background so your reel count keeps updating.
+[6219] Display over other apps: Lets BrainPal show your reel count on top of apps.
+[6223] Display pop-up: Lets BrainPal show timely reminders when you've been scrolling too long.
+[6227] Your brain stayed Fresh yesterday. Keep it that way.
+[6228] Your brain was under Strain yesterday. Pull it back today.
+[6229] Your brain was Drained yesterday. Reset before it stacks.
+[6230] Your brain was Very Tired yesterday. Give it a break.
+[6231] Your brain was officially rotten. Unrot today.
+[6232] Zero reels yesterday. Your brain thanks you.
+[6262] BrainPal
+[6272] I don't use BrainPal anymore
+[6276] Subscription cancelled successfully
+[6277] Sad to see you go! Can you tell us why you're cancelling?
+[6286] Thanks for helping BrainPal's mission to help everyone reduce doomscrolling.
+[6314] BrainPal stopped these for you.
+[6323] Pro continues at %1$s from %2$s. Cancel anytime in BrainPal before then.
+[6331] Back to BrainPal
+[6332] Welcome to BrainPal!
+[6348] Where did you find BrainPal?
+[6349] Couldn't confirm widget was added. Long-press home screen, open Widgets, then add BrainPal.
+[6350] Couldn't open add-widget prompt. Long-press home screen, open Widgets, then add BrainPal.
+[6362] BrainPal · Reels Wrapped
+[6398] Most brains had it worse than me
+[6399] %1$d%% of brains had a better week than me
+[6401] of people on BrainPal, per day
+[6402] You vs everyone on BrainPal
+[6406] My Reels Wrapped on BrainPal
+[6678] BrainPal ต้องเข้าถึงข้อมูลการช่วยเหลือพิเศษเพื่อตรวจจับคลิปสั้น นับรีล บล็อกรีล และโชว์มีมเป็นภาษาของคุณ
+[6684] Brainpal หยุดทำงาน
+[6689] พักการบล็อกของ BrainPal: ปิด
+[6690] พักการบล็อกของ BrainPal: เปิด
+[6722] เตรียม %1$s ไว้ในบัญชีธนาคารที่ผูกกับ UPI สำหรับ %2$s เพื่อให้ BrainPal Pro ใช้ต่อได้
+[6723] ใกล้ถึงวันชำระ BrainPal Pro
+[6724] ช่วงทดลอง BrainPal ของคุณ
+[6793] วันนี้ %1$s ยังไม่เปิด BrainPal
+[6805] แบทเทิล BrainPal
+[6948] BrainPal Plus อีกแค่แตะเดียว
+[7097] BrainPal หยุดนับแล้ว
+[7099] ปิดแล้วเปิด BrainPal ใหม่ในการช่วยเหลือพิเศษ
+[7111] แตะครั้งเดียวให้ BrainPal นับต่อ
+[7183] ก่อน BrainPal จะเริ่มนับ
+[7233] สวัสดี เราคือ **BrainPal**
+[7234] สวัสดี BrainPal
+[7240] BrainPal **หยุดการเลื่อน**
+[7307] BrainPal **ล็อกรีล**
+[7417] อยากเห็นอะไรใน BrainPal?
+[7429] BrainPal
+[7446] ใช้ BrainPal ครบ 3 วัน คุณและ %1$s รับ Pro 7 วัน
+[7447] เปิด BrainPal เพื่อดู
+[7515] มาเล่น BrainPal กับฉัน แล้วมาดูกันว่าใครไถน้อยกว่า!
+[7523] BrainPal User ID ของผู้เชิญ
+[7536] ฉันเลื่อนน้อยลงด้วย BrainPal มาด้วยกันไหม?
+[7543] ยินดีต้อนรับสู่ BrainPal
+[7576] รีลกินเวลาทั้งวันของคุณ ล็อกด้วย BrainPal
+[7584] BrainPal ตรวจจับรีลไม่ได้ถ้าไม่มีสิทธิ์เหล่านี้
+[7585] แก้สิทธิ์เพื่อให้ BrainPal ตรวจจับรีลได้
+[7587] ให้สิทธิ์ทั้งหมดเพื่อใช้ BrainPal ต่อ
+[7607] แจ้งเตือนเมื่อ BrainPal หยุดทำงานเพราะสิทธิ์ที่จำเป็นถูกปิด
+[7642] ให้คะแนน BrainPal
+[7747] BrainPal นับแค่รีลเท่านั้น
+[7776] BrainPal ราคา
+[7779] ส่วนลด BrainPal Pro
+[7796] เฮ้! เรากำลังพยายามเลิกไถฟีดไม่หยุดด้วย BrainPal ช่วยจ่ายผ่านลิงก์นี้ให้หน่อยได้ไหม
+[7797] เฮ้! เรากำลังพยายามเลิกไถฟีดไม่หยุดด้วย BrainPal ช่วยสแกน QR แล้วจ่ายให้หน่อยได้ไหม
+[7809] กับ BrainPal
+[7847] แตะ BrainPal
+[7848] เปิด “BrainPal”
+[7849] เปิด “ใช้ BrainPal”
+[7851] แตะ “BrainPal”
+[7855] เปิดสวิตช์ “ใช้ BrainPal” แล้วแตะ “อนุญาต”
+[7858] เปิดสวิตช์ “ใช้ BrainPal”
+[7860] กลับไปที่ BrainPal
+[7861] เปิดเริ่มอัตโนมัติให้ BrainPal
+[7862] เลือก BrainPal แล้วเปิดสวิตช์
+[7877] กลับไปที่ BrainPal เพื่อตั้งค่าให้เสร็จ
+[7879] เลือก BrainPal ในรายการแอปการเข้าถึงข้อมูลการใช้งาน
+[7897] ช่วยให้คนอื่นได้เจอ BrainPal
+[7901] รีลส์ปิดตอนนี้ ปลดล็อก %1$d ได้ใน BrainPal ปลดล็อกครั้งถัดไปอีก %2$s
+[7918] ปิดอยู่ · ปลดล็อกใน BrainPal
+[7935] สนุกกับ Brainpal กับเพื่อนอยู่ไหม?
+[7952] บิลรีลของฉันวันนี้ แน่จริงลองชนะดู brainpalapp.ai
+[7953] บิลรีลของฉันวันนี้: %1$d ฉันเลื่อนน้อยลงด้วย BrainPal มาด้วยกันไหม?
+[7954] BRAINROT
+[7956] BrainPal โชว์จำนวนรีลให้คุณคุมตัวเองได้
+[7962] ปลดล็อกใน BrainPal
+[7968] ปิดถึง %1$s · จากนั้นปลดล็อกใน BrainPal
+[7973] รีลส์ปิดอยู่ · ปลดล็อกใน BrainPal
+[8014] เปิด BrainPal
+[8039] การช่วยเหลือพิเศษ: ให้ BrainPal ตรวจจับและนับรีลที่คุณดู
+[8040] เริ่มอัตโนมัติ: ให้ BrainPal เปิดพร้อมเครื่อง จำนวนรีลจะได้พร้อมเสมอ
+[8041] พื้นหลัง: ให้ BrainPal ทำงานในพื้นหลังต่อไป จำนวนรีลจะได้อัปเดตตลอด
+[8042] แสดงทับแอปอื่น: ให้ BrainPal โชว์จำนวนรีลทับบนแอปต่างๆ
+[8046] แสดงป๊อปอัป: ให้ BrainPal เตือนทันเวลาเมื่อคุณไถนานเกินไป
+[8084] BrainPal
+[8094] ไม่ได้ใช้ BrainPal แล้ว
+[8107] ขอบคุณที่ร่วมภารกิจของ BrainPal ช่วยให้ทุกคนไถฟีดน้อยลง
+[8131] BrainPal หยุดสิ่งเหล่านี้ให้คุณ
+[8140] Pro จะต่อในราคา %1$s ตั้งแต่ %2$s ยกเลิกใน BrainPal ก่อนได้ทุกเมื่อ
+[8147] กลับไป BrainPal
+[8148] ยินดีต้อนรับสู่ BrainPal!
+[8163] รู้จัก BrainPal จากไหน?
+[8164] ยืนยันไม่ได้ว่าเพิ่มวิดเจ็ตแล้ว กดค้างที่หน้าจอหลัก เปิดวิดเจ็ต แล้วเพิ่ม BrainPal
+[8165] เปิดหน้าเพิ่มวิดเจ็ตไม่ได้ กดค้างที่หน้าจอหลัก เปิดวิดเจ็ต แล้วเพิ่ม BrainPal
+[8176] BrainPal · สรุปรีล
+[8213] ของคนบน BrainPal ต่อวัน
+[8214] คุณ vs ทุกคนบน BrainPal
+[8218] สรุปรีลของฉันบน BrainPal
+[8258] BrainPal cần truy cập dữ liệu trợ năng để nhận biết video ngắn, đếm reel, chặn chúng và hiện meme bằng ngôn ngữ của bạn.
+[8264] Brainpal đã ngừng hoạt động
+[8269] Tạm dừng chặn của Brainpal: Tắt
+[8270] Tạm dừng chặn của Brainpal: Bật
+[8303] Giữ %1$s trong tài khoản ngân hàng liên kết UPI cho ngày %2$s để BrainPal Pro tiếp tục.
+[8304] Sắp thanh toán BrainPal Pro
+[8305] Bản dùng thử BrainPal của bạn
+[8373] %1$s chưa mở BrainPal hôm nay
+[8385] Thách đấu BrainPal
+[8532] BrainPal Plus chỉ cách một chạm
+[8678] BrainPal đã ngừng đếm
+[8680] Tắt rồi bật lại BrainPal trong Hỗ trợ tiếp cận
+[8692] Chạm một lần để BrainPal đếm lại.
+[8764] Trước khi BrainPal bắt đầu đếm,
+[8813] Chào bạn, mình là **BrainPal**
+[8814] Chào BrainPal
+[8819] BrainPal **dừng việc lướt**
+[8886] BrainPal **khóa Reels**
+[8996] Bạn muốn BrainPal có thêm gì?
+[9008] BrainPal chỉ
+[9025] Dùng BrainPal 3 ngày, bạn và %1$s cùng nhận 7 ngày Pro.
+[9026] Mở BrainPal để xem.
+[9093] Tham gia BrainPal cùng mình và xem ai lướt ít hơn nhé!
+[9100] ID người dùng BrainPal của người mời
+[9114] Mình đang lướt ít hơn với BrainPal. Tham gia cùng nhé?
+[9121] Chào mừng đến với BrainPal
+[9155] Reels đang ngốn cả ngày của bạn. Khóa chúng bằng BrainPal.
+[9163] BrainPal không nhận biết được reel nếu thiếu các quyền này
+[9164] Sửa lại quyền để BrainPal nhận biết reel.
+[9166] Cấp đủ quyền để tiếp tục dùng BrainPal
+[9184] Báo khi Brainpal ngừng hoạt động vì một quyền cần thiết bị tắt
+[9217] Đánh giá BrainPal
+[9328] BrainPal chỉ đếm reel.
+[9356] BrainPal chỉ tốn
+[9359] giảm giá BrainPal Pro
+[9377] Chào! Mình đang cố bỏ thói lướt vô tận với BrainPal. Bạn thanh toán giúp mình qua link này nhé?
+[9378] Chào! Mình đang cố bỏ thói lướt vô tận với BrainPal. Bạn quét mã QR và thanh toán giúp mình nhé?
+[9391] với BrainPal
+[9430] Nhấn BrainPal
+[9431] Mở “BrainPal”
+[9432] Bật “Sử dụng BrainPal”
+[9434] Nhấn “BrainPal”
+[9438] Bật công tắc “Sử dụng BrainPal” & nhấn “Cho phép”
+[9441] Bật công tắc “Sử dụng BrainPal”
+[9443] Quay lại BrainPal
+[9444] Bật tự khởi động cho BrainPal
+[9445] Chọn BrainPal và bật công tắc
+[9459] Quay lại BrainPal để hoàn tất cài đặt.
+[9461] Chọn BrainPal trong danh sách ứng dụng Quyền truy cập dữ liệu sử dụng.
+[9481] Giúp người khác tìm thấy BrainPal
+[9485] Reels đóng ngay. Mở %1$d trong BrainPal. Lần mở tiếp theo sau %2$s.
+[9501] Đang đóng · mở trong BrainPal
+[9518] Vui với Brainpal cùng bạn bè chứ?
+[9535] Hóa đơn reels hôm nay của mình. Dám vượt không? brainpalapp.ai
+[9536] Hóa đơn reels hôm nay của mình: %1$d. Mình đang lướt ít hơn với BrainPal. Tham gia cùng nhé?
+[9537] BRAINROT
+[9539] BrainPal cho bạn thấy số reel để bạn luôn làm chủ.
+[9544] mở trong BrainPal
+[9550] Đóng đến %1$s · sau đó mở trong BrainPal
+[9556] Reels đang đóng · mở trong BrainPal
+[9594] Mở BrainPal
+[9619] Trợ năng: Cho phép BrainPal nhận biết và đếm số reel bạn xem.
+[9620] Tự khởi động: Đảm bảo BrainPal khởi động cùng máy để số reel luôn sẵn sàng.
+[9621] Chạy nền: Cho phép BrainPal hoạt động trong nền để số reel luôn được cập nhật.
+[9622] Hiển thị trên ứng dụng khác: Cho phép BrainPal hiện số reel của bạn ngay trên các ứng dụng.
+[9626] Hiển thị cửa sổ bật lên: Cho phép BrainPal nhắc bạn đúng lúc khi bạn lướt quá lâu.
+[9664] BrainPal
+[9674] Mình không dùng BrainPal nữa
+[9688] Cảm ơn bạn đã góp sức cho sứ mệnh của BrainPal: giúp mọi người bớt lướt vô tận.
+[9715] BrainPal đã chặn giúp bạn.
+[9725] Pro tiếp tục với giá %1$s từ %2$s. Hủy bất cứ lúc nào trong BrainPal trước đó.
+[9732] Chào mừng đến với BrainPal!
+[9747] Bạn biết BrainPal từ đâu?
+[9748] Không xác nhận được widget đã thêm. Nhấn giữ màn hình chính, mở Widget rồi thêm BrainPal.
+[9749] Không mở được hộp thoại thêm widget. Nhấn giữ màn hình chính, mở Widget rồi thêm BrainPal.
+[9796] người dùng BrainPal, mỗi ngày
+[9797] Bạn so với mọi người trên BrainPal
+[9801] Reels Wrapped của mình trên BrainPal
+[10160] يحتاج BrainPal لوصول ميزات إمكانية الوصول عشان يكتشف المحتوى القصير، يحسب الريلز، ويقدر يوقفها، ويعرض لك ميمز بلغتك.
+[10163] يحتاج BrainPal لصلاحية خدمة إمكانية الوصول عشان يكتشف المحتوى القصير، يعدّ الريلز، ويقدر يوقفها، ويعرض لك ميمز بلغتك.
+[10167] توقّف Brainpal عن العمل
+[10172] إيقاف إيقاف حظر Brainpal
+[10173] إيقاف حجب Brainpal: مفعّل
+[10206] خلّ %1$s في حسابك البنكي المربوط بـ UPI لـ %2$s عشان يكمل BrainPal Pro.
+[10207] دفعة BrainPal Pro قريبة
+[10208] تجربتك في BrainPal
+[10278] %1$s ما فتح BrainPal اليوم
+[10290] تحدي BrainPal
+[10435] BrainPal Plus على بعد ضغطة
+[10589] توقف BrainPal عن العد
+[10591] أوقف BrainPal ثم شغّله في إمكانية الوصول
+[10603] انقر مرة واحدة ليعود BrainPal إلى العد.
+[10676] قبل ما يبدأ BrainPal العد،
+[10727] هلا، أنا **BrainPal**
+[10728] هلا BrainPal
+[10734] BrainPal **يوقف التمرير**
+[10801] BrainPal **يقفل الريلز**
+[10914] إيش حاب تشوف في BrainPal؟
+[10927] BrainPal
+[10943] استخدم BrainPal ٣ أيام وتاخذ أنت و%1$s ٧ أيام Pro.
+[10944] افتح BrainPal لتشوفها.
+[11023] معرّف مستخدم BrainPal للداعي
+[11038] أمرّر أقل مع BrainPal. تنضم لي؟
+[11082] الريلز تاكل يومك. اقفلها مع BrainPal.
+[11092] BrainPal ما يقدر يكتشف الريلز بدون هذي الصلاحيات
+[11093] عدّل الأذونات عشان BrainPal يقدر يلقط الريلز.
+[11095] فعِّل كل الأذونات عشان تكمّل استخدام BrainPal
+[11114] تنبيه إذا توقّف Brainpal عن العمل لأن إذنًا أساسيًا اتلغى
+[11147] قيّم BrainPal
+[11261] BrainPal يعدّ الريلز بس.
+[11290] BrainPal يكلّف
+[11293] خصم على BrainPal Pro
+[11309] مرحبًا! أحاول أوقف دووم سكرولينغ باستخدام BrainPal. تقدر تكمل الدفع من الرابط هذا؟ %1$s المبلغ: %2$s شكرًا لك!
+[11310] مرحباً! أحاول أوقف دووم سكرول مع BrainPal. تقدر تمسح كود الـQR وتكمل الدفع؟ المبلغ: %1$s شكراً لك!
+[11331] مع BrainPal
+[11370] اضغط على BrainPal
+[11371] افتح BrainPal
+[11372] فعِّل استخدام BrainPal
+[11379] فعّل زر استخدام BrainPal واضغط سماح
+[11383] فعِّل زر استخدام BrainPal
+[11385] ارجع لـ BrainPal
+[11386] فعِّل التشغيل التلقائي لـ BrainPal
+[11387] اختر BrainPal وفعِّل الزر
+[11395] ارجع لـBrainPal
+[11401] اضغط على «BrainPal»
+[11404] ارجع إلى BrainPal عشان تكمّل الإعداد.
+[11406] اختر BrainPal من قائمة تطبيقات الوصول إلى الاستخدام.
+[11426] ساعد غيرك يلاقي BrainPal
+[11430] الريلز تنقفل الحين. افتح %1$d من BrainPal. الفتحة الجاية بعد %2$s.
+[11448] مقفلة الحين · افتح من BrainPal
+[11465] مبسوط بـ Brainpal مع أصحابك؟
+[11483] فاتورة الريلز اليوم. تغلب عليها إن قدرت. brainpalapp.ai
+[11484] فاتورة الريلز اليوم: %1$d. أمرّر أقل مع BrainPal. تنضم لي؟
+[11485] BRAINROT
+[11487] BrainPal يعرض لك عدد الريلز عشان تظل مسيطر.
+[11492] مغلقة الآن · افتحها في BrainPal
+[11494] افتحها في BrainPal
+[11500] مغلقة حتى %1$s · ثم افتحها في BrainPal
+[11507] الريلز مغلقة · افتحها في BrainPal
+[11571] إمكانية الوصول: تخلّي BrainPal يلقط الريلز اللي تشوفها ويعدّها.
+[11572] التشغيل التلقائي: يخلّي BrainPal يشتغل مع تشغيل الجهاز عشان عدّاد الريلز يكون دايمًا جاهز.
+[11573] الخلفية: خلّي BrainPal شغّال في الخلفية عشان عدّاد الريلز يحدّث نفسه
+[11574] العرض فوق التطبيقات الأخرى: يسمح لـ BrainPal بعرض عدّاد الريلز فوق أي تطبيق.
+[11578] إظهار النوافذ المنبثقة: يسمح لـ BrainPal يرسلك تنبيهات في الوقت الصح لما تطوّل في السحب.
+[11616] BrainPal
+[11626] ما عدت أستخدم BrainPal
+[11640] شكرًا إنك جزء من مهمة BrainPal في تقليل الدومسكرول للجميع.
+[11665] BrainPal وقّف هذي عنك.
+[11674] Pro يكمل بـ %1$s من %2$s. ألغِ أي وقت في BrainPal قبل هالتاريخ.
+[11682] أهلاً في BrainPal!
+[11698] وين لقيت BrainPal؟
+[11700] ما قدرنا نتأكد إن الويدجت انضاف. اضغط مطوّلًا على الشاشة الرئيسية، افتح الويدجتس، وبعدين أضِف BrainPal.
+[11701] ما قدرنا نفتح نافذة إضافة الويدجت. اضغط مطوّلًا على الشاشة الرئيسية، افتح الويدجتس، وبعدين أضف BrainPal.
+[11712] BrainPal · ملخّص الريلز
+[11749] من مستخدمي BrainPal، في اليوم
+[11750] أنت مقابل الجميع على BrainPal
+[11754] ملخّص الريلز الخاص بي على BrainPal
+[11908] Kısa videoları algılamak, izlediğin reels sayısını görmek, bunları engellemek ve sana kendi dilinde meme göstermek için BrainPal’in erişilebilirlik verilerine ihtiyacı var.
+[11911] BrainPal, kısa video içeriklerini algılamak, izlediğin reel sayısını görmek, bunları engellemek ve sana kendi dilinde meme göstermek için erişilebilirlik verilerine ihtiyaç duyar.
+[11915] Brainpal durdu
+[11920] Brainpal engelleme duraklatma: Kapalı
+[11921] Brainpal engelleme duraklatma: Açık
+[11955] BrainPal Pro'n devam etsin diye %2$s için UPI'ye bağlı banka hesabında %1$s bulundur.
+[11956] BrainPal Pro ödemesi yakında
+[11958] BrainPal denemen
+[12029] %1$s bugün BrainPal'ı açmadı
+[12041] BrainPal Kapışma
+[12054] Bekleme süresi güncellendi
+[12129] İzinli reels sayısı güncellendi
+[12188] BrainPal Plus bir dokunuş uzakta
+[12220] Güncelle
+[12221] Google Play hizmetlerini güncellemezseniz %1$s çalışmayacak.
+[12222] Google Play hizmetlerini güncelleyin
+[12223] %1$s, şu anda güncellenmekte olan Google Play hizmetleri olmadan çalışmaz.
+[12224] Google Play hizmetlerinin yeni sürümü gerekiyor. Kendisini kısa süre içinde güncelleyecektir.
+[12339] BrainPal saymayı bıraktı
+[12341] Erişilebilirlik bölümünde BrainPal'i kapatıp yeniden açın
+[12353] BrainPal yeniden saysın diye bir kez dokun.
+[12425] BrainPal saymaya başlamadan önce
+[12475] Selam, ben **BrainPal**
+[12476] Selam BrainPal
+[12481] BrainPal **kaydırmayı durdurur**
+[12548] BrainPal **Reels'i kilitler**
+[12655] BrainPal’de neler olsun isterdin?
+[12667] BrainPal sadece
+[12683] BrainPal'ı 3 gün kullan, sen ve %1$s 7 gün Pro alın.
+[12684] Görmek için BrainPal'ı aç.
+[12753] BrainPal’e gel, kim daha az scroll’luyor görelim! %1$s
+[12763] Davetçi BrainPal Kullanıcı Kimliği
+[12777] BrainPal ile daha az kaydırıyorum. Katılır mısın?
+[12784] BrainPal’e hoş geldin
+[12819] Reels gününü yiyip bitiriyor. BrainPal ile kilitle.
+[12828] BrainPal bu izinler olmadan reel’leri sayamaz
+[12829] BrainPal için izinleri düzelt, reel’leri sayabilelim.
+[12831] BrainPal’i kullanmaya devam etmek için tüm izinleri ver
+[12838] Günlük liderlik tablosu güncellemeleri
+[12849] Gerekli izin kapandığında Brainpal durursa seni uyarır
+[12883] BrainPal’ı puanla
+[12989] BrainPal sadece reels sayar.
+[13019] BrainPal'ın maliyeti
+[13021] BrainPal Pro indirimi
+[13040] Selam! BrainPal ile doomscrolling alışkanlığımı bırakmaya çalışıyorum. Ödemeyi şu linkten tamamlar mısın? %1$s Tutar: %2$s Teşekkürler!
+[13041] Selam! BrainPal ile doomscrolling alışkanlığımı bırakmaya çalışıyorum. QR kodu okutup ödemeyi tamamlar mısın? Tutar: %1$s Teşekkürler!
+[13053] BrainPal ile
+[13092] BrainPal’e dokun
+[13093] “BrainPal”i aç
+[13094] “BrainPal’i kullan”ı aç
+[13096] “BrainPal”e dokun
+[13100] BrainPale dokun
+[13101] “BrainPal’i kullan” seçeneğini açıp “İzin ver”e dokun
+[13103] “BrainPal’i kullan” seçeneğini aç
+[13105] BrainPal’e dön
+[13106] BrainPal için otomatik başlatmayı aç
+[13107] BrainPal’i seçip anahtarı aç
+[13119] BrainPal’i seç ve anahtarı aç
+[13123] Kurulumu bitirmek için BrainPal'a dön.
+[13125] Kullanım erişimi uygulama listesinde BrainPal'ı seç.
+[13148] Başkalarının da BrainPal'ı bulmasına yardım et
+[13151] Reels şimdi kapanıyor. BrainPal’da %1$d tane aç. Sonraki açılış %2$s sonra.
+[13167] Şimdi kapalı · BrainPal’da aç
+[13185] Brainpal’i arkadaşlarınla kullanıyor musun?
+[13202] Bugünkü reels hesabım. Geçebilirsen geç. brainpalapp.ai
+[13203] Bugünkü reels hesabım: %1$d. BrainPal ile daha az kaydırıyorum. Katılır mısın?
+[13206] BrainPal izlediğin reels sayısını gösterip kontrolü sana verir.
+[13211] Şimdi kapalı · BrainPal'da aç
+[13213] BrainPal'da aç
+[13219] %1$s saatine kadar kapalı · sonra BrainPal'da aç
+[13226] Reels kapalı · BrainPal'da aç
+[13265] BrainPal'i aç
+[13289] Erişilebilirlik: BrainPal’in izlediğin Reels’leri tespit edip saymasını sağlar.
+[13290] Otomatik başlat: BrainPal telefonunla birlikte açılır, reel sayacın hep hazır olur.
+[13291] Arka plan: BrainPal arka planda açık kalsın ki reel sayın hep güncellensin.
+[13292] Diğer uygulamaların üstünde göster: BrainPal’in makara sayacını her yerde gösterir.
+[13296] Açılır pencere: BrainPal, fazla kaydırdığında sana zamanında hatırlatmalar göndersin.
+[13333] BrainPal
+[13343] Artık BrainPal kullanmıyorum
+[13357] Herkesin doomscrolling’i bırakmasına yardım etme misi­yonunda BrainPal’e destek olduğun için teşekkürler.
+[13384] BrainPal bunları senin için durdurdu.
+[13393] Pro, %2$s itibarıyla %1$s ile devam eder. Öncesinde BrainPal'dan istediğin zaman iptal et.
+[13401] BrainPal’e hoş geldin!
+[13418] BrainPal’i nereden buldun?
+[13419] Widget eklendi mi emin olamadık. Ana ekrana uzun bas, Widget’lar’a girip BrainPal’i ekle.
+[13420] Widget ekleme penceresi açılamadı. Ana ekrana uzun bas, Widget’lar’a gir, BrainPal’i ekle.
+[13467] BrainPal kullanıcıları arasında, günlük
+[13468] BrainPal’deki herkese karşı sen
+[13472] BrainPal’deki Reels Wrapped’im
+[13607] Cancella query
+[13622] Chiudi il foglio
+[13796] BrainPal perlu akses fitur aksesibilitas untuk mendeteksi konten pendek, menghitung reels, memblokirnya, dan menampilkan meme dalam bahasamu.
+[13802] Brainpal berhenti
+[13807] Jeda blokir Brainpal: Mati
+[13808] Jeda blokir Brainpal: Aktif
+[13839] Siapkan %1$s di rekening bank yang terhubung UPI untuk %2$s biar BrainPal Pro kamu lanjut.
+[13840] Pembayaran BrainPal Pro segera
+[13842] Trial BrainPal kamu
+[13911] %1$s belum buka BrainPal hari ini
+[14060] BrainPal Plus tinggal satu ketuk
+[14179] BrainPal berhenti menghitung
+[14181] Matikan lalu nyalakan lagi BrainPal di Aksesibilitas
+[14193] Ketuk sekali agar BrainPal menghitung lagi.
+[14264] Sebelum BrainPal mulai menghitung,
+[14314] Hai, aku **BrainPal**
+[14315] Hai BrainPal
+[14320] BrainPal **menghentikan scroll**
+[14387] BrainPal **mengunci Reels**
+[14462] Kamu pengin lihat apa di BrainPal?
+[14475] BrainPal hanya
+[14490] Pakai BrainPal 3 hari, kamu dan %1$s dapat 7 hari Pro.
+[14491] Buka BrainPal untuk lihat.
+[14553] Join aku di BrainPal dan lihat siapa yang scroll lebih dikit! %1$s
+[14561] ID Pengundang BrainPal
+[14576] Aku lagi kurangin scroll pakai BrainPal. Ikut?
+[14583] Selamat datang di BrainPal
+[14611] Reels menghabiskan harimu. Kunci pakai BrainPal.
+[14620] BrainPal nggak bisa deteksi reels tanpa izin ini
+[14621] Perbaiki izin supaya BrainPal bisa mendeteksi reels.
+[14623] Izinkan semua akses untuk lanjut pakai BrainPal
+[14640] Ngasih tahu kalau Brainpal berhenti jalan karena izin wajib dimatikan
+[14673] Beri nilai BrainPal
+[14776] BrainPal cuma hitung reels.
+[14806] Harga BrainPal
+[14809] diskon BrainPal Pro
+[14826] Hai! Aku lagi berusaha berhenti doomscrolling pakai BrainPal. Bisa bantu selesaikan pembayarannya lewat link ini? %1$s Jumlah: %2$s Makasih!
+[14827] Hai! Aku lagi berusaha berhenti doomscrolling pakai BrainPal. Bisa tolong scan kode QR ini dan selesaikan pembayarannya? Jumlah: %1$s Makasih banyak!
+[14839] dengan BrainPal
+[14878] Ketuk BrainPal
+[14879] Buka BrainPal
+[14880] Aktifkan Gunakan BrainPal
+[14885] Aktifkan toggle Gunakan BrainPal lalu ketuk Izinkan
+[14889] Aktifkan toggle Gunakan BrainPal
+[14891] Kembali ke BrainPal
+[14892] Aktifkan mulai otomatis untuk BrainPal
+[14893] Pilih BrainPal lalu nyalakan tombolnya
+[14908] Kembali ke BrainPal untuk selesaikan setup.
+[14910] Pilih BrainPal di daftar aplikasi Akses penggunaan.
+[14931] Bantu orang lain nemuin BrainPal
+[14935] Reels tertutup sekarang. Buka %1$d di BrainPal. Buka berikutnya %2$s kemudian.
+[14950] Tertutup sekarang · buka di BrainPal
+[14968] Lagi seru pakai Brainpal bareng teman?
+[14984] Tagihan reels-ku hari ini. Coba kalahkan. brainpalapp.ai
+[14985] Tagihan reels-ku hari ini: %1$d. Aku lagi kurangin scroll pakai BrainPal. Ikut?
+[14986] BRAINROT
+[14987] BrainPal ngitung jumlah reels biar kamu tetap pegang kendali.
+[14992] Tutup sekarang · buka di BrainPal
+[14994] buka di BrainPal
+[14999] Tutup sampai %1$s · lalu buka di BrainPal
+[15006] Reels ditutup · buka di BrainPal
+[15068] Aksesibilitas: bantu BrainPal mendeteksi dan menghitung reels yang kamu tonton.
+[15069] Mulai otomatis: bikin BrainPal nyala bareng HP kamu, jadi hitungan reel selalu siap.
+[15070] Latar belakang: Biar BrainPal tetap jalan di belakang layar supaya hitungan reel kamu terus ke-update.
+[15071] Tampil di atas aplikasi lain: biar BrainPal bisa nunjukin hitungan reel di layar.
+[15075] Tampilkan pop-up: biar BrainPal bisa ngingetin pas kamu udah scroll kelamaan.
+[15110] BrainPal
+[15120] Aku sudah nggak pakai BrainPal lagi
+[15133] Terima kasih sudah ikut bantu misi BrainPal ngurangin doomscrolling buat semua orang.
+[15154] BrainPal menghentikannya buat kamu.
+[15163] Pro lanjut dengan %1$s mulai %2$s. Bisa batal kapan saja di BrainPal sebelum itu.
+[15170] Balik ke BrainPal
+[15171] Selamat datang di BrainPal!
+[15186] Tahu BrainPal dari mana?
+[15187] Nggak bisa cek apakah widget sudah kepasang. Tekan lama layar utama, buka Widget, lalu tambah BrainPal.
+[15188] Nggak bisa buka prompt tambah widget. Tekan lama layar beranda, buka Widget, lalu tambah BrainPal.
+[15234] orang di BrainPal, per hari
+[15235] Kamu vs semua orang di BrainPal
+[15239] Reels Wrapped aku di BrainPal
+[15261] BrainPal braucht Zugriff auf Bedienungshilfen, um Kurzvideos zu erkennen, Reels zu zählen, sie zu blockieren und dir Memes in deiner Sprache zu zeigen.
+[15264] BrainBuddy ������
+[15267] Brainpal wurde gestoppt
+[15272] Brainpal-Sperre pausieren: Aus
+[15273] Brainpal-Sperre pausieren: An
+[15301] Brain-Status auf der Startseite
+[15302] Halte am %2$s %1$s auf deinem UPI-Bankkonto bereit, damit dein BrainPal Pro weiterläuft.
+[15303] BrainPal Pro: Zahlung steht an
+[15304] Deine BrainPal-Testphase
+[15337] Lad den Reel-Junkie ein ������
+[15371] %1$s hat BrainPal heute nicht geöffnet
+[15524] Nur ein Tipp zu BrainPal Plus
+[15647] BrainPal zählt gerade nicht
+[15649] BrainPal unter Bedienungshilfen aus- und wieder einschalten
+[15661] Tippe einmal, damit BrainPal wieder zählt.
+[15732] Bevor BrainPal mit dem Zählen startet,
+[15779] Hallo, ich bin **BrainPal**
+[15780] Hallo BrainPal
+[15786] BrainPal **stoppt das Scrollen**
+[15853] sperrt BrainPal **die Reels**
+[15926] Was wünschst du dir in BrainPal?
+[15939] BrainPal zählt
+[15956] Nutz BrainPal 3 Tage und du und %1$s kriegt beide 7 Tage Pro.
+[15957] Öffne BrainPal und sieh nach.
+[16021] Komm mit zu BrainPal und lass uns checken, wer weniger scrollt! %1$s
+[16029] BrainPal-Einlader-ID
+[16044] Ich scrolle weniger mit BrainPal. Machst du mit?
+[16051] Willkommen bei BrainPal
+[16082] Reels fressen deinen Tag. Sperr sie mit BrainPal.
+[16090] BrainPal kann Reels ohne diese Berechtigungen nicht zählen
+[16091] Gib BrainPal die nötigen Rechte, um Reels zu erkennen.
+[16093] Erlaube alle Berechtigungen, um BrainPal weiter zu nutzen
+[16110] Meldungen, wenn Brainpal nicht mehr läuft, weil eine nötige Berechtigung deaktiviert wurde
+[16142] BrainPal bewerten
+[16255] BrainPal zählt nur Reels.
+[16285] BrainPal kostet
+[16287] Rabatt auf BrainPal Pro
+[16304] Hey! Ich versuche gerade, mein Doomscrolling mit BrainPal in den Griff zu kriegen. Kannst du die Zahlung über den Link abschließen? %1$s Betrag: %2$s Danke dir!
+[16305] Hey! Ich versuche gerade, mein Doomscrolling mit BrainPal in den Griff zu kriegen. Kannst du bitte den QR-Code scannen und die Zahlung abschließen? Betrag: %1$s Danke dir!
+[16317] mit BrainPal
+[16356] Tippe auf BrainPal
+[16357] Öffne „BrainPal“
+[16358] „BrainPal verwenden“ einschalten
+[16360] Auf „BrainPal tippen
+[16365] Schalte „BrainPal verwenden“ ein und tippe auf „Zulassen“
+[16366] Tippe auf „BrainPal“
+[16368] Schalte den Schalter „BrainPal verwenden“ ein
+[16370] Zurück zu BrainPal
+[16371] Autostart für BrainPal aktivieren
+[16372] Wähle BrainPal aus und aktiviere den Schalter
+[16384] BrainPal auswählen und Schalter aktivieren
+[16388] Geh zurück zu BrainPal, um fertig einzurichten.
+[16390] Wähle BrainPal in der App-Liste unter Nutzungsdatenzugriff.
+[16408] Hilf anderen, BrainPal zu finden
+[16412] Reels schließen jetzt. Schalte %1$d in BrainPal frei. Nächste Freischaltung %2$s später.
+[16430] Jetzt zu · in BrainPal freischalten
+[16447] Feierst du Brainpal mit Freunden?
+[16463] Meine Reels-Rechnung heute. Schlag sie, wenn du kannst. brainpalapp.ai
+[16464] Meine Reels-Rechnung heute: %1$d. Ich scrolle weniger mit BrainPal. Machst du mit?
+[16467] BrainPal zählt deine Reels, damit du die Kontrolle behältst.
+[16471] Jetzt zu · in BrainPal entsperren
+[16473] in BrainPal entsperren
+[16478] Zu bis %1$s · dann in BrainPal entsperren
+[16485] Reels sind zu · in BrainPal entsperren
+[16520] BrainPal öffnen
+[16543] Bedienungshilfe: Ermöglicht BrainPal, deine Reels zu erkennen und zu zählen.
+[16544] Autostart: Lässt BrainPal mit deinem Handy starten, damit dein Reel-Zähler immer läuft.
+[16545] Hintergrund: Lässt BrainPal im Hintergrund laufen, damit dein Reel-Zähler aktuell bleibt.
+[16550] Pop-up anzeigen: So kann BrainPal dich rechtzeitig stoppen, wenn du zu lange scrollst.
+[16586] BrainPal
+[16596] Ich nutze BrainPal nicht mehr
+[16609] Danke, dass du BrainPal dabei hilfst, Doomscrolling für alle zu reduzieren.
+[16633] Die hat BrainPal für dich gestoppt.
+[16642] Pro läuft ab %2$s für %1$s weiter. Bis dahin jederzeit in BrainPal kündbar.
+[16650] Willkommen bei BrainPal!
+[16665] Wo hast du BrainPal entdeckt?
+[16666] Konnte nicht prüfen, ob das Widget hinzugefügt wurde. Halte den Homescreen gedrückt, öffne Widgets und füge BrainPal hinzu.
+[16667] Widget-Dialog konnte nicht geöffnet werden. Halte den Homescreen gedrückt, tippe auf Widgets und füge BrainPal hinzu.
+[16715] der Leute auf BrainPal, pro Tag
+[16716] Du vs. alle auf BrainPal
+[16720] Mein Reels Wrapped auf BrainPal
+[16743] BrainPal potrzebuje dostępu do usług ułatwień dostępu, żeby wykrywać shorty, liczyć rolki, je blokować i pokazywać memy w twoim języku.
+[16749] Brainpal przestał działać
+[16754] Pauza blokady Brainpal: wył.
+[16755] Pauza blokady Brainpal: włączona
+[16788] Miej %1$s na koncie bankowym połączonym z UPI na %2$s, żeby BrainPal Pro działał dalej.
+[16789] Wkrótce płatność za BrainPal Pro
+[16790] Twój okres próbny BrainPal
+[16858] %1$s dziś jeszcze bez wejścia do BrainPal
+[16870] Bitwa BrainPal
+[17012] BrainPal Plus jednym kliknięciem
+[17136] BrainPal przestał liczyć
+[17138] Wyłącz i włącz ponownie BrainPal w Ułatwieniach dostępu
+[17150] Dotknij raz, aby BrainPal znów liczył.
+[17218] Zanim BrainPal zacznie liczyć,
+[17267] Cześć, jestem **BrainPal**
+[17268] Cześć, BrainPal
+[17273] BrainPal **zatrzymuje scrollowanie**
+[17340] BrainPal **blokuje rolki**
+[17414] Co chciałbyś zobaczyć w BrainPal?
+[17427] BrainPal tylko
+[17444] Używaj BrainPal 3 dni, a ty i %1$s dostaniecie 7 dni Pro.
+[17445] Otwórz BrainPal, żeby zobaczyć.
+[17507] Wbijaj na BrainPal i sprawdźmy, kto mniej scrolluje! %1$s
+[17515] ID użytkownika BrainPal zapraszającego
+[17530] Scrolluję mniej z BrainPal. Dołączysz?
+[17537] Witaj w BrainPal
+[17567] Rolki zjadają ci dzień. Zablokuj je z BrainPal.
+[17576] BrainPal nie wykryje reelsów bez tych uprawnień
+[17577] Włącz uprawnienia, żeby BrainPal mógł wykrywać rolki.
+[17579] Daj wszystkie uprawnienia, żeby dalej używać BrainPal
+[17596] Powiadomienia, gdy Brainpal przestaje działać przez wyłączone uprawnienie
+[17629] Oceń BrainPal
+[17733] BrainPal liczy tylko rolki.
+[17761] BrainPal kosztuje
+[17764] zniżki na BrainPal Pro
+[17783] Hej! Próbuję skończyć z doomscrollingiem z BrainPal. Czy możesz opłacić to przez ten link? %1$s Kwota: %2$s Dzięki!
+[17784] Hej! Walczę z doomscrollingiem z BrainPal. Zeskanujesz proszę ten kod QR i dokończysz płatność? Kwota: %1$s Dzięki!
+[17797] z BrainPal
+[17835] Stuknij BrainPal
+[17836] Otwórz „BrainPal”
+[17837] Włącz „Używaj BrainPal”
+[17839] Stuknij w „BrainPal”
+[17845] Stuknij w BrainPal
+[17846] Włącz przełącznik „Używaj BrainPal” i stuknij „Zezwól”
+[17847] Stuknij „BrainPal”
+[17850] Włącz przełącznik „Używaj BrainPal”
+[17852] Wróć do BrainPal
+[17853] Włącz autostart BrainPal
+[17854] Wybierz BrainPal i włącz przełącznik
+[17868] Wróć do BrainPal, żeby dokończyć konfigurację.
+[17870] Wybierz BrainPal na liście aplikacji w Dostępie do danych o użyciu.
+[17891] Pomóż innym znaleźć BrainPal
+[17895] Rolki zamykają się teraz. Odblokuj %1$d w BrainPal. Następne odblokowanie %2$s później.
+[17909] Teraz zamknięte · odblokuj w BrainPal
+[17925] Korzystasz z Brainpal ze znajomymi?
+[17941] Mój dzisiejszy rachunek za rolki. Pobij go, jeśli dasz radę. brainpalapp.ai
+[17942] Mój dzisiejszy rachunek za rolki: %1$d. Scrolluję mniej z BrainPal. Dołączysz?
+[17945] BrainPal liczy twoje rolki, żebyś to ty trzymał kontrolę.
+[17951] odblokuj w BrainPal
+[17956] Zamknięte do %1$s · potem odblokuj w BrainPal
+[17963] Rolki są zamknięte · odblokuj w BrainPal
+[18000] Otwórz BrainPal
+[18023] Ułatwienia dostępu: pozwala BrainPalowi wykrywać i liczyć oglądane rolki.
+[18024] Autostart: uruchamia BrainPal razem z telefonem, żeby licznik rolek był zawsze gotowy.
+[18025] Tło: pozwala BrainPal działać w tle, żeby licznik rolek aktualizował się na bieżąco.
+[18026] Wyświetlanie nad innymi aplikacjami: pozwala BrainPalowi pokazywać licznik reelsów na wierzchu.
+[18030] Wyskakujące okienka: pozwól BrainPalowi wysyłać przypomnienia, gdy scrollujesz za długo.
+[18066] BrainPal
+[18076] Już nie korzystam z BrainPal
+[18090] Dzięki, że pomagasz BrainPalowi ograniczać doomscrolling u wszystkich.
+[18113] BrainPal zatrzymał je za Ciebie.
+[18122] Pro będzie kosztować %1$s od %2$s. Do tego czasu możesz anulować w BrainPal w każdej chwili.
+[18130] Witaj w BrainPal!
+[18146] Skąd znasz BrainPal?
+[18147] Nie udało się sprawdzić, czy widżet dodano. Przytrzymaj ekran główny, wybierz Widżety i dodaj BrainPal.
+[18148] Nie da się otworzyć dodawania widgetu. Przytrzymaj ekran główny, wybierz Widgety i dodaj BrainPal.
+[18194] osób w BrainPal, na dzień
+[18195] Ty kontra wszyscy w BrainPal
+[18199] Moje Reels Wrapped w BrainPal
+[18220] ரீல்ஸ், ஷார்ட்ஸ் மாதிரி குறும்படங்களை கண்டுபிடிக்க, எண்ணிக்க, அவற்றை ப்ளாக் செய்ய, உங்கள் மொழியில் மீம்ஸ் காட்ட BrainPal‑க்கு accessibility டேட்டா அணுகல் தேவை.
+[18223] ஷார்ட் வீடியோக்களை கண்டுபிடிக்க, ரீல்ஸ் எண்ணிக்க, அவற்றை தடுக்க, உங்கள் மொழியில் மீம்ஸ் காட்ட BrainPal‑க்கு அணுகல் வசதி (Accessibility) தரவுக்கு அனுமதி வேண்டும்.
+[18227] Brainpal வேலை நின்றுவிட்டது
+[18267] உங்கள் BrainPal Pro தொடர, %2$s அன்று UPI இணைந்த பேங்க் அக்கவுண்டில் %1$s வைத்திருங்கள்.
+[18268] BrainPal Pro பேமெண்ட் விரைவில்
+[18270] உங்கள் BrainPal ட்ரையல்
+[18341] %1$s இன்று BrainPal திறக்கவில்லை
+[18353] BrainPal பேட்டில்
+[18499] BrainPal Plus ஒரு டேப் தூரத்துல
+[18623] BrainPal எண்ணுவதை நிறுத்தியது
+[18625] அணுகல்தன்மையில் BrainPal-ஐ அணைத்து மீண்டும் இயக்கவும்
+[18637] BrainPal மீண்டும் எண்ண ஒருமுறை தட்டவும்.
+[18709] BrainPal எண்ணத் தொடங்கும் முன்,
+[18760] வணக்கம், நான் **BrainPal**
+[18761] வணக்கம் BrainPal
+[18767] BrainPal **ஸ்க்ரோலை நிறுத்தி**
+[18833] BrainPal **ரீல்ஸைப் பூட்டும்**
+[18909] BrainPalல என்ன மாதிரி விஷயங்கள் வேணும் உனக்கு?
+[18921] BrainPal
+[18938] BrainPal-ஐ 3 நாள் பயன்படுத்துங்கள், நீங்களும் %1$s-ம் 7 நாள் Pro பெறுவீர்கள்.
+[18939] பார்க்க BrainPal-ஐத் திறக்கவும்.
+[19010] BrainPalல சேரு, யாரு குறைவா ஸ்க்ரோல் பண்ணுறாங்கன்னு பாத்து தெரிஞ்சிக்கலாம்! %1$s
+[19018] அழைத்த BrainPal பயனர் ஐடி
+[19033] BrainPal-ஓட குறைவா scroll பண்றேன். என்னோட சேர்றியா?
+[19069] ரீல்ஸ் உன் நாளை தின்னுது. BrainPal-ல லாக் பண்ணு.
+[19078] இந்த அனுமதிகள் இல்லாமல் BrainPal ரீல்ஸை கண்டுபிடிக்க முடியாது
+[19079] ரீல்ஸை கண்டுபிடிக்க BrainPal அனுமதிகளை சரி செய்யுங்கள்.
+[19081] BrainPal தொடர, எல்லா அனுமதிகளையும் ஆன் பண்ணுங்க
+[19099] தேவையான அனுமதி ஆஃப் ஆனதால் Brainpal வேலை நின்றால் அலர்ட் வரும்
+[19136] BrainPal-ஐ ரேட் பண்ணு
+[19249] BrainPal ரீல்ஸை மட்டுமே எண்ணும்.
+[19280] BrainPal கட்டணம்
+[19283] BrainPal Pro-வில் தள்ளுபடி
+[19301] ஹே! நான் BrainPal கொண்டு டூம்ஸ்க்ரோலிங்கை குறைக்க முயற்சிக்கிறேன். இந்த லிங்க் மூலம் பேமெண்ட் முடிச்சுடுவீங்களா? %1$s தொகை: %2$s ரொம்ப நன்றி!
+[19302] ஹே! நான் BrainPal கொண்டு டூம்ஸ்க்ரோலிங்கை குறைக்க முயற்சிக்கிறேன். தயவு செய்து இந்த QR கோடை ஸ்கேன் பண்ணி பேமெண்ட் முடிச்சு விடுவீங்களா? தொகை: %1$s நன்றி!
+[19322] BrainPal உடன்
+[19361] BrainPal-ஐ தட்டவும்
+[19371] “BrainPal”ஐ தட்டவும்
+[19372] யூஸ் BrainPal டாக்கிள் ஆன் பண்ணி, அலாவ் அழுத்து
+[19375] “Use BrainPal” ஸ்விட்சை ஆன் பண்ணு
+[19377] BrainPal-க்கு திரும்பு
+[19378] BrainPal-க்கு ஆட்டோ ஸ்டார்ட் ஆன் பண்ணு
+[19379] ‘BrainPal’ ஐ தேர்வு செய்து ஸ்விட்சை ஆன் பண்ணுங்கள்
+[19391] ‘BrainPal’‑ஐ தேர்வு செய்து டாக்கிளை ஆன் பண்ணு
+[19398] செட்டப்பை முடிக்க BrainPal-க்குத் திரும்புங்கள்.
+[19400] Usage access ஆப் லிஸ்ட்டில் BrainPal-ஐத் தேர்வு செய்யுங்கள்.
+[19421] மத்தவங்களும் BrainPal-ஐ கண்டுபிடிக்க உதவுங்க
+[19425] ரீல்ஸ் இப்போ மூடும். BrainPal-இல் %1$d திறக்கலாம். அடுத்த திறப்பு %2$s கழித்து.
+[19446] இப்போ மூடியிருக்கு · BrainPal-இல் திற
+[19464] Brainpal நண்பர்களோட சேர்ந்து use பண்ணுறீங்களா?
+[19483] இன்றைய என் ரீல்ஸ் பில். முடிஞ்சா இதை முறியடி. brainpalapp.ai
+[19484] இன்றைய என் ரீல்ஸ் பில்: %1$d. BrainPal-ஓட குறைவா scroll பண்றேன். என்னோட சேர்றியா?
+[19487] ரீல்ஸ் எத்தனைன்னு BrainPal காட்டும், கட்டுப்பாடு உன்னோட கையில்
+[19492] இப்போது மூடியுள்ளது · BrainPal-இல் திற
+[19494] BrainPal-இல் திற
+[19500] %1$s வரை மூடியுள்ளது · பிறகு BrainPal-இல் திற
+[19507] ரீல்ஸ் மூடியுள்ளது · BrainPal-இல் திற
+[19549] BrainPal திற
+[19574] அக்செஸிபிலிட்டி: நீ பார்க்கும் ரீல்ஸை BrainPal கண்டுபிடிச்சு கௌண்ட் பண்ண உதவும்.
+[19575] ஆட்டோ ஸ்டார்ட்: ஃபோன் ஆன் ஆனவுடன் BrainPal கூட ஆட்டோமா ஓடி, ரீல் கவுண்ட் ரெடியா இருக்கும்.
+[19576] பின்புலம்: BrainPal பின்னணியில் ஓடிக் கொண்டே இருக்கும், ரீல் எண்ணிக்கை ஆட்டோ அப்டேட் ஆகும்.
+[19581] பாப்அப் அனுமதி: நீண்ட நேரம் ஸ்க்ரோல் பண்ணிட்டா, BrainPal நேரத்துக்கு ரிமைண்டர் காட்ட உதவும்.
+[19585] நேத்து உன் brain super fresh. அப்படியே வைத்துக்கோ.
+[19616] BrainPal
+[19626] நான் இனி BrainPal பயன்படுத்தவே மாட்டேன்
+[19640] எல்லாரும் டூம்ஸ்க்ரோலிங்கை குறைக்க BrainPal எடுத்திருக்கும் மிஷனில் நீங்க சேர்ந்து உதவுறதுக்கு நன்றி.
+[19663] BrainPal இவற்றை உங்களுக்காகத் தடுத்தது.
+[19673] %2$s முதல் Pro %1$s கட்டணத்தில் தொடரும். அதற்கு முன் BrainPal-ல் எப்போது வேண்டுமானாலும் கேன்சல் செய்யலாம்.
+[19681] BrainPal‑க்கு வரவேற்கிறோம்!
+[19695] BrainPal-ஐ எங்கே கண்டுபிடித்தீர்கள்?
+[19697] விட்ஜெட் சேர்த்ததைக் கண்டுபிடிக்க முடியவில்லை. ஹோம் ஸ்கிரீனை நீண்ட நேரம் அழுத்தி, ‘Widgets’ திறந்து BrainPal-ஐ சேர்க்கவும்.
+[19698] விட்ஜெட் சேர்க்கும் விண்டோ திறக்கவில்லை. ஹோம் ஸ்க்ரீனை நீண்ட நேரம் அழுத்தி, ‘Widgets’‑ஐ திறந்து BrainPal‑ஐ சேர்க்கவும்.
+[19745] BrainPal-ல் உள்ளவர்களில், ஒரு நாளுக்கு
+[19746] நீங்க vs BrainPal-ல் எல்லோரும்
+[19751] BrainPal-ல் என் Reels Wrapped
+[19774] O BrainPal precisa do acesso de acessibilidade para detectar vídeos curtos, contar reels, bloqueá-los e mostrar memes no seu idioma.
+[19777] O BrainPal precisa do serviço de acessibilidade para detectar vídeos curtos, contar reels, bloquear tudo isso e mostrar memes no seu idioma.
+[19780] Brainpal parou de funcionar
+[19785] Pausar bloqueio do Brainpal: Desativado
+[19786] Pausar bloqueio Brainpal: Ativado
+[19818] Deixe %1$s na conta ligada ao UPI para %2$s e seu BrainPal Pro continua.
+[19819] Pagamento do BrainPal Pro em breve
+[19820] Seu teste do BrainPal
+[19889] %1$s não abriu o BrainPal hoje
+[20041] BrainPal Plus a um toque
+[20178] O BrainPal parou de contar
+[20180] Desative e ative de novo o BrainPal em Acessibilidade
+[20192] Toque uma vez para o BrainPal voltar a contar.
+[20263] Antes de o BrainPal começar a contar,
+[20313] Oi, eu sou o **BrainPal**
+[20314] Oi, BrainPal
+[20319] O BrainPal **para o scroll**
+[20386] O BrainPal **bloqueia os reels**
+[20461] O que você gostaria de ver no BrainPal?
+[20472] O BrainPal só
+[20488] Use o BrainPal por 3 dias e você e %1$s ganham 7 dias de Pro.
+[20489] Abra o BrainPal pra ver.
+[20556] Bora pro BrainPal e ver quem desce menos o feed! %1$s
+[20564] ID de usuário BrainPal (quem convidou)
+[20578] Estou rolando menos com o BrainPal. Bora junto?
+[20585] Bem-vindo ao BrainPal
+[20614] Os reels estão comendo seu dia. Tranque com o BrainPal.
+[20623] O BrainPal não consegue contar reels sem essas permissões
+[20624] Ajuste as permissões para o BrainPal contar reels.
+[20626] Dê todas as permissões para continuar usando o BrainPal
+[20643] Avisos quando o Brainpal parar porque um acesso obrigatório foi desativado
+[20676] Avaliar o BrainPal
+[20780] O BrainPal só conta reels.
+[20810] O BrainPal custa
+[20812] de desconto no BrainPal Pro
+[20831] Oi! Tô tentando largar o doomscroll com o BrainPal. Você pode concluir o pagamento por esse link? %1$s Valor: %2$s Obrigado!
+[20832] Oi! Tô tentando largar o doomscroll com o BrainPal. Você pode escanear o QR Code e finalizar o pagamento? Valor: %1$s Obrigado!
+[20844] com BrainPal
+[20883] Toque em BrainPal
+[20884] Abra o BrainPal
+[20885] Ativar Usar BrainPal
+[20890] Ative o botão Usar BrainPal e toque em Permitir
+[20892] Ative a opção Usar BrainPal
+[20894] Voltar para o BrainPal
+[20895] Ativar início automático do BrainPal
+[20896] Selecione BrainPal e ative a chave
+[20910] Volte pro BrainPal pra terminar a configuração.
+[20912] Escolha o BrainPal na lista de apps de Acesso ao uso.
+[20933] Ajude outras pessoas a achar o BrainPal
+[20936] Os reels fecham agora. Libere %1$d no BrainPal. Próxima liberação %2$s depois.
+[20951] Fechado agora · libere no BrainPal
+[20968] Curtindo o Brainpal com os amigos?
+[20983] Minha conta de reels hoje. Duvido você bater. brainpalapp.ai
+[20984] Minha conta de reels hoje: %1$d. Estou rolando menos com o BrainPal. Bora junto?
+[20985] BRAINROT
+[20986] O BrainPal mostra quantos reels você viu pra você mandar no controle.
+[20991] Fechado agora · desbloqueie no BrainPal
+[20993] desbloqueie no BrainPal
+[20999] Fechado até %1$s · depois desbloqueie no BrainPal
+[21006] Reels estão fechados · desbloqueie no BrainPal
+[21045] Abrir BrainPal
+[21068] Acessibilidade: deixa o BrainPal detectar e contar os reels que você vê.
+[21069] Início automático: faz o BrainPal abrir junto com o celular pra seu contador de reels estar sempre pronto.
+[21070] Segundo plano: deixa o BrainPal rodando em segundo plano pra seu contador de reels seguir atualizando.
+[21071] Mostrar sobre outros apps: deixa o BrainPal exibir seu contador de reels por cima.
+[21076] Pop-up na tela: deixa o BrainPal avisar quando você já rolou demais.
+[21111] O BrainPal
+[21121] Eu não uso mais o BrainPal
+[21135] Valeu por fazer parte da missão do BrainPal de reduzir o doomscrolling.
+[21155] O BrainPal segurou esses pra você.
+[21165] O Pro continua por %1$s a partir de %2$s. Cancele quando quiser no BrainPal antes disso.
+[21173] Voltar pro BrainPal
+[21174] Bem-vindo ao BrainPal!
+[21189] Onde você conheceu o BrainPal?
+[21190] Não deu pra confirmar se o widget foi adicionado. Toque e segure na tela inicial, abra Widgets e adicione o BrainPal.
+[21191] Não deu pra abrir o atalho de widget. Toque e segure na tela inicial, abra Widgets e adicione o BrainPal.
+[21238] das pessoas no BrainPal, por dia
+[21239] Você vs todo mundo no BrainPal
+[21243] Meu Reels Wrapped no BrainPal
+[21264] BrainPal a besoin de l’accessibilité pour repérer les formats courts, compter les reels, les bloquer et te montrer des mèmes dans ta langue.
+[21267] BrainPal a besoin de l’accès accessibilité pour repérer les formats courts, compter les reels, les bloquer et te montrer des mèmes dans ta langue.
+[21270] Brainpal s’est arrêté
+[21275] Pause du blocage Brainpal : désactivée
+[21276] Pause du blocage Brainpal : activée
+[21307] Garde %1$s sur ton compte bancaire lié à UPI pour le %2$s afin que ton BrainPal Pro continue.
+[21308] Paiement BrainPal Pro bientôt
+[21310] Ton essai BrainPal
+[21380] %1$s n'a pas ouvert BrainPal aujourd'hui
+[21392] Battle BrainPal
+[21530] BrainPal Plus en un geste
+[21652] BrainPal a arrêté de compter
+[21654] Désactivez puis réactivez BrainPal dans Accessibilité
+[21666] Touche une fois pour que BrainPal recompte.
+[21734] Avant que BrainPal commence à compter,
+[21781] Salut, je suis **BrainPal**
+[21782] Salut BrainPal
+[21787] BrainPal **arrête le scroll**
+[21854] BrainPal **bloque les reels**
+[21930] Qu’est-ce que tu aimerais voir dans BrainPal ?
+[21941] BrainPal ne fait que
+[21958] Utilise BrainPal 3 jours et toi et %1$s aurez 7 jours de Pro.
+[21959] Ouvre BrainPal pour voir.
+[22028] Rejoins-moi sur BrainPal et voyons qui scrolle le moins !
+[22035] ID BrainPal de l’invitant
+[22050] Je scrolle moins avec BrainPal. Tu viens ?
+[22057] Bienvenue sur BrainPal
+[22085] Les reels te bouffent la journée. Verrouille-les avec BrainPal.
+[22094] BrainPal ne peut pas détecter les reels sans ces autorisations
+[22095] Corrige les autorisations pour que BrainPal détecte les reels.
+[22097] Autorise toutes les permissions pour continuer à utiliser BrainPal
+[22114] Alerte quand Brainpal s’arrête parce qu’une autorisation essentielle a été désactivée
+[22148] Noter BrainPal
+[22255] BrainPal compte seulement les reels.
+[22286] BrainPal coûte
+[22288] de réduction sur BrainPal Pro
+[22307] Salut ! J’essaie d’arrêter le doomscrolling avec BrainPal. Tu peux finaliser le paiement avec ce lien, stp ? %1$s Montant : %2$s Merci !
+[22308] Salut ! J’essaie d’arrêter le doomscrolling avec BrainPal. Tu peux scanner le QR code et finaliser le paiement, stp ? Montant : %1$s Merci !
+[22320] avec BrainPal
+[22359] Appuie sur BrainPal
+[22360] Ouvrez « BrainPal »
+[22361] Activer « Utiliser BrainPal »
+[22363] Appuyer sur « BrainPal »
+[22367] Appuie sur « BrainPal »
+[22368] Active le bouton « Utiliser BrainPal » et appuie sur « Autoriser »
+[22371] Appuie sur « BrainPal »
+[22372] Active le bouton « Utiliser BrainPal »
+[22374] Retour à BrainPal
+[22375] Activer le démarrage auto pour BrainPal
+[22376] Sélectionne BrainPal et active le bouton
+[22377] Revenir à BrainPal
+[22389] Sélectionnez BrainPal et activez le bouton
+[22390] Ouvre « BrainPal »
+[22392] Touchez « BrainPal »
+[22395] Reviens dans BrainPal pour finir la configuration.
+[22397] Choisis BrainPal dans la liste Accès aux données d'utilisation.
+[22417] Aide d'autres à trouver BrainPal
+[22421] Les reels se ferment maintenant. Débloque-en %1$d dans BrainPal. Prochain déblocage %2$s plus tard.
+[22436] Fermé maintenant · débloque dans BrainPal
+[22453] Tu kiffes Brainpal avec tes potes ?
+[22468] Mon addition de reels aujourd'hui. Fais mieux si tu peux. brainpalapp.ai
+[22469] Mon addition de reels aujourd'hui : %1$d. Je scrolle moins avec BrainPal. Tu viens ?
+[22470] BRAINROT
+[22471] BrainPal compte tes reels pour que tu gardes la main.
+[22476] Fermé · déverrouille dans BrainPal
+[22478] déverrouille dans BrainPal
+[22484] Fermé jusqu'à %1$s · puis déverrouille dans BrainPal
+[22491] Les reels sont fermés · déverrouille dans BrainPal
+[22530] Ouvrir BrainPal
+[22546] Sceller celui de demain
+[22547] Sceller
+[22551] Scellé jusqu’à %1$s
+[22554] Accessibilité : permet à BrainPal de repérer et compter les reels que tu regardes.
+[22555] Démarrage auto : lance BrainPal avec ton téléphone pour que ton compteur de reels soit toujours prêt.
+[22556] Arrière-plan : laisse BrainPal tourner en fond pour que ton compteur de reels reste à jour.
+[22557] Afficher par‑dessus les autres apps : permet à BrainPal de montrer ton compteur de reels partout.
+[22561] Autoriser les pop-up : permet à BrainPal d’afficher des rappels quand tu scrolles trop longtemps.
+[22596] BrainPal
+[22606] J’utilise plus BrainPal
+[22619] Merci de soutenir la mission de BrainPal : en finir avec le doomscrolling pour tout le monde.
+[22640] BrainPal les a stoppés pour toi.
+[22650] Pro continue à %1$s à partir du %2$s. Annule quand tu veux dans BrainPal avant cette date.
+[22658] Bienvenue sur BrainPal !
+[22673] Où as-tu découvert BrainPal ?
+[22675] Impossible de vérifier l’ajout du widget. Fais un appui long sur l’écran d’accueil, ouvre Widgets, puis ajoute BrainPal.
+[22676] Impossible d’ouvrir l’ajout de widget. Fais un appui long sur l’écran d’accueil, ouvre Widgets, puis ajoute BrainPal.
+[22724] des gens sur BrainPal, par jour
+[22725] Toi contre tout BrainPal
+[22729] Mon Reels Wrapped sur BrainPal
+[22751] BrainPal이 쇼츠·릴 감지와 차단, 내 언어 밈 보여주기를 위해 접근성 데이터 사용 권한이 필요해요.
+[22754] BrainPal이 쇼츠·릴을 감지하고 개수를 세고 차단하고, 내 언어로 밈을 보여주려면 접근성 권한이 필요해요.
+[22796] BrainPal Pro가 이어지도록 %2$s 결제에 맞춰 UPI 연결 계좌에 %1$s 이상 준비해 주세요.
+[22797] BrainPal Pro 결제 예정
+[22798] BrainPal 체험
+[22865] %1$s 님이 오늘 BrainPal을 안 열었어요
+[22877] BrainPal 배틀
+[23020] BrainPal Plus까지 한 번만 탭
+[23141] BrainPal이 카운트를 멈췄어요
+[23143] 접근성에서 BrainPal을 껐다가 다시 켜세요
+[23155] 한 번 탭하면 BrainPal이 다시 카운트해요.
+[23226] BrainPal이 세기 시작하기 전에
+[23275] 안녕하세요, **BrainPal**이에요
+[23276] 안녕, BrainPal
+[23282] BrainPal이 **스크롤을 멈추고**
+[23347] BrainPal이 **릴스를 잠가요**
+[23409] BrainPal에서 뭐가 있었으면 좋겠어요?
+[23420] BrainPal은
+[23437] BrainPal을 3일 쓰면 나와 %1$s님 둘 다 Pro 7일.
+[23438] BrainPal을 열어 확인하세요.
+[23501] BrainPal 같이 쓰자! 누가 덜 스크롤하는지 겨뤄보자! %1$s
+[23508] 초대한 BrainPal 사용자 ID
+[23522] BrainPal로 스크롤을 줄이고 있어. 같이 할래?
+[23529] BrainPal에 오신 걸 환영해요
+[23556] 릴스가 하루를 다 먹고 있어. BrainPal로 잠가.
+[23565] BrainPal 권한을 켜서 릴 감지하기
+[23567] BrainPal 계속 쓰려면 모든 권한을 허용해 주세요
+[23619] BrainPal 평가하기
+[23721] BrainPal은 릴스만 세요.
+[23752] BrainPal에 드는 비용
+[23754] BrainPal Pro 할인
+[23786] BrainPal과 함께
+[23824] BrainPal 선택
+[23825] ‘BrainPal’ 열기
+[23833] ‘BrainPal’을 탭하세요
+[23834] ‘BrainPal 사용’ 스위치를 켜고 ‘허용’을 눌러주세요
+[23838] ‘BrainPal 사용’ 스위치 켜기
+[23840] BrainPal로 돌아가기
+[23841] BrainPal 자동 실행 켜기
+[23842] BrainPal을 선택하고 토글을 켜세요
+[23854] BrainPal 선택 후 스위치 켜기
+[23858] BrainPal로 돌아와 설정을 마무리해 주세요.
+[23860] 사용 기록 액세스 앱 목록에서 BrainPal을 선택해 주세요.
+[23879] 다른 사람도 BrainPal을 찾게 도와줘
+[23883] 지금 릴스가 닫혀요. BrainPal에서 %1$d개를 열어요. 다음 열기는 %2$s 뒤예요.
+[23900] 지금 닫힘 · BrainPal에서 열기
+[23933] 오늘 내 릴스 계산서. 이길 수 있으면 이겨 봐. brainpalapp.ai
+[23934] 오늘 내 릴스 계산서: %1$d개. BrainPal로 스크롤을 줄이고 있어. 같이 할래?
+[23937] BrainPal이 릴 개수를 보여줘서 스스로 멈출 수 있어요
+[23942] BrainPal에서 열기
+[23945] %1$s까지 닫힘 · 그다음 BrainPal에서 열기
+[23951] 릴스 닫힘 · BrainPal에서 열기
+[23993] BrainPal 열기
+[24019] 접근성: BrainPal이 시청한 릴을 감지하고 개수를 셀 수 있게 해요.
+[24020] 자동 실행: 기기 켤 때마다 BrainPal도 같이 켜져서 릴 카운트가 항상 준비돼요.
+[24061] BrainPal이
+[24106] BrainPal이 대신 막아줬어요.
+[24116] %2$s부터 Pro가 %1$s 요금으로 이어져요. 그 전에 BrainPal에서 언제든 해지할 수 있어요.
+[24138] BrainPal을 어디서 알게 됐나요?
+[24139] 위젯 추가를 확인하지 못했어요. 홈 화면을 길게 눌러 ‘위젯’에서 BrainPal을 다시 추가해 주세요.
+[24140] 위젯 추가 창을 열 수 없어요. 홈 화면을 길게 눌러 위젯에서 BrainPal을 추가해 주세요.
+[24151] BrainPal · 릴스 결산
+[24188] BrainPal 사용자 중 (하루 기준)
+[24189] 나 vs BrainPal 모든 사람
+[24193] BrainPal에서 본 내 릴스 결산
+[24216] BrainPal necesita acceso a los datos de accesibilidad para detectar contenido corto, contar reels, poder bloquearlos y mostrarte memes en tu idioma.
+[24219] BrainPal necesita acceso a los datos de accesibilidad para detectar contenido corto, contar reels, bloquearlos y mostrarte memes en tu idioma.
+[24222] Brainpal se ha detenido
+[24226] Pausar bloqueo de Brainpal: Desactivado
+[24227] Pausar bloqueo de Brainpal: Activado
+[24255] Ten %1$s en tu cuenta bancaria vinculada a UPI para el %2$s y así sigue tu BrainPal Pro.
+[24256] Pago de BrainPal Pro pronto
+[24257] Tu prueba de BrainPal
+[24324] %1$s no ha abierto BrainPal hoy
+[24466] BrainPal Plus a un toque
+[24584] BrainPal dejó de contar
+[24586] Desactiva y vuelve a activar BrainPal en Accesibilidad
+[24598] Toca una vez para que BrainPal vuelva a contar.
+[24663] Antes de que BrainPal empiece a contar,
+[24711] Hola, soy **BrainPal**
+[24712] Hola, BrainPal
+[24717] BrainPal **frena el scroll**
+[24779] BrainPal **bloquea los reels**
+[24851] ¿Qué te gustaría ver en BrainPal?
+[24862] BrainPal solo
+[24879] Usa BrainPal 3 días y tú y %1$s tendréis 7 días de Pro.
+[24880] Abre BrainPal para verlo.
+[24943] Únete a BrainPal y veamos quién hace menos scroll. %1$s
+[24951] ID de usuario BrainPal que invita
+[24966] Estoy scrolleando menos con BrainPal. ¿Te unes?
+[24972] Bienvenido a BrainPal
+[24999] Los reels se comen tu día. Bloquéalos con BrainPal.
+[25005] BrainPal no puede contar reels sin estos permisos
+[25006] Activa los permisos para que BrainPal detecte reels.
+[25008] Concede todos los permisos para seguir usando BrainPal
+[25024] Avisos cuando Brainpal deja de funcionar porque le quitaste un permiso necesario
+[25057] Valorar BrainPal
+[25153] BrainPal solo cuenta reels.
+[25182] BrainPal cuesta
+[25184] de descuento en BrainPal Pro
+[25200] ¡Hey! Estoy intentando dejar el doomscrolling con BrainPal. ¿Puedes completar el pago con este enlace? %1$s Importe: %2$s ¡Gracias!
+[25201] ¡Hola! Estoy intentando dejar el doomscrolling con BrainPal. ¿Puedes escanear el código QR y completar el pago? Importe: %1$s ¡Gracias!
+[25213] con BrainPal
+[25249] Toca BrainPal
+[25250] Abre «BrainPal»
+[25251] Activa «Usar BrainPal»
+[25253] Toca «BrainPal»
+[25258] Activa «Usar BrainPal» y toca «Permitir»
+[25260] Activa la opción «Usar BrainPal»
+[25262] Volver a BrainPal
+[25263] Activa el inicio automático de BrainPal
+[25264] Elige BrainPal y activa el interruptor
+[25271] Vuelve a BrainPal
+[25279] Vuelve a BrainPal para terminar la configuración.
+[25281] Elige BrainPal en la lista de apps de Acceso a datos de uso.
+[25301] Ayuda a otros a encontrar BrainPal
+[25304] Los reels se cierran ya. Desbloquea %1$d en BrainPal. El siguiente, %2$s después.
+[25317] Cerrado ahora · desbloquea en BrainPal
+[25333] ¿Disfrutando Brainpal con amigos?
+[25348] Mi cuenta de reels de hoy. Supérala si puedes. brainpalapp.ai
+[25349] Mi cuenta de reels de hoy: %1$d. Estoy scrolleando menos con BrainPal. ¿Te unes?
+[25350] BrainPal te enseña cuántos reels ves para que mandes tú
+[25356] desbloquea en BrainPal
+[25361] Cerrado hasta las %1$s · luego desbloquea en BrainPal
+[25368] Los reels están cerrados · desbloquea en BrainPal
+[25424] Accesibilidad: permite a BrainPal detectar y contar los reels que ves.
+[25425] Inicio automático: hace que BrainPal se abra con el móvil para que tu contador de reels siempre esté listo.
+[25426] Segundo plano: deja que BrainPal siga activo y tu contador de reels se actualice solo.
+[25427] Mostrar sobre otras apps: permite a BrainPal enseñar tu contador de reels encima.
+[25431] Mostrar pop-up: permite que BrainPal te avise cuando lleves demasiado rato haciendo scroll.
+[25466] BrainPal
+[25475] Ya no uso BrainPal
+[25488] Gracias por apoyar la misión de BrainPal de reducir el doomscrolling.
+[25507] BrainPal los frenó por ti.
+[25516] Pro sigue a %1$s desde el %2$s. Cancela antes cuando quieras en BrainPal.
+[25523] ¡Bienvenido a BrainPal!
+[25537] ¿Dónde conociste BrainPal?
+[25538] No se ha podido confirmar el widget. Mantén pulsada la pantalla de inicio, abre Widgets y añade BrainPal.
+[25539] No se pudo abrir el aviso para añadir el widget. Mantén pulsada la pantalla de inicio, entra en Widgets y añade BrainPal.
+[25586] de la gente en BrainPal, por día
+[25587] Tú contra todo BrainPal
+[25591] Mi Reels Wrapped en BrainPal
+[25613] BrainPal ha bisogno dei permessi di accessibilità per riconoscere i contenuti brevi, contare i reel, bloccarli e mostrarti meme nella tua lingua.
+[25616] BrainPal usa i dati di accessibilità per riconoscere i contenuti brevi, contare i reel, bloccarli e mostrarti meme nella tua lingua.
+[25619] Brainpal si è fermato
+[25624] Pausa blocco Brainpal: disattiva
+[25625] Pausa blocco Brainpal: attiva
+[25655] Tieni %1$s sul conto collegato a UPI per il %2$s, così BrainPal Pro continua.
+[25656] Pagamento BrainPal Pro in arrivo
+[25657] La tua prova di BrainPal
+[25726] %1$s oggi non ha aperto BrainPal
+[25738] Sfida BrainPal
+[25876] BrainPal Plus a un tocco
+[25991] BrainPal ha smesso di contare
+[25993] Disattiva e riattiva BrainPal in Accessibilità
+[26005] Tocca una volta perché BrainPal torni a contare.
+[26075] Prima che BrainPal inizi a contare,
+[26122] Ciao, sono **BrainPal**
+[26123] Ciao BrainPal
+[26128] BrainPal **ferma lo scroll**
+[26195] BrainPal **blocca i reel**
+[26271] Cosa ti piacerebbe vedere in BrainPal?
+[26283] BrainPal si limita a
+[26300] Usa BrainPal 3 giorni e tu e %1$s avete 7 giorni di Pro.
+[26301] Apri BrainPal per vederlo.
+[26365] Vieni su BrainPal e vediamo chi scrolla di meno! %1$s
+[26372] ID utente BrainPal invitante
+[26387] Sto scrollando meno con BrainPal. Ti unisci?
+[26394] Benvenuto su BrainPal
+[26422] I reel ti mangiano la giornata. Bloccali con BrainPal.
+[26431] BrainPal non può rilevare i reel senza questi permessi
+[26432] Sistema i permessi per far rilevare i reel a BrainPal.
+[26434] Concedi tutti i permessi per continuare a usare BrainPal
+[26451] Ti avvisa se Brainpal smette di funzionare perché hai tolto un permesso
+[26484] Valuta BrainPal
+[26586] BrainPal conta solo i reel.
+[26615] BrainPal costa
+[26617] di sconto su BrainPal Pro
+[26634] Ehi! Sto cercando di smettere di doomscrollare con BrainPal. Puoi completare il pagamento da questo link? %1$s Importo: %2$s Grazie!
+[26635] Ehi! Sto cercando di smettere di doomscrollare con BrainPal. Puoi scansionare il QR code e completare il pagamento? Importo: %1$s Grazie!
+[26685] Tocca BrainPal
+[26686] Apri BrainPal
+[26687] Attiva Usa BrainPal
+[26689] Tocca su BrainPal
+[26694] Attiva l’interruttore Usa BrainPal e tocca Consenti
+[26696] Attiva l’interruttore Usa BrainPal
+[26698] Torna a BrainPal
+[26699] Attiva l’avvio automatico per BrainPal
+[26700] Seleziona BrainPal e attiva l’interruttore
+[26715] Torna su BrainPal per completare la configurazione.
+[26717] Seleziona BrainPal nell'elenco Accesso ai dati di utilizzo.
+[26738] Aiuta altri a trovare BrainPal
+[26741] I reels si chiudono ora. Sbloccane %1$d in BrainPal. Prossimo sblocco %2$s dopo.
+[26756] Chiuso ora · sblocca in BrainPal
+[26773] Ti stai divertendo con Brainpal e gli amici?
+[26789] Il mio conto di reel di oggi. Battilo, se ci riesci. brainpalapp.ai
+[26790] Il mio conto di reel di oggi: %1$d. Sto scrollando meno con BrainPal. Ti unisci?
+[26791] BRAINROT
+[26793] BrainPal ti mostra quanti reel guardi, così resti tu al comando.
+[26798] sblocca in BrainPal
+[26804] Chiuso fino alle %1$s · poi sblocca in BrainPal
+[26810] I reel sono chiusi · sblocca in BrainPal
+[26870] Accessibilità: permette a BrainPal di rilevare e contare i reel che guardi.
+[26871] Avvio automatico: fa partire BrainPal con il telefono così il conteggio dei reel è sempre pronto.
+[26872] Background: lascia BrainPal attivo in background così il conteggio dei reel si aggiorna da solo.
+[26873] Mostra sopra le altre app: permette a BrainPal di tenere il conteggio dei reel in sovrimpressione.
+[26877] Mostra popup: permette a BrainPal di avvisarti quando stai scrollando da troppo.
+[26912] BrainPal
+[26922] Non uso più BrainPal
+[26936] Grazie per dare una mano alla missione di BrainPal: meno doomscrolling per tutti.
+[26958] BrainPal li ha fermati per te.
+[26968] Pro continua a %1$s dal %2$s. Puoi disdire quando vuoi in BrainPal prima di allora.
+[26976] Benvenuto su BrainPal!
+[26992] Dove hai scoperto BrainPal?
+[26993] Non riesco a capire se il widget è stato aggiunto. Tieni premuto sulla home, apri Widget e aggiungi BrainPal.
+[26994] Impossibile aprire l’aggiunta del widget. Tieni premuto sulla home, vai su Widget e aggiungi BrainPal.
+[27041] delle persone su BrainPal, al giorno
+[27042] Tu contro tutti su BrainPal
+[27046] Il mio Reels Wrapped su BrainPal

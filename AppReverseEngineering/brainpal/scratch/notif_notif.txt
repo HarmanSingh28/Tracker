@@ -1,0 +1,109 @@
+[52] Are you choosing this, or just slipping again?
+[69] Keeping it low
+[83] You're keeping it in check
+[87] You've been at this a while
+[159] It's creeping up
+[2491] %1$d more day to a %2$d-day streak
+[2492] %1$d more days to a %2$d-day streak
+[2558] %1$d more than this time yesterday. Take a break?
+[3194] %1$d hari lagi menuju streak %2$d hari
+[4720] Event notifications: Off
+[4721] Event notifications: On
+[4751] %1$s on %2$s, we’ll remind you on %3$s. Cancel anytime here.
+[4835] Nudge %1$s
+[4950] Hide event notifications
+[4951] Show event notifications
+[4967] Take a break?
+[4992] Remind me later
+[4993] We'll remind you at %1$s
+[5009] To connect your account, open the Facebook app on your mobile device and check for notifications.
+[5071] Stay under it to build a streak.
+[5072] Set your daily limit
+[5073] Change daily limit
+[5083] Daily limit
+[5088] Set a daily limit first.
+[5153] Lock reminders are off
+[5156] Setup alerts
+[5169] New streak starts today
+[5170] Your %1$d-day streak can be saved
+[5197] Your %1$d-day streak is safe if you stop.
+[5198] Save your %1$d-day streak
+[5199] Start your streak
+[5204] Your streak has started
+[5205] day streak
+[5206] %1$d-day streak
+[5213] Stay under %1$d today to start a new streak.
+[5215] Repair my streak
+[5216] Over %1$d. Save your %2$d-day streak?
+[5232] %1$d-day streak at risk
+[5233] Streak paused. Open to repair.
+[5234] Streak starts tonight
+[5340] Do you get enough time to **follow your dream**?
+[5341] Do you get enough time to **find your dream**?
+[5342] Do you get enough time to **grow your interest**?
+[5535] Repair your streak
+[5544] Streak back to 0
+[5562] Set a daily limit
+[5564] Streak
+[5648] Alert
+[5674] Debug analytics notifications
+[5675] Daily leaderboard updates
+[5679] Push notifications
+[5681] Background service notifications
+[5683] General notifications
+[5685] Countdown reminders for limited time subscription offers
+[5686] Permission Alerts
+[5687] Alerts when Brainpal stops working because a required permission was turned off
+[5717] Your %d-day streak
+[5769] How much time do you spend on Reels/Shorts daily?
+[5778] Pick a daily number that feels okay. We count every reel with you.
+[5845] %1$s is on %2$d. Take a break?
+[5970] From the first day itself this app already started helping me. The UI is amazing ������, and [[the scroll counter feature makes me more aware.]] I can clearly feel myself watching fewer reels.
+[6017] To send daily reels count
+[6018] Notification
+[6029] A warning shows. Wait 10 seconds, then tap “Allow”
+[6157] Set a daily limit to use this
+[6223] Display pop-up: Lets BrainPal show timely reminders when you've been scrolling too long.
+[6236] Daily avg.
+[6249] Daily
+[6286] Thanks for helping BrainPal's mission to help everyone reduce doomscrolling.
+[6307] Daily average
+[6321] We’ll remind you again on %1$s.
+[6326] We’ll remind you.
+[11793] Pour associer votre compte, ouvrez l’app Facebook sur votre appareil mobile et vérifiez les notifications.
+[11857] Alerte
+[13579] Alerta
+[14104] Tetap di bawahnya untuk bangun streak.
+[14196] Streak baru mulai hari ini
+[14197] Streak %1$d hari kamu masih bisa diselamatkan
+[14224] Streak %1$d hari aman kalau kamu berhenti.
+[14225] Selamatkan streak %1$d hari
+[14226] Mulai streak kamu
+[14231] Streak kamu dimulai
+[14233] Streak %1$d hari
+[14240] Tetap di bawah %1$d hari ini untuk mulai streak baru.
+[14242] Perbaiki streak-ku
+[14243] Lewat %1$d. Selamatkan streak %2$d hari?
+[14258] Streak %1$d hari terancam
+[14259] Streak terhenti. Buka untuk perbaiki.
+[14260] Streak mulai malam ini
+[14507] Perbaiki streak
+[14516] Streak kembali ke 0
+[14668] Streak %d harimu
+[16109] Berechtigungs-Alerts
+[17140] Alerty konfiguracji
+[17595] Alerty uprawnień
+[20182] Alertas de configuração
+[20642] Alertas de permissão
+[21284] Notifications d’événements : désactivées
+[21285] Notifications d’événements : activées
+[21498] Masquer les notifications d’événements
+[21499] Afficher les notifications d’événements
+[21656] Alertes de configuration
+[22102] Notifications d’analyses de débogage
+[22106] Notifications push
+[22108] Notifications du service en arrière-plan
+[22110] Notifications générales
+[22113] Alertes d’autorisation
+[22114] Alerte quand Brainpal s’arrête parce qu’une autorisation essentielle a été désactivée
+[22355] Notifications

@@ -1,0 +1,300 @@
+[4690] Never sees your bank, UPI or payment apps
+[4717] Cancel
+[4748] BrainPal Pro payment soon
+[4751] %1$s on %2$s, we’ll remind you on %3$s. Cancel anytime here.
+[4752] %1$s on %2$s. Cancel anytime here.
+[4897] We don’t make any payment
+[4987] Pay through Google Play
+[4996] Payment didn't finish?
+[4999] Payment didn't go through
+[5020] %1$s won't work unless you enable Google Play services.
+[5021] Enable Google Play services
+[5023] %1$s won't run without Google Play services, which are missing from your device.
+[5024] Get Google Play services
+[5025] Google Play services availability
+[5026] Google Play services error
+[5027] %1$s is having trouble with Google Play services. Please try again.
+[5028] %1$s won't run without Google Play services, which are not supported by your device.
+[5030] %1$s won't run unless you update Google Play services.
+[5031] Update Google Play services
+[5032] %1$s won't run without Google Play services, which are currently updating.
+[5033] New version of Google Play services needed. It will update itself shortly.
+[5038] No payment. It counts every reel you watch.
+[5127] Cancel anyway
+[5137] Pro payment didn't go through.
+[5490] Your price today
+[5494] Usual price
+[5616] Refund Policy
+[5847] Pay %1$s once for 1 year. No renewal.
+[5850] No AutoPay · Google Play
+[5851] One payment · no auto-renew
+[5854] Google Play · UPI
+[5856] Share Payment Link
+[5860] Payment Link
+[5866] Payment link is unavailable. Try another payment method.
+[5873] If any amount was deducted, it will be refunded within 5 to 7 days.
+[5875] Choose payment method
+[5877] Stay on this page to complete your purchase
+[5878] Want to go without completing your purchase?
+[5883] Close QR payment
+[5884] UPI payment QR code
+[5887] If you go back now, your payment will be cancelled if it's not completed yet
+[5890] Payments
+[5901] Subscription payment link
+[5902] Payment link copied
+[5903] Copy payment link
+[5905] Payment via
+[5907] Share payment link
+[5909] Couldn’t prepare your payment. Please try again.
+[5914] Payment Processing…
+[5917] Hold on, we’re verifying your payment
+[5918] You’ll get access once the payment is confirmed or any amount deducted will be refunded within 2–4 days.
+[5919] Payment Pending
+[5924] Billed Annually · Cancel Anytime
+[5925] Billed Monthly · Cancel Anytime
+[5962] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please complete the payment using the link?
+[5963] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please scan the QR code and complete the payment?
+[5984] Open Settings → Subscriptions → Cancel. Takes under a minute.
+[5985] How do I cancel?
+[5991] Not for you? Cancel anytime before Day 3. No surprises.
+[5992] Cancel anytime
+[5994] Trial ends and you’re charged %1$s. Cancel anytime before.
+[6003] Purchase cancelled
+[6004] Purchase failed
+[6128] NO REFUNDS.
+[6269] Cancel Subscription
+[6270] Unable to cancel subscription. Please try again.
+[6273] It's out of my price range
+[6276] Subscription cancelled successfully
+[6277] Sad to see you go! Can you tell us why you're cancelling?
+[6285] Refund payment and remove Pro access
+[6287] Purchase success!
+[6290] Don’t go back, we’re verifying your payment
+[6313] 4.4★ · 65k+ reviews on Google Play
+[6315] Cancel trial
+[6323] Pro continues at %1$s from %2$s. Cancel anytime in BrainPal before then.
+[6325] %1$s starts. Cancel anytime before, in Account.
+[6453] Google Play சேவைகளை இயக்கினால் மட்டுமே, %1$s செயல்படும்.
+[6454] Google Play சேவைகளை இயக்கவும்
+[6456] Google Play சேவைகள் இருந்தால் மட்டுமே, %1$s இயங்கும். அவை உங்கள் சாதனத்தில் இல்லை.
+[6457] Google Play சேவைகளைப் பெறவும்
+[6458] கிடைக்கும் Google Play சேவைகள்
+[6459] Google Play சேவைகள் பிழை
+[6460] Google Play சேவைகளில் சிக்கல் ஏற்பட்டதால், %1$s ஆப்ஸை அணுக முடியவில்லை. மீண்டும் முயலவும்.
+[6461] Google Play சேவைகள் இருந்தால் மட்டுமே %1$s ஆப்ஸ் இயங்கும். ஆனால், உங்கள் சாதனத்தில் அவை ஆதரிக்கப்படவில்லை.
+[6463] Google Play சேவைகளைப் புதுப்பிக்கவும்
+[6464] தற்போது புதுப்பிக்கப்படும், Google Play சேவைகள் இருந்தால் மட்டுமே, %1$s செயல்படும்.
+[6465] Google Play சேவைகளின் புதிய பதிப்பு தேவை. அது விரைவில் தானாகவே புதுப்பிக்கப்படும்.
+[6568] %1$s funktioniert erst nach der Aktivierung der Google Play-Dienste.
+[6569] Google Play-Dienste aktivieren
+[6571] Zur Nutzung von %1$s sind die Google Play-Dienste erforderlich, die auf deinem Gerät nicht installiert sind.
+[6572] Google Play-Dienste installieren
+[6573] Verfügbarkeit von Google Play-Diensten
+[6574] Fehler bei Zugriff auf Google Play-Dienste
+[6575] %1$s hat Probleme mit Google Play-Diensten. Bitte versuche es noch einmal.
+[6576] Zur Nutzung von %1$s sind Google Play-Dienste erforderlich, die auf deinem Gerät nicht unterstützt werden.
+[6578] %1$s wird nur ausgeführt, wenn du die Google Play-Dienste aktualisierst.
+[6579] Google Play-Dienste aktualisieren
+[6580] Zur Nutzung von %1$s sind Google Play-Dienste erforderlich, die gerade aktualisiert werden.
+[6581] Eine neue Version der Google Play-Dienste wird benötigt. Diese wird in Kürze automatisch aktualisiert.
+[6944] จ่ายผ่าน Google Play
+[6971] %1$s จะไม่ทำงานจนกว่าคุณจะเปิดใช้บริการ Google Play
+[6972] เปิดใช้บริการ Google Play
+[6974] %1$s จะไม่ทำงานหากไม่มีบริการ Google Play ซี่งไม่มีในอุปกรณ์ของคุณ
+[6975] ติดตั้งบริการ Google Play
+[6976] ความพร้อมใช้งานของบริการ Google Play
+[6977] ข้อผิดพลาดของบริการ Google Play
+[6978] %1$s มีปัญหาเกี่ยวกับบริการของ Google Play โปรดลองอีกครั้ง
+[6979] %1$s จะไม่ทำงานหากไม่มีบริการ Google Play ซึ่งอุปกรณ์ของคุณไม่สนับสนุน
+[6981] %1$s จะไม่ทำงานจนกว่าคุณจะอัปเดตบริการ Google Play
+[6982] อัปเดตบริการ Google Play
+[6983] %1$s จะไม่ทำงานหากไม่มีบริการ Google Play ซึ่งกำลังอัปเดตอยู่ในขณะนี้
+[6984] จำเป็นต้องใช้บริการ Google Play เวอร์ชันใหม่ ซึ่งจะอัปเดตอัตโนมัติในอีกไม่ช้า
+[7754] ไม่มี AutoPay · Google Play
+[8130] 4.4★ · 65k+ รีวิวบน Google Play
+[8528] Trả qua Google Play
+[8554] %1$s sẽ không hoạt động nếu bạn không bật dịch vụ của Google Play.
+[8555] Bật dịch vụ của Google Play
+[8557] %1$s sẽ không chạy nếu không có dịch vụ của Google Play. Thiết bị của bạn bị thiếu dịch vụ này.
+[8558] Cài đặt dịch vụ của Google Play
+[8559] Phạm vi cung cấp Dịch vụ Google Play
+[8560] Lỗi dịch vụ của Google Play
+[8561] %1$s đang gặp sự cố với Dịch vụ Google Play. Hãy thử lại.
+[8562] %1$s sẽ không chạy nếu không có Dịch vụ Google Play. Thiết bị của bạn không hỗ trợ các dịch vụ này.
+[8564] %1$s sẽ không chạy trừ khi bạn cập nhật Dịch vụ Google Play.
+[8565] Cập nhật dịch vụ của Google Play
+[8566] %1$s sẽ không chạy nếu không có dịch vụ của Google Play. Dịch vụ này hiện đang cập nhật.
+[8567] Cần phiên bản mới của dịch vụ Google Play. Dịch vụ sẽ sớm tự động cập nhật.
+[9334] Không AutoPay · Google Play
+[9714] 4.4★ · 65k+ đánh giá trên Google Play
+[9843] Aplikacja %1$s nie będzie działać, jeśli nie włączysz Usług Google Play.
+[9844] Włącz Usługi Google Play
+[9846] %1$s nie będzie działać, jeśli nie zainstalujesz na urządzeniu Usług Google Play.
+[9847] Pobierz Usługi Google Play
+[9848] Dostępność Usług Google Play
+[9849] Błąd Usług Google Play
+[9850] %1$s ma problem z dostępem do Usług Google Play. Spróbuj jeszcze raz.
+[9851] %1$s nie będzie działać bez Usług Google Play, które nie są obecnie obsługiwane przez urządzenie.
+[9853] Aplikacja %1$s nie będzie działać, jeśli nie zaktualizujesz Usług Google Play.
+[9854] Zaktualizuj Usługi Google Play
+[9855] Aplikacja %1$s nie będzie działać bez Usług Google Play, które są obecnie aktualizowane.
+[9856] Wymagana jest nowa wersja Usług Google Play. Wkrótce nastąpi automatyczna aktualizacja.
+[9950] %1$s tidak akan berfungsi jika layanan Google Play tidak diaktifkan.
+[9951] Aktifkan layanan Google Play
+[9953] %1$s tidak akan berjalan tanpa layanan Google Play, yang tidak ada di perangkat Anda.
+[9954] Dapatkan layanan Google Play
+[9955] Ketersediaan layanan Google Play
+[9956] Kesalahan layanan Google Play
+[9957] %1$s mengalami masalah dengan layanan Google Play. Coba lagi.
+[9958] %1$s tidak akan berjalan tanpa layanan Google Play, yang tidak didukung oleh perangkat Anda.
+[9959] %1$s tidak akan berjalan jika layanan Google Play tidak diperbarui.
+[9960] Perbarui layanan Google Play
+[9961] %1$s tidak akan berjalan tanpa layanan Google Play, yang saat ini sedang diperbarui.
+[9962] Perlu versi baru layanan Google Play. Akan segera memperbarui sendiri.
+[10048] Google Play 서비스를 사용하도록 설정해야 %1$s이(가) 작동합니다.
+[10049] Google Play 서비스 사용
+[10051] 기기에 Google Play 서비스가 설치되어 있어야 %1$s이(가) 실행됩니다.
+[10052] Google Play 서비스 설치
+[10053] Google Play 서비스 사용 가능 여부
+[10054] Google Play 서비스 오류
+[10055] %1$s에서 Google Play 서비스를 사용하는 데 문제가 있습니다. 다시 시도하세요.
+[10056] %1$s은(는) Google Play 서비스 없이는 실행되지 않으나, 기기에서 Google Play 서비스를 지원하지 않습니다.
+[10058] Google Play 서비스를 업데이트해야 %1$s이(가) 실행됩니다.
+[10059] Google Play 서비스 업데이트
+[10060] 현재 업데이트 중인 Google Play 서비스가 있어야 %1$s이(가) 실행됩니다.
+[10061] 새 버전의 Google Play 서비스가 필요합니다. 곧 자동으로 업데이트됩니다.
+[10431] ادفع عن طريق Google Play
+[10460] ‏لن يعمل %1$s ما لم يتم تفعيل خدمات Google Play.
+[10461] ‏تفعيل خدمات Google Play
+[10463] ‏لن يتم تشغيل %1$s بدون خدمات Google Play، والتي لا تتوفر على جهازك.
+[10464] ‏الحصول على خدمات Google Play
+[10465] ‏مدى توفّر خدمات Google Play
+[10466] ‏خطأ في خدمات Google Play
+[10467] ‏لدى %1$s مشكلة في خدمات Google Play. يُرجى إعادة المحاولة.
+[10468] ‏لن يتم تشغيل %1$s بدون خدمات Google Play التي لا يوفرها جهازك.
+[10470] ‏لن يتم تشغيل %1$s ما لم يتم تحديث خدمات Google Play.
+[10471] ‏تحديث خدمات Google Play
+[10472] ‏لن يتم تشغيل %1$s بدون خدمات Google Play، والتي يتم تحديثها حاليًا.
+[10473] ‏يجب توفر إصدار جديد من خدمات Google Play. سيتم تحديثها تلقائيًا قريبًا.
+[11268] بدون AutoPay · Google Play
+[11664] 4.4★ · أكثر من 65 ألف تقييم على Google Play
+[12184] Google Play ile öde
+[12211] Google Play hizmetlerini etkinleştirmezseniz %1$s çalışmaz.
+[12212] Google Play hizmetlerini etkinleştirin
+[12214] %1$s, şu anda cihazınızda bulunmayan Google Play hizmetleri olmadan çalışmaz.
+[12215] Google Play hizmetlerini edinin
+[12216] Google Play hizmetlerinin kullanılabilirliği
+[12217] Google Play Hizmetleri hatası
+[12218] %1$s, Google Play hizmetleriyle ilgili sorun yaşıyor. Lütfen tekrar deneyin.
+[12219] %1$s, Google Play hizmetleri olmadan çalışmaz ve bu hizmetler cihazınız tarafından desteklenmiyor.
+[12221] Google Play hizmetlerini güncellemezseniz %1$s çalışmayacak.
+[12222] Google Play hizmetlerini güncelleyin
+[12223] %1$s, şu anda güncellenmekte olan Google Play hizmetleri olmadan çalışmaz.
+[12224] Google Play hizmetlerinin yeni sürümü gerekiyor. Kendisini kısa süre içinde güncelleyecektir.
+[12996] AutoPay yok · Google Play
+[13383] 4,4★ · Google Play’de 65 B+ yorum
+[13521] %1$s no funcionará hasta que no habilites Servicios de Google Play.
+[13522] Habilita Servicios de Google Play
+[13524] %1$s no se ejecutará si los Servicios de Google Play no están instalados en tu dispositivo.
+[13525] Descargar Servicios de Google Play
+[13526] Disponibilidad Servicios de Google Play
+[13527] Error de Servicios de Google Play
+[13528] La aplicación %1$s tiene problemas con los Servicios de Google Play. Vuelve a intentarlo.
+[13529] No es posible ejecutar la aplicación %1$s sin los Servicios de Google Play, que no son compatibles con tu dispositivo.
+[13531] %1$s no funcionará hasta que no actualices Servicios de Google Play.
+[13532] Actualiza Servicios de Google Play
+[13533] %1$s no se ejecutará hasta que finalice la actualización en curso de Servicios de Google Play.
+[13534] Se necesita una nueva versión de Servicios de Google Play. Se actualizará en breve.
+[13607] Cancella query
+[13633] %1$s non funzionerà se non attivi Google Play Services.
+[13634] Attiva Google Play Services
+[13636] L'app %1$s non funzionerà senza Google Play Services, non presente sul tuo dispositivo.
+[13637] Installa Google Play Services
+[13638] Disponibilità di Google Play Services
+[13639] Errore Google Play Services
+[13640] %1$s sta riscontrando problemi con Google Play Services. Riprova.
+[13641] %1$s non funzionerà senza Google Play Services, non supportati dal tuo dispositivo.
+[13643] %1$s non funzionerà se non aggiorni Google Play Services.
+[13644] Aggiorna Google Play Services
+[13645] %1$s non funzionerà senza Google Play Services, attualmente in fase di aggiornamento.
+[13646] È richiesta una nuova versione di Google Play Services. L'aggiornamento automatico verrà eseguito a breve.
+[14056] Bayar lewat Google Play
+[14580] Kebijakan Refund
+[14782] Tanpa AutoPay · Google Play
+[14981] TIDAK ADA REFUND.
+[15132] Refund pembayaran dan cabut akses Pro
+[15153] 4,4★ · 65 rb+ ulasan di Google Play
+[15520] Über Google Play zahlen
+[16261] Kein AutoPay · Google Play
+[16632] 4,4★ · 65.000+ Bewertungen auf Google Play
+[16777] Oceń nas w Google Play
+[17008] Zapłać przez Google Play
+[17739] Bez AutoPay · Google Play
+[18112] 4,4★ · Ponad 65 tys. opinii w Google Play
+[18495] Google Play-ல கட்டுங்க
+[19257] AutoPay இல்ல · Google Play
+[19258] ஒரே தடவை பேமெண்ட் · தானா renew ஆகாது
+[19323] செட்டிங்ஸ் → Subscriptions → Cancel சென்று ரத்து செய்யலாம். ஒரு நிமிஷம் கூட ஆகாது.
+[19324] எப்படி cancel பண்ணலாம்?
+[19662] 4.4★ · 65k+ விமர்சனங்கள் Google Play-ல்
+[19791] Cancelar
+[19821] %1$s em %2$s, a gente te lembra em %3$s. Cancele quando quiser aqui.
+[19822] %1$s em %2$s. Cancele quando quiser aqui.
+[20037] Pague pelo Google Play
+[20050] Aprove o AutoPay uma vez no %1$s. Você pode cancelar lá quando quiser.
+[20053] %1$s só funciona com o Google Play Services ativado.
+[20054] Ativar o Google Play Services
+[20055] O app %1$s não funciona sem o Google Play Services, o qual não está instalado no seu dispositivo.
+[20056] Instalar o Google Play Services
+[20057] Disponibilidade do Google Play Services
+[20058] Erro do Google Play Services
+[20059] O app %1$s está com problemas com o Google Play Services. Tente novamente.
+[20060] O app %1$s não funciona sem o Google Play Services, o qual não é compatível com seu dispositivo.
+[20062] %1$s só funciona com uma versão atualizada do Google Play Services.
+[20063] Atualizar o Google Play Services
+[20064] %1$s não funciona sem o Google Play Services, o qual está sendo atualizado no momento.
+[20065] É necessária uma nova versão do Google Play Services. Ele será atualizado em breve.
+[20152] Cancelar mesmo assim
+[20787] Sem AutoPay · Google Play
+[20795] Cobrança anual · Cancele quando quiser
+[20796] Cobrado mensalmente · Cancele quando quiser
+[20845] Abra Configurações → Assinaturas → Cancelar. Leva menos de 1 min.
+[20846] Como cancelar?
+[20852] Não curtiu? Cancele quando quiser antes do Dia 3. Sem surpresas.
+[20853] Cancele quando quiser
+[20855] O teste acaba e você paga %1$s. Cancele antes, se quiser.
+[20864] Compra cancelada
+[21118] Cancelar assinatura
+[21119] Não foi possível cancelar a assinatura. Tente de novo.
+[21125] Assinatura cancelada com sucesso
+[21126] Poxa, que pena te ver indo! Conta pra gente por que você tá cancelando?
+[21154] 4,4★ · 65k+ avaliações na Google Play
+[21156] Cancelar teste
+[21165] O Pro continua por %1$s a partir de %2$s. Cancele quando quiser no BrainPal antes disso.
+[21167] %1$s começa. Cancele quando quiser antes, em Conta.
+[21526] Payer via Google Play
+[22263] Sans AutoPay · Google Play
+[23016] Google Play로 결제
+[23729] AutoPay 없음 · Google Play
+[24258] %1$s el %2$s; te avisaremos el %3$s. Cancela aquí cuando quieras.
+[24259] %1$s el %2$s. Cancela aquí cuando quieras.
+[24462] Paga con Google Play
+[24558] Cancelar de todos modos
+[25159] Sin AutoPay · Google Play
+[25167] Cobro anual · Cancela cuando quieras
+[25168] Cobro mensual · Cancela cuando quieras
+[25214] Ajustes → Suscripciones → Cancelar. Menos de un minuto.
+[25215] ¿Cómo cancelo?
+[25221] ¿No es para ti? Cancela cuando quieras antes del día 3. Sin sorpresas.
+[25222] Cancela cuando quieras
+[25224] La prueba acaba y se te cobra %1$s. Cancela antes cuando quieras.
+[25472] Cancelar suscripción
+[25473] No se ha podido cancelar la suscripción. Inténtalo de nuevo.
+[25478] Suscripción cancelada
+[25479] Nos da pena que te vayas. ¿Nos cuentas por qué cancelas?
+[25506] 4,4★ · Más de 65k reseñas en Google Play
+[25508] Cancelar prueba
+[25516] Pro sigue a %1$s desde el %2$s. Cancela antes cuando quieras en BrainPal.
+[25518] Empieza %1$s. Cancela antes cuando quieras, en Cuenta.
+[26593] Niente AutoPay · Google Play
+[26957] 4,4★ · Oltre 65.000 recensioni su Google Play

@@ -1,0 +1,1738 @@
+[4653] Reels you watch now are not counted.
+[4654] Counting just stopped
+[4655] Turn counting on
+[4656] Navigate home
+[4657] Navigate up
+[4658] More options
+[4659] Done
+[4660] See all
+[4661] Choose an app
+[4662] OFF
+[4663] ON
+[4664] Alt+
+[4665] Ctrl+
+[4666] delete
+[4667] enter
+[4668] Function+
+[4669] Meta+
+[4670] Shift+
+[4671] space
+[4672] Sym+
+[4673] Menu+
+[4674] Search…
+[4675] Clear query
+[4676] Search query
+[4677] Search
+[4678] Submit query
+[4679] Voice search
+[4680] Share with
+[4681] Share with %s
+[4682] Collapse
+[4683] You're already battling %1$s
+[4684] Accept Battle
+[4686] Got It
+[4687] %1$s invited you to a Scroll Battle
+[4688] Battle started with %1$s
+[4689] Not now
+[4690] Never sees your bank, UPI or payment apps
+[4691] Never reads what you type
+[4692] Everything stays on your phone
+[4693] Works only inside Instagram, Facebook and YouTube
+[4694] Sees only which app is open and when you swipe past a reel
+[4695] Not sure about this permission?
+[4696] Okay, turn it on
+[4697] Accept
+[4698] Deny
+[4699] BrainPal requires access to accessibility data to detect short-form content, count reels, block them, and show memes in your language.
+[4700] Accessibility data never leaves your phone.
+[4701] Allow Accessibility permission to count reels
+[4704] Tap here to enable
+[4705] Please give permission to start counting reels
+[4706] Brainpal stopped working
+[4707] Retry
+[4708] Language
+[4709] Ask friends which app I scroll
+[4710] Back offer reset
+[4711] Pause Brainpal blocking: Off
+[4712] Pause Brainpal blocking: On
+[4713] Claim %1$d%% Off
+[4714] Claim your offer
+[4715] Counter size
+[4716] This will permanently delete all your data from the server and clear the app. This action cannot be undone.
+[4717] Cancel
+[4718] Delete all data?
+[4719] Delete
+[4720] Event notifications: Off
+[4721] Event notifications: On
+[4722] Friends
+[4723] Legal
+[4724] Login
+[4725] Login/Create An Account
+[4726] Logout
+[4727] Are you sure you want to logout?
+[4728] Yes, Logout
+[4729] Logging out...
+[4730] Manage your subscription
+[4731] Old Reels Block: Off
+[4732] Old Reels Block: On
+[4733] Pro
+[4734] Science backed way to stop
+[4735] Rate us on playstore
+[4736] Rating prompt test reset
+[4737] Reset back offer
+[4738] Reset rating prompt test
+[4739] Send Feedback
+[4740] Subscribe To Pro
+[4741] User
+[4742] Version %1$s
+[4743] %1$d friends guessed (%2$d correct)
+[4744] Widgets
+[4745] See brain state in homepage
+[4746] androidx.startup
+[4747] Keep %1$s in your UPI-linked bank account for %2$s so your BrainPal Pro continues.
+[4748] BrainPal Pro payment soon
+[4749] Manage subscription
+[4750] Your BrainPal trial
+[4751] %1$s on %2$s, we’ll remind you on %3$s. Cancel anytime here.
+[4752] %1$s on %2$s. Cancel anytime here.
+[4753] BrainPal
+[4754] A new version is ready. Restart to apply.
+[4755] Restart
+[4756] Autofill
+[4757] Continue
+[4758] No, I didn't
+[4759] Try Again & Open Settings
+[4760] Have you given the above permission?
+[4761] Yes, I granted the permission.
+[4762] Invest %1$s in Yourself
+[4763] per year
+[4764] Ends in
+[4765] %1$d%% discount
+[4766] One-time
+[4767] just for you!
+[4768] Claim %1$d%% off
+[4769] per year after trial
+[4770] 1 year · pay once
+[4771] Add Friends
+[4772] Add
+[4773] Today
+[4774] Yesterday
+[4775] Delete friend
+[4776] Battle data with %1$s will be deleted and you'll have to send an invite to add again.
+[4777] Friend deleted
+[4778] Delete %1$s from your friend list?
+[4779] Your Friend
+[4780] Uninstalled
+[4781] Invite
+[4783] Invite your Crush ❤️
+[4790] Challenge Your Friend
+[4791] Flex your scroll count
+[4792] Challenge
+[4793] You and %1$s were not battling on this day.
+[4794] Win it back today?
+[4795] %1$s beat you yesterday
+[4796] Fewer reels than them. Keep it up.
+[4798] Climb a spot today?
+[4799] You came %1$s of %2$d yesterday
+[4800] Fewest reels of everyone. Keep the crown.
+[4802] %1$d ahead of %2$s
+[4803] %1$d reels behind %2$s
+[4804] %1$d behind %2$s
+[4805] Yesterday's champ
+[4806] Defend your crown
+[4807] %1$s hasn't opened today
+[4808] %1$s of %2$d
+[4809] Tied %1$s
+[4810] You and %1$s on %2$d
+[4811] Stats
+[4812] No battle this week
+[4813] Invite A Friend
+[4814] Invite a friend to see who scrolls less
+[4815] You and %1$s didn't compete
+[4816] Battle stats
+[4817] Scroll Battle
+[4818] Up by %1$d. Hold on!
+[4819] Down %1$d. Put it down!
+[4820] Only %1$d in it!
+[4821] %1$s hasn't opened BrainPal today
+[4822] %1$s is ahead by %2$d
+[4823] %1$s leads by %2$d
+[4824] Invite a friend to battle
+[4825] Dead even
+[4826] You're winning by %1$d
+[4827] Winning by %1$d
+[4828] You beat %1$s!
+[4829] Yesterday %1$d vs %2$d
+[4830] Race your friends to scroll fewer reels
+[4831] + Invite a friend
+[4832] + Invite
+[4833] BrainPal Battle
+[4834] –
+[4835] Nudge %1$s
+[4836] %1$d%2$s
+[4837] %1$dh left
+[4838] %1$dh %2$dm left
+[4839] %1$d min left
+[4840] You
+[4841] You can watch %1$d reels
+[4842] Allow up to
+[4843] Block added
+[4844] Block deleted
+[4845] Blocking turned off
+[4846] Blocking turned on
+[4847] Confirm
+[4848] Cooldown time updated
+[4849] Please wait till cooldown ends!
+[4850] Delete Block
+[4851] Delete Lock
+[4852] This removes the block rule. You can add it again later.
+[4853] Delete block?
+[4854] %1$d more reels left!
+[4855] Then lock reels for
+[4856] Lock Reels
+[4857] Back
+[4858] Credit Cards
+[4859] Debit Cards
+[4860] Got it
+[4861] Metro Cards
+[4862] Office ID Cards
+[4863] What cards can I use?
+[4864] You can use any NFC or contactless card
+[4865] NFC Tags & Sticker
+[4866] Paused at %1$d sec — hold it back on your forehead to continue
+[4867] Hold your phone on
+[4868] Reels are Locked
+[4869] Spotlight is Locked
+[4870] TikTok is Locked
+[4871] Unlock Reels
+[4872] Unlock Shorts
+[4873] Unlock Spotlight
+[4874] Shorts are Locked
+[4875] / %1$d jumps
+[4876] Get those feet off the ground
+[4877] Jump %1$d times
+[4878] Done for now
+[4879] Scroll More
+[4880] You said only %1$d reels
+[4881] Tap with any NFC tap-card
+[4882] Use other options
+[4883] %1$d sec
+[4884] Enable
+[4885] This allows us to confirm whether you have tapped the card.
+[4886] Enable NFC to use Tap a card challenge
+[4887] Paused at %1$d sec — flip the phone back down to continue
+[4888] Keep your phone face
+[4889] Scroll %1$d times to unlock reel
+[4890] brainpal.app
+[4891] Scrolls left
+[4892] How many reels do you want to watch?
+[4893] Tap any card to
+[4895] Hold it down, don’t lift up
+[4896] Press both thumbs
+[4897] We don’t make any payment
+[4898] We never read card number or CVV
+[4899] We only unlock your reels
+[4900] We don’t read or store
+[4901] We never read your card details
+[4902] Turn off
+[4903] To turn off, you will have to complete a challenge
+[4904] Keep me locked
+[4905] Tap any card to
+[4906] Forehead Scan
+[4907] Jump
+[4908] Phone Flip Down
+[4909] Scroll
+[4910] Tap a card
+[4911] Thumb Detox
+[4912] Choose a challenge to unlock
+[4913] Walk
+[4914] / %1$d steps
+[4915] Get up and walk it off
+[4916] Walk %1$d steps
+[4917] Set My Limit
+[4918] You can stop
+[4919] You can mindfully
+[4920] When you reach your
+[4921] Allow %1$d Reels
+[4922] Exit Reels
+[4923] Reels unlock in %1$s
+[4924] Allowed reels count updated
+[4925] Set Cooldown Duration
+[4926] Set no. of reels to allow
+[4927] Settings unlock in %1$s
+[4928] Locking
+[4929] Turned off till %1$s
+[4930] Permission missing
+[4931] Unlocks in %1$s
+[4932] Turn Off
+[4933] Turn Off Block
+[4934] How long do you want to turn off?
+[4935] Rest of the day
+[4936] 7 days
+[4937] Till tomorrow
+[4938] How long do you want to turn off blocking?
+[4939] Turn On Block
+[4940] You can unlock it to watch Reels/Shorts by completing physical challenges
+[4941] Are you sure you want to turn on Reel Lock?
+[4942] Turn on
+[4943] Get Started
+[4944] 500+ reels
+[4945] See your reels count
+[4946] Your brain starts
+[4947] Then you start
+[4948] Every reel drains
+[4949] Your ability to
+[4950] Hide event notifications
+[4951] Show event notifications
+[4952] Counting your shorts scrolls
+[4953] Shorts Counter
+[4954] Ready?
+[4955] Missed you!
+[4956] Put it down?
+[4957] Sleep well
+[4958] Counting paused
+[4959] paused
+[4960] Yesterday %1$s
+[4961] Your brain reacts to your day
+[4962] I'm counting!
+[4963] Fresh brain!
+[4964] Miss you!
+[4965] Sleep well!
+[4966] Keep it up!
+[4967] Take a break?
+[4968] Tap to fix!
+[4969] Pause here?
+[4970] You scrolled less!
+[4971] Paused
+[4972] counting is off
+[4973] vs %1$s yesterday
+[4974] yesterday, down from %1$s
+[4975] BrainPal Buddy
+[4976] 12
+[4977] Answer
+[4978] Video
+[4979] Decline
+[4980] Hang Up
+[4981] Incoming call
+[4982] Ongoing call
+[4983] Screening an incoming call
+[4984] Start with monthly
+[4985] Or pay with
+[4986] Try another UPI app
+[4987] Pay through Google Play
+[4988] %1$s for a full year. Ends at %2$s.
+[4989] Pick up where you left off.
+[4990] Your %1$d%% gift is still waiting
+[4991] Your BrainPal Plus is one tap away
+[4992] Remind me later
+[4993] We'll remind you at %1$s
+[4994] Tomorrow %1$s
+[4995] Your %1$d%% gift is still on. Ends in %2$s
+[4996] Payment didn't finish?
+[4997] Try again
+[4998] Try another way to pay.
+[4999] Payment didn't go through
+[5000] Try %1$s again
+[5001] Approve AutoPay once in %1$s. You can stop it there any time.
+[5002] %1$s didn't finish
+[5003] Close sheet
+[5004] 0d22c587f1ff46f7b7803f615df63476
+[5005] Visit <b>facebook.com/device</b> and enter the code shown above.
+[5006] WebView login requires INTERNET permission
+[5007] AndroidManifest Error
+[5008] Loading…
+[5009] To connect your account, open the Facebook app on your mobile device and check for notifications.
+[5010] - OR -
+[5011] Not you?
+[5012] Continue as %1$s
+[5013] Confirm Login
+[5014] Facebook
+[5015] Instagram
+[5016] Snapchat
+[5017] TikTok
+[5018] YouTube
+[5019] Close
+[5020] %1$s won't work unless you enable Google Play services.
+[5021] Enable Google Play services
+[5022] Install
+[5023] %1$s won't run without Google Play services, which are missing from your device.
+[5024] Get Google Play services
+[5025] Google Play services availability
+[5026] Google Play services error
+[5027] %1$s is having trouble with Google Play services. Please try again.
+[5028] %1$s won't run without Google Play services, which are not supported by your device.
+[5029] Update
+[5030] %1$s won't run unless you update Google Play services.
+[5031] Update Google Play services
+[5032] %1$s won't run without Google Play services, which are currently updating.
+[5033] New version of Google Play services needed. It will update itself shortly.
+[5034] Open on phone
+[5035] Sign in
+[5036] Sign in with Google
+[5037] Your reel counter is enabled
+[5038] No payment. It counts every reel you watch.
+[5039] No card needed
+[5040] Start my free day
+[5041] Your counter is **free** for 1 day
+[5042] Counter on, free
+[5043] Tomorrow, %1$s
+[5044] Number hides. Unlock to keep it.
+[5045] Counter hidden for 1 day
+[5046] Counter hidden for 1 hour
+[5047] 1 day
+[5048] 1 hr
+[5049] Hide reel counter for
+[5050] Player
+[5051] Rank
+[5052] Leaderboard
+[5053] Your free day is over. Unlock to see your count.
+[5054] ???
+[5055] Tap to unlock today's count
+[5056] You watched %1$s reels today
+[5057] Unlock
+[5058] Unlock with %1$d%% off
+[5059] Unlock to see your count
+[5060] Large
+[5061] Small
+[5062] Slide to enable counter
+[5063] Lock for today
+[5064] Lock reels for the rest of today?
+[5065] You hit %1$d
+[5066] limit %1$d
+[5067] You hit %1$d. Back tomorrow.
+[5068] Today won't count. You can repair it tomorrow.
+[5069] A new day starts at midnight.
+[5070] Set limit
+[5071] Stay under it to build a streak.
+[5072] Set your daily limit
+[5073] Change daily limit
+[5074] Make it %1$d
+[5075] Keep %1$d
+[5076] Try %1$d next week?
+[5077] %1$d days under %2$d
+[5078] %1$s a day (suggested)
+[5079] Save
+[5080] From tomorrow: %1$d a day.
+[5081] Starts today.
+[5082] Changes start tomorrow.
+[5083] Daily limit
+[5084] reels a day
+[5085] shorts a day
+[5086] short videos a day
+[5087] You hit your limit. Back tomorrow.
+[5088] Set a daily limit first.
+[5089] At my limit
+[5090] Back at %1$s
+[5091] Lock reels
+[5092] Reels lock
+[5093] 1 hour
+[5094] 3 hours
+[5095] Till 7 am
+[5096] End early
+[5097] Every night 11 pm–7 am
+[5098] Every night
+[5099] 11 pm – 7 am
+[5100] Exit reels
+[5101] Set your first lock now.
+[5102] Set it
+[5103] You're Pro
+[5104] Every night, %1$s to %2$s.
+[5105] Reels lock in 10 minutes
+[5106] Instagram Reels
+[5107] Reels locked
+[5108] Lock every night?
+[5109] 0 reels after %1$s
+[5110] My locks
+[5111] Locks are part of Pro.
+[5112] Lock over
+[5113] Go back
+[5114] Open reels
+[5115] 5 seconds to think each time reels open.
+[5116] Pause before reels
+[5117] Still want reels?
+[5118] Remove every night
+[5119] Every night · starts %1$s
+[5120] No ending early.
+[5121] No ending early until the lock ends.
+[5122] Strict lock
+[5123] Nice.
+[5124] What to lock
+[5125] YouTube Shorts
+[5126] Open your %1$d%% gift
+[5127] Cancel anyway
+[5128] Your next year is %1$s, not %2$s. You save %3$s.
+[5129] Keep Pro for %1$s
+[5130] Keep Pro for less
+[5131] See all with Pro
+[5132] Most reels at %1$s
+[5133] Your first 24 hours
+[5134] %1$d%% gift inside
+[5135] Open my gift
+[5136] Pay now
+[5137] Pro payment didn't go through.
+[5138] It blocked %1$s reels for you. Turn it back on?
+[5139] Reels are open again. Turn it back on?
+[5140] Pro has ended
+[5141] We read every message and fix it fast.
+[5142] Tell us
+[5143] Tell us what broke
+[5144] Set one lock and reels close by themselves.
+[5145] Set a lock
+[5146] Let Pro do the work
+[5147] This gift has ended
+[5148] Your %1$d%% gift
+[5149] Done. Your plan is switched.
+[5150] %1$s a year instead of %2$s a month. You save %3$s a year.
+[5151] Switch to yearly
+[5152] BrainPal stopped counting
+[5153] Lock reminders are off
+[5154] Turn BrainPal off and on in Accessibility
+[5155] Bubble and locks paused
+[5156] Setup alerts
+[5157] Fix in 1 tap
+[5158] Needs 1 setting
+[5159] Not counted
+[5160] Your bubble and locks are paused
+[5161] Tap to turn it back on.
+[5162] Your reel count is paused
+[5163] Turn on 1 setting so it works.
+[5164] Your lock starts at %1$s
+[5165] Your night lock starts at %1$s
+[5166] Tap once so BrainPal counts again.
+[5167] Your phone restarted
+[5168] Stay under %1$d.
+[5169] New streak starts today
+[5170] Your %1$d-day streak can be saved
+[5171] Rotten egg
+[5172] Could not send. Try again.
+[5173] High-five
+[5174] High-fives for under the limit, tomatoes for over.
+[5175] React to today
+[5176] %1$s threw a rotten egg at you
+[5177] %1$s sent you a high-five
+[5178] You went over your limit today.
+[5179] %1$s threw a rotten tomato at you
+[5180] You stayed under your limit.
+[5181] Send it
+[5182] Throw it
+[5183] Rotten tomato
+[5184] Sleep
+[5185] Sleep earlier
+[5186] Sleep later
+[5187] Night lock is on · %1$s to %2$s
+[5188] Night lock ready · %1$s to %2$s
+[5189] Your night lock runs at these times.
+[5190] When do you sleep and wake?
+[5191] Wake
+[5192] Wake earlier
+[5193] Wake later
+[5194] Back to Home
+[5195] More repairs with Pro
+[5196] Repair
+[5197] Your %1$d-day streak is safe if you stop.
+[5198] Save your %1$d-day streak
+[5199] Start your streak
+[5200] Stay under %1$d today.
+[5201] I'm committed
+[5202] Stay under for
+[5203] Nice
+[5204] Your streak has started
+[5205] day streak
+[5206] %1$d-day streak
+[5207] Every day under %1$d adds one.
+[5208] Start the week
+[5209] Keep your %1$d going.
+[5210] New week
+[5211] Keep it going
+[5212] Let's go
+[5213] Stay under %1$d today to start a new streak.
+[5214] Day 1 again
+[5215] Repair my streak
+[5216] Over %1$d. Save your %2$d-day streak?
+[5217] More with Pro
+[5218] No repairs left this month
+[5219] Get Pro and repair
+[5220] %1$d reels yesterday
+[5221] Saved
+[5222] You earned it by starting.
+[5223] Start over
+[5224] Day 1 is yours
+[5225] You watched %1$d of %2$d reels yesterday
+[5226] Back tomorrow
+[5227] %1$s / %2$s
+[5228] Day 1. Stay under %1$d today.
+[5229] Limit reached
+[5230] Locked
+[5231] Try again tomorrow
+[5232] %1$d-day streak at risk
+[5233] Streak paused. Open to repair.
+[5234] Streak starts tonight
+[5235] %1$d of 7
+[5236] days under %1$d
+[5237] Your week
+[5238] Invalid input
+[5239] Pop-Up Window
+[5240] Before BrainPal starts counting,
+[5241] Okay
+[5242] You in 30 days
+[5243] %1$s today
+[5244] ?
+[5245] You feel depressed
+[5246] You put your dream on hold
+[5247] You never find
+[5248] Your interest
+[5249] You can't focus
+[5250] But all these **%1$s reels**
+[5251] But all these **%1$s shorts**
+[5252] But all these **%1$s short videos**
+[5253] You get headaches
+[5254] You feel low
+[5255] You forget things
+[5256] **%1$s** every year
+[5257] You sleep less
+[5258] **%1$s** reels a day
+[5259] **%1$s** shorts a day
+[5260] **%1$s** short videos a day
+[5261] **%1$s** reels a month
+[5262] **%1$s** shorts a month
+[5263] **%1$s** short videos a month
+[5264] **%1$s** reels a week
+[5265] **%1$s** shorts a week
+[5266] **%1$s** short videos a week
+[5267] **%1$s** reels a year
+[5268] **%1$s** shorts a year
+[5269] **%1$s** short videos a year
+[5270] %1$dh
+[5271] %1$dh %2$dm
+[5272] %1$dm
+[5273] And a **calm, focused** mind
+[5274] reels per day
+[5275] reels per month
+[5276] reels per week
+[5277] reels per year
+[5278] So you get **%1$s** back
+[5279] So you get **%1$s** back
+[5280] So you get **%1$s** back
+[5281] And a **calm mind** to work on
+[5282] And a **calm mind** to find
+[5283] And a **calm mind** to grow
+[5284] I'm in
+[5285] Set my goal
+[5286] You save **%1$s** a day
+[5287] You save **%1$s** a day
+[5288] You save **%1$s** a day
+[5289] %1$s a day
+[5290] What's your **reel limit**?
+[5291] What's your **shorts limit**?
+[5292] What's your **short video limit**?
+[5293] Hi, I'm **BrainPal**
+[5294] Hi BrainPal
+[5295] %1$s lakh
+[5296] That's **no accident**
+[5297] Reel companies want you
+[5298] YouTube wants you
+[5299] These apps want you
+[5300] BrainPal **stops the scroll**
+[5301] Every scroll
+[5302] You're **not alone**
+[5303] **Millions** are stuck in reels too
+[5304] **Millions** are stuck in shorts too
+[5305] **Millions** are stuck in short videos too
+[5306] After
+[5307] Before
+[5308] Homemaker
+[5309] Not working right now
+[5310] Studying
+[5311] What do you **do**?
+[5312] After dinner
+[5313] All day
+[5314] When I'm bored
+[5315] Late at night
+[5316] During study or work
+[5317] When do you **usually** watch reels?
+[5318] When do you **usually** watch shorts?
+[5319] When do you **usually** watch short videos?
+[5320] 3–6 hours
+[5321] 6–9 hours
+[5322] 9+ hours
+[5323] What's your average **screen time**?
+[5324] Under 3 hours
+[5325] Feel depressed
+[5326] Unable to focus
+[5327] Headaches
+[5328] Feel low
+[5329] Poor memory
+[5330] Lack of sleep
+[5331] What **health problems** do you face because of reels?
+[5332] What **health problems** do you face because of shorts?
+[5333] What **health problems** do you face because of short videos?
+[5334] Yes, I have a dream
+[5335] I'm still finding it
+[5336] Yes, I have an interest
+[5337] Do you have a **dream** or interest you want to follow?
+[5338] I don't know where my time goes
+[5339] No, not at all
+[5340] Do you get enough time to **follow your dream**?
+[5341] Do you get enough time to **find your dream**?
+[5342] Do you get enough time to **grow your interest**?
+[5343] Yes, but very little
+[5344] Yes, a little
+[5345] Not at all
+[5346] Does watching reels help you **achieve your dream**?
+[5347] Does watching reels help you **find your dream**?
+[5348] Does watching shorts help you **find your dream**?
+[5349] Does watching short videos help you **find your dream**?
+[5350] Does watching reels help **your interest grow**?
+[5351] Does watching shorts help **your interest grow**?
+[5352] Does watching short videos help **your interest grow**?
+[5353] Does watching shorts help you **achieve your dream**?
+[5354] Does watching short videos help you **achieve your dream**?
+[5355] %1$s+
+[5356] What do you think, how many reels did you watch **yesterday**?
+[5357] What do you think, how many shorts did you watch **yesterday**?
+[5358] What do you think, how many short videos did you watch **yesterday**?
+[5359] Only a few
+[5360] I don't remember any
+[5361] %1$s reels
+[5362] %1$s shorts
+[5363] %1$s short videos
+[5364] Tap to continue
+[5365] Reels help **a little**
+[5366] And a **calm mind**
+[5367] At your **%1$sth reel**
+[5368] BrainPal **locks Reels**
+[5369] my art
+[5370] my business
+[5371] my dream
+[5372] my fitness
+[5373] my interest
+[5374] my music
+[5375] my new skill
+[5376] my studies
+[5377] I'll stop at **%1$s reels**
+[5378] Promise made
+[5379] Hold to promise
+[5380] Art
+[5381] Business
+[5382] Fitness
+[5383] Music
+[5384] Others
+[5385] A new skill
+[5386] Studies
+[5387] What's your **dream**?
+[5388] What's your **interest**?
+[5389] Only **a few** stayed
+[5390] **Not one** stayed
+[5391] Out of **%1$s reels**
+[5392] Over the next **10 years**
+[5393] that's **%1$s** of your life
+[5394] Each dot is a month
+[5395] your art
+[5396] your business
+[5397] your dream
+[5398] your fitness
+[5399] your interest
+[5400] your music
+[5401] your new skill
+[5402] your studies
+[5403] **%1$s reels**
+[5404] **%1$s shorts**
+[5405] **%1$s short videos**
+[5406] And **%1$s** got **what was left**
+[5407] And **%1$s** got **very little**
+[5408] And **%1$s** got **0 minutes**
+[5409] And **you** just watched
+[5410] Promises **break**
+[5411] **Every day** you said
+[5412] **Locks don't**
+[5413] **Many times** you said
+[5414] **Sometimes** you said
+[5415] All of them
+[5416] Which app do you **scroll the most**?
+[5417] Every day
+[5418] Many times
+[5419] Sometimes
+[5420] How often do you say
+[5421] Enable subtitles
+[5422] Disable subtitles
+[5423] Enter fullscreen
+[5424] Exit fullscreen
+[5425] Hide player controls
+[5426] Next
+[5427] Hide additional settings
+[5428] Show additional settings
+[5429] Pause
+[5430] Play
+[5431] Speed
+[5432] Previous
+[5433] Current mode: Repeat all. Toggle repeat mode.
+[5434] Current mode: Repeat none. Toggle repeat mode.
+[5435] Current mode: Repeat one. Toggle repeat mode.
+[5436] Settings
+[5437] Show player controls
+[5438] Enable shuffle mode
+[5439] Disable shuffle mode
+[5440] 00:00:00
+[5441] VR mode
+[5442] %1$s, %2$s
+[5443] %1$.2f Mbps
+[5444] Mono
+[5445] %1$d × %2$d
+[5446] Alternate
+[5447] CC
+[5448] Commentary
+[5449] Supplementary
+[5450] Auto
+[5451] None
+[5452] Audio
+[5453] Stereo
+[5454] Surround sound
+[5455] 5.1 surround sound
+[5456] 7.1 surround sound
+[5457] Unknown
+[5458] Unknown (%1$s)
+[5459] Backup counter
+[5460] Estimating your reels while Accessibility is off
+[5461] Backup counting is on
+[5462] App crashing
+[5463] Appreciate the team
+[5464] Block/Feature not working
+[5465] %1$d/2000 characters
+[5466] Chat With Us
+[5467] Describe it…
+[5468] Send email...
+[5469] Hey,
+[5470] How can we help you?
+[5471] Leave us a review
+[5472] Other
+[5473] Permission Issue
+[5474] Report an issue
+[5475] Share screenshot to help us debug the issue
+[5476] Share an idea
+[5477] Submit idea
+[5478] Submit issue
+[5479] Subscription Issue
+[5480] No supported app found to contact support
+[5481] Tell us more about the issue
+[5482] What issue are you facing?
+[5483] What would you like to see in BrainPal?
+[5484] VS
+[5485] %1$s billed yearly
+[5486] Offer ends in
+[5487] Less than
+[5488] %1$d%% off today
+[5489] %1$s/day
+[5490] Your price today
+[5491] a day
+[5492] per month
+[5493] %1$d%% OFF
+[5494] Usual price
+[5495] Never your bank, passwords or chats
+[5496] BrainPal only
+[5497] Turn these on to
+[5498] Why we need these
+[5499] %1$s joined the battle
+[5500] 646203309306
+[5501] Powered by GIPHY
+[5502] Via Tenor
+[5503] Meme language
+[5504] Try again · 1 chance
+[5505] choose one
+[5506] Let’s
+[5507] Tap a gift box to open it
+[5508] Choose gift box %1$d
+[5509] winner’s mindset
+[5510] You chose to scroll less
+[5511] a one-time offer.
+[5512] Lucky you received
+[5513] special for you
+[5514] So we have something
+[5515] Use BrainPal for 3 days and you and %1$s both get 7 days of Pro.
+[5516] Open BrainPal to see it.
+[5517] %1$s stayed. 7 days Pro is yours.
+[5518] Your friend stayed. 7 days Pro is yours.
+[5519] AIzaSyDZ0OwjoPGotdSQPeksRD19N2bKSC3RyhM
+[5520] 1:646203309306:android:df1f2fad86124e7d6a1d43
+[5521] com-brainrot-android.firebasestorage.app
+[5522] Your best run yet
+[5523] %1$s to %2$s. Zero reels.
+[5524] 3 nights in a row
+[5525] Slept with reels closed
+[5526] Rate us on Play
+[5527] Account
+[5528] Fresh brain today.
+[5529] %1$d more and I’m full.
+[5530] Ends in %1$s
+[5531] Lock till tomorrow
+[5532] That’s your %1$d
+[5533] Strict lock is on
+[5534] Reels open at %1$s
+[5535] Repair your streak
+[5536] Yesterday: %1$d
+[5537] Stop here today
+[5538] Stop for day %1$d
+[5539] Open at %1$s
+[5540] Reels locked tonight
+[5541] Fresh start tomorrow
+[5542] Repair it tomorrow
+[5543] Over your limit
+[5544] Streak back to 0
+[5545] Try %1$d?
+[5546] Best week yet
+[5547] End lock
+[5548] Keep it locked
+[5549] End early?
+[5550] %1$s · your biggest part of the day
+[5551] %1$s – %2$s
+[5552] Lock this every day
+[5553] Overnight
+[5554] Lock now
+[5555] Lock with Pro
+[5556] Opens %1$s
+[5557] Day
+[5558] %1$s · most
+[5559] %1$d left of %2$d
+[5560] Limit hit
+[5561] %1$d over %2$d
+[5562] Set a daily limit
+[5563] Weekly wrap
+[5564] Streak
+[5565] Blocks
+[5566] %1$d of %2$d reels today
+[5567] Yesterday %1$d
+[5568] Reels scrolled on mute aren't counted. Turn on accessibility for exact counting.
+[5569] Fewest reels in your battle.
+[5570] You won yesterday
+[5571] Your %1$d%% gift is back
+[5572] Open for %1$s
+[5573] since %1$s.
+[5574] since %1$s. That's %2$s.
+[5575] since yesterday.
+[5576] since yesterday. That's %1$s.
+[5577] Share
+[5578] Help
+[5579] Reels Scrolled Today
+[5580] Create an account to save your progress, even on a new phone.
+[5581] Sign in to keep your Pro and your progress on every phone.
+[5582] Dismiss
+[5583] In progress
+[5584] Partially checked
+[5585] Scroll less with me
+[5586] Copied. Share with a friend!
+[5587] Couldn't load your invite link. Check your connection and try again.
+[5588] Join me on BrainPal and let's find out who scrolls less!
+[5589] More
+[5590] WhatsApp
+[5591] Share on WhatsApp
+[5592] Accept Invite
+[5593] Create Invite Link
+[5594] Deep Link Status
+[5595] Loading friends…
+[5596] My Friends
+[5597] Inviter BrainPal User ID
+[5598] No deep link detected
+[5599] No friends yet
+[5600] Share Link
+[5601] Invite Test
+[5602] Invite 5+ friends to enjoy
+[5603] %1$s joined
+[5604] Starting today
+[5605] %1$s said yes
+[5606] Good sleep, for two
+[5607] Who comes with you?
+[5608] Bring a friend along
+[5609] Who joins you next?
+[5610] Later
+[5611] Send to a friend
+[5612] I'm scrolling less with BrainPal. Join me?
+[5613] Saving…
+[5614] Select preferred language
+[5615] Privacy Policy
+[5616] Refund Policy
+[5617] Terms of Use
+[5618] Add a Google account
+[5619] Welcome to BrainPal
+[5620] Login or Create an account to join battle
+[5621] Login or Create an account
+[5622] Login or Create an account
+[5623] You are Pro now.
+[5624] Create an account
+[5625] Continue With Google
+[5626] Sign-in failed. Please try again.
+[5627] Hang tight, this will be quick
+[5628] Need help?
+[5629] There is no Google account on this phone yet.
+[5630] No internet connection. Please check your network and try again.
+[5631] By continuing, you have read and agree to our
+[5632] Setting up your account…
+[5633] Signing in…
+[5634] Skip And Continue
+[5635] We couldn't complete your sign-in. Please try again.
+[5636] You have successfully logged in
+[5637] Trouble signing in? Get help
+[5638] Connect to the internet and try again, or log out and lose them.
+[5639] Log out anyway
+[5640] Some reels aren't saved yet
+[5641] You have successfully logged out
+[5642] Collapse bottom sheet
+[5643] Dismiss bottom sheet
+[5644] Drag handle
+[5645] Expand bottom sheet
+[5646] Bottom Sheet
+[5647] Dialog
+[5648] Alert
+[5649] Make it stricter
+[5650] You’ve watched %1$d reels today. Your block is on. Want a stricter limit?
+[5651] Turn block on
+[5652] You’ve watched %1$d reels today. Your block is paused. Turn it back on?
+[5653] Make your mornings energetic by scrolling less.
+[5654] Friend
+[5655] Reels are eating your day. Lock them with BrainPal.
+[5656] %1$d reels are bad for your brain. Want to lock them?
+[5657] Protect your sleep from brainless scrolling.
+[5658] No
+[5659] Block Shorts
+[5660] You’ve watched %1$d reels today. Want to block Shorts?
+[5661] Continue scrolling
+[5662] ...
+[5663] Yes, Lock Reels
+[5664] Allow
+[5665] BrainPal cannot detect reels without these permissions
+[5666] Fix the permissions for BrainPal to detect reels.
+[5667] Uh-oh! Some permissions are missing
+[5668] Grant all permissions to continue using BrainPal
+[5669] Permissions Required
+[5670] Battle
+[5671] Progress
+[5672] Not selected
+[5673] Analytics Events
+[5674] Debug analytics notifications
+[5675] Daily leaderboard updates
+[5676] Reels Wrapped
+[5677] Your weekly Reels Wrapped, delivered silently on Sunday night
+[5678] Firebase Messages
+[5679] Push notifications
+[5680] Foreground Service
+[5681] Background service notifications
+[5682] General
+[5683] General notifications
+[5684] Limited Time Offers
+[5685] Countdown reminders for limited time subscription offers
+[5686] Permission Alerts
+[5687] Alerts when Brainpal stops working because a required permission was turned off
+[5688] Back already?
+[5689] Today, try to stay under %d.
+[5690] A new day starts now.
+[5691] Keep it up
+[5692] Lock reels for 1 hour
+[5693] Lock reels till 7 am
+[5694] OK
+[5695] Stop here
+[5696] Stop again
+[5697] Your dream is waiting.
+[5698] Your brain is half set up
+[5699] Your limit starts tomorrow.
+[5700] You’re at %d.
+[5701] Sleep beats one more reel.
+[5702] Keep scrolling
+[5703] You’ll be tired tomorrow.
+[5704] You hit %d today.
+[5705] Lock reels for today?
+[5706] Your limit is %d.
+[5707] Lock reels for 1 hour?
+[5708] Lock reels for tonight?
+[5709] Your reels hour starts now
+[5710] You again?
+[5711] %s again.
+[5712] Same time as the last 3 nights.
+[5713] Switched to Shorts?
+[5714] Same scroll, new app.
+[5715] %1$d reels in %2$d seconds.
+[5716] You’re not even watching.
+[5717] Your %d-day streak
+[5718] ends at %d.
+[5719] Twice a normal day.
+[5720] It’s %s.
+[5721] Lock reels till morning
+[5722] Rate BrainPal
+[5723] your time
+[5724] family time
+[5725] workout time
+[5726] your peace
+[5727] your sleep
+[5728] study time
+[5729] work time
+[5730] Win back
+[5731] Starting today.
+[5732] %1$s a year lost
+[5733] Reading your **answers**
+[5734] %1$d hours of reels a day
+[5735] Your limit: %1$d reels a day
+[5736] Start my plan
+[5737] Your plan
+[5738] **%1$s** more for %2$s,
+[5739] today
+[5740] Can't focus
+[5741] Guilty
+[5742] I sleep late
+[5743] Tired
+[5744] After a long scroll, how do you feel?
+[5745] 100 reels
+[5746] 150 reels
+[5747] 25 reels
+[5748] 50 reels
+[5749] How many reels a day feels okay?
+[5750] Family
+[5751] Peace of mind
+[5752] What do you want that time back for?
+[5753] Work
+[5754] College student
+[5755] School student
+[5756] What do you do?
+[5757] Working
+[5758] Moj / Josh / ShareChat
+[5759] Where do you scroll the most?
+[5760] Type your answer
+[5761] Morning, in bed
+[5762] When do you scroll the most?
+[5763] Pick all that apply
+[5764] %1$d of %2$d
+[5765] 1–3 hours
+[5766] 3–5 hours
+[5767] 5–7 hours
+[5768] 7+ hours
+[5769] How much time do you spend on Reels/Shorts daily?
+[5770] Your brain jumps
+[5771] %1$s new reels a day. Nothing stays.
+[5772] reels a year
+[5773] reels a year.
+[5774] That is what your reels take. Picture it back.
+[5775] Opened to relax.
+[5776] Built to pull you back. Not your fault.
+[5777] You can
+[5778] Pick a daily number that feels okay. We count every reel with you.
+[5779] Your evenings
+[5780] The hours meant for rest slip into the feed.
+[5781] Your day starts
+[5782] The first hour of your day goes to the feed.
+[5783] Late-night reels
+[5784] One more reel becomes one more hour. Tomorrow starts tired.
+[5785] Reels cut into
+[5786] Every switch drops the thread you were holding.
+[5787] **%1$s** of your time, every year.
+[5788] Yes, all 3
+[5789] Not even one
+[5790] Maybe one
+[5791] Can you name the last 3 reels you watched?
+[5792] %1$d%% offer
+[5793] left to avail %1$s
+[5794] left. %1$s/year instead of %2$s
+[5795] %1$d%% off ends in %2$d min. %3$s/year instead of %4$s.
+[5796] Your %1$d%% gift is ending
+[5797] Add Widget
+[5798] Not Now
+[5799] See your reel count instantly from your home screen.
+[5800] Battle started!
+[5801] I'll Do It Later
+[5802] Be present
+[5803] Career progress
+[5804] Clear mind
+[5805] Early mornings
+[5806] Family time
+[5807] Focus on study
+[5808] Go on walks
+[5809] Gym
+[5810] Improved Sleep
+[5811] Meditate
+[5812] Stay Sharp
+[5813] Even on things that matter to you.
+[5814] Add widget
+[5815] Continue with Google
+[5816] No worries, you still get reel counter for free
+[5817] 1-3 hrs
+[5818] 3-5 hrs
+[5819] 5-7 hrs
+[5820] 7+ hrs
+[5821] All of these
+[5822] I can't focus
+[5823] I delay work/study
+[5824] I feel guilty
+[5825] I lose time
+[5826] Morning
+[5827] Night
+[5828] When bored
+[5829] Work/study
+[5830] TAP TO CONTINUE
+[5831] Small challenges make you think twice
+[5832] These challenges make you ask, **“Do I want to scroll?”**
+[5833] See your reels count in home screen
+[5834] ₹%1$s crore
+[5835] ₹%1$s lakh
+[5836] ₹%1$s
+[5837] Win back my time
+[5838] Student? Pick what you expect to earn.
+[5839] What is your **monthly salary**?
+[5840] BrainPal only counts reels.
+[5841] nd
+[5842] rd
+[5843] st
+[5844] th
+[5845] %1$s is on %2$d. Take a break?
+[5846] %1$s is on %2$d. Put it down for the night?
+[5847] Pay %1$s once for 1 year. No renewal.
+[5848] Pay %1$s once
+[5849] Scan QR instead
+[5850] No AutoPay · Google Play
+[5851] One payment · no auto-renew
+[5852] Pay %1$s once instead
+[5853] Your UPI app can't do AutoPay
+[5854] Google Play · UPI
+[5855] OR
+[5856] Share Payment Link
+[5857] Preparing link…
+[5858] Ask Parent to Scan & Pay
+[5859] Claim Offer
+[5860] Payment Link
+[5861] Pay Using
+[5862] Pay Via
+[5863] QR Code Image
+[5864] %1$s (3 days trial)
+[5865] No internet connection. Please check your connection and try again.
+[5866] Payment link is unavailable. Try another payment method.
+[5867] Autopay may not work here. GPay or PhonePe works best.
+[5868] Pay using link
+[5869] New
+[5870] Pay by
+[5871] Phone Pe
+[5872] Pay via QR code
+[5873] If any amount was deducted, it will be refunded within 5 to 7 days.
+[5874] Oops! Timed out
+[5875] Choose payment method
+[5876] UPI
+[5877] Stay on this page to complete your purchase
+[5878] Want to go without completing your purchase?
+[5879] Help?
+[5880] Scan and pay using any UPI app
+[5881] QR code is valid for
+[5882] Powered by
+[5883] Close QR payment
+[5884] UPI payment QR code
+[5885] Download
+[5886] Go Back
+[5887] If you go back now, your payment will be cancelled if it's not completed yet
+[5888] Stay on Page
+[5889] Sure you want to go back?
+[5890] Payments
+[5891] Loading
+[5892] Need Help?
+[5893] Couldn't save QR code
+[5894] Storage permission denied
+[5895] QR code saved to gallery
+[5896] Scan and set-up pay using any UPI app
+[5897] Share QR Code
+[5898] Couldn't share QR code
+[5899] This QR is valid till
+[5900] %1$s min
+[5901] Subscription payment link
+[5902] Payment link copied
+[5903] Copy payment link
+[5904] Copy Link
+[5905] Payment via
+[5906] Razorpay
+[5907] Share payment link
+[5908] Pay via below link
+[5909] Couldn’t prepare your payment. Please try again.
+[5910] AutoPay needs a bank account added in the UPI app. Try another app below.
+[5911] That app didn't finish the setup
+[5912] %1$02d:%2$02d
+[5913] Please don’t close the app until it’s complete
+[5914] Payment Processing…
+[5915] Contact Support
+[5916] Note: Do not hit back button or close this screen until the transaction is complete
+[5917] Hold on, we’re verifying your payment
+[5918] You’ll get access once the payment is confirmed or any amount deducted will be refunded within 2–4 days.
+[5919] Payment Pending
+[5923] Reels paused — Neha finished her task ✅
+[5924] Billed Annually · Cancel Anytime
+[5925] Billed Monthly · Cancel Anytime
+[5926] Block doom scrolling with smart limits
+[5927] Build calmness, patience, and self-control
+[5928] One scroll turns into hours. — we stop it
+[5929] Reels Blocked from
+[5930] Block doom scrolling.
+[5931] And the one
+[5932] Honestly, no
+[5933] Good.
+[5934] Remember your
+[5935] **%1$s** reels a day.
+[5936] Yes
+[5937] Yes, I do
+[5938] a year
+[5939] BrainPal costs
+[5940] Hold, then let go to smash
+[5941] off BrainPal Pro
+[5942] One last hit
+[5943] Keep my %1$d%% gift
+[5944] Less than %1$s a day
+[5945] %1$d%% off
+[5946] %1$s a year
+[5947] Before you **go**
+[5948] Reels cost you
+[5949] ₹
+[5950] Spin
+[5951] Every spin lands on the top prize
+[5952] One **last** spin
+[5953] You **won**
+[5954] Monthly
+[5955] Billed monthly
+[5956] month
+[5957] year
+[5958] %1$s/%2$s
+[5959] ₹1
+[5960] Free
+[5961] Discount
+[5962] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please complete the payment using the link?
+[5963] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please scan the QR code and complete the payment?
+[5964] %1$d reels a day
+[5965] →
+[5966] %1$s/month
+[5967] %1$s/year
+[5968] Amazing app. I used to watch 500 reels a day. Within just [[two weeks, it dropped to 45 reels a day]]. A really useful app for quitting doomscrolling.
+[5971] This app does a great job at controlling doom scrolling. [[I went from 53 scrolls to 0]], which is honestly crazy. It makes you more conscious of your habits and helps you stay in control.
+[5972] I’m serious. It’s perfect for high school students who want to escape doom scrolling. [[It actually works, and you’ll notice the difference fast.]] So what are you waiting for? Just try it once.
+[5973] A
+[5974] S
+[5975] Aryan Muk...
+[5976] Ajay Gupta
+[5977] Asmath Hazeena
+[5978] Sri Krishna
+[5979] Shesalu Vadeo
+[5980] %1$s back every year
+[5981] %1$s back every year
+[5982] %1$s back every year
+[5983] with BrainPal
+[5984] Open Settings → Subscriptions → Cancel. Takes under a minute.
+[5985] How do I cancel?
+[5986] %1$s today, then %2$s
+[5987] 3 days free, then %1$s
+[5988] 3-day trial · %1$s
+[5989] Start my free trial
+[5990] Day 2
+[5991] Not for you? Cancel anytime before Day 3. No surprises.
+[5992] Cancel anytime
+[5993] Day 3
+[5994] Trial ends and you’re charged %1$s. Cancel anytime before.
+[5995] Pay %1$s and full access unlocks. Reels get blocked, your time comes back.
+[5996] Full access unlocks. Reels get blocked, your time comes back.
+[5997] How your free trial works
+[5998] Try for ₹1
+[5999] Already Pro user
+[6000] Failed to load offerings
+[6001] No active subscription found
+[6002] No plan available
+[6003] Purchase cancelled
+[6004] Purchase failed
+[6005] %1$s after your %2$s trial
+[6006] %1$s after your free trial
+[6007] Lifetime
+[6008] Weekly
+[6009] Yearly
+[6010] To count reels
+[6011] Accessibility
+[6012] Required to start automatically after reboot
+[6013] Auto Start
+[6014] To keep app running
+[6015] Background
+[6016] Display pop-up windows
+[6017] To send daily reels count
+[6018] Notification
+[6019] To show reels count
+[6020] Display over other apps
+[6021] Tap on “Installed apps”
+[6022] Tap on BrainPal
+[6023] Open “BrainPal”
+[6024] Turn on “Use BrainPal”
+[6025] Select “Allow”
+[6026] Tap on “BrainPal”
+[6027] Tap on “Downloaded apps”
+[6028] Turn on the toggle
+[6029] A warning shows. Wait 10 seconds, then tap “Allow”
+[6030] Turn on the “Use BrainPal” toggle & tap “Allow”
+[6031] Tap on “Allow”
+[6032] Tick the box, wait 10 seconds, then tap “OK”
+[6033] Turn on the “Use BrainPal” toggle
+[6034] Check the radio button and tap on “OK”
+[6035] Go back to BrainPal
+[6036] Enable auto start for BrainPal
+[6037] Select BrainPal and turn on the toggle
+[6038] Tap on “Yes, I granted...” and continue
+[6039] Allow background activity
+[6040] Tap the words “Allow background usage”, not the switch
+[6041] Tap on Set now
+[6042] Tap on “Allow background usage”
+[6043] Tap on “Unrestricted”
+[6044] Tap on “No restrictions”
+[6045] I Finished All Steps
+[6046] Tap on “Other permissions”
+[6047] Tap on “Open new window while running in the background”
+[6048] Select “Always allow”
+[6049] Select BrainPal and Turn on the toggle
+[6050] Turn on “Display over other apps”
+[6051] Turn on the “Allow display over other apps” toggle
+[6052] Turn on Permit usage access (or Allow usage tracking).
+[6053] Go back to BrainPal to finish setup.
+[6054] Turn on Allow usage tracking.
+[6055] Select BrainPal in the Usage access app list.
+[6056] Read the confirmation. If you agree, tick the checkbox, wait for the countdown, then tap OK.
+[6057] Usage access
+[6058] You've earned a gift for taking the first step!
+[6059] Unlock Gift
+[6060] on yearly plan
+[6061] You unlocked limited time offer!
+[6062] Block reels and take control
+[6063] Work on meaningful tasks instead of scrolling
+[6064] Go to bed without scrolling
+[6065] Finish tasks you start
+[6066] Processing...
+[6067] ENDS IN %1$s
+[6068] Welcome back, your Pro is restored
+[6069] Block Shorts with Pro
+[6070] Block Shorts with Pro at ₹1
+[6071] Battle a friend to scroll less
+[6072] Lock reels anytime
+[6073] Your count on every reel
+[6074] Invite a friend
+[6075] Help others find BrainPal
+[6076] A roast every 50 reels
+[6077] Skip
+[6078] com-brainrot-android
+[6079] Close reels all day
+[6080] Reels close now. Unlock %1$d in BrainPal. Next unlock %2$s later.
+[6081] Closed all day
+[6082] Closes
+[6083] Fewer
+[6084] %1$d h %2$d min
+[6085] Turn on limit lock
+[6086] You’re past %1$d today. Starts tomorrow.
+[6087] of %1$d today
+[6088] Turn on Night lock
+[6089] First lock: after midnight, %1$s. Opens %2$s · %3$s
+[6090] Starts now. Opens %1$s · %2$s
+[6091] First lock: tonight, %1$s. Opens %2$s · %3$s
+[6092] Night lock
+[6093] Now
+[6094] Opens
+[6095] Reels per unlock
+[6096] Closed now · unlock in BrainPal
+[6097] Starts tomorrow
+[6098] Next: tonight, %1$s
+[6099] Next: after midnight, %1$s
+[6100] Closed now · opens %1$s
+[6101] Your locks are on
+[6102] 2 hours
+[6103] 30 min
+[6104] Wait before the next unlock
+[6105] Set up locks
+[6106] You’re Pro. Let’s set your locks.
+[6107] Your day
+[6108] Unable to open Play Store
+[6109] It helps more people escape
+[6110] Give us a rating
+[6111] Share Your Rating
+[6112] Liked the reel count idea? Rate your Experience.
+[6113] Rate Your Experience
+[6114] Enjoying Brainpal with friends?
+[6115] your dream didn't get
+[6116] Every day like this:
+[6117] Done · %1$d helped
+[6118] **%1$d reels** at %2$s
+[6119] None of them
+[6120] Tap the ones that
+[6121] for your dream
+[6122] **%1$d of %2$d** did nothing
+[6123] Your **%1$s** scroll
+[6124] **%1$d reels** in %2$d min
+[6125] BRAINPAL
+[6126] %1$s · Today's bill
+[6127] Lock reels from tomorrow
+[6128] NO REFUNDS.
+[6129] Other apps
+[6130] Share my bill
+[6131] My reels bill today. Beat it, I dare you. brainpalapp.ai
+[6132] My reels bill today: %1$d. I'm scrolling less with BrainPal. Join me?
+[6133] CERTIFIED
+[6134] TOTAL
+[6135] BrainPal shows you the reels count to keep you in control.
+[6136] Then closed till midnight
+[6137] Then closed. Next unlock at %1$s
+[6138] Closed all day · strict
+[6139] next unlock %1$s
+[6140] unlock in BrainPal
+[6141] Next unlock at %1$s
+[6142] You're past %1$d today. Starts tomorrow.
+[6143] Strict is on, so there are no reel unlocks. You can still turn All day off.
+[6144] Closed till %1$s · next unlock %2$s
+[6145] Closed till %1$s · then unlock in BrainPal
+[6146] Turn off All day
+[6147] Reels are closed
+[6148] Reels stay closed till then.
+[6149] Reels are closed · next unlock %1$s
+[6150] Reels are closed all day
+[6151] Reels are closed · unlock in BrainPal
+[6152] Add your first lock
+[6153] Pick the hours reels stay closed.
+[6154] Add schedule
+[6155] Then a break of
+[6156] Reels at a time
+[6157] Set a daily limit to use this
+[6158] Days
+[6159] Earlier
+[6160] End all
+[6161] All day break
+[6162] Custom
+[6163] Evening
+[6164] 1 hour lock
+[6165] Locks
+[6166] New schedule
+[6167] Off
+[6168] On now · reels open at %1$s
+[6169] On now · till %1$s
+[6170] Locks are Pro. Your %1$d%% gift opens them.
+[6171] Locks are Pro.
+[6172] %1$s to %2$s
+[6173] %1$s · %2$s
+[6174] Resting · %1$s is on
+[6175] Add 1 hour · open at %1$s
+[6176] Lock with Pro · %1$d%% off
+[6177] Lock 1 hour
+[6178] Reels open again at
+[6179] Starts %1$s
+[6180] No ending early
+[6181] Strict · opens at %1$s
+[6182] Strict: no ending early
+[6183] A strict lock runs to its end. Reels open by themselves then.
+[6184] Tap to see the way out
+[6185] %1$s comes back at %2$s.
+[6186] from %1$s
+[6187] till %1$s
+[6188] Close %1$s
+[6189] Close reels
+[6190] Open BrainPal
+[6191] Reels are closed · %1$s
+[6192] Mon to Fri
+[6193] Weekends
+[6194] Sign in so you never lose it.
+[6195] Save your Pro
+[6196] Tap to sign in so you never lose it.
+[6197] Your Pro isn't saved yet
+[6198] You beat my guess by %1$d.
+[6199] Open
+[6200] Off by %1$d. I know you.
+[6201] Spot on. I know you.
+[6202] My guess
+[6203] %1$d over my guess.
+[6204] Did you beat it? Tap to open.
+[6205] My guess is ready
+[6206] Seal tomorrow’s
+[6207] Seal it
+[6208] See you tomorrow
+[6209] Reels you’ll watch by %1$s.
+[6210] I wrote down tomorrow’s number.
+[6211] Sealed until %1$s
+[6212] You did
+[6213] Selected
+[6214] Share logs to help us debug the issue
+[6215] Enable permissions to start physical lock
+[6216] Accessibility: Lets BrainPal detect and count the reels you watch.
+[6217] Auto Start: Makes sure BrainPal starts with your device so your reel count is always ready.
+[6218] Background: Lets BrainPal stay active in the background so your reel count keeps updating.
+[6219] Display over other apps: Lets BrainPal show your reel count on top of apps.
+[6220] Why should I give this permission?
+[6221] Read our policy
+[6222] Still got concerns?
+[6223] Display pop-up: Lets BrainPal show timely reminders when you've been scrolling too long.
+[6224] You can remove this permission anytime.
+[6225] We need these permissions to help you end doomscrolling!
+[6226] Enable permissions to start counting reels
+[6227] Your brain stayed Fresh yesterday. Keep it that way.
+[6228] Your brain was under Strain yesterday. Pull it back today.
+[6229] Your brain was Drained yesterday. Reset before it stacks.
+[6230] Your brain was Very Tired yesterday. Give it a break.
+[6231] Your brain was officially rotten. Unrot today.
+[6232] Zero reels yesterday. Your brain thanks you.
+[6233] You scrolled %1$d reels yesterday
+[6234] Empty
+[6235] On
+[6236] Daily avg.
+[6237] No reels on this day
+[6238] Chart shows %1$d of %2$d reels. The rest have no hourly data.
+[6239] Hour-by-hour data is saved from today onwards. Older days show totals only.
+[6240] Look back at any day or week to see exactly when the scrolling happens.
+[6241] Yesterday's full breakdown is ready. See every hour with Pro.
+[6242] Unlock your full progress
+[6243] —
+[6244] Time spent
+[6245] Top apps
+[6246] Total Reels
+[6247] Unlock with Pro
+[6248] Upgrade to Pro
+[6249] Daily
+[6250] 999+
+[6251] Hours
+[6252] Your day starts
+[6253] Reels drained
+[6254] Every reel uses
+[6255] Keep your day
+[6256] Your energy
+[6257] Only **%1$s** left.
+[6258] More at
+[6259] No **energy**
+[6260] No **focus**
+[6261] Nothing left for
+[6262] BrainPal
+[6263] Then
+[6264] Not one
+[6265] That's less than
+[6266] **%1$s/month**
+[6267] Hours
+[6268] Benefits Of Pro!
+[6269] Cancel Subscription
+[6270] Unable to cancel subscription. Please try again.
+[6271] I don't want Autopay
+[6272] I don't use BrainPal anymore
+[6273] It's out of my price range
+[6274] Please specify your reason
+[6275] Technical issues
+[6276] Subscription cancelled successfully
+[6277] Sad to see you go! Can you tell us why you're cancelling?
+[6278] %1$d days left
+[6279] Free Trial
+[6280] Access
+[6281] Forever
+[6282] Premium membership active
+[6283] Member till
+[6284] Plan Type
+[6285] Refund payment and remove Pro access
+[6286] Thanks for helping BrainPal's mission to help everyone reduce doomscrolling.
+[6287] Purchase success!
+[6289] Note: Do not close this screen until the transaction is complete
+[6290] Don’t go back, we’re verifying your payment
+[6291] You took back control
+[6292] To open Reels, you must
+[6293] See it in action
+[6294] Switch
+[6295] Tab
+[6296] %1$d percent.
+[6297] tooltip
+[6298] show tooltip
+[6299] 45 reels
+[6300] 500 reels
+[6301] Reels, locked.
+[6302] Finally get your evenings back
+[6303] Own your time.
+[6304] Scroll on your terms, not the algorithm’s
+[6305] Be fully present.
+[6306] Life isn’t happening on the screen.
+[6307] Daily average
+[6308] M,T,W,T
+[6309] 1.5M+ downloads
+[6310] back
+[6311] 3+ hours
+[6312] Start your ₹1 trial and get
+[6313] 4.4★ · 65k+ reviews on Google Play
+[6314] BrainPal stopped these for you.
+[6315] Cancel trial
+[6316] %1$s starts on this date if you keep Pro.
+[6317] Keep Pro
+[6318] Pro stays on. %1$s starts on %2$s.
+[6319] %1$d a day before your trial, %2$d a day now
+[6320] About %1$d a day
+[6321] We’ll remind you again on %1$s.
+[6322] Before your trial ends
+[6323] Pro continues at %1$s from %2$s. Cancel anytime in BrainPal before then.
+[6324] Your trial ends tomorrow
+[6325] %1$s starts. Cancel anytime before, in Account.
+[6326] We’ll remind you.
+[6327] ₹1 paid. Your UPI app shows AutoPay, nothing more is taken today.
+[6328] Your trial is on
+[6329] Open %1$s
+[6330] Open %1$s.
+[6331] Back to BrainPal
+[6332] Welcome to BrainPal!
+[6333] Submit & Uninstall
+[6334] Uninstall
+[6335] I am uninstalling the app because…
+[6336] Can you please share why you’re uninstalling?
+[6337] ▼ %1$d fewer than last week
+[6338] ▲ %1$d more than last week
+[6339] Beat my week?
+[6340] reels (%1$d min)
+[6341] This week I scrolled
+[6342] Share my week
+[6343] An ad
+[6344] Creator's name or code (optional)
+[6345] A friend
+[6346] Instagram creator
+[6347] Play Store search
+[6348] Where did you find BrainPal?
+[6349] Couldn't confirm widget was added. Long-press home screen, open Widgets, then add BrainPal.
+[6350] Couldn't open add-widget prompt. Long-press home screen, open Widgets, then add BrainPal.
+[6351] Widget added to home screen.
+[6352] Add to home screen
+[6353] See my reels at a glance
+[6354] Focus better
+[6355] Improved mental health
+[6356] Sleep calmly
+[6357] Let's Do This!
+[6358] And your mind will feel clearer.
+[6359] Within a week, you'll scroll less.
+[6360] Where you scrolled
+[6361] %1$s %2$d%%
+[6362] BrainPal · Reels Wrapped
+[6363] No reels recorded yet. Your first wrap arrives on Sunday night.
+[6364] Your history could not be loaded. Try again.
+[6365] View
+[6366] Your Reels Wrapped is ready
+[6367] Lock them now. Please.
+[6368] Lock Reels and Shorts
+[6369] Your longest scrolling session
+[6370] midnight
+[6371] Your week in reels
+[6372] Your week by time of day, midnight to midnight. Each mark is one stretch of reels.
+[6373] How you got pulled back
+[6374] Your peak
+[6375] %1$d%% of your reels went into these two hours.
+[6376] %1$s–%2$s
+[6377] %1$d%%
+[6378] The Boomerang
+[6379] You put the phone down, then came straight back.
+[6380] The Deep Diver
+[6381] Once you are in, you stay in.
+[6382] The Early Bird
+[6383] Reels before the day has even started.
+[6384] The Feed Hopper
+[6385] One feed ends, the next one opens.
+[6386] The Light Touch
+[6387] The feed barely saw you.
+[6388] The Night Owl
+[6389] The feed is yours once everyone is asleep.
+[6390] The Snacker
+[6391] A few reels, then out. Again and again.
+[6392] The Steady Scroller
+[6393] A little at a time, all week long.
+[6394] Your scrolling personality
+[6395] See my Wrapped
+[6396] Your week in reels is ready.
+[6397] You scrolled less than
+[6398] Most brains had it worse than me
+[6399] %1$d%% of brains had a better week than me
+[6400] You scrolled more than
+[6401] of people on BrainPal, per day
+[6402] You vs everyone on BrainPal
+[6403] Refresh my history
+[6404]  · Sample week
+[6405] Reels Wrapped (sample week)
+[6406] My Reels Wrapped on BrainPal
+[6407]  · so far
+[6408] <1 min
+[6409] You decide when to stop.

@@ -1,0 +1,122 @@
+[33] Focus on the good…
+[38] Stay present, stay happy…
+[42] Focus on what matters…
+[50] Do you want your focus back, or more scrolling?
+[57] Do you want to scroll, or take control back?
+[59] Do you want your focus back, or waste time again?
+[68] This is still under control
+[1267] Vai seguir rolando ou retomar o controle?
+[1278] Ainda tá sob controle
+[1293] Você tá no controle
+[1397] Tu veux retrouver ta focus, ou reperdre ton temps ?
+[1633] Presente y en paz…
+[1652] ¿Quieres seguir haciendo scroll o recuperar el control?
+[1653] ¿Paras ya o vuelves a perder el control?
+[1663] Aún lo tienes controlado
+[1674] Aún controlable
+[1678] Lo tienes bajo control
+[1775] Vuoi riprendere il focus o continuare a scrollare?
+[1782] Vuoi continuare a scrollare o riprendere il controllo?
+[1784] Vuoi riprendere il focus o buttare via tempo?
+[1793] È ancora sotto controllo
+[2491] %1$d more day to a %2$d-day streak
+[2492] %1$d more days to a %2$d-day streak
+[3194] %1$d hari lagi menuju streak %2$d hari
+[4919] You can mindfully
+[5071] Stay under it to build a streak.
+[5169] New streak starts today
+[5170] Your %1$d-day streak can be saved
+[5197] Your %1$d-day streak is safe if you stop.
+[5198] Save your %1$d-day streak
+[5199] Start your streak
+[5201] I'm committed
+[5204] Your streak has started
+[5205] day streak
+[5206] %1$d-day streak
+[5213] Stay under %1$d today to start a new streak.
+[5215] Repair my streak
+[5216] Over %1$d. Save your %2$d-day streak?
+[5232] %1$d-day streak at risk
+[5233] Streak paused. Open to repair.
+[5234] Streak starts tonight
+[5249] You can't focus
+[5273] And a **calm, focused** mind
+[5326] Unable to focus
+[5425] Hide player controls
+[5437] Show player controls
+[5535] Repair your streak
+[5544] Streak back to 0
+[5564] Streak
+[5717] Your %d-day streak
+[5740] Can't focus
+[5802] Be present
+[5807] Focus on study
+[5822] I can't focus
+[5927] Build calmness, patience, and self-control
+[5969] It honestly [[changed my life I stopped scrolling]], and I became a profitable trader making better money. Social media reels were disturbing my focus, and I’m really thankful ������������
+[5971] This app does a great job at controlling doom scrolling. [[I went from 53 scrolls to 0]], which is honestly crazy. It makes you more conscious of your habits and helps you stay in control.
+[6062] Block reels and take control
+[6135] BrainPal shows you the reels count to keep you in control.
+[6260] No **focus**
+[6291] You took back control
+[6305] Be fully present.
+[6354] Focus better
+[13544] Ocultar controles de jugador
+[13556] Mostrar controles del reproductor
+[13575] Controlador de arrastre
+[13627] Per connettere il tuo account, apri l'app Facebook dal tuo dispositivo mobile e controlla le notifiche.
+[13636] L'app %1$s non funzionerà senza Google Play Services, non presente sul tuo dispositivo.
+[13656] Nascondi i controlli del player
+[13668] Mostra i controlli del player
+[13737] Ocultar controles do player
+[13747] Mostrar controles do player
+[14104] Tetap di bawahnya untuk bangun streak.
+[14196] Streak baru mulai hari ini
+[14197] Streak %1$d hari kamu masih bisa diselamatkan
+[14224] Streak %1$d hari aman kalau kamu berhenti.
+[14225] Selamatkan streak %1$d hari
+[14226] Mulai streak kamu
+[14231] Streak kamu dimulai
+[14233] Streak %1$d hari
+[14240] Tetap di bawah %1$d hari ini untuk mulai streak baru.
+[14242] Perbaiki streak-ku
+[14243] Lewat %1$d. Selamatkan streak %2$d hari?
+[14258] Streak %1$d hari terancam
+[14259] Streak terhenti. Buka untuk perbaiki.
+[14260] Streak mulai malam ini
+[14507] Perbaiki streak
+[14516] Streak kembali ke 0
+[14668] Streak %d harimu
+[20040] Seu presente de %1$d%% te espera
+[20045] Seu presente de %1$d%% ainda vale. Acaba em %2$s
+[20151] Abra seu presente de %1$d%%
+[20159] Presente de %1$d%% aqui dentro
+[20160] Abrir meu presente
+[20172] Este presente acabou
+[20173] Seu presente de %1$d%%
+[20540] Seu presente de %1$d%% voltou
+[20746] Seu presente de %1$d%% está acabando
+[20751] Esteja presente
+[20798] Cultive calma, paciência e autocontrole
+[20814] Ficar com meus %1$d%% de presente
+[20839] Esse app manda muito bem em segurar o doomscroll. [[Eu fui de 53 rolagens pra 0]], o que é insano. Você fica muito mais consciente dos seus hábitos e continua no controle.
+[20915] Você ganhou um presente por dar o primeiro passo!
+[20916] Liberar presente
+[20920] Bloqueie os reels e assuma o controle
+[20986] O BrainPal mostra quantos reels você viu pra você mandar no controle.
+[21025] Bloqueios são Pro. Seu presente de %1$d%% libera eles.
+[21141] Você retomou o controle dos Reels
+[21148] Esteja 100% presente.
+[25170] Gana calma, paciencia y autocontrol
+[25208] Esta app va genial para frenar el doomscrolling. [[Pasé de 53 deslizamientos a 0]], una locura. Te hace más consciente de tus hábitos y te ayuda a mantener el control.
+[25289] Bloquea reels y recupera el control
+[25494] Has recuperado el control de los Reels
+[26364] Impossibile caricare il link d’invito. Controlla la connessione e riprova.
+[26405] Nessuna connessione. Controlla la rete e riprova.
+[26558] Sii presente
+[26604] Allena calma, pazienza e autocontrollo
+[26640] Mi ha davvero cambiato la vita: ho smesso di scrollare, mi concentro meglio e ora faccio trading in profitto. I reel mi distruggevano il focus, sono super grato ������������
+[26725] Blocca i reel e riprendi il controllo
+[26942] Hai ripreso il controllo dai Reels
+[26949] Sii davvero presente.
+[26998] Più focus

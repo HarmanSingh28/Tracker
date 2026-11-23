@@ -1,0 +1,79 @@
+[#]
+res_strings.txt
+\uFFFD
+?????
+...shorts?
+...short videos?
+...shorts?
+...short videos?
+my art / my business / my dream / my fitness / my interest / my music / my new skill / my studies
+Art / Business / Fitness / Music / Others / A new skill / Studies
+Every day / Many times / Sometimes
+25 / 50 / 100 / 150 reels
+your time, family time, workout time, your peace, your sleep, study time, work time
+Family, Peace of mind, Work, Career progress, Clear mind, Early mornings, Family time, Focus on study, Go on walks, Gym, Improved Sleep, Meditate, Stay Sharp
+Scrolling stopped — Riya started studying ?????
+Shorts blocked — Aman got back to work ?????
+<queries>
+Opened to relax. / Built to pull you back. Not your fault.
+AntiCancelReminderWorker
+D1 Retention Worker
+Offer Countdown: Notification Shown
+CheckoutAbandonReminderReceiver
+WinPushWorker
+PeakHourPushWorker
+PaceNudgeWorker
+RepairStreakYesterday
+1 ₹
+cu=INR
+Today's bill
+₹1 paid…
+Google Play
+AdMob ad impression logged from app. Potentially duplicative.
+ACCESS_ADSERVICES_ATTRIBUTION
+ACCESS_ADSERVICES_AD_ID
+ACCESS_ADSERVICES_CUSTOM_AUDIENCE
+ACCESS_ADSERVICES_TOPICS
+StreakPushWorker
+DailyWrapNotificationWorker
+TrialReminderWorker
+SaveProPushWorker
+AntiCancelReminderWorker
+PaceNudgeWorker
+PeakHourPushWorker
+FinishSetupPushWorker
+OfferExpiryPushReceiver
+BackPressOfferExpiryNotificationReceiver
+d1lock/D1LockAlarmReceiver
+ரீல்ஸ்...
+preferredLocaleOverrideRateLimiter
+show memes in your language
+...navigation.Home
+...navigation.MyStats
+...navigation.Intro
+...navigation.Setup
+BlockReelsOnboardingStep1/2/3
+HappyNightsRoute
+...feature_d1_lock.presentation.overlay.D1LockOverlayActivity
+D1LocksActivity
+...d1lock/notification/D1LockAlarmReceiver
+StreakMomentRoute
+...feature_limit_streak/...
+RepairStreak
+FriendReactionApi
+Duel
+...feature_duel/...
+...ProFeatureTour
+...feature_stats/...
+...feature_weekly_story/...
+...presentation.share.WeeklyStoryShareTargetReceiver
+...feature_widget/...
+...feature_nudges/...
+...feature_reel_recall.presentation.ReelRecallOverlayActivity
+...feature_sealed_guess.presentation.SealedGuessActivity
+BuddyWidgetReceiver
+show memes in your language
+PaceNudgeWorker
+HappyNightsRoute
+Lcom/razorpay/...
+res_strings.txt

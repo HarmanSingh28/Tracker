@@ -1,0 +1,1300 @@
+| regainSubscriptionId:
+SubscriptionInfo {
+, analyticsNotificationsEnabled=
+, autoUnlockReelsAfterChallenge=
+Battle Stats: Add Friend Clicked
+Block Reels Config: Save Clicked
+Block Reels: Open Config Clicked
+BlockReelsOverlayUiState(status=
+BlockReelsSelectionOption(value=
+BlockReelsTurnOffUiState(status=
+ChoosePlanPaywallReview(nameRes=
+Counter Leaderboard: Row Clicked
+Daily Wrap: Notification Skipped
+DailyLimitSettingsState(current=
+InvalidAppleSubscriptionKeyError
+LayoutModifierImpl(measureBlock=
+Lcom/couchbase/lite/LimitRouter;
+Login: Subscription Login Failed
+Onboarding Handoff: Screen Shown
+Onboarding Money: Hours Selected
+OnboardingBenefitChip(iconResId=
+Paywall: Comparison Mode Changed
+Paywall: Released On Entitlement
+ShowNotificationPermissionDialog
+Subscription: FB Purchase Queued
+Subscription: Purchase Initiated
+getPaywallComponents$annotations
+hotPaywallPending=
+in Block store.
+postSetupPaywallShown=
+shortOnboarding=
+stored in Block store.
+trackMaxEventsStoredLimitReached
+!, createOrEnableBlockReelsConfig=
+!AndroidIAPSubscriptionAutoLogging
+!Battle Result Notification: Shown
+!Battle Stats: Friend Long Pressed
+!BattleStatsScreenState(isLoading=
+!Block Reels NFC Tap: Back Clicked
+!BlockGraphicsLayerModifier(block=
+!Counter Leaderboard: Screen Shown
+!Entry Onboarding: Option Selected
+!GrantedPushNotificationPermission
+!Landroid/app/Notification$Action;
+!Landroid/app/NotificationChannel;
+!Landroid/app/NotificationManager;
+!OB: Setup Completed In Onboarding
+!Onboarding Money: Salary Selected
+!OnboardingQuestions(forceControl=
+!Paywall Reassurance: Keep Clicked
+!Paywall: Purchase Cancelled Toast
+!PaywallPostReceiptData(paywallID=
+!Single Player Notification: Shown
+!brainrot_config_sync_worker_daily
+!brainrot_scroll_sync_worker_daily
+", handleReelDetectedForBlockReels=
+"BackendInvalidAppleSubscriptionKey
+"Block Reels Overlay: Close Clicked
+"Counter Leaderboard: Close Clicked
+"Entry Onboarding: Continue Clicked
+"GetRegainSubscriptionStatusUseCase
+"Landroid/app/Notification$Builder;
+"Ljava/lang/Character$UnicodeBlock;
+"Onboarding Money: Continue Clicked
+"PaywallColor(stringRepresentation=
+"PaywallVariantInfo(paywallVariant=
+"Pre-downloading Paywall V1 image:
+"Pre-downloading Paywall V2 image:
+"SubscriptionStatusState(isLoading=
+"TextAppearance_Compat_Notification
+"ToggleAnalyticsNotificationClicked
+"[Landroid/app/NotificationChannel;
+"getActiveSubscriptions$annotations
+"preferredLocaleOverrideRateLimiter
+#, oldReelsBlockFlowOverrideEnabled=
+#Battle Result Notification: Clicked
+#Battle Result Notification: Skipped
+#Battle Stats: Invite Friend Clicked
+#Block Reels Config: Turn On Clicked
+#Block Reels NFC Challenge: Selected
+#BlockReelsDeleteUiState(isDeleting=
+#BrainResetOnboardingState(flowPage=
+#DailyWrapNotificationWorker: reels=
+#GoogleSubscriptionOption(productId=
+#Lcom/brainrot/android/MainActivity;
+#Milestone: Challenge Friend Clicked
+#NavigateToBlockReelsOnboardingStep1
+#NavigateToBlockReelsOnboardingStep2
+#NavigateToBlockReelsOnboardingStep3
+#Offer Countdown: Notification Shown
+#Onboarding Add Widget: Back Pressed
+#Onboarding Handoff: Option Selected
+#OnboardingQuestionsState(questions=
+#Single Player Notification: Clicked
+#Single Player Notification: Skipped
+#Subscription Status: Cancel Clicked
+#SubscriptionActionResult(isSuccess=
+#ToggleBrainpalBlockingPausedClicked
+#brainrot_config_sync_worker_onetime
+#brainrot_scroll_sync_worker_onetime
+#com.brainrot.android.DEBUG_NFC_JUMP
+#com.brainrot.android.d1lock.REFRESH
+#getSubscriptionsByProductIdentifier
+$, evaluateBlockReelsOverlayDecision=
+$Block Reels Config: Turn Off Clicked
+$Block Reels NFC Challenge: Abandoned
+$Block Reels NFC Challenge: Completed
+$Block Reels NFC Limit Reached: Shown
+$Block Reels NFC Turn Off Gate: Shown
+$Block Reels Onboarding: Step 1 Shown
+$Block Reels Onboarding: Step 2 Shown
+$Block Reels Onboarding: Step 3 Shown
+$Block Reels Overlay: Primary Clicked
+$Block Reels Turn Off: Delete Clicked
+$Block Reels Turn Off: Submit Clicked
+$BlockReelsNfcTurnOffGate(targetName=
+$BrainResetOnboardingStep(titleResId=
+$Limit must be non-negative, but was
+$Ljava/util/concurrent/BlockingDeque;
+$Ljava/util/concurrent/BlockingDeque<
+$Ljava/util/concurrent/BlockingQueue;
+$Ljava/util/concurrent/BlockingQueue<
+$NavigateToHome(openBlockReelsConfig=
+$Notification pending intent canceled
+$OnUnlockChallengeSelected(challenge=
+$Onboarding Handoff: Continue Clicked
+$Onboarding Rate Us: Continue Clicked
+$Onboarding: Widget Pin Success Toast
+$Paywall Reassurance: Not Now Clicked
+$PaywallCallbacks(onWithoutPlusClick=
+$Push Notification: Permission Result
+$Reels Lock: At Limit Starts Tomorrow
+$Subscription: Offerings Fetch Failed
+$SubscriptionSuccessState(entryPoint=
+$Widget_Compat_NotificationActionText
+$access$getLegacyPaywallsStoredEvents
+$com.brainrot.android.FINISH_ACTIVITY
+$com.brainrot.android.d1lock.HEADS_UP
+$com.brainrot.android.navigation.Duel
+$com.brainrot.android.navigation.Home
+$getSubscriptionOptionIdForProductIDs
+$nonSubscriptionTransactions$delegate
+%Block Reels Config: Block Added Toast
+%Block Reels Turn Off: Option Selected
+%BlockReelsState(pinnedFriendBrUserId=
+%Failed to alias Block store user ID:
+%Invite Accepted Notification: Clicked
+%Landroid/app/usage/UsageStatsManager;
+%NavigateToBlockReelsConfigBottomSheet
+%NavigateToBlockReelsDeleteBottomSheet
+%Offer Countdown: Notification Clicked
+%OnToggleAnalyticsNotificationsClicked
+%OnUnlockChallengeCompleted(challenge=
+%Onboarding Benefits: Continue Clicked
+%Onboarding Reels Count Control: Shown
+%OnboardingBrainLayout(titleTopOffset=
+%Paywall: No Active Subscription Toast
+%PaywallReassuranceUi(reelsCostYearly=
+%Reels Lock: Wall Open BrainPal Tapped
+%RepairStreakYesterday: repaired days=
+%Setup: Notification Permission Result
+%Subscription Status: Cancel Confirmed
+%Subscription: Offerings Fetch Success
+%Subscription: Trial Checkout Verified
+%buildSubscriptionProductDetailsParams
+%com.brainrot.android.DEBUG_NFC_SCROLL
+%com.brainrot.android.navigation.Intro
+%com.brainrot.android.navigation.Legal
+%com.brainrot.android.navigation.Setup
+%com.google.firebase.perf.TimeLimitSec
+%enablePendingPurchaseForSubscriptions
+%getPaywallPostReceiptData$annotations
+%null layer with a non-null layerBlock
+&Block Reels Overlay: Allow Reels Toast
+&Block Reels Overlay: Exhausted Clicked
+&NavigateToBackOfferPaywall(entryPoint=
+&NavigateToBlockReelsTurnOffBottomSheet
+&Onboarding Add Widget: Not Now Clicked
+&Onboarding Battle Invite: Skip Clicked
+&Onboarding Money: Hours Question Shown
+&Onboarding: Widget Pin Not Added Toast
+&OpenPushNotificationPrompt(screenName=
+&Paywall intent unexpectedly cancelled.
+&Subscription Success: Continue Clicked
+&Subscription: Paywall Purchase Success
+&SubscriptionInfoResponse(purchaseDate=
+&access$onShowingManageSubscriptions$jd
+&com.brainrot.android.BUDDY_WIDGET_TICK
+&com.brainrot.android.navigation.RateUs
+&package=com.brainrot.android
+', autoUnlockReelsAfterChallengeEnabled=
+'Block Reels Delete: Block Deleted Toast
+'Block Reels NFC Intercept: Exit Clicked
+'Block Reels NFC Turn Off Gate: Verified
+'Block Reels Onboarding: Step 1 Continue
+'Block Reels Onboarding: Step 2 Continue
+'BrainPal payments subscription status:
+'Counter Leaderboard: Add Friend Clicked
+'Landroid/app/Notification$BigTextStyle;
+'NavigateToBattleStats(selectedBrUserId=
+'Offer Countdown: Notification Attempted
+'Offer Countdown: Notification Cancelled
+'Offer Countdown: Notification Scheduled
+'Onboarding Money: Salary Question Shown
+'Onboarding You Decide: Continue Clicked
+'Push Notification: Permission Requested
+'ShowAndroidNotificationPermissionDialog
+'Subscription setup failed for provider=
+'TextAppearance_Compat_Notification_Info
+'TextAppearance_Compat_Notification_Time
+'com.brainrot.android.BATTLE_WIDGET_TICK
+'com.brainrot.android.navigation.MyStats
+'com.brainrot.android.navigation.Paywall
+'com.brainrot.android.navigation.WebView
+'showBackPressOfferCountdownNotification
+(Block Reels Onboarding: Step 3 Set Limit
+(Block Reels Overlay: Cooldown Wait Toast
+(Block store cached UserID cleared if any
+(Failed to store user Id in Block store:
+(Onboarding Acknowledge: Continue Clicked
+(Onboarding Battle Invite: Accept Clicked
+(Onboarding Permissions Disclaimer: Shown
+(Onboarding: Widget Pin Unsupported Toast
+(Subscription Status: Cancel Survey Shown
+(TextAppearance_Compat_Notification_Line2
+(TextAppearance_Compat_Notification_Media
+(TextAppearance_Compat_Notification_Title
+(com.brainrot.android.DEBUG_NFC_PROXIMITY
+(com.brainrot.android.DEBUG_NFC_WALK_STEP
+(com.brainrot.android.navigation.Keepsake
+(com.brainrot.android.navigation.NudgeWin
+(com.brainrot.android.navigation.RulesTab
+(com.brainrot.android.navigation.TryBrApp
+(market://details?id=com.brainrot.android
+(trackMaxEventsStoredLimitReached$default
+)Accessibility Stopped: Notification Shown
+)Block Reels Config: Block Turned On Toast
+)Block Reels NFC Intercept: Unlock Clicked
+)Landroid/app/Notification$Action$Builder;
+)Landroid/app/Notification$BubbleMetadata;
+)Lcom/razorpay/SubscriptionAmountCallback;
+)Ljava/util/concurrent/ArrayBlockingQueue;
+)NavigateToSubscriptionSuccess(entryPoint=
+)OnNotificationPermissionResult(isGranted=
+)Onboarding Free Counter: Continue Clicked
+)Onboarding Intro Step 1: Continue Clicked
+)Onboarding Intro Step 2: Continue Clicked
+)Onboarding Intro Step 3: Continue Clicked
+)Onboarding Intro Step 4: Continue Clicked
+)Widget_Compat_NotificationActionContainer
+)com.brainrot.android.navigation.DailyWrap
+)lastSyncAttributesAndOfferingsRateLimiter
+*Block Reels Config: Cooldown Updated Toast
+*Block Reels NFC Turn Off Gate: Kept Locked
+*BlockReelsUseCases(observeBlockReelsState=
+*Landroid/app/Notification$BigPictureStyle;
+*Lcom/brainrot/android/BrainRotApplication;
+*Lcom/brainrot/android/network/SyncRequest;
+*Ljava/util/concurrent/LinkedBlockingDeque;
+*Ljava/util/concurrent/LinkedBlockingDeque<
+*Ljava/util/concurrent/LinkedBlockingQueue;
+*Ljava/util/concurrent/LinkedBlockingQueue<
+*Onboarding Within A Week: Continue Clicked
+*ToggleAutoUnlockReelsAfterChallengeClicked
+*com.brainrot.android.DEBUG_NFC_THUMB_DETOX
+*com.brainrot.android.fallback_counter.STOP
+*com.brainrot.android.navigation.InviteTest
+*getNonSubscriptionTransactions$annotations
++Accessibility Stopped: Notification Clicked
++Block Reels NFC Limit Reached: Done Clicked
++Lcom/brainrot/android/network/AppSplitItem;
++Lcom/brainrot/android/network/MySplitDelta;
++Lcom/brainrot/android/network/SyncResponse;
++Lcom/revenuecat/purchases/SubscriptionInfo;
++NavigateToOnboardingQuestions(forceControl=
++Notification passed in the intent was null.
++Subscription Status: Cancel Reason Selected
++com.brainrot.android.FINISH_ACTIVITY_IN_PIP
++com.brainrot.android.OFFER_EXPIRY_PUSH_FIRE
++com.brainrot.android.core.crash.CrashRecord
++com.brainrot.android.navigation.BattleStats
++com.brainrot.android.navigation.TrialEnding
+, activateBlockReelsQuota=
+, activeChallenge=
+, appReelsStats=
+, arrivedFromNotification=
+, atLimit=
+, atLimitAllowed=
+, atLimitLine=
+, atLimitOn=
+, atLimitRow=
+, atLimitSkipDay=
+, brainpalBlockingPaused=
+, claimedSubscriptions=
+, controlPostPaywallResume=
+, dailyLimit=
+, dailyStatsCache=
+, debugLeaderboardCase=
+, deleteBlockReelsConfig=
+, entryOnboardingB=
+, firstLockLimit=
+, forceControlOnboarding=
+, friendsStatsDeltas=
+, getMyTodayReelsStats=
+, getTodayReelsStatsByAllApps=
+, graphicsLayerBlock=
+, hardBlockValidTill=
+, hasLimit=
+, hourlyStats=
+, isBlockEnabled=
+, isBlocked=
+, isHandoffOnboarding=
+, isLeaderboardEnabled=
+, isLeaderboardLoading=
+, isOnboardingVariantResolved=
+, isRegainSubscriptionActive=
+, isShortOnboarding=
+, landsInPaywall=
+, loadingStrategy=Blocking)
+, lockedAtLimit=
+, mNotification=
+, observeBlockReelsLimits=
+, pendingLimit=
+, providerSubscriptionId=
+, regainSubscriptionId=
+, regainSubscriptionStatus=
+, repeatTrialBlocked=
+, resetBlockReelsQuotaWindow=
+, resumedPostPaywall=
+, showChallengeSelection=
+, showDailyLimit=
+, sinceFriendsStats=
+, suggestLimit=
+, turnOffBlockReelsConfig=
+, unlockChallengeOptions=
+, updateBlockReelsConfig=
+, useOldReelsBlockFlow=
+, weeklyStats=
+, weeklyStatsCache=
+, yesterdayLimit=
+,Block Reels Turn Off: Block Turned Off Toast
+,Lcom/revenuecat/purchases/utils/RateLimiter;
+,Ljava/util/concurrent/PriorityBlockingQueue;
+,ScheduleDailyWrapNotification: scheduled in
+,Subscription Success: Open Instagram Clicked
+,com.brainrot.android.navigation.CancelSurvey
+,com.brainrot.android.navigation.TrialStarted
+,com.brainrot.android.workers.PaceNudgeWorker
+,isOn(Lcom/brainrot/android/core/d1/D1Flag;)Z
+-Block Reels Config: Reels Count Updated Toast
+-BrainResetOnboarding(initialHandoffPageIndex=
+-OnLeaderboardFriendActionsRequested(brUserId=
+-TextAppearance_Compat_Notification_Info_Media
+-TextAppearance_Compat_Notification_Time_Media
+-com.brainrot.android.navigation.BackOfferGift
+-com.brainrot.android.navigation.PostSetupGift
+-com.brainrot.android.workers.FileDeleteWorker
+-com.brainrot.android.workers.StreakPushWorker
+-com.revenuecat.purchases.paywalls.PaywallData
+.Lcom/brainrot/android/network/AppSplitRequest;
+.Lcom/brainrot/android/network/BlockReelsState;
+.Lcom/brainrot/android/network/FriendListDelta;
+.Lcom/brainrot/android/workers/PaceNudgeWorker;
+.NavigateToBlockReelsNfcTurnOffGate(targetName=
+.RegainSubscriptionStatus(regainSubscriptionId=
+.RepairStreakYesterday: no repairs left source=
+.TextAppearance_Compat_Notification_Line2_Media
+.TextAppearance_Compat_Notification_Title_Media
+.com.brainrot.android.DEBUG_NFC_PHONE_FACE_DOWN
+.com.brainrot.android.core.crash.PendingCrashes
+.com.brainrot.android.core.worker.RestoreWorker
+.com.brainrot.android.navigation.AccountFriends
+.com.brainrot.android.navigation.BackPressOffer
+.com.brainrot.android.navigation.FeedbackScreen
+.com.brainrot.android.navigation.FriendAccepted
+.com.brainrot.android.navigation.ProFeatureTour
+.com.brainrot.android.workers.SaveProPushWorker
+/GetDailyHourlyStats: reading hourly events for
+/Lcom/brainrot/android/network/FriendStatsDelta;
+/Lcom/brainrot/android/network/RestoreSplitItem;
+/Lcom/brainrot/android/network/SyncUserResponse;
+/Lcom/brainrot/android/workers/FileDeleteWorker;
+/Lcom/brainrot/android/workers/StreakPushWorker;
+/Lcom/revenuecat/purchases/paywalls/PaywallData;
+/SetupSubscriptionResponse(regainSubscriptionId=
+/android$support$v4$app$INotificationSideChannel
+/com.brainrot.android.navigation.AccountSettings
+/com.brainrot.android.navigation.EntryOnboarding
+/com.brainrot.android.workers.FileDownloadWorker
+/getSubscriptionsByProductIdentifier$annotations
+0Lcom/brainrot/android/BlockReelsOverlayActivity;
+0Lcom/brainrot/android/core/BrainRotBaseActivity;
+0Lcom/brainrot/android/core/worker/RestoreWorker;
+0Lcom/brainrot/android/network/DuelCountResponse;
+0Lcom/brainrot/android/workers/SaveProPushWorker;
+0Lcom/couchbase/lite/internal/exec/Cleaner$Stats;
+0Lcom/revenuecat/purchases/paywalls/PaywallColor;
+0Onboarding Reels Count Control: Continue Clicked
+0RepairStreakYesterday: nothing to repair source=
+0SubscriptionStatusResponse(regainSubscriptionId=
+0com.brainrot.android.OFFER_EXPIRY_PUSH_DISMISSED
+0com.brainrot.android.core.worker.ReelsSyncWorker
+0com.brainrot.android.navigation.D1SwitchToYearly
+0com.brainrot.android.navigation.HappyNightsRoute
+0com.brainrot.android.navigation.LoginBottomSheet
+0com.brainrot.android.navigation.WeeklyStoryShare
+0com.brainrot.android.widget.ACTION_WIDGET_PINNED
+0com.brainrot.android.workers.TrialReminderWorker
+0getSubscriptionOptionIdForProductIDs$annotations
+1Lcom/brainrot/android/workers/FileDownloadWorker;
+1androidx.core.app.NotificationCompat$BigTextStyle
+1com.brainrot.android.navigation.InviteBottomSheet
+1com.brainrot.android.navigation.StreakMomentRoute
+2. increase limit via Configuration.Builder.setContentUriTriggerWorkersLimit;
+2Block Reels NFC Limit Reached: Scroll More Clicked
+2Lcom/brainrot/android/RatingPromptOverlayActivity;
+2Lcom/brainrot/android/core/worker/ReelsSyncWorker;
+2Lcom/brainrot/android/network/ScrollUpdateRequest;
+2Lcom/brainrot/android/network/UserRestoreResponse;
+2Lcom/brainrot/android/workers/TrialReminderWorker;
+2Lcom/revenuecat/purchases/paywalls/PaywallColorKt;
+2com.brainrot.android.core.worker.D1RetentionWorker
+2com.brainrot.android.navigation.DailyLimitSettings
+2com.brainrot.android.navigation.PostSetupAddWidget
+2com.brainrot.android.navigation.SetupSuccessInvite
+2com.brainrot.android.navigation.SubscriptionStatus
+2com.revenuecat.purchases.ui.revenuecatui.PaywallKt
+3Lcom/brainrot/android/core/data/remote/BrainRotApi;
+3Lcom/brainrot/android/network/ConfigUpdateResponse;
+3Lcom/brainrot/android/network/OtherDeviceSplitItem;
+3Lcom/brainrot/android/network/ScrollUpdateResponse;
+3Onboarding Permissions Disclaimer: Continue Clicked
+3com.brainrot.android.core.worker.SaveFCMTokenWorker
+3com.brainrot.android.navigation.AfterPurchaseInvite
+3com.brainrot.android.navigation.FriendReactionRoute
+3com.brainrot.android.navigation.OnboardingQuestions
+3com.brainrot.android.navigation.PostSetupMoneyStory
+3com.brainrot.android.navigation.SubscriptionSuccess
+4Landroid/service/notification/StatusBarNotification;
+4Lcom/brainrot/android/core/worker/D1RetentionWorker;
+4Lcom/couchbase/lite/internal/exec/CBLExecutor$Stats;
+4Lcom/revenuecat/purchases/models/SubscriptionOption;
+4PaywallEvent.Data only supports JSON deserialization
+4Subscription status was updated from in-app message.
+4androidx.core.app.NotificationCompat$BigPictureStyle
+4brainrot://feedback?source=dynamic_shortcut_feedback
+4com.brainrot.android.core.analytics.MetaPurchaseType
+4com.brainrot.android.core.worker.FriendsUpdateWorker
+4com.brainrot.android.navigation.AddWidgetBottomSheet
+4com.brainrot.android.navigation.BrainResetOnboarding
+4updateLayerParameters requires a non-null layerBlock
+5DeniedPushNotificationPermission(shouldShowRationale=
+5Lcom/brainrot/android/PermissionStepsOverlayActivity;
+5Lcom/brainrot/android/core/domain/model/MigrationKey;
+5Lcom/brainrot/android/core/domain/model/UserPrefLong;
+5Lcom/brainrot/android/core/worker/SaveFCMTokenWorker;
+5Lcom/revenuecat/purchases/Offering$PaywallComponents;
+5Lcom/revenuecat/purchases/models/SubscriptionOptions;
+5Tried to clear Block store cached UserID but failed:
+5[Landroid/service/notification/StatusBarNotification;
+5access$getLastSyncAttributesAndOfferingsRateLimiter$p
+5brainrot://my_stats?notification_source=single_player
+5brainrot://uninstall_feedback?source=dynamic_shortcut
+5com.brainrot.android.core.worker.DailyHeartbeatWorker
+5com.brainrot.android.workers.AntiCancelReminderWorker
+5com.revenuecat.purchases.paywalls.events.PaywallEvent
+5toPaywallPostReceiptData$purchases_defaultsBc8Release
+6Can only deserialize PaywallComponent from JSON, got:
+6Lcom/brainrot/android/core/worker/FriendsUpdateWorker;
+6Lcom/brainrot/android/network/BrainRotStatsApiService;
+6Lcom/revenuecat/purchases/blockstore/BlockstoreHelper;
+6[Lcom/brainrot/android/core/domain/model/MigrationKey;
+6com.brainrot.android.core.worker.BlockConfigSyncWorker
+6com.brainrot.android.feature_nudges.push.WinPushWorker
+6com.brainrot.android.navigation.AppNavigationViewModel
+6com.brainrot.android.navigation.LogoutGuardBottomSheet
+6com.brainrot.android.navigation.PostSetupOfferUnlocked
+6https://puraa.regainapp.ai/brainrot-permission-videos/
+7Lcom/brainrot/android/core/domain/model/UserPrefString;
+7Lcom/brainrot/android/core/worker/DailyHeartbeatWorker;
+7Lcom/brainrot/android/workers/AntiCancelReminderWorker;
+7Lcom/revenuecat/purchases/models/SubscriptionOptionsKt;
+7Lcom/revenuecat/purchases/paywalls/events/PaywallEvent;
+7com.brainrot.android.core.worker.ReelsEventsPruneWorker
+7com.brainrot.android.navigation.AcceptBattleBottomSheet
+7com.brainrot.android.navigation.AccountLanguageSettings
+7com.brainrot.android.navigation.WhereFoundUsBottomSheet
+7com.facebook.appevents.integrity.BlocklistEventsManager
+8Blocking call was interrupted due to parent cancellation
+8Landroidx/compose/ui/graphics/BlockGraphicsLayerElement;
+8Lcom/brainrot/android/core/domain/model/MigrationStatus;
+8Lcom/brainrot/android/core/domain/model/UserPrefBoolean;
+8Lcom/brainrot/android/core/receiver/DateChangedReceiver;
+8Lcom/brainrot/android/core/worker/BlockConfigSyncWorker;
+8Lcom/brainrot/android/feature_nudges/push/WinPushWorker;
+8Lcom/brainrot/android/navigation/AppNavigationViewModel;
+8Lcom/revenuecat/purchases/models/TestSubscriptionOption;
+8No enum constant com.facebook.login.CodeChallengeMethod.
+8com.brainrot.android.core.worker.PermissionMonitorWorker
+8com.brainrot.android.navigation.BlockReelsNfcTurnOffGate
+8com.brainrot.android.navigation.FriendActionsBottomSheet
+8com.brainrot.android.workers.DailyWrapNotificationWorker
+9Lcom/brainrot/android/core/domain/model/HourlyReelsSplit;
+9Lcom/brainrot/android/core/domain/model/ReelsScrollEvent;
+9Lcom/brainrot/android/core/worker/ReelsEventsPruneWorker;
+9Lcom/brainrot/android/services/ReelsAccessibilityService;
+9Lcom/revenuecat/purchases/paywalls/PaywallData$Companion;
+9Lcom/revenuecat/purchases/paywalls/PaywallPresentedCache;
+9[Lcom/revenuecat/purchases/models/TestSubscriptionOption;
+9brainrot://duel?notification_source=battle_result&result=
+9com.brainrot.android.navigation.BlockReelsOnboardingStep1
+9com.brainrot.android.navigation.BlockReelsOnboardingStep2
+9com.brainrot.android.navigation.BlockReelsOnboardingStep3
+9com.revenuecat.purchases.paywalls.events.PaywallEventType
+:GetBattleWidgetLeaderboard: leaderboard fetch failed date=
+:Lcom/brainrot/android/core/domain/network/FileDownloadApi;
+:Lcom/brainrot/android/core/worker/PermissionMonitorWorker;
+:Lcom/brainrot/android/feature_widget/presentation/buddy/a;
+:Lcom/brainrot/android/workers/DailyWrapNotificationWorker;
+:Lcom/revenuecat/purchases/models/GoogleSubscriptionOption;
+:com.brainrot.android.core.analytics.MilestoneSourceContext
+:com.brainrot.android.navigation.HandoffFreeCounterFallback
+:com.brainrot.android.navigation.WidgetSecondAskBottomSheet
+:https://invite.brainrotapp.ai/vote/?invited_by_br_user_id=
+;Lcom/brainrot/android/core/domain/model/DailyReelsAppSplit;
+;Lcom/brainrot/android/core/domain/model/UserBlockingConfig;
+;Lcom/brainrot/android/feature_invite/data/remote/InviteApi;
+;Lcom/brainrot/android/feature_widget/presentation/widget/a;
+;Lcom/revenuecat/purchases/paywalls/PaywallColor$Serializer;
+;Lcom/revenuecat/purchases/paywalls/PaywallData$$serializer;
+;Lcom/revenuecat/purchases/paywalls/events/PaywallEventType;
+;com.brainrot.android.feature_nudges.push.PeakHourPushWorker
+;com.brainrot.android.feature_reels_counter.data.RoastGifDto
+;com.brainrot.android.navigation.BlockReelsConfigBottomSheet
+;com.brainrot.android.navigation.BlockReelsDeleteBottomSheet
+;com.revenuecat.purchases.paywalls.PaywallData.Configuration
+;com.revenuecat.purchases.paywalls.events.PaywallStoredEvent
+<Lcom/brainrot/android/feature_duel/domain/use_case/DayStats;
+<Lcom/brainrot/android/feature_invite/data/remote/FriendInfo;
+<Lcom/revenuecat/purchases/paywalls/events/PaywallEvent$Data;
+<[BlockReelsRepositoryImpl] fetchReelsConfigFromServer failed
+<[Lcom/revenuecat/purchases/paywalls/events/PaywallEventType;
+<com.brainrot.android.feature_nudges.domain.model.NudgeLedger
+<com.brainrot.android.navigation.BlockReelsTurnOffBottomSheet
+<com.brainrot.android.navigation.HandoffPermissionsDisclaimer
+<com.brainrot.android.navigation.MissingPermissionsFullScreen
+<com.brainrot.android.navigation.UninstallFeedbackBottomSheet
+=DailyWrapNotificationWorker: not the weekly run, rescheduling
+=Lai/regainapp/payments/domain/models/RegainSubscriptionState;
+=Lai/regainapp/payments/domain/models/SubscriptionSetupResult;
+=Lcom/brainrot/android/core/data/data_source/UserPrefDatabase;
+=Lcom/brainrot/android/feature_account/data/remote/AccountApi;
+=Lcom/brainrot/android/feature_nudges/push/PeakHourPushWorker;
+=Lcom/revenuecat/purchases/CustomerInfo$activeSubscriptions$2;
+=Lcom/revenuecat/purchases/paywalls/PaywallData$Configuration;
+=Lcom/revenuecat/purchases/paywalls/events/PaywallStoredEvent;
+=brainrot://finish_setup?notification_source=finish_setup_push
+=com.brainrot.android.feature_nudges.domain.model.NudgeSession
+=com.brainrot.android.feature_nudges.domain.model.NudgeWinKind
+=com.brainrot.android.navigation.MissingPermissionsBottomSheet
+>Lai/regainapp/payments/domain/models/RegainSubscriptionStatus;
+>Lai/regainapp/payments/domain/models/SubscriptionStatusResult;
+>Lcom/brainrot/android/feature_stats/domain/use_case/HourStats;
+>Lcom/revenuecat/purchases/common/events/BackendEvent$Paywalls;
+>[Lai/regainapp/payments/domain/models/RegainSubscriptionState;
+>buildSubscriptionProductDetailsParams$buildProductDetailParams
+>com.brainrot.android.feature_nudges.push.FinishSetupPushWorker
+>com.brainrot.android.navigation.PermissionInfoBottomSheetRoute
+>com.revenuecat.purchases.paywalls.components.PaywallTransition
+?Cannot find Blockstore at runtime. Disabling automatic backups.
+?Lai/regainapp/payments/domain/models/SetupSubscriptionResponse;
+?Lcom/brainrot/android/core/data/remote/ExperimentEnrollmentDto;
+?Lcom/brainrot/android/core/domain/model/AppInstallationHistory;
+?Lcom/revenuecat/purchases/models/SubscriptionOptions$Companion;
+?Lcom/revenuecat/purchases/paywalls/components/PaywallAnimation;
+?Lcom/revenuecat/purchases/paywalls/components/PaywallComponent;
+?com.revenuecat.purchases.paywalls.events.PaywallPostReceiptData
+@Lai/regainapp/payments/domain/models/SubscriptionStatusResponse;
+@Lcom/brainrot/android/feature_fallback_counter/TierBootReceiver;
+@Lcom/brainrot/android/feature_nudges/push/FinishSetupPushWorker;
+@Lcom/brainrot/android/services/BrainRotFirebaseMessagingService;
+@Lcom/revenuecat/purchases/blockstore/BlockstoreHelper$Companion;
+@Lcom/revenuecat/purchases/paywalls/components/PaywallTransition;
+@ResolveRepeatTrialBlock server shows an earlier
+@[Lcom/revenuecat/purchases/paywalls/components/PaywallComponent;
+@com.revenuecat.purchases.paywalls.PaywallData.Configuration.Tier
+ALcom/brainrot/android/core/data/data_source/BrainRotRoomDatabase;
+ALcom/brainrot/android/feature_reels_counter/domain/model/Friends;
+ALcom/revenuecat/purchases/google/SubscriptionOptionConversionsKt;
+ALcom/revenuecat/purchases/models/SubscriptionOption$DefaultImpls;
+ALcom/revenuecat/purchases/paywalls/events/PaywallEvent$Companion;
+ALcom/revenuecat/purchases/paywalls/events/PaywallPostReceiptData;
+Acom.brainrot.android.core.worker.DailyDeviceImpactAnalyticsWorker
+Acom.brainrot.android.feature_feedback.worker.FeedbackUploadWorker
+Aliasing Blockstore user ID:
+AnalyticsNotification
+AppReelsStats(appId=
+Apple Subscription Key is invalid or not present. In order to provide subscription offers, you must first generate a subscription key. Please see https://docs.revenuecat.com/docs/ios-subscription-offe
+BLcom/brainrot/android/core/data/data_source/UserPrefDatabase_Impl;
+BLcom/brainrot/android/feature_limit_streak/data/FriendReactionApi;
+BLcom/brainrot/android/feature_pace_nudge/PaceNudgeDismissReceiver;
+BLcom/brainrot/android/floating_bubble/ReelsCounterFloatingService;
+BLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Tier;
+BLcom/revenuecat/purchases/utils/PaywallComponentFilterExtensionKt;
+Battle Stats: Back Clicked
+Battle Stats: Friend Selected
+Battle Stats: Next Week
+Battle Stats: Previous Week
+Battle Stats: Shown
+BattleStats
+BattleStats(id=
+Bcom.brainrot.android.feature_reels_counter.data.RoastGifCatalogDto
+Bcom.google.android.gms.auth.blockstore.internal.IBlockstoreService
+Bcom.revenuecat.purchases.common.responses.SubscriptionInfoResponse
+Bcom.revenuecat.purchases.paywalls.PaywallData.Configuration.Colors
+Bcom.revenuecat.purchases.paywalls.PaywallData.Configuration.Images
+Bcom.revenuecat.purchases.paywalls.events.PaywallEvent.CreationData
+Bhttps://play.google.com/store/apps/details?id=com.brainrot.android
+Block ID too large
+Block Reels Card: Toggle Off
+Block Reels Card: Toggle On
+Block Reels Config: Shown
+Block Reels Delete: Confirmed
+Block Reels Delete: Shown
+Block Reels Overlay: Shown
+Block Reels Turn Off: Shown
+Block Reels: Config Clicked
+Block Reels: Delete Clicked
+Block Reels: Turn Off Clicked
+Block store: Storing UserID:
+Block store: User ID:
+Block/Feature Not Working
+BlockDecision
+BlockReelsCardUiState(status=
+BlockReelsConfigBottomSheet
+BlockReelsConfigUiState(status=
+BlockReelsDeleteBottomSheet
+BlockReelsDocument(documentId=
+BlockReelsLimits(minReels=
+BlockReelsNfcTurnOffGate
+BlockReelsOnboardingStep1
+BlockReelsOnboardingStep2
+BlockReelsOnboardingStep3
+BlockReelsOverlayActivity
+BlockReelsTurnOffBottomSheet
+BlockReelsUiModel(status=
+BlockedApp(iconRes=
+Blocking
+BlocklistEvents
+Blockstore.API
+BlockstoreHelper.kt
+BrainPal Feedback
+BrainPalArrives
+BrainResetOnboarding
+Buy Subscription
+CBlock store: Not storing user id since block store is already full.
+CFailed to retrieve Block store data. Will not store userId. Error:
+CLcom/brainrot/android/core/worker/DailyDeviceImpactAnalyticsWorker;
+CLcom/brainrot/android/feature_feedback/worker/FeedbackUploadWorker;
+CLcom/brainrot/android/feature_reels_counter/domain/model/OneFriend;
+CLcom/revenuecat/purchases/models/GooglePurchasingData$Subscription;
+CLcom/revenuecat/purchases/paywalls/events/PaywallEvent$$serializer;
+CREATE TABLE IF NOT EXISTS `user_blocking_config` (`br_user_id` TEXT NOT NULL, `pinnedFriendBrUserId` TEXT, `isBlockEnabled` INTEGER NOT NULL, `cooldownTimeInMillis` INTEGER NOT NULL, `hardBlockValidT
+CancelSubscriptionClick
+CleanerStats{
+CounterLeaderboardEntry(id=
+D1 Limit: Home Card Clicked
+D1 Limit: Home Card Shown
+D1 Limit: Set
+D1 Limit: Settings Closed
+D1 Limit: Settings Shown
+D1 Streak: Chip Clicked
+D1 Streak: Committed
+D1 Streak: Good Day Gift Shown
+D1 Streak: Moment Clicked
+D1 Streak: Moment Dismissed
+D1 Streak: Moment Shown
+D1 Streak: Morning Push Clicked
+D1 Streak: Push Shown
+D1 Streak: Push Skipped
+D1 Streak: Repair Needs Pro
+D1 Streak: Repaired
+D1 Streak: Started Over
+D1LimitStreak
+DBlock store: Not storing user id since there is one already present.
+DLcom/brainrot/android/feature_invite/data/remote/GetFriendsResponse;
+DLcom/brainrot/android/feature_reels_counter/domain/model/ReelsStats;
+DLcom/revenuecat/purchases/common/events/BackendStoredEvent$Paywalls;
+DLcom/revenuecat/purchases/common/responses/SubscriptionInfoResponse;
+DLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Colors;
+DLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Images;
+DLcom/revenuecat/purchases/paywalls/events/PaywallEvent$CreationData;
+Daily Wrap: Block Clicked
+Daily Wrap: Notification Shown
+DailyLimitSettings
+DailyLimitSettings(source=
+DailyReelsStats(brUserId=
+DailyStatsResult(hourlyStats=
+DayStats(dayLabel=
+Dcom.revenuecat.purchases.paywalls.PaywallData.LocalizedConfiguration
+DonEvent(Lcom/brainrot/android/feature_duel/presentation/DuelEvent;)V
+DonEvent(Lcom/brainrot/android/feature_home/presentation/HomeEvent;)V
+Duel: Battle Stats Clicked
+EFailed to retrieve Block store data. Will not recover userId. Error:
+ELcom/brainrot/android/feature_feedback/data/remote/FeedbackUploadApi;
+ELcom/brainrot/android/feature_invite/data/data_source/InviteDatabase;
+ELcom/brainrot/android/feature_permission/domain/model/PermissionLogs;
+ELcom/brainrot/android/feature_reels_counter/domain/model/ProfileInfo;
+ELcom/revenuecat/purchases/CustomerInfo$nonSubscriptionTransactions$2;
+ELcom/revenuecat/purchases/paywalls/events/PaywallEventDataSerializer;
+ELcom/revenuecat/purchases/paywalls/events/PaywallEventType$Companion;
+E[BlockConfigSyncWorker] UserScrollFlow - doWork failed with exception
+E[BlockReelsRepositoryImpl] UserScrollFlow - performSync failed: code=
+Entry Onboarding: Completed
+Entry Onboarding: Exposure
+Entry Onboarding: Screen Shown
+EntryOnboarding
+EntryOnboardingState(backStack=
+FCM Push Notification: Clicked
+FCM-Notification:
+FLcom/brainrot/android/core/data/data_source/BrainRotRoomDatabase_Impl;
+FLcom/brainrot/android/feature_account/data/remote/VoteSummaryResponse;
+FLcom/brainrot/android/feature_invite/data/remote/AcceptInviteResponse;
+FLcom/brainrot/android/feature_invite/data/remote/RemoveFriendResponse;
+FLcom/brainrot/android/feature_limit_streak/data/FriendReactionRequest;
+FLcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration;
+FLcom/revenuecat/purchases/paywalls/PaywallPresentedCache$WhenMappings;
+FLcom/revenuecat/purchases/paywalls/events/PaywallEvent$Data$Companion;
+Fcom.brainrot.android.feature_subscription.domain.use_case.MetaCheckout
+Filled.Notifications
+Firebase Blocking
+Firebase Blocking Thread #
+ForegroundInfo{mNotificationId=
+FriendStatsDelta(friendId=
+GBlockingServiceConnection.getServiceWithTimeout() called on main thread
+GLcom/brainrot/android/feature_d1_lock/notification/D1LockAlarmReceiver;
+GLcom/brainrot/android/feature_invite/data/remote/InviteDetailsResponse;
+GLcom/brainrot/android/feature_reels_counter/domain/model/AppReelsStats;
+GLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Companion;
+GLcom/revenuecat/purchases/paywalls/events/PaywallEventType$Companion$1;
+GLcom/revenuecat/purchases/paywalls/events/PaywallStoredEvent$Companion;
+GNavigateToBrainResetOnboarding(initialHandoffPageIndex=0, forceControl=
+Gcom.brainrot.android.feature_login.domain.model.LogoutSyncFailureReason
+GetMyTodayReelsStats:
+GetPaywallVariant
+GetWeeklyStats:
+GetYesterdaySinglePlayerStats
+GoalSettled
+GoodWeek(lowerLimit=
+HLcom/brainrot/android/feature_sealed_guess/data/SealedGuessPushReceiver;
+HLcom/revenuecat/purchases/common/events/BackendEvent$Paywalls$Companion;
+H[BlockReelsRepositoryImpl] fetchReelsConfigFromServer failed with code:
+H[Lcom/brainrot/android/feature_reels_counter/domain/model/AppReelsStats;
+Hbrainrot://missing_permissions?notification_source=accessibility_stopped
+Hcom.brainrot.android.feature_subscription.domain.model.PaywallEntryPoint
+Home V2: Progress Streak Shown
+Home V2: Streak Chip Clicked
+Home: Stats Clicked
+HonEvent(Lcom/brainrot/android/feature_stats/presentation/MyStatsEvent;)V
+HourStats(hour=
+ILcom/brainrot/android/feature_account/data/remote/DeleteUserDataResponse;
+ILcom/brainrot/android/feature_d1_lock/presentation/locks/D1LocksActivity;
+ILcom/brainrot/android/feature_reels_counter/data/data_source/WeekEventDb;
+ILcom/brainrot/android/feature_reels_counter/domain/model/DailyReelsStats;
+ILcom/revenuecat/purchases/paywalls/PaywallData$Configuration$$serializer;
+ILcom/revenuecat/purchases/paywalls/components/PaywallAnimation$Companion;
+ILcom/revenuecat/purchases/paywalls/components/PaywallComponent$Companion;
+ILcom/revenuecat/purchases/paywalls/components/PaywallComponentSerializer;
+ILcom/revenuecat/purchases/paywalls/events/PaywallStoredEvent$$serializer;
+INSERT OR REPLACE INTO `user_blocking_config` (`br_user_id`,`pinnedFriendBrUserId`,`isBlockEnabled`,`cooldownTimeInMillis`,`hardBlockValidTill`,`reelsAllowedCount`,`reelsAllowedValidForMillis`,`blockP
+Icom.brainrot.android.feature_fallback_counter.FallbackTierHeartbeatWorker
+Icom.brainrot.android.feature_reels_counter.data.RoastGifCatalogSyncWorker
+Icom.revenuecat.purchases.paywalls.components.common.PaywallComponentsData
+Impact: Daily Stats
+Impact: Hourly Stats
+InLayoutBlock
+InMeasureBlock
+IonEvent(Lcom/brainrot/android/feature_home_v2/presentation/HomeV2Event;)V
+JLcom/brainrot/android/feature_invite/data/data_source/InviteDatabase_Impl;
+JLcom/brainrot/android/feature_invite/data/remote/CreateInviteLinkResponse;
+JLcom/brainrot/android/feature_reels_counter/domain/model/ReelsScrollEvent;
+JLcom/brainrot/android/feature_subscription/domain/model/SubscriptionState;
+JLcom/revenuecat/purchases/common/events/BackendEvent$Paywalls$$serializer;
+JLcom/revenuecat/purchases/paywalls/components/PaywallTransition$Companion;
+Jcom.revenuecat.purchases.blockstore.BlockstoreHelper$storeUserIdIfNeeded$1
+KLcom/brainrot/android/feature_fallback_counter/FallbackReelsCounterService;
+KLcom/brainrot/android/feature_fallback_counter/FallbackTierHeartbeatWorker;
+KLcom/brainrot/android/feature_reels_counter/data/RoastGifCatalogSyncWorker;
+KLcom/brainrot/android/feature_widget/presentation/widget/AppUpdateReceiver;
+KLcom/revenuecat/purchases/paywalls/components/PaywallAnimation$$serializer;
+KLcom/revenuecat/purchases/paywalls/components/common/PaywallComponentsData;
+KLcom/revenuecat/purchases/paywalls/events/PaywallPostReceiptData$Companion;
+Kcom.brainrot.android.feature_subscription.domain.use_case.MetaPurchaseState
+Kcom.brainrot.android.feature_subscription.domain.use_case.SentMetaPurchases
+Kcom.revenuecat.purchases.paywalls.components.common.PaywallComponentsConfig
+LLcom/brainrot/android/feature_sealed_guess/presentation/SealedGuessActivity;
+LLcom/brainrot/android/feature_widget/presentation/buddy/BuddyWidgetReceiver;
+LLcom/revenuecat/purchases/blockstore/BlockstoreHelper$getBlockstoreData$2$1;
+LLcom/revenuecat/purchases/blockstore/BlockstoreHelper$getBlockstoreData$2$2;
+LLcom/revenuecat/purchases/blockstore/BlockstoreHelper$storeUserIdIfNeeded$1;
+LLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Tier$Companion;
+LLcom/revenuecat/purchases/paywalls/components/PaywallTransition$$serializer;
+Landroid/app/Notification;
+Landroid/net/TrafficStats;
+Lcom.brainrot.android.feature_permission_health.worker.PermissionHealthWorker
+Lcom.revenuecat.purchases.paywalls.PaywallData.Configuration.ColorInformation
+Lcom.revenuecat.purchases.paywalls.PaywallData.LocalizedConfiguration.Feature
+Lcom/couchbase/lite/Limit;
+Leaderboard UI:
+LeaderboardInput(profile=
+LimitEntry(fromDay=
+LimitHistory(entries=
+LimitHit
+LimitHit(limit=
+LimitLeft(left=
+LimitStreakHomeState(limitOn=
+LimitWidgetInfo(streak=
+Limited range
+Lock: Limit Hit
+Lock: Paywall Shown
+Login: Subscription Login Slow
+LonScheduleSaved(Lcom/brainrot/android/feature_d1_lock/domain/LockSchedule;)V
+MLcom/brainrot/android/feature_permission_health/PermissionHealthBootReceiver;
+MLcom/brainrot/android/feature_subscription/data/remote/DeviceRestoreResponse;
+MLcom/brainrot/android/feature_subscription/data/remote/PurchaseClaimResponse;
+MLcom/revenuecat/purchases/paywalls/components/PaywallAnimation$AnimationType;
+MLcom/revenuecat/purchases/paywalls/components/common/PaywallComponentsConfig;
+MLcom/revenuecat/purchases/paywalls/events/PaywallPostReceiptData$$serializer;
+Mcom.brainrot.android.feature_onboarding.presentation.ControlPostPaywallResume
+MonTemplatePicked(Lcom/brainrot/android/feature_d1_lock/domain/ScheduleKind;)V
+My Stats: Back Clicked
+My Stats: Block Banner Clicked
+My Stats: Locked Preview Shown
+My Stats: Next Day
+My Stats: Next Week
+My Stats: Previous Day
+My Stats: Previous Week
+My Stats: Shown
+My Stats: Unlock Pro Clicked
+My Stats: View Mode Selected
+MyStats
+MyStats(
+MyStats(id=
+MyStatsState(isLoading=
+NLcom/brainrot/android/feature_permission_health/worker/PermissionHealthWorker;
+NLcom/brainrot/android/feature_subscription/domain/model/BrainPalPaymentMethod;
+NLcom/brainrot/android/feature_widget/presentation/buddy/BuddyWidgetReceiver$a;
+NLcom/revenuecat/purchases/PurchasesOrchestrator$fetchOfferingsWithRateLimit$2;
+NLcom/revenuecat/purchases/blockstore/BlockstoreHelper$storeUserIdIfNeeded$6$1;
+NLcom/revenuecat/purchases/blockstore/BlockstoreHelper$storeUserIdIfNeeded$6$2;
+NLcom/revenuecat/purchases/common/events/BackendStoredEvent$Paywalls$Companion;
+NLcom/revenuecat/purchases/common/responses/SubscriptionInfoResponse$Companion;
+NLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$ColorInformation;
+NLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Colors$Companion;
+NLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Images$Companion;
+NLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Tier$$serializer;
+NLcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration$Feature;
+NLcom/revenuecat/purchases/paywalls/events/PaywallEvent$CreationData$Companion;
+NOpenEmailSupport(toEmail=help@brainrotapp.ai, subject=BrainPal Feedback, body=
+N[BlockConfigSyncWorker] UserScrollFlow - doWork failed: usecase returned false
+N[Lcom/revenuecat/purchases/paywalls/components/PaywallAnimation$AnimationType;
+NavigateToEntryOnboarding
+NavigateToMyStats
+NavigateToPaywall(entryPoint=
+NavigateToStreakStart(handoff=
+NavigateToSubscriptionStatus
+Ncom.brainrot.android.feature_login.presentation.login_bottom_sheet.LoginSource
+Ncom.brainrot.android.feature_subscription.domain.use_case.PendingMetaPurchases
+No Subscriptions found
+NoLimit
+NonEvent(Lcom/brainrot/android/feature_nudges/presentation/win/NudgeWinEvent;)V
+NonEvent(Lcom/brainrot/android/feature_onboarding/entry/EntryOnboardingEvent;)V
+NonScheduleDeleted(Lcom/brainrot/android/feature_d1_lock/domain/LockSchedule;)V
+NotificationManagerCompat
+OLcom/brainrot/android/feature_subscription/data/remote/BrainpalMetaCheckoutApi;
+OLcom/revenuecat/purchases/paywalls/components/PaywallTransition$TransitionType;
+O[Lcom/brainrot/android/feature_subscription/domain/model/BrainPalPaymentMethod;
+Ocom.brainrot.android.feature_subscription.domain.use_case.MetaPurchaseCandidate
+OnBackToBlockClick
+OnBattleStatsClick
+OnBlockShortsBannerClick
+OnChallengeBackClick
+OnChallengeCompleted(challenge=
+OnChallengeSelected(challenge=
+OnDismissChallengeSelection
+OnGoalWheel(limit=
+OnLimitPicked(limit=
+OnLimitSelected(optionId=
+OnOpenBlockReelsConfigClick
+OnRequestNotificationPermission
+OnSetMyLimitClick
+OnStreakChipClick
+Onboarding Acknowledge: Shown
+Onboarding Add Widget: Shown
+Onboarding Battle Invite: Shown
+Onboarding Benefits: Shown
+Onboarding Free Counter: Shown
+Onboarding Intro Step 1: Shown
+Onboarding Intro Step 2: Shown
+Onboarding Intro Step 3: Shown
+Onboarding Intro Step 4: Shown
+Onboarding Money: Back Clicked
+Onboarding Question: Answered
+Onboarding Question: Shown
+Onboarding Rate Us: Shown
+Onboarding Rating Ask: Finished
+Onboarding Rating Ask: Shown
+Onboarding Within A Week: Shown
+Onboarding You Decide: Shown
+Onboarding: Add Widget Clicked
+Onboarding: Back Clicked
+Onboarding: Completed
+Onboarding: Continue Clicked
+Onboarding: Shown
+OnboardingPlan(hoursPerDay=
+OnboardingQuestions
+PLcom/brainrot/android/feature_subscription/data/remote/BrainpalDeviceRestoreApi;
+PLcom/brainrot/android/feature_subscription/data/remote/BrainpalPurchaseClaimApi;
+PLcom/revenuecat/purchases/common/events/BackendStoredEvent$Paywalls$$serializer;
+PLcom/revenuecat/purchases/common/responses/SubscriptionInfoResponse$$serializer;
+PLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Colors$$serializer;
+PLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$Images$$serializer;
+PLcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration$Companion;
+PLcom/revenuecat/purchases/paywalls/events/PaywallEvent$CreationData$$serializer;
+P[Lcom/revenuecat/purchases/paywalls/components/PaywallTransition$TransitionType;
+PastLimit(limit=
+Paywall
+Paywall Guilt: Answered
+Paywall Guilt: Keep Clicked
+Paywall Guilt: Not Now Clicked
+Paywall Guilt: Step Shown
+Paywall Reassurance: Shown
+Paywall Spin: Claimed
+Paywall Spin: Not Now Clicked
+Paywall Spin: Shown
+Paywall intent is not provided.
+Paywall(
+Paywall(entryPoint=
+Paywall: Already Pro Toast
+Paywall: Back Pressed
+Paywall: Continue Clicked
+Paywall: Failed To Load Toast
+Paywall: Hard Wall Exit Blocked
+Paywall: Hard Wall Shown
+Paywall: Hero Shown
+Paywall: Initiated
+Paywall: More Plans Clicked
+Paywall: Need Help Clicked
+Paywall: No Plan Selected Toast
+Paywall: Purchase Error Toast
+Paywall: Purchase Failed Toast
+Paywall: RC Login Failed
+Paywall: Restore Clicked
+Paywall: Restore Error Toast
+Paywall: Review Swiped
+Paywall: Time Back Shown
+Paywall: Unreliable UPI To Play
+PaywallAnimation(type=
+PaywallColor
+PaywallComponent
+PaywallComponents
+PaywallComponents(uiConfig=
+PaywallComponentsConfig(stack=
+PaywallComponentsData(id=
+PaywallData(id=
+PaywallEvent(creationData=
+PaywallEvent.Data
+PaywallFreeDayUi(endsAtMs=
+PaywallGuiltUi(reelsPerDay=
+PaywallSpinUi(segmentPercents=
+PaywallState(hardWall80=
+PaywallTransition(type=
+PaywallUiPlan(id=
+PaywallUiState(showClose=
+PaywallViewModel
+Paywalls
+Paywalls(event=
+Paywalls(id=
+Pcom.revenuecat.purchases.blockstore.BlockstoreHelper$clearUserIdBackupIfNeeded$1
+Pcom.revenuecat.purchases.common.responses.SubscriptionInfoResponse.PriceResponse
+PlaySubscription
+PreparingSubscription
+Protocol message had too many levels of nesting.  May be malicious.  Use CodedInputStream.setRecursionLimit() to increase the depth limit.
+Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.
+Puser_pref_long(com.brainrot.android.core.domain.model.UserPrefLong).
+Q2ScreenTime
+QError deserializing subscription information. The input is not a SubscriptionInfo
+QLcom/brainrot/android/feature_d1_lock/presentation/overlay/D1LockOverlayActivity;
+QLcom/brainrot/android/feature_invite/domain/use_case/InviteUserNotFoundException;
+QLcom/brainrot/android/feature_reel_recall/presentation/ReelRecallOverlayActivity;
+QLcom/brainrot/android/feature_widget/presentation/widget/WidgetPinResultReceiver;
+Qcom.brainrot.android.feature_invite.presentation.invite_bottom_sheet.InviteSource
+QonChipClick(Lcom/brainrot/android/feature_d1_lock/presentation/card/D1LockChip;)V
+QonEvent(Lcom/brainrot/android/feature_pro_setup/presentation/ProLockSetupEvent;)V
+RLcom/brainrot/android/feature_widget/presentation/widget/WidgetVisibilityProvider;
+RLcom/revenuecat/purchases/blockstore/BlockstoreHelper$clearUserIdBackupIfNeeded$1;
+RLcom/revenuecat/purchases/common/responses/SubscriptionInfoResponse$PriceResponse;
+RLcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration$$serializer;
+RLcom/revenuecat/purchases/paywalls/events/PaywallEventDataSerializer$descriptor$1;
+Rcom.revenuecat.purchases.paywalls.PaywallData.LocalizedConfiguration.OfferOverride
+ReelsStats(totalCountToday=
+RepairStreak(day=
+RepairStreakYesterday: day=
+Repeat Trial: Blocked
+ResolveStreakMoment: moment=
+Rhttps://puraa.regainapp.ai/brainrot-permission-videos/bp-vivo-overlay-tutorial.mp4
+Rhttps://puraa.regainapp.ai/brainrot-permission-videos/bp-xiaomi-popup-tutorial.mp4
+Rreels_events(com.brainrot.android.core.domain.model.ReelsScrollEvent).
+SLcom/brainrot/android/feature_subscription/domain/receiver/OfferExpiryPushReceiver;
+SLcom/brainrot/android/feature_widget/presentation/widget/WidgetPinResultReceiver$a;
+ScheduleStreakPush:
+Sending Stats Request
+SetDailyLimit: limit=
+ShowBlockReelsOverlay(decision=
+StreakInputs(today=
+StreakMoment
+StreakMomentRoute(momentId=
+StreakMomentState(moment=
+StreakPushWorker: posting kind=
+StreakSnapshot(state=
+StreakState(days=
+Subscription
+Subscription Not Working
+Subscription Status: Shown
+Subscription Success: Shown
+Subscription setup failed:
+Subscription(productId=
+Subscription: Flow Shown
+Subscription: Offer Unlocked
+Subscription: Paywall Error
+Subscription: Paywall Viewed
+Subscription: Plan Selected
+Subscription: Purchase Attempt
+Subscription: Purchase Failed
+Subscription: Purchase Success
+Subscription: Restore Failed
+Subscription: Restore Success
+Subscription: Skip Clicked
+Subscription: Trial Started
+Subscription: UPI App Launched
+SubscriptionLink(intentType=
+SubscriptionRestore
+SubscriptionState(isPlusUser=
+SubscriptionStateManager
+SubscriptionStatus
+SubscriptionStatus(id=
+SubscriptionStatusViewModel
+SubscriptionSuccess
+SubscriptionSuccess(entryPoint=
+Success(regainSubscriptionId=
+TLcom/brainrot/android/feature_widget/presentation/widget/ReelsCounterWidgetReceiver;
+TLcom/revenuecat/purchases/blockstore/BlockstoreHelper$clearUserIdBackupIfNeeded$1$1;
+TLcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration$OfferOverride;
+Thttps://puraa.regainapp.ai/brainrot-permission-videos/bp-realme-overlay-tutorial.mp4
+Thttps://puraa.regainapp.ai/brainrot-permission-videos/bp-xiaomi-overlay-tutorial.mp4
+ToggleLeaderboardEnabledClicked
+ToggleOldReelsBlockFlowClicked
+Tuser_pref_string(com.brainrot.android.core.domain.model.UserPrefString).
+ULcom/revenuecat/purchases/paywalls/components/PaywallTransition$DisplacementStrategy;
+ULcom/revenuecat/purchases/paywalls/components/common/PaywallComponentsData$Companion;
+Uhttps://puraa.regainapp.ai/brainrot-permission-videos/bp-samsung-overlay-tutorial.mp4
+Uhttps://puraa.regainapp.ai/brainrot-permission-videos/bp-vivo-background-tutorial.mp4
+Umigration_status(com.brainrot.android.core.domain.model.MigrationStatus).
+UserBlockingConfig(brUserId=
+VLcom/revenuecat/purchases/common/events/EventsManager$getLegacyPaywallsStoredEvents$1;
+VLcom/revenuecat/purchases/paywalls/components/PaywallComponentSerializer$descriptor$1;
+V[Lcom/revenuecat/purchases/paywalls/components/PaywallTransition$DisplacementStrategy;
+Vhttps://puraa.regainapp.ai/brainrot-permission-videos/bp-motorola-overlay-tutorial.mp4
+Vhttps://puraa.regainapp.ai/brainrot-permission-videos/bp-xiaomi-autostart-tutorial.mp4
+Vinvite_links(com.brainrot.android.feature_invite.domain.model.InviteLink).
+Vuser_pref_boolean(com.brainrot.android.core.domain.model.UserPrefBoolean).
+WLcom/revenuecat/purchases/paywalls/components/PaywallAnimation$AnimationType$Companion;
+WLcom/revenuecat/purchases/paywalls/components/common/PaywallComponentsConfig$Companion;
+WLcom/revenuecat/purchases/paywalls/components/common/PaywallComponentsData$$serializer;
+WLdagger/hilt/internal/aggregatedroot/codegen/_com_brainrot_android_BrainRotApplication;
+WeeklyStatsResult(dailyStats=
+WeeklyStoryStats(weekReels=
+Whttps://puraa.regainapp.ai/brainrot-permission-videos/bp-xiaomi-background-tutorial.mp4
+WrapStreak(marks=
+XLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$ColorInformation$Companion;
+XLcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration$Feature$Companion;
+Xhourly_reels_split(com.brainrot.android.core.domain.model.HourlyReelsSplit).
+XonEvent(Lcom/brainrot/android/feature_duel/presentation/battle_stats/BattleStatsEvent;)V
+YLcom/revenuecat/purchases/paywalls/components/PaywallTransition$TransitionType$Companion;
+YLcom/revenuecat/purchases/paywalls/components/common/PaywallComponentsConfig$$serializer;
+ZLcom/revenuecat/purchases/paywalls/PaywallData$Configuration$ColorInformation$$serializer;
+ZLcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration$Feature$$serializer;
+Zhttps://puraa.regainapp.ai/brainrot-permission-videos/bp-realme-accessibility-tutorial.mp4
+Zhttps://puraa.regainapp.ai/brainrot-permission-videos/bp-xiaomi-accessibility-tutorial.mp4
+[Lcom/brainrot/android/feature_subscription/domain/receiver/CheckoutAbandonReminderReceiver;
+[com.revenuecat.purchases.blockstore.BlockstoreHelper$aliasCurrentAndStoredUserIdsIfNeeded$1
+[fromString(Ljava/lang/String;)Lcom/revenuecat/purchases/paywalls/events/PaywallStoredEvent;
+[https://puraa.regainapp.ai/brainrot-permission-videos/bp-samsung-accessibility-tutorial.mp4
+[onEvent(Lcom/brainrot/android/feature_limit_streak/presentation/moment/StreakMomentEvent;)V
+\Lcom/brainrot/android/feature_widget/presentation/widget/ReelsCounterWidgetExpandedReceiver;
+\Lcom/revenuecat/purchases/common/responses/SubscriptionInfoResponse$PriceResponse$Companion;
+\emitNfcReaderEvent(Lcom/brainrot/android/feature_block_reels/nfc/BlockReelsNfcReaderEvent;)V
+\https://puraa.regainapp.ai/brainrot-permission-videos/bp-motorola-accessibility-tutorial.mp4
+\onEvent(Lcom/brainrot/android/feature_onboarding/presentation/money_story/MoneyStoryEvent;)V
+\pending_invites(com.brainrot.android.feature_invite.domain.model.PendingInvite).
+\user_blocking_config(com.brainrot.android.core.domain.model.UserBlockingConfig).
+]Lcom/brainrot/android/feature_weekly_story/presentation/share/WeeklyStoryShareTargetReceiver;
+]Lcom/revenuecat/purchases/blockstore/BlockstoreHelper$aliasCurrentAndStoredUserIdsIfNeeded$1;
+]daily_reels_app_split(com.brainrot.android.core.domain.model.DailyReelsAppSplit).
+]onEvent(Lcom/brainrot/android/feature_limit_streak/presentation/milestone/HappyNightsEvent;)V
+^Lcom/brainrot/android/feature_widget/presentation/widget/ReelsCounterWidgetExpandedReceiver$a;
+^Lcom/revenuecat/purchases/common/responses/SubscriptionInfoResponse$PriceResponse$$serializer;
+^Lcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration$OfferOverride$Companion;
+^Ldagger/hilt/internal/processedrootsentinel/codegen/_com_brainrot_android_BrainRotApplication;
+_Lcom/revenuecat/purchases/paywalls/components/PaywallTransition$DisplacementStrategy$Companion;
+_onEvent(Lcom/brainrot/android/feature_limit_streak/presentation/reaction/FriendReactionEvent;)V
+`Lcom/revenuecat/purchases/CustomerInfo$nonSubscriptionTransactions$2$invoke$$inlined$sortedBy$1;
+`Lcom/revenuecat/purchases/paywalls/PaywallData$LocalizedConfiguration$OfferOverride$$serializer;
+`onEvent(Lcom/brainrot/android/feature_block_reels/presentation/overlay/BlockReelsOverlayEvent;)V
+access$getBlockingDispatcher$cp
+access$getBlockstoreData
+access$getBlockstoreHelper$p
+access$getPaywallEventsURL$cp
+access$querySubscriptions
+activeSubscriptions$delegate
+activeSubscriptions:
+addOnSubscriptionOptions
+addStatusIfCountNotOverLimit
+apermission_logs(com.brainrot.android.feature_permission.domain.model.PermissionLogs).
+api.brainrot
+areNotificationsEnabled
+attachSubscriptionAddOns
+battleNotificationUnlockTracker
+bonEvent(Lcom/brainrot/android/feature_block_reels/presentation/turnoff_gate/NfcTurnOffGateEvent;)V
+bonEvent(Lcom/brainrot/android/feature_subscription/presentation/cancel_survey/CancelSurveyEvent;)V
+brainRotStatsApiService
+brainrot
+brainrot.cblite2
+brainrot://block_reels_config
+brainrot://daily_wrap
+brainrot://daily_wrap?day=
+brainrot://duel
+brainrot://gift
+brainrot://home
+brainrot://invite
+brainrot://invite?source=
+brainrot://login
+brainrot://missing_permissions
+brainrot://nudge_win
+brainrot://paywall
+brainrot://subscription_status
+brainrot://trial_ending
+brainrot_restore_worker_onetime
+brainrot_user_id
+brainrotapp.ai
+buildSubscriptionOptions
+buildSubscriptionPurchaseParams
+cLcom/revenuecat/purchases/PurchaseParams$Builder$attachSubscriptionAddOns$lambda$13$$inlined$log$1;
+cancelSubscription
+claimedSubscriptions
+clearThreadStatsTag
+com.brainrot.android
+com.brainrot.android.
+computeQueueStats
+conEvent(Lcom/brainrot/android/feature_limit_streak/presentation/settings/DailyLimitSettingsEvent;)V
+controlPostPaywallResume
+createNotificationChannel
+createNotificationChannels
+createStatsPayload
+dLcom/brainrot/android/feature_subscription/domain/receiver/BackPressOfferExpiryNotificationReceiver;
+dapp_installation_history(com.brainrot.android.core.domain.model.AppInstallationHistory).
+debugLeaderboardCase
+dumpStats
+eventDelayLimit
+fetchOfferingsWithRateLimit
+forceControlOnboarding
+friendsStatsDeltas
+generateSubscriptions
+getActiveNotifications
+getActiveSubscriptions
+getAvailableBlocks
+getBlockCount
+getBlockCountLong
+getBlockModes
+getBlockPauseExpiryTime
+getBlockSize
+getBlockSizeLong
+getBlockStartReelCount
+getBlockStartTimestamp
+getBlockstoreData
+getCanUsePaywallUI
+getClaimedSubscriptions
+getDailyHourlyStats
+getEventDelayLimit
+getFriendsStatsDeltas
+getHardBlockValidTill
+getLegacyPaywallsStoredEvents
+getNonSubscriptionSkus
+getNonSubscriptionSkusWith
+getNonSubscriptionTransactions
+getNotification
+getNotificationChannel
+getNotificationDelegate
+getPaywall
+getPaywall$annotations
+getPaywallComponents
+getPaywallEvent
+getPaywallEventsCallbacks
+getPaywallEventsURL
+getPaywallID
+getPaywallID$annotations
+getPaywallIdentifier
+getPaywallPostReceiptData
+getPaywallRevision
+getPaywallRevision$annotations
+getPaywallVariant
+getProviderSubscriptionId
+getRegainSubscriptionId
+getRegainSubscriptionStatus
+getReleaseBlock
+getResetBlock
+getRunLimit
+getSelectedSubscriptionOptionId
+getSinceFriendsStats
+getStats
+getStatsDate
+getSubscriptionAmount
+getSubscriptionBillingPeriod
+getSubscriptionOptionId
+getSubscriptionOptions
+getSubscriptionPeriod
+getSubscriptionSkus
+getSubscriptionSkusWith
+getSubscriptionSkusWith$default
+getSubscriptionState
+getSubscriptionStatus
+getSubscriptionType
+getTouchscreenBlocksFocus
+getUpdateBlock
+hardBlockValidTill
+hasPaywall
+hasPaywall$annotations
+help@brainrotapp.ai
+initializeBlockstoreClient
+initializeSubscription
+invite.brainrotapp.ai
+invokeSuspend$suspendConversion0(Lkotlin/jvm/functions/Function1;Lcom/brainrot/android/core/util/UiEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+invokeSuspend$suspendConversion0(Lkotlin/jvm/functions/Function1;Lcom/brainrot/android/feature_pro_setup/presentation/ProSetupExit;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+isBlockEnabled
+isBlockingThread
+isBlockingThread()Z
+isLeaderboardEnabled
+isLimitAdTrackingEnabled
+isNeverBlock
+isRateLimitingActive
+isVersionBlocked
+jcom.revenuecat.purchases.blockstore.BlockstoreHelper$aliasCurrentAndStoredUserIdsIfNeeded$callCompletion$1
+join.brainrotapp.ai
+kLcom/revenuecat/purchases/blockstore/BlockstoreHelper$sam$com_google_android_gms_tasks_OnSuccessListener$0;
+konNumberAt(Lcom/brainrot/android/feature_subscription/presentation/post_setup/gift_v2/GiftNumberPosition;)V
+lLcom/revenuecat/purchases/blockstore/BlockstoreHelper$aliasCurrentAndStoredUserIdsIfNeeded$callCompletion$1;
+lambda$getStats$0
+lambda$showPaywallAndCloseApp$0
+lambda$startPaywallActivity$0
+neverBlock
+newLinkedBlockingDeque
+nonEvent(Lcom/brainrot/android/feature_subscription/presentation/subscription_status/SubscriptionStatusEvent;)V
+nonSubscriptionTransactions:
+observeCounterLeaderboard
+observeSubscriptionState
+onBlockedStatusChanged
+onScrollLimit
+onShowingManageSubscriptions
+onSubscriptionAmountReceived
+parseSubscriptionInfos
+pendingStatusNotifications
+postPermissionLostNotification
+providerSubscriptionId
+querySubscriptions
+regainSubscriptionId
+reportBlockingCaughtException
+sProtocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.
+scheduleDailyWrapNotification
+selectedSubscriptionOptionId
+sendBattleResultNotification
+setBlockModes
+setEventDelayLimit
+setLimit
+setNeverBlock
+setNotificationDelegate
+setPaywallEventsCallbacks
+setReleaseBlock
+setResetBlock
+setThreadStatsTag
+setUpdateBlock
+setupSubscription
+showPaywallAndCloseApp
+sinceFriendsStats
+startNewTableIfLimitReached
+startPaywallActivity
+strokeMiterLimit
+toSubscriptionOption
+trackBlockingCaughtException
+updateScrollStats
+www.brainrotapp.ai

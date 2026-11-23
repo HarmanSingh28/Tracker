@@ -1,0 +1,14 @@
+=== Urdu (13) ===
+[3064] Sayım %1$d gün önce durdu
+[3065] Sayım %1$d saat önce durdu
+[3103] Geçen sefer %d reelde durdun.
+[11869] Sayım az önce durdu
+[11915] Brainpal durdu
+[12198] %1$s içinde AutoPay'i bir kez onayla. İstediğin zaman oradan durdurabilirsin.
+
+=== Bahasa (4) ===
+[13796] BrainPal perlu akses fitur aksesibilitas untuk mendeteksi konten pendek, menghitung reels, memblokirnya, dan menampilkan meme dalam bahasamu.
+[13804] Bahasa
+[14479] Bahasa meme
+[14578] Pilih bahasa utama
+

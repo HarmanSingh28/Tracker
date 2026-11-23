@@ -1,0 +1,564 @@
+[3374] **%1$d Stunde** pro Woche
+[3375] **%1$d Stunden** pro Woche
+[4730] Manage your subscription
+[4733] Pro
+[4740] Subscribe To Pro
+[4747] Keep %1$s in your UPI-linked bank account for %2$s so your BrainPal Pro continues.
+[4748] BrainPal Pro payment soon
+[4749] Manage subscription
+[5103] You're Pro
+[5111] Locks are part of Pro.
+[5129] Keep Pro for %1$s
+[5130] Keep Pro for less
+[5131] See all with Pro
+[5137] Pro payment didn't go through.
+[5140] Pro has ended
+[5146] Let Pro do the work
+[5195] More repairs with Pro
+[5217] More with Pro
+[5219] Get Pro and repair
+[5479] Subscription Issue
+[5515] Use BrainPal for 3 days and you and %1$s both get 7 days of Pro.
+[5517] %1$s stayed. 7 days Pro is yours.
+[5518] Your friend stayed. 7 days Pro is yours.
+[5555] Lock with Pro
+[5581] Sign in to keep your Pro and your progress on every phone.
+[5623] You are Pro now.
+[5685] Countdown reminders for limited time subscription offers
+[5901] Subscription payment link
+[5941] off BrainPal Pro
+[5984] Open Settings → Subscriptions → Cancel. Takes under a minute.
+[5999] Already Pro user
+[6001] No active subscription found
+[6068] Welcome back, your Pro is restored
+[6069] Block Shorts with Pro
+[6070] Block Shorts with Pro at ₹1
+[6106] You’re Pro. Let’s set your locks.
+[6170] Locks are Pro. Your %1$d%% gift opens them.
+[6171] Locks are Pro.
+[6176] Lock with Pro · %1$d%% off
+[6195] Save your Pro
+[6197] Your Pro isn't saved yet
+[6241] Yesterday's full breakdown is ready. See every hour with Pro.
+[6247] Unlock with Pro
+[6248] Upgrade to Pro
+[6268] Benefits Of Pro!
+[6269] Cancel Subscription
+[6270] Unable to cancel subscription. Please try again.
+[6276] Subscription cancelled successfully
+[6282] Premium membership active
+[6285] Refund payment and remove Pro access
+[6316] %1$s starts on this date if you keep Pro.
+[6317] Keep Pro
+[6318] Pro stays on. %1$s starts on %2$s.
+[6323] Pro continues at %1$s from %2$s. Cancel anytime in BrainPal before then.
+[6327] ₹1 paid. Your UPI app shows AutoPay, nothing more is taken today.
+[6716] สมัคร Pro
+[6722] เตรียม %1$s ไว้ในบัญชีธนาคารที่ผูกกับ UPI สำหรับ %2$s เพื่อให้ BrainPal Pro ใช้ต่อได้
+[6723] ใกล้ถึงวันชำระ BrainPal Pro
+[7051] คุณเป็น Pro แล้ว
+[7058] การล็อกเป็นส่วนหนึ่งของ Pro
+[7074] ใช้ Pro ต่อในราคา %1$s
+[7075] ใช้ Pro ต่อในราคาที่ถูกลง
+[7076] ดูทั้งหมดด้วย Pro
+[7082] ชำระเงิน Pro ไม่สำเร็จ
+[7084] รีลส์เปิดได้อีกแล้ว เปิด Pro อีกครั้งไหม
+[7085] Pro หมดอายุแล้ว
+[7091] ให้ Pro ทำงานแทน
+[7140] กู้ได้มากขึ้นกับ Pro
+[7161] ได้มากขึ้นกับ Pro
+[7163] รับ Pro แล้วกู้
+[7446] ใช้ BrainPal ครบ 3 วัน คุณและ %1$s รับ Pro 7 วัน
+[7448] %1$s อยู่ต่อ รับ Pro 7 วัน
+[7449] เพื่อนอยู่ต่อ รับ Pro 7 วัน
+[7483] ล็อกด้วย Pro
+[7509] ลงชื่อเข้าใช้เพื่อเก็บ Pro และความคืบหน้าไว้ในทุกเครื่อง
+[7547] ตอนนี้คุณเป็น Pro แล้ว
+[7779] ส่วนลด BrainPal Pro
+[7825] เป็นผู้ใช้ Pro อยู่แล้ว
+[7891] ยินดีต้อนรับกลับมา Pro ของคุณกลับมาแล้ว
+[7892] บล็อก Shorts ด้วย Pro
+[7893] บล็อก Shorts ด้วย Pro ที่ ₹1
+[7927] คุณเป็น Pro แล้ว มาตั้งล็อกกัน
+[7994] การล็อกเป็นของ Pro ของขวัญ %1$d%% ของคุณปลดล็อกได้
+[7995] การล็อกเป็นของ Pro
+[7999] ล็อกด้วย Pro · ลด %1$d%%
+[8018] ลงชื่อเข้าใช้เพื่อไม่ให้ Pro หายไป
+[8019] บันทึก Pro ของคุณ
+[8020] แตะเพื่อลงชื่อเข้าใช้ Pro จะได้ไม่หายไป
+[8021] Pro ของคุณยังไม่ได้บันทึก
+[8065] สรุปของเมื่อวานพร้อมแล้ว ดูได้ทุกชั่วโมงด้วย Pro
+[8070] ปลดล็อกด้วย Pro
+[8071] อัปเกรดเป็น Pro
+[8090] สิทธิประโยชน์ของ Pro!
+[8106] คืนเงินและยกเลิกสิทธิ์ Pro
+[8133] %1$s จะเริ่มวันนี้ถ้าคุณใช้ Pro ต่อ
+[8134] ใช้ Pro ต่อ
+[8135] ใช้ Pro ต่อแล้ว %1$s เริ่มวันที่ %2$s
+[8140] Pro จะต่อในราคา %1$s ตั้งแต่ %2$s ยกเลิกใน BrainPal ก่อนได้ทุกเมื่อ
+[8297] Đăng ký Pro
+[8303] Giữ %1$s trong tài khoản ngân hàng liên kết UPI cho ngày %2$s để BrainPal Pro tiếp tục.
+[8304] Sắp thanh toán BrainPal Pro
+[8632] Bạn là Pro
+[8639] Khóa là một phần của Pro.
+[8655] Giữ Pro với %1$s
+[8656] Giữ Pro với giá rẻ hơn
+[8657] Xem tất cả với Pro
+[8663] Thanh toán Pro chưa thành công.
+[8664] Pro đã chặn %1$s reels cho bạn. Bật lại nhé?
+[8666] Pro đã hết hạn
+[8672] Để Pro làm thay bạn
+[8721] Thêm lượt sửa với Pro
+[8742] Nhiều hơn với Pro
+[8744] Lấy Pro và sửa
+[9025] Dùng BrainPal 3 ngày, bạn và %1$s cùng nhận 7 ngày Pro.
+[9027] %1$s đã ở lại. 7 ngày Pro cho bạn.
+[9028] Bạn bè đã ở lại. 7 ngày Pro cho bạn.
+[9062] Khóa với Pro
+[9087] Đăng nhập để giữ Pro và tiến trình của bạn trên mọi điện thoại.
+[9125] Bạn đã là Pro.
+[9359] giảm giá BrainPal Pro
+[9407] Bạn đã là người dùng Pro
+[9474] Chào mừng trở lại, Pro của bạn đã được khôi phục
+[9475] Chặn Shorts với Pro
+[9476] Chặn Shorts với Pro giá ₹1
+[9510] Bạn đã là Pro. Cùng đặt khóa nhé.
+[9576] Khóa là tính năng Pro. Quà %1$d%% của bạn mở khóa chúng.
+[9577] Khóa là tính năng Pro.
+[9581] Khóa với Pro · giảm %1$d%%
+[9599] Lưu gói Pro của bạn
+[9601] Gói Pro của bạn chưa được lưu
+[9645] Thống kê chi tiết hôm qua đã sẵn sàng. Xem từng giờ với Pro.
+[9650] Mở khóa với Pro
+[9651] Nâng cấp lên Pro
+[9670] Quyền lợi của Pro!
+[9684] Gói Premium đang hoạt động
+[9687] Hoàn tiền và gỡ quyền dùng Pro
+[9717] %1$s bắt đầu vào ngày này nếu bạn giữ Pro.
+[9718] Giữ Pro
+[9719] Pro vẫn bật. %1$s bắt đầu vào %2$s.
+[9725] Pro tiếp tục với giá %1$s từ %2$s. Hủy bất cứ lúc nào trong BrainPal trước đó.
+[10206] خلّ %1$s في حسابك البنكي المربوط بـ UPI لـ %2$s عشان يكمل BrainPal Pro.
+[10207] دفعة BrainPal Pro قريبة
+[10540] أنت Pro
+[10547] الأقفال جزء من Pro.
+[10565] احتفظ بـ Pro مقابل %1$s
+[10566] احتفظ بـ Pro بسعر أقل
+[10567] شاهد الكل مع Pro
+[10573] لم يتم دفع اشتراك Pro.
+[10576] انتهى Pro
+[10582] دع Pro يقوم بالعمل
+[10632] إصلاحات أكثر مع Pro
+[10654] أكثر مع Pro
+[10656] خذ Pro وأصلح
+[10943] استخدم BrainPal ٣ أيام وتاخذ أنت و%1$s ٧ أيام Pro.
+[10945] %1$s استمر. ٧ أيام Pro لك.
+[10946] صديقك استمر. ٧ أيام Pro لك.
+[10980] اقفل مع Pro
+[11007] سجّل الدخول لتحتفظ باشتراك Pro وتقدّمك على كل هاتف.
+[11049] أصبحت Pro الآن.
+[11293] خصم على BrainPal Pro
+[11420] أهلاً بعودتك، تمت استعادة Pro
+[11421] احظر Shorts مع Pro
+[11422] احظر Shorts مع Pro بـ ₹1
+[11458] صرت Pro. خلّنا نضبط أقفالك.
+[11527] الأقفال جزء من Pro. هديتك %1$d%% تفتحها.
+[11531] اقفل مع Pro · خصم %1$d%%
+[11551] احفظ اشتراك Pro
+[11553] اشتراك Pro لم يُحفظ بعد
+[11597] تفاصيل أمس كاملة جاهزة. شوف كل ساعة مع Pro.
+[11602] افتحها مع Pro
+[11603] الترقية إلى Pro
+[11639] استرداد المبلغ وإزالة Pro
+[11667] يبدأ %1$s في هذا التاريخ إذا خلّيت Pro.
+[11668] خلّ Pro
+[11669] Pro باقي. %1$s يبدأ في %2$s.
+[11674] Pro يكمل بـ %1$s من %2$s. ألغِ أي وقت في BrainPal قبل هالتاريخ.
+[11955] BrainPal Pro'n devam etsin diye %2$s için UPI'ye bağlı banka hesabında %1$s bulundur.
+[11956] BrainPal Pro ödemesi yakında
+[12292] Artık Pro'sun
+[12299] Kilitler Pro'ya dahil.
+[12316] Pro'yu %1$s'ye tut
+[12317] Pro'yu daha ucuza tut
+[12318] Pro ile hepsini gör
+[12324] Pro ödemesi geçmedi.
+[12327] Pro sona erdi
+[12333] İşi Pro yapsın
+[12382] Pro ile daha çok onarım
+[12404] Pro ile daha fazla
+[12406] Pro al ve onar
+[12683] BrainPal'ı 3 gün kullan, sen ve %1$s 7 gün Pro alın.
+[12685] %1$s kaldı. 7 gün Pro senin.
+[12686] Arkadaşın kaldı. 7 gün Pro senin.
+[12720] Pro ile kilitle
+[12747] Pro’nu ve ilerlemeni her telefonda korumak için giriş yap.
+[12788] Artık Pro’sun.
+[13021] BrainPal Pro indirimi
+[13139] Tekrar hoş geldin, Pro'n geri yüklendi
+[13140] Pro ile Shorts'u engelle
+[13141] ₹1'e Pro ile Shorts'u engelle
+[13177] Artık Pro’sun. Kilitlerini kuralım.
+[13247] Kilitler Pro'ya dahil. %1$d%% hediyen onları açar.
+[13250] Pro ile kilitle · %1$d%% indirim
+[13270] Pro'nu kaydet
+[13272] Pro'n henüz kaydedilmedi
+[13314] Dünün tam dökümü hazır. Pro ile her saati gör.
+[13319] Pro ile aç
+[13320] Pro'ya geç
+[13353] Premium üyelik aktif
+[13356] Ödemeyi iade et ve Pro erişimini kaldır
+[13386] Pro'da kalırsan %1$s bu tarihte başlar.
+[13387] Pro'da kal
+[13388] Pro açık kalıyor. %1$s, %2$s tarihinde başlar.
+[13393] Pro, %2$s itibarıyla %1$s ile devam eder. Öncesinde BrainPal'dan istediğin zaman iptal et.
+[13839] Siapkan %1$s di rekening bank yang terhubung UPI untuk %2$s biar BrainPal Pro kamu lanjut.
+[13840] Pembayaran BrainPal Pro segera
+[14133] Kamu Pro
+[14140] Kunci adalah bagian dari Pro.
+[14156] Tetap Pro seharga %1$s
+[14157] Tetap Pro dengan harga lebih murah
+[14158] Lihat semua dengan Pro
+[14164] Pembayaran Pro tidak berhasil.
+[14165] Pro memblokir %1$s reels untukmu. Aktifkan lagi?
+[14167] Pro sudah berakhir
+[14173] Biar Pro yang bekerja
+[14222] Lebih banyak perbaikan dengan Pro
+[14244] Lebih banyak dengan Pro
+[14246] Ambil Pro dan perbaiki
+[14490] Pakai BrainPal 3 hari, kamu dan %1$s dapat 7 hari Pro.
+[14492] %1$s bertahan. 7 hari Pro buat kamu.
+[14493] Temanmu bertahan. 7 hari Pro buat kamu.
+[14525] Kunci dengan Pro
+[14549] Masuk supaya Pro dan progres kamu tetap ada di HP mana pun.
+[14586] Login atau buat akun untuk upgrade ke Pro
+[14587] Kamu sudah Pro sekarang.
+[14809] diskon BrainPal Pro
+[14924] Selamat datang kembali, Pro kamu sudah pulih
+[14925] Blokir Shorts dengan Pro
+[14926] Blokir Shorts dengan Pro cuma ₹1
+[14960] Kamu sudah Pro. Yuk atur kuncimu.
+[15029] Kunci ada di Pro. Hadiah %1$d%% kamu membukanya.
+[15030] Kunci ada di Pro.
+[15034] Kunci dengan Pro · diskon %1$d%%
+[15051] Simpan Pro kamu
+[15052] Ketuk untuk masuk agar Pro kamu tidak pernah hilang.
+[15053] Pro kamu belum tersimpan
+[15091] Rincian lengkap kemarin sudah siap. Lihat tiap jam dengan Pro.
+[15096] Buka dengan Pro
+[15097] Upgrade ke Pro
+[15129] Keanggotaan premium aktif
+[15132] Refund pembayaran dan cabut akses Pro
+[15156] %1$s mulai di tanggal ini kalau kamu lanjut Pro.
+[15157] Lanjut Pro
+[15158] Pro tetap aktif. %1$s mulai %2$s.
+[15163] Pro lanjut dengan %1$s mulai %2$s. Bisa batal kapan saja di BrainPal sebelum itu.
+[15302] Halte am %2$s %1$s auf deinem UPI-Bankkonto bereit, damit dein BrainPal Pro weiterläuft.
+[15303] BrainPal Pro: Zahlung steht an
+[15314] pro Jahr
+[15320] pro Jahr nach der Testphase
+[15601] Du bist Pro
+[15607] Sperren gehören zu Pro.
+[15623] Pro für %1$s behalten
+[15624] Behalte Pro für weniger
+[15625] Alles mit Pro sehen
+[15631] Die Pro-Zahlung hat nicht geklappt.
+[15634] Pro ist abgelaufen
+[15640] Lass Pro die Arbeit machen
+[15690] Mehr Reparaturen mit Pro
+[15712] Mehr mit Pro
+[15714] Pro holen und reparieren
+[15751] **%1$s** Reels pro Monat
+[15752] **%1$s** Shorts pro Monat
+[15753] **%1$s** Kurzvideos pro Monat
+[15754] **%1$s** Reels pro Woche
+[15755] **%1$s** Shorts pro Woche
+[15756] **%1$s** Kurzvideos pro Woche
+[15757] **%1$s** Reels pro Jahr
+[15758] **%1$s** Shorts pro Jahr
+[15759] **%1$s** Kurzvideos pro Jahr
+[15761] Reels pro Tag
+[15762] Reels pro Monat
+[15763] Reels pro Woche
+[15764] Reels pro Jahr
+[15933] pro Tag
+[15934] pro Monat
+[15956] Nutz BrainPal 3 Tage und du und %1$s kriegt beide 7 Tage Pro.
+[15958] %1$s ist geblieben. 7 Tage Pro für dich.
+[15959] Dein Freund ist geblieben. 7 Tage Pro für dich.
+[15992] Mit Pro sperren
+[16016] Melde dich an, damit du Pro und deinen Fortschritt auf jedem Handy behältst.
+[16054] Einloggen oder Account erstellen für das Plus-Upgrade
+[16055] Du bist jetzt Pro.
+[16198] Wähle eine Zahl pro Tag, die sich gut anfühlt. Wir zählen jedes Reel mit dir.
+[16287] Rabatt auf BrainPal Pro
+[16402] Willkommen zurück, dein Pro ist wieder da
+[16403] Shorts mit Pro blockieren
+[16404] Shorts mit Pro für ₹1 blockieren
+[16429] Reels pro Freischaltung
+[16440] Du bist Pro. Jetzt deine Sperren einrichten.
+[16475] Reels pro Entsperrung
+[16502] Sperren sind Pro. Dein Geschenk mit %1$d%% schaltet sie frei.
+[16503] Sperren sind Pro.
+[16507] Mit Pro sperren · %1$d%% Rabatt
+[16525] Sichere dein Pro
+[16527] Dein Pro ist noch nicht gesichert
+[16566] Die volle Auswertung von gestern ist da. Sieh jede Stunde mit Pro.
+[16571] Mit Pro freischalten
+[16572] Upgrade auf Pro
+[16605] Premium-Mitgliedschaft aktiv
+[16608] Zahlung erstatten und Pro-Zugang entfernen
+[16635] %1$s startet an diesem Tag, wenn du Pro behältst.
+[16636] Pro behalten
+[16637] Pro bleibt an. %1$s startet am %2$s.
+[16642] Pro läuft ab %2$s für %1$s weiter. Bis dahin jederzeit in BrainPal kündbar.
+[16715] der Leute auf BrainPal, pro Tag
+[16788] Miej %1$s na koncie bankowym połączonym z UPI na %2$s, żeby BrainPal Pro działał dalej.
+[16789] Wkrótce płatność za BrainPal Pro
+[17088] Masz Pro
+[17095] Blokady są częścią Pro.
+[17112] Zatrzymaj Pro za %1$s
+[17113] Zatrzymaj Pro taniej
+[17114] Zobacz wszystko z Pro
+[17120] Płatność za Pro nie przeszła.
+[17123] Pro się skończyło
+[17129] Niech Pro zrobi to za ciebie
+[17178] Więcej napraw z Pro
+[17198] Więcej z Pro
+[17200] Weź Pro i napraw
+[17444] Używaj BrainPal 3 dni, a ty i %1$s dostaniecie 7 dni Pro.
+[17446] %1$s został. 7 dni Pro dla ciebie.
+[17447] Znajomy został. 7 dni Pro dla ciebie.
+[17478] Zablokuj z Pro
+[17502] Zaloguj się, żeby zachować Pro i postępy na każdym telefonie.
+[17541] Masz już Pro.
+[17764] zniżki na BrainPal Pro
+[17885] Witaj ponownie, Twój Pro został przywrócony
+[17886] Zablokuj Shorts z Pro
+[17887] Zablokuj Shorts z Pro za ₹1
+[17918] Masz Pro. Ustawmy twoje blokady.
+[17981] Blokady są w Pro. Twój prezent %1$d%% je otwiera.
+[17982] Blokady są w Pro.
+[17986] Zablokuj z Pro · %1$d%% taniej
+[18005] Zapisz swoje Pro
+[18007] Twoje Pro nie jest jeszcze zapisane
+[18046] Pełne podsumowanie wczoraj jest gotowe. Zobacz każdą godzinę z Pro.
+[18051] Odblokuj z Pro
+[18052] Przejdź na Pro
+[18086] Konto Premium aktywne
+[18089] Zwróć płatność i usuń dostęp do Pro
+[18115] %1$s startuje tego dnia, jeśli zostawisz Pro.
+[18116] Zostaw Pro
+[18117] Pro zostaje. %1$s startuje %2$s.
+[18122] Pro będzie kosztować %1$s od %2$s. Do tego czasu możesz anulować w BrainPal w każdej chwili.
+[18267] உங்கள் BrainPal Pro தொடர, %2$s அன்று UPI இணைந்த பேங்க் அக்கவுண்டில் %1$s வைத்திருங்கள்.
+[18268] BrainPal Pro பேமெண்ட் விரைவில்
+[18576] நீ இப்போது Pro
+[18583] பூட்டுகள் Pro-வின் பகுதி.
+[18600] %1$s-க்கு Pro தொடரு
+[18601] குறைந்த விலையில் Pro தொடரு
+[18602] Pro மூலம் அனைத்தையும் பார்
+[18608] Pro கட்டணம் செல்லவில்லை.
+[18611] Pro முடிந்துவிட்டது
+[18617] வேலையை Pro செய்யட்டும்
+[18667] Pro-ல இன்னும் ரிப்பேர்
+[18689] Pro-ல இன்னும் அதிகம்
+[18691] Pro எடுத்து சரிசெய்
+[18938] BrainPal-ஐ 3 நாள் பயன்படுத்துங்கள், நீங்களும் %1$s-ம் 7 நாள் Pro பெறுவீர்கள்.
+[18940] %1$s தொடர்கிறார். 7 நாள் Pro உங்களுக்கு.
+[18941] நண்பர் தொடர்கிறார். 7 நாள் Pro உங்களுக்கு.
+[18977] Pro உடன் பூட்டு
+[19005] எல்லா போனிலும் உங்க Pro-வும் முன்னேற்றமும் இருக்க சைன் இன் பண்ணுங்க.
+[19044] நீங்க இப்போ Pro.
+[19283] BrainPal Pro-வில் தள்ளுபடி
+[19323] செட்டிங்ஸ் → Subscriptions → Cancel சென்று ரத்து செய்யலாம். ஒரு நிமிஷம் கூட ஆகாது.
+[19340] செயலில் இருக்கும் subscription இல்லை
+[19414] மீண்டும் வருக, உங்கள் Pro மீட்டெடுக்கப்பட்டது
+[19415] Pro மூலம் Shorts ப்ளாக் செய்யுங்கள்
+[19416] ₹1-க்கு Pro மூலம் Shorts ப்ளாக் செய்யுங்கள்
+[19456] நீங்க இப்போ Pro. உங்க லாக்குகளை அமைப்போம்.
+[19529] பூட்டுகள் Pro-வில். உன் %1$d%% பரிசு அவற்றைத் திறக்கும்.
+[19530] பூட்டுகள் Pro-வில்.
+[19534] Pro உடன் பூட்டு · %1$d%% தள்ளுபடி
+[19555] உங்கள் Pro-வைச் சேமியுங்கள்
+[19557] உங்கள் Pro இன்னும் சேமிக்கப்படவில்லை
+[19597] நேற்றைய முழு விவரம் ரெடி. Pro மூலம் ஒவ்வொரு மணிநேரத்தையும் பாருங்கள்.
+[19602] Pro மூலம் அன்லாக் செய்யுங்கள்
+[19603] Pro-க்கு அப்கிரேட் செய்யுங்கள்
+[19639] பேமெண்ட்டை ரீஃபண்ட் செய்து Pro அக்சஸை நீக்குங்கள்
+[19665] Pro-வைத் தொடர்ந்தால் இந்தத் தேதியில் %1$s தொடங்கும்.
+[19666] Pro-வைத் தொடருங்கள்
+[19667] Pro தொடரும். %2$s அன்று %1$s தொடங்கும்.
+[19673] %2$s முதல் Pro %1$s கட்டணத்தில் தொடரும். அதற்கு முன் BrainPal-ல் எப்போது வேண்டுமானாலும் கேன்சல் செய்யலாம்.
+[19818] Deixe %1$s na conta ligada ao UPI para %2$s e seu BrainPal Pro continua.
+[19819] Pagamento do BrainPal Pro em breve
+[20132] Você é Pro
+[20138] Bloqueios fazem parte do Pro.
+[20154] Ficar com o Pro por %1$s
+[20155] Fique com o Pro por menos
+[20156] Ver tudo com o Pro
+[20162] O pagamento do Pro não foi concluído.
+[20165] O Pro terminou
+[20171] Deixe o Pro trabalhar
+[20221] Mais reparos com o Pro
+[20243] Mais com o Pro
+[20245] Assine o Pro e repare
+[20488] Use o BrainPal por 3 dias e você e %1$s ganham 7 dias de Pro.
+[20490] %1$s ficou. 7 dias de Pro pra você.
+[20491] Seu amigo ficou. 7 dias de Pro pra você.
+[20525] Bloquear com Pro
+[20550] Entre para manter seu Pro e seu progresso em qualquer celular.
+[20556] Bora pro BrainPal e ver quem desce menos o feed! %1$s
+[20589] Agora você é Pro.
+[20615] %1$d reels fazem mal pro seu cérebro. Quer bloquear?
+[20793] Shorts bloqueados — Aman voltou pro foco ������
+[20801] Pare o doomscroll. Volte pro que importa.
+[20812] de desconto no BrainPal Pro
+[20910] Volte pro BrainPal pra terminar a configuração.
+[20926] Que bom te ver de volta, seu Pro foi restaurado
+[20927] Bloquear Shorts com Pro
+[20928] Bloquear Shorts com Pro por ₹1
+[20960] Você é Pro. Vamos ativar seus bloqueios.
+[21025] Bloqueios são Pro. Seu presente de %1$d%% libera eles.
+[21026] Bloqueios são Pro.
+[21030] Bloquear com Pro · %1$d%% de desconto
+[21050] Salve seu Pro
+[21052] Seu Pro ainda não está salvo
+[21092] O resumo completo de ontem está pronto. Veja hora a hora com o Pro.
+[21097] Desbloquear com Pro
+[21098] Assinar o Pro
+[21131] Assinatura Premium ativa
+[21134] Reembolsar e remover o acesso Pro
+[21157] %1$s começa nessa data se você mantiver o Pro.
+[21158] Manter o Pro
+[21159] O Pro continua. %1$s começa em %2$s.
+[21165] O Pro continua por %1$s a partir de %2$s. Cancele quando quiser no BrainPal antes disso.
+[21173] Voltar pro BrainPal
+[21307] Garde %1$s sur ton compte bancaire lié à UPI pour le %2$s afin que ton BrainPal Pro continue.
+[21308] Paiement BrainPal Pro bientôt
+[21605] Tu es Pro
+[21612] Les verrous font partie de Pro.
+[21628] Garder Pro pour %1$s
+[21629] Garde Pro pour moins cher
+[21630] Tout voir avec Pro
+[21636] Le paiement Pro n’est pas passé.
+[21639] Pro est terminé
+[21645] Laisse Pro faire le travail
+[21694] Plus de réparations avec Pro
+[21714] Plus avec Pro
+[21716] Passe à Pro et répare
+[21958] Utilise BrainPal 3 jours et toi et %1$s aurez 7 jours de Pro.
+[21960] %1$s est resté. 7 jours Pro pour toi.
+[21961] Ton ami est resté. 7 jours Pro pour toi.
+[21997] Bloquer avec Pro
+[22024] Connecte-toi pour garder ton Pro et ta progression sur tous tes téléphones.
+[22061] Tu es Pro maintenant.
+[22224] Avancée pro
+[22288] de réduction sur BrainPal Pro
+[22411] Bon retour, ton Pro est rétabli
+[22412] Bloquer les Shorts avec Pro
+[22413] Bloquer les Shorts avec Pro pour ₹1
+[22445] Tu es Pro. On règle tes blocages.
+[22510] Les verrous sont Pro. Ton cadeau de %1$d%% les ouvre.
+[22511] Les verrous sont Pro.
+[22515] Verrouiller avec Pro · %1$d%% de réduction
+[22535] Sauvegarde ton Pro
+[22537] Ton Pro n'est pas encore sauvegardé
+[22577] Le détail complet d'hier est prêt. Vois chaque heure avec Pro.
+[22582] Débloquer avec Pro
+[22583] Passer à Pro
+[22602] Avantages de l'offre Pro
+[22615] Abonnement Premium actif
+[22618] Rembourser le paiement et retirer l'accès Pro
+[22642] %1$s commence à cette date si tu gardes Pro.
+[22643] Garder Pro
+[22644] Pro reste actif. %1$s commence le %2$s.
+[22650] Pro continue à %1$s à partir du %2$s. Annule quand tu veux dans BrainPal avant cette date.
+[22797] BrainPal Pro 결제 예정
+[23100] 잠금은 Pro 기능이에요.
+[23117] %1$s에 Pro 유지하기
+[23118] 더 싸게 Pro 유지하기
+[23125] Pro 결제가 완료되지 않았어요.
+[23208] Pro 받고 복구하기
+[23437] BrainPal을 3일 쓰면 나와 %1$s님 둘 다 Pro 7일.
+[23439] %1$s님이 남았어요. Pro 7일 받으세요.
+[23440] 친구가 남았어요. Pro 7일 받으세요.
+[23754] BrainPal Pro 할인
+[23973] 잠금은 Pro 기능이에요. %1$d%% 선물로 열 수 있어요.
+[24083] 결제 환불 및 Pro 이용 해제
+[24109] Pro 유지하기
+[24255] Ten %1$s en tu cuenta bancaria vinculada a UPI para el %2$s y así sigue tu BrainPal Pro.
+[24256] Pago de BrainPal Pro pronto
+[24538] Eres Pro
+[24544] Los bloqueos son parte de Pro.
+[24560] Seguir con Pro por %1$s
+[24561] Quédate con Pro por menos
+[24562] Ver todo con Pro
+[24568] El pago de Pro no se completó.
+[24571] Pro terminó
+[24577] Deja que Pro haga el trabajo
+[24625] Más arreglos con Pro
+[24645] Más con Pro
+[24647] Hazte Pro y arréglala
+[24879] Usa BrainPal 3 días y tú y %1$s tendréis 7 días de Pro.
+[24881] %1$s se quedó. 7 días Pro para ti.
+[24882] Tu amigo se quedó. 7 días Pro para ti.
+[24915] Bloquear con Pro
+[24939] Inicia sesión para conservar tu Pro y tu progreso en cualquier móvil.
+[24976] Ya eres Pro.
+[25184] de descuento en BrainPal Pro
+[25295] Bienvenido de nuevo, tu Pro está restaurado
+[25296] Bloquear Shorts con Pro
+[25297] Bloquear Shorts con Pro por ₹1
+[25325] Ya eres Pro. Vamos a poner tus bloqueos.
+[25383] Los bloqueos son Pro. Tu regalo del %1$d%% los abre.
+[25384] Los bloqueos son Pro.
+[25388] Bloquear con Pro · %1$d%% de descuento
+[25406] Guarda tu Pro
+[25408] Tu Pro aún no está guardado
+[25447] El resumen completo de ayer está listo. Mira cada hora con Pro.
+[25452] Desbloquear con Pro
+[25453] Pásate a Pro
+[25484] Membresía Premium activa
+[25487] Reembolsar el pago y quitar el acceso Pro
+[25509] %1$s empieza en esta fecha si sigues con Pro.
+[25510] Seguir con Pro
+[25511] Pro sigue activo. %1$s empieza el %2$s.
+[25516] Pro sigue a %1$s desde el %2$s. Cancela antes cuando quieras en BrainPal.
+[25655] Tieni %1$s sul conto collegato a UPI per il %2$s, così BrainPal Pro continua.
+[25656] Pagamento BrainPal Pro in arrivo
+[25947] Sei Pro
+[25953] I blocchi fanno parte di Pro.
+[25969] Tieni Pro a %1$s
+[25970] Tieni Pro a meno
+[25971] Vedi tutto con Pro
+[25976] Il pagamento di Pro non è andato a buon fine.
+[25979] Pro è scaduto
+[25985] Lascia lavorare Pro
+[26034] Più riparazioni con Pro
+[26055] Di più con Pro
+[26057] Passa a Pro e ripara
+[26300] Usa BrainPal 3 giorni e tu e %1$s avete 7 giorni di Pro.
+[26302] %1$s è rimasto. 7 giorni Pro per te.
+[26303] Il tuo amico è rimasto. 7 giorni Pro per te.
+[26335] Blocca con Pro
+[26360] Accedi per mantenere il tuo Pro e i tuoi progressi su ogni telefono.
+[26398] Ora sei Pro.
+[26617] di sconto su BrainPal Pro
+[26732] Bentornato, il tuo Pro è stato ripristinato
+[26733] Blocca Shorts con Pro
+[26734] Blocca Shorts con Pro a ₹1
+[26765] Sei Pro. Impostiamo i tuoi blocchi.
+[26828] I blocchi sono Pro. Il tuo regalo del %1$d%% li sblocca.
+[26829] I blocchi sono Pro.
+[26833] Blocca con Pro · %1$d%% di sconto
+[26851] Salva il tuo Pro
+[26853] Il tuo Pro non è ancora salvato
+[26893] Il riepilogo completo di ieri è pronto. Guarda ogni ora con Pro.
+[26898] Sblocca con Pro
+[26899] Passa a Pro
+[26932] Abbonamento Premium attivo
+[26935] Rimborsa il pagamento e rimuovi l'accesso Pro
+[26960] %1$s parte in questa data se tieni Pro.
+[26961] Tieni Pro
+[26962] Pro resta attivo. %1$s parte il %2$s.
+[26968] Pro continua a %1$s dal %2$s. Puoi disdire quando vuoi in BrainPal prima di allora.

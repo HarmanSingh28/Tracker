@@ -1,0 +1,107 @@
+[58] Do you want to stop now, or lose track again?
+[59] Do you want your focus back, or waste time again?
+[62] Are you really missing reels, or just craving the habit?
+[93] I'm losing cells here
+[122] I've lost count of the damage
+[887] Vermisst du echt Reels – oder nur den Kick?
+[929] Das ist Gehirn-Missbrauch
+[948] Ich bin lost
+[2509] night · reels closed
+[2510] nights · reels closed
+[2548] %1$d study day a year lost
+[2549] %1$d study days a year lost
+[2562] %1$d reel left today. Then closed till midnight.
+[2563] %1$d reels left today. Then closed till midnight.
+[2575] Unlock %1$d reel. Then reels close again and the next unlock waits %2$s.
+[2576] Unlock %1$d reels. Then reels close again and the next unlock waits %2$s.
+[4695] Not sure about this permission?
+[4701] Allow Accessibility permission to count reels
+[4705] Please give permission to start counting reels
+[4760] Have you given the above permission?
+[4761] Yes, I granted the permission.
+[4803] %1$d reels behind %2$s
+[4804] %1$d behind %2$s
+[4930] Permission missing
+[4955] Missed you!
+[4964] Miss you!
+[5003] Close sheet
+[5006] WebView login requires INTERNET permission
+[5019] Close
+[5023] %1$s won't run without Google Play services, which are missing from your device.
+[5144] Set one lock and reels close by themselves.
+[5473] Permission Issue
+[5525] Slept with reels closed
+[5582] Dismiss
+[5638] Connect to the internet and try again, or log out and lose them.
+[5643] Dismiss bottom sheet
+[5665] BrainPal cannot detect reels without these permissions
+[5666] Fix the permissions for BrainPal to detect reels.
+[5667] Uh-oh! Some permissions are missing
+[5668] Grant all permissions to continue using BrainPal
+[5669] Permissions Required
+[5686] Permission Alerts
+[5687] Alerts when Brainpal stops working because a required permission was turned off
+[5732] %1$s a year lost
+[5825] I lose time
+[5883] Close QR payment
+[5894] Storage permission denied
+[5913] Please don’t close the app until it’s complete
+[5916] Note: Do not hit back button or close this screen until the transaction is complete
+[6046] Tap on “Other permissions”
+[6079] Close reels all day
+[6080] Reels close now. Unlock %1$d in BrainPal. Next unlock %2$s later.
+[6081] Closed all day
+[6082] Closes
+[6096] Closed now · unlock in BrainPal
+[6100] Closed now · opens %1$s
+[6136] Then closed till midnight
+[6137] Then closed. Next unlock at %1$s
+[6138] Closed all day · strict
+[6144] Closed till %1$s · next unlock %2$s
+[6145] Closed till %1$s · then unlock in BrainPal
+[6147] Reels are closed
+[6148] Reels stay closed till then.
+[6149] Reels are closed · next unlock %1$s
+[6150] Reels are closed all day
+[6151] Reels are closed · unlock in BrainPal
+[6153] Pick the hours reels stay closed.
+[6188] Close %1$s
+[6189] Close reels
+[6191] Reels are closed · %1$s
+[6194] Sign in so you never lose it.
+[6196] Tap to sign in so you never lose it.
+[6215] Enable permissions to start physical lock
+[6220] Why should I give this permission?
+[6224] You can remove this permission anytime.
+[6225] We need these permissions to help you end doomscrolling!
+[6226] Enable permissions to start counting reels
+[6286] Thanks for helping BrainPal's mission to help everyone reduce doomscrolling.
+[6289] Note: Do not close this screen until the transaction is complete
+[13725] O login do WebView exige permissão da INTERNET
+[15409] Du kannst jede NFC- oder kontaktlose Karte nutzen
+[15496] Hab dich vermisst!
+[15505] Vermiss dich!
+[15535] %1$s wurde nicht abgeschlossen
+[15963] Mit geschlossenen Reels geschlafen
+[16612] Bitte diesen Bildschirm offen lassen, bis der Kauf abgeschlossen ist
+[19770] Na dúvida sobre essa permissão?
+[19779] Dê permissão pra começar a contar os reels
+[19828] Você já deu essa permissão?
+[19829] Sim, já dei a permissão.
+[19991] Permissão ausente
+[20452] Problema de permissão
+[20623] O BrainPal não consegue contar reels sem essas permissões
+[20624] Ajuste as permissões para o BrainPal contar reels.
+[20625] Ops! Faltam algumas permissões
+[20626] Dê todas as permissões para continuar usando o BrainPal
+[20627] Permissões necessárias
+[20642] Alertas de permissão
+[20904] Toque em Outras permissões
+[21067] Ative permissões para iniciar o bloqueio físico
+[21077] Você pode remover essa permissão quando quiser.
+[21078] A gente precisa dessas permissões pra te tirar do doomscrolling!
+[21079] Ative as permissões para contar seus reels
+[21135] Valeu por fazer parte da missão do BrainPal de reduzir o doomscrolling.
+[22097] Autorise toutes les permissions pour continuer à utiliser BrainPal
+[22619] Merci de soutenir la mission de BrainPal : en finir avec le doomscrolling pour tout le monde.
+[26936] Grazie per dare una mano alla missione di BrainPal: meno doomscrolling per tutti.

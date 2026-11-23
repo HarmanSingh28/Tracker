@@ -1,0 +1,138 @@
+[118] We're past the point of return
+[127] You've completed the rot
+[131] Achievement unlocked: brain dead
+[137] Game over for brain cells
+[142] Congratulations, you broke me
+[415] Game over cho tế bào não
+[699] Beyin hücrelerine game over
+[792] Pikiranku mulai kabur
+[960] Game over fürs Hirn
+[1216] மூளை செல்லுக்கு game over
+[1345] Game over pros neurônios
+[1455] On a dépassé le point de retour
+[1474] Game over pour tes neurones
+[1731] Game over para tus neuronas
+[1859] Game over per i neuroni
+[2491] %1$d more day to a %2$d-day streak
+[2492] %1$d more days to a %2$d-day streak
+[2575] Unlock %1$d reel. Then reels close again and the next unlock waits %2$s.
+[2576] Unlock %1$d reels. Then reels close again and the next unlock waits %2$s.
+[2577] Unlock %1$d reel
+[2578] Unlock %1$d reels
+[3194] %1$d hari lagi menuju streak %2$d hari
+[4790] Challenge Your Friend
+[4792] Challenge
+[4871] Unlock Reels
+[4872] Unlock Shorts
+[4873] Unlock Spotlight
+[4886] Enable NFC to use Tap a card challenge
+[4889] Scroll %1$d times to unlock reel
+[4899] We only unlock your reels
+[4903] To turn off, you will have to complete a challenge
+[4912] Choose a challenge to unlock
+[4923] Reels unlock in %1$s
+[4927] Settings unlock in %1$s
+[4931] Unlocks in %1$s
+[4940] You can unlock it to watch Reels/Shorts by completing physical challenges
+[5044] Number hides. Unlock to keep it.
+[5051] Rank
+[5053] Your free day is over. Unlock to see your count.
+[5055] Tap to unlock today's count
+[5057] Unlock
+[5058] Unlock with %1$d%% off
+[5059] Unlock to see your count
+[5071] Stay under it to build a streak.
+[5169] New streak starts today
+[5170] Your %1$d-day streak can be saved
+[5197] Your %1$d-day streak is safe if you stop.
+[5198] Save your %1$d-day streak
+[5199] Start your streak
+[5204] Your streak has started
+[5205] day streak
+[5206] %1$d-day streak
+[5213] Stay under %1$d today to start a new streak.
+[5215] Repair my streak
+[5216] Over %1$d. Save your %2$d-day streak?
+[5232] %1$d-day streak at risk
+[5233] Streak paused. Open to repair.
+[5234] Streak starts tonight
+[5535] Repair your streak
+[5544] Streak back to 0
+[5564] Streak
+[5635] We couldn't complete your sign-in. Please try again.
+[5645] Expand bottom sheet
+[5717] Your %d-day streak
+[5831] Small challenges make you think twice
+[5832] These challenges make you ask, **“Do I want to scroll?”**
+[5838] Student? Pick what you expect to earn.
+[5877] Stay on this page to complete your purchase
+[5887] If you go back now, your payment will be cancelled if it's not completed yet
+[5913] Please don’t close the app until it’s complete
+[5916] Note: Do not hit back button or close this screen until the transaction is complete
+[5962] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please complete the payment using the link?
+[5963] Hey! I'm trying to end my doomscrolling with BrainPal. Could you please scan the QR code and complete the payment?
+[5995] Pay %1$s and full access unlocks. Reels get blocked, your time comes back.
+[5996] Full access unlocks. Reels get blocked, your time comes back.
+[6059] Unlock Gift
+[6061] You unlocked limited time offer!
+[6080] Reels close now. Unlock %1$d in BrainPal. Next unlock %2$s later.
+[6095] Reels per unlock
+[6096] Closed now · unlock in BrainPal
+[6104] Wait before the next unlock
+[6112] Liked the reel count idea? Rate your Experience.
+[6113] Rate Your Experience
+[6137] Then closed. Next unlock at %1$s
+[6139] next unlock %1$s
+[6140] unlock in BrainPal
+[6141] Next unlock at %1$s
+[6143] Strict is on, so there are no reel unlocks. You can still turn All day off.
+[6144] Closed till %1$s · next unlock %2$s
+[6145] Closed till %1$s · then unlock in BrainPal
+[6149] Reels are closed · next unlock %1$s
+[6151] Reels are closed · unlock in BrainPal
+[6242] Unlock your full progress
+[6247] Unlock with Pro
+[6289] Note: Do not close this screen until the transaction is complete
+[14104] Tetap di bawahnya untuk bangun streak.
+[14111] %1$s sehari (disarankan)
+[14196] Streak baru mulai hari ini
+[14197] Streak %1$d hari kamu masih bisa diselamatkan
+[14224] Streak %1$d hari aman kalau kamu berhenti.
+[14225] Selamatkan streak %1$d hari
+[14226] Mulai streak kamu
+[14231] Streak kamu dimulai
+[14233] Streak %1$d hari
+[14240] Tetap di bawah %1$d hari ini untuk mulai streak baru.
+[14242] Perbaiki streak-ku
+[14243] Lewat %1$d. Selamatkan streak %2$d hari?
+[14258] Streak %1$d hari terancam
+[14259] Streak terhenti. Buka untuk perbaiki.
+[14260] Streak mulai malam ini
+[14392] kebugaranku
+[14507] Perbaiki streak
+[14516] Streak kembali ke 0
+[14668] Streak %d harimu
+[15430] NFC aktivieren, um Tap-a-Card-Challenge zu nutzen
+[15445] Zum Ausschalten musst du erst eine Challenge schaffen
+[15454] Wähle eine Challenge zum Entsperren
+[15482] Du kannst sie mit echten Challenges kurz für Reels/Shorts entsperren
+[16248] Diese Challenges lassen dich fragen: **„Will ich wirklich scrollen?“**
+[16615] Um Reels zu öffnen, mach erst eine Challenge
+[17040] Ranking
+[17585] Codzienne wyniki rankingu
+[17706] Poranki bez scrolla
+[20632] Atualizações diárias do ranking
+[20966] Curtiu contar os reels? Avalie sua experiência.
+[20967] Avalie sua experiência
+[21350] Crâne ton score de scroll
+[21418] Badges d’entreprise
+[21790] **Des millions** de personnes sont aussi coincées dans les reels
+[21791] **Des millions** de personnes sont aussi coincées dans les shorts
+[21792] **Des millions** de personnes sont aussi coincées dans les vidéos courtes
+[21880] Chaque point est un mois
+[22218] Ton cadeau de %1$d%% expire
+[22452] Note ton expérience
+[25014] Actualizaciones diarias del ranking
+[25332] Valora tu experiencia
+[25693] Invita il tuo coinquilino ������️
+[25763] Badge aziendale

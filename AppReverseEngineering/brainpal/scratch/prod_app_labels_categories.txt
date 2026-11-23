@@ -1,0 +1,1784 @@
+[45] Do you actually want to watch reels?
+[62] Are you really missing reels, or just craving the habit?
+[140] No thoughts, only reels
+[609] Gerçekten Reels izlemek istiyor musun?
+[626] Gerçekten reels mi özlüyorsun, yoksa sadece alışkanlığı mı?
+[702] Beyin yok, sadece reels
+[739] Yakin masih mau nonton reels?
+[756] Kamu kangen reelsnya, atau cuma nagih kebiasaannya?
+[834] Tanpa pikiran, cuma reels
+[870] Willst du echt Reels schauen?
+[887] Vermisst du echt Reels – oder nur den Kick?
+[963] Kein Hirn, nur Reels
+[1255] Você realmente quer ver reels?
+[1272] Você sente falta dos reels ou só do vício?
+[1348] Sem pensar, só reels
+[1383] Tu veux vraiment mater des reels ?
+[1400] Les reels te manquent vraiment ou c’est juste le réflexe ?
+[1477] Cerveau off, que des reels
+[1640] ¿De verdad quieres ver reels?
+[1657] ¿Echas de menos los reels o solo la costumbre?
+[1734] Cero neuronas, solo reels
+[2446] %1$d reels counted today, the rest are not.
+[2452] %1$d reels blocked so far.
+[2454] %1$d reels counted so far.
+[2460] reels today
+[2464] %d reels left
+[2466] %d reels left today
+[2468] %d reels over your limit
+[2470] %d reels a day
+[2473] %d short video a day
+[2474] %d short videos a day
+[2476] %1$d reels
+[2478] %1$d reels while locked.
+[2480] %1$d reels in that hour.
+[2484] Yesterday: %d reels.
+[2502] %1$s: %2$d reels
+[2506] I've scrolled %1$d fewer reels than yesterday so far. Think you can beat me?
+[2509] night · reels closed
+[2510] nights · reels closed
+[2512] reels · %1$s had %2$d
+[2514] %1$d reels aren't saved yet
+[2519] %d reels yesterday.
+[2524] %d reels today.
+[2528] %d reels on day one.
+[2530] %1$s is at %2$d reels today.
+[2532] %d reels left.
+[2533] Reels lock in %d minute.
+[2534] Reels lock in %d minutes.
+[2540] Yesterday: %d reels
+[2544] %d reels this Sunday.
+[2546] %d reels, then you stopped.
+[2561] %1$d reels so far today
+[2563] %1$d reels left today. Then closed till midnight.
+[2565] %1$d reels left today
+[2569] %1$d reels · every %2$s
+[2571] At %1$d reels
+[2574] %1$d reels left
+[2575] Unlock %1$d reel. Then reels close again and the next unlock waits %2$s.
+[2576] Unlock %1$d reels. Then reels close again and the next unlock waits %2$s.
+[2578] Unlock %1$d reels
+[2580] %1$d reels left, then %2$s off
+[2582] %1$d reels, then %2$s off
+[2584] At %1$d reels · till midnight
+[2587] %d reels
+[2589] %1$d reels blocked
+[2591] %1$d reels this trial
+[2592] reels (%1$d hour)
+[2593] reels (%1$d hours)
+[2595] This week I scrolled %1$d reels. Beat my week? %2$s
+[2597] Your %1$d reels today, without opening the app.
+[2599] %1$d reels. See how your week went.
+[2601] %1$d reels without looking up, from %2$s to %3$s.
+[2603] time you opened reels
+[2604] times you opened reels
+[2608] %1$d reels in one sitting
+[2613] Only %1$d reels
+[2618] %1$d reels, spread out
+[2620] reels
+[2622] reels in %1$s
+[2751] %1$d reels khi đang khóa.
+[2753] %1$d reels trong giờ đó.
+[2767] Tới giờ mình xem ít hơn hôm qua %1$d reels. Bạn thắng nổi không?
+[2769] đêm · tắt reels
+[2770] reels hôm nay
+[2772] reels · %1$s xem %2$d
+[2776] Hôm qua %d reels.
+[2780] %d reels hôm nay.
+[2782] Ngày đầu tiên: %d reels.
+[2783] %1$s đang ở %2$d reels hôm nay.
+[2784] Còn %d reels.
+[2785] Reels sẽ khóa sau %d phút.
+[2789] Hôm qua: %d reels
+[2791] %d reels Chủ nhật này.
+[2792] %d reels rồi bạn dừng.
+[2802] Hôm nay còn %1$d reels. Sau đó đóng đến nửa đêm.
+[2803] Hôm nay còn %1$d reels
+[2807] Ở %1$d reels
+[2811] Mở %1$d reel. Sau đó reels đóng lại và lần mở tiếp theo phải chờ %2$s.
+[2814] Còn %1$d reels, rồi nghỉ %2$s
+[2816] %1$d reels, rồi nghỉ %2$s
+[2818] Ở %1$d reels · đến nửa đêm
+[3063] Bugün %1$d reels sayıldı, gerisi sayılmadı.
+[3093] Şu ana kadar dünden %1$d reels daha az izledim. Beni geçebilir misin?
+[3095] gece · reels kapalı
+[3105] Bugün %d reels.
+[3108] %1$s bugün %2$d reels’te.
+[3109] %d reels kaldı.
+[3110] Reels %d dakika sonra kilitleniyor.
+[3114] Dün: %d reels
+[3116] Bu pazar %d reels.
+[3117] %d reels, sonra bıraktın.
+[3127] Bugün %1$d reels kaldı. Sonra gece yarısına kadar kapalı.
+[3128] Bugün %1$d reels kaldı
+[3135] %1$d reel aç. Sonra reels yine kapanır ve sonraki açma %2$s bekler.
+[3170] %1$d reels dihitung hari ini, sisanya tidak.
+[3179] Sisa %d reels
+[3180] Sisa %d reels hari ini
+[3181] %d reels di atas batasmu
+[3182] %d reels sehari
+[3186] %1$d reels selama dikunci.
+[3188] %1$d reels dalam jam itu.
+[3190] Kemarin: %d reels.
+[3201] Sejauh ini aku nonton %1$d reels lebih sedikit dari kemarin. Bisa kalahin aku?
+[3203] malam · reels ditutup
+[3204] reels hari ini
+[3206] reels · %1$s %2$d
+[3210] Kemarin %d reels.
+[3214] %d reels hari ini.
+[3216] %d reels di hari pertama.
+[3217] %1$s baru %2$d reels hari ini.
+[3218] Sisa %d reels.
+[3219] Reels terkunci dalam %d menit.
+[3223] Kemarin: %d reels
+[3225] %d reels Minggu ini.
+[3226] %d reels, lalu kamu berhenti.
+[3235] Sudah %1$d reels hari ini
+[3236] Sisa %1$d reels hari ini. Lalu tertutup sampai tengah malam.
+[3237] Sisa %1$d reels hari ini
+[3241] Di %1$d reels
+[3245] Buka %1$d reel. Lalu reels tutup lagi dan buka berikutnya menunggu %2$s.
+[3248] Sisa %1$d reels, lalu jeda %2$s
+[3250] %1$d reels, lalu jeda %2$s
+[3252] Di %1$d reels · sampai tengah malam
+[3256] reels (%1$d jam)
+[3258] Minggu ini aku scroll %1$d reels. Bisa kalahin aku? %2$s
+[3260] %1$d reels. Lihat gimana minggu kamu.
+[3261] %1$d reels tanpa berhenti, dari %2$s sampai %3$s.
+[3262] kali kamu buka reels
+[3264] %1$d reels sekali duduk
+[3267] Cuma %1$d reels
+[3270] %1$d reels, sedikit-sedikit
+[3271] reels dalam %1$s
+[3273] %1$d Reels heute gezählt, der Rest nicht.
+[3279] Bisher %1$d Reels blockiert.
+[3281] Bisher %1$d Reels gezählt.
+[3287] Reels heute
+[3291] Noch %d Reels
+[3293] Heute noch %d Reels
+[3295] %d Reels über deinem Limit
+[3297] %d Reels am Tag
+[3303] %1$d Reels
+[3305] %1$d Reels während der Sperre.
+[3307] %1$d Reels in dieser Stunde.
+[3311] Gestern: %d Reels.
+[3325] %1$s: %2$d Reels
+[3329] Bis jetzt %1$d Reels weniger als gestern. Schlägst du das?
+[3332] Nacht · Reels zu
+[3333] Nächte · Reels zu
+[3335] Reels · %1$s hatte %2$d
+[3337] %1$d Reels noch nicht gesichert
+[3341] Gestern %d Reels.
+[3346] Heute %d Reels.
+[3349] %d Reels am ersten Tag.
+[3351] %1$s ist heute bei %2$d Reels.
+[3353] Noch %d Reels.
+[3354] Reels werden in %d Minute gesperrt.
+[3355] Reels werden in %d Minuten gesperrt.
+[3361] Gestern: %d Reels
+[3364] %d Reels an diesem Sonntag.
+[3366] %d Reels, dann hast du aufgehört.
+[3381] Heute schon %1$d Reels
+[3383] Heute noch %1$d Reels. Dann zu bis Mitternacht.
+[3385] Heute noch %1$d Reels
+[3389] %1$d Reels · alle %2$s
+[3391] Ab %1$d Reels
+[3394] Noch %1$d Reels
+[3395] %1$d Reel entsperren. Danach schließen Reels wieder und die nächste Entsperrung wartet %2$s.
+[3396] %1$d Reels entsperren. Danach schließen Reels wieder und die nächste Entsperrung wartet %2$s.
+[3398] %1$d Reels entsperren
+[3400] Noch %1$d Reels, dann %2$s Pause
+[3402] %1$d Reels, dann %2$s Pause
+[3404] Ab %1$d Reels · bis Mitternacht
+[3409] %d Reels
+[3411] %1$d Reels blockiert
+[3413] %1$d Reels in der Testphase
+[3414] Reels (%1$d Stunde)
+[3415] Reels (%1$d Stunden)
+[3417] Diese Woche habe ich %1$d Reels gescrollt. Schlägst du meine Woche? %2$s
+[3419] Deine %1$d Reels heute, ohne die App zu öffnen.
+[3421] %1$d Reels. Schau, wie deine Woche lief.
+[3423] %1$d Reels am Stück, von %2$s bis %3$s.
+[3424] Mal Reels geöffnet
+[3427] %1$d Reels am Stück
+[3431] Nur %1$d Reels
+[3436] %1$d Reels, verteilt
+[3438] Reels
+[3440] Reels in %1$s
+[3734] இதுவரை நேற்றை விட %1$d reels குறைவா பாத்தேன். என்னை ஜெயிக்க முடியுமா?
+[3737] இரவு · reels மூடியது
+[3738] இரவுகள் · reels மூடியது
+[3740] reels இன்று
+[3841] %1$d reels contados hoje, o resto não.
+[3847] %1$d reels bloqueados até agora.
+[3849] %1$d reels contados até agora.
+[3853] reels hoje
+[3857] Restam %d reels
+[3859] Restam %d reels hoje
+[3861] %d reels acima do limite
+[3863] %d reels por dia
+[3869] %1$d reels durante o bloqueio.
+[3871] %1$d reels naquela hora.
+[3875] Ontem: %d reels.
+[3890] Faltam %d reels
+[3894] Até agora vi %1$d reels a menos que ontem. Consegue me vencer?
+[3897] noite · reels fechados
+[3898] noites · reels fechados
+[3900] reels · %1$s teve %2$d
+[3902] %1$d reels não salvos
+[3906] Ontem, %d reels.
+[3911] %d reels hoje.
+[3914] %d reels no primeiro dia.
+[3916] %1$s está em %2$d reels hoje.
+[3918] Faltam %d reels.
+[3919] Os reels bloqueiam em %d minuto.
+[3920] Os reels bloqueiam em %d minutos.
+[3926] Ontem: %d reels
+[3930] %d reels neste domingo.
+[3932] %d reels e você parou.
+[3947] Já foram %1$d reels hoje
+[3949] Faltam %1$d reels hoje. Depois fechado até meia-noite.
+[3951] Faltam %1$d reels hoje
+[3955] %1$d reels · a cada %2$s
+[3957] Em %1$d reels
+[3961] Faltam %1$d reels
+[3962] Desbloqueie %1$d reel. Depois os reels fecham de novo e o próximo desbloqueio espera %2$s.
+[3963] Desbloqueie %1$d reels. Depois os reels fecham de novo e o próximo desbloqueio espera %2$s.
+[3965] Desbloquear %1$d reels
+[3967] Restam %1$d reels, depois %2$s de pausa
+[3969] %1$d reels, depois %2$s de pausa
+[3971] Em %1$d reels · até meia-noite
+[3975] %1$d reels bloqueados
+[3977] %1$d reels neste teste
+[3978] reels (%1$d hora)
+[3979] reels (%1$d horas)
+[3981] Esta semana eu rolei %1$d reels. Bate minha semana? %2$s
+[3983] Seus %1$d reels de hoje, sem abrir o app.
+[3985] %1$d reels. Veja como foi sua semana.
+[3987] %1$d reels sem tirar os olhos, das %2$s às %3$s.
+[3988] vez abrindo reels
+[3989] vezes abrindo reels
+[3993] %1$d reels de uma vez
+[3998] Só %1$d reels
+[4003] %1$d reels, espalhados
+[4005] reels em %1$s
+[4007] %1$d reels comptés aujourd'hui, le reste non.
+[4013] %1$d reels bloqués jusqu'ici.
+[4015] %1$d reels comptés jusqu'ici.
+[4019] reels aujourd'hui
+[4023] Encore %d reels
+[4025] Encore %d reels aujourd'hui
+[4027] %d reels au-dessus de ta limite
+[4029] %d reels par jour
+[4035] %1$d reels pendant le verrou.
+[4037] %1$d reels pendant cette heure.
+[4041] Hier : %d reels.
+[4054] %1$s : %2$d reels
+[4058] Pour l’instant, %1$d reels de moins qu’hier. Tu fais mieux ?
+[4061] nuit · reels fermés
+[4062] nuits · reels fermés
+[4064] reels · %1$s en a eu %2$d
+[4066] %1$d reels non sauvegardés
+[4074] %d reels aujourd’hui.
+[4077] %d reels le premier jour.
+[4079] %1$s est à %2$d reels aujourd’hui.
+[4081] Encore %d reels.
+[4082] Les reels se bloquent dans %d minute.
+[4083] Les reels se bloquent dans %d minutes.
+[4089] Hier : %d reels
+[4092] %d reels ce dimanche.
+[4094] %d reels, puis tu as arrêté.
+[4109] Déjà %1$d reels aujourd’hui
+[4111] Encore %1$d reels aujourd’hui. Puis fermé jusqu’à minuit.
+[4113] Encore %1$d reels aujourd’hui
+[4117] %1$d reels · toutes les %2$s
+[4119] À %1$d reels
+[4123] %1$d reels restants aujourd'hui
+[4125] %1$d reels restants
+[4126] Déverrouille %1$d reel. Ensuite les reels se ferment et le prochain déverrouillage attend %2$s.
+[4127] Déverrouille %1$d reels. Ensuite les reels se ferment et le prochain déverrouillage attend %2$s.
+[4129] Déverrouiller %1$d reels
+[4131] Encore %1$d reels, puis %2$s de pause
+[4133] %1$d reels, puis %2$s de pause
+[4135] À %1$d reels · jusqu'à minuit
+[4139] %1$d reels bloqués
+[4141] %1$d reels pendant cet essai
+[4142] reels (%1$d heure)
+[4143] reels (%1$d heures)
+[4145] Cette semaine j'ai scrollé %1$d reels. Tu bats ma semaine ? %2$s
+[4147] Tes %1$d reels du jour, sans ouvrir l’appli.
+[4149] %1$d reels. Revois ta semaine.
+[4151] %1$d reels sans lever les yeux, de %2$s à %3$s.
+[4152] ouverture des reels
+[4153] ouvertures des reels
+[4156] %1$d reels d'affilée
+[4161] Juste %1$d reels
+[4166] %1$d reels, étalés
+[4168] reels en %1$s
+[4265] %1$d reels contados hoy, el resto no.
+[4271] %1$d reels bloqueados hasta ahora.
+[4273] %1$d reels contados hasta ahora.
+[4277] reels hoy
+[4281] Te quedan %d reels
+[4283] Hoy te quedan %d reels
+[4285] %d reels por encima de tu límite
+[4287] %d reels al día
+[4293] %1$d reels durante el bloqueo.
+[4295] %1$d reels en esa hora.
+[4299] Ayer: %d reels.
+[4313] Quedan %d reels
+[4317] Llevo %1$d reels menos que ayer a esta hora. ¿Me ganas?
+[4320] noche · reels cerrados
+[4321] noches · reels cerrados
+[4323] reels · %1$s tuvo %2$d
+[4325] %1$d reels sin guardar
+[4329] Ayer, %d reels.
+[4334] %d reels hoy.
+[4337] %d reels el primer día.
+[4339] %1$s va por %2$d reels hoy.
+[4341] Quedan %d reels.
+[4342] Los reels se bloquean en %d minuto.
+[4343] Los reels se bloquean en %d minutos.
+[4347] Ayer: %d reels
+[4351] %d reels este domingo.
+[4353] %d reels y paraste.
+[4367] Hoy llevas %1$d reels
+[4369] Te quedan %1$d reels hoy. Luego cerrado hasta medianoche.
+[4371] Quedan %1$d reels hoy
+[4375] %1$d reels · cada %2$s
+[4377] Al llegar a %1$d reels
+[4381] Quedan %1$d reels
+[4382] Desbloquea %1$d reel. Luego los reels se cierran y el próximo desbloqueo espera %2$s.
+[4383] Desbloquea %1$d reels. Luego los reels se cierran y el próximo desbloqueo espera %2$s.
+[4385] Te quedan %1$d reels, luego %2$s de pausa
+[4387] %1$d reels, luego %2$s de pausa
+[4389] Al llegar a %1$d reels · hasta medianoche
+[4391] %1$d reels en esta prueba
+[4393] Esta semana vi %1$d reels. ¿Superas mi semana? %2$s
+[4395] Tus %1$d reels de hoy, sin abrir la app.
+[4397] %1$d reels. Mira cómo fue tu semana.
+[4399] %1$d reels sin levantar la vista, de %2$s a %3$s.
+[4400] vez abriendo reels
+[4401] veces abriendo reels
+[4405] %1$d reels de una sentada
+[4410] Solo %1$d reels
+[4412] %1$d reels, repartidos
+[4509] Ti restano %1$d reels oggi. Poi chiuso fino a mezzanotte.
+[4511] Restano %1$d reels oggi
+[4653] Reels you watch now are not counted.
+[4699] BrainPal requires access to accessibility data to detect short-form content, count reels, block them, and show memes in your language.
+[4701] Allow Accessibility permission to count reels
+[4702] ������ Keep this ON to count your reels ������
+[4705] Please give permission to start counting reels
+[4731] Old Reels Block: Off
+[4732] Old Reels Block: On
+[4796] Fewer reels than them. Keep it up.
+[4800] Fewest reels of everyone. Keep the crown.
+[4803] %1$d reels behind %2$s
+[4811] Stats
+[4816] Battle stats
+[4830] Race your friends to scroll fewer reels
+[4841] You can watch %1$d reels
+[4854] %1$d more reels left!
+[4855] Then lock reels for
+[4856] Lock Reels
+[4868] Reels are Locked
+[4871] Unlock Reels
+[4880] You said only %1$d reels
+[4892] How many reels do you want to watch?
+[4899] We only unlock your reels
+[4921] Allow %1$d Reels
+[4922] Exit Reels
+[4923] Reels unlock in %1$s
+[4924] Allowed reels count updated
+[4926] Set no. of reels to allow
+[4940] You can unlock it to watch Reels/Shorts by completing physical challenges
+[4944] 500+ reels
+[4945] See your reels count
+[5056] You watched %1$s reels today
+[5064] Lock reels for the rest of today?
+[5084] reels a day
+[5086] short videos a day
+[5091] Lock reels
+[5092] Reels lock
+[5100] Exit reels
+[5105] Reels lock in 10 minutes
+[5106] Instagram Reels
+[5107] Reels locked
+[5109] 0 reels after %1$s
+[5114] Open reels
+[5115] 5 seconds to think each time reels open.
+[5116] Pause before reels
+[5117] Still want reels?
+[5132] Most reels at %1$s
+[5138] It blocked %1$s reels for you. Turn it back on?
+[5139] Reels are open again. Turn it back on?
+[5144] Set one lock and reels close by themselves.
+[5220] %1$d reels yesterday
+[5225] You watched %1$d of %2$d reels yesterday
+[5250] But all these **%1$s reels**
+[5252] But all these **%1$s short videos**
+[5258] **%1$s** reels a day
+[5260] **%1$s** short videos a day
+[5261] **%1$s** reels a month
+[5263] **%1$s** short videos a month
+[5264] **%1$s** reels a week
+[5266] **%1$s** short videos a week
+[5267] **%1$s** reels a year
+[5269] **%1$s** short videos a year
+[5274] reels per day
+[5275] reels per month
+[5276] reels per week
+[5277] reels per year
+[5292] What's your **short video limit**?
+[5303] **Millions** are stuck in reels too
+[5305] **Millions** are stuck in short videos too
+[5317] When do you **usually** watch reels?
+[5319] When do you **usually** watch short videos?
+[5331] What **health problems** do you face because of reels?
+[5333] What **health problems** do you face because of short videos?
+[5346] Does watching reels help you **achieve your dream**?
+[5347] Does watching reels help you **find your dream**?
+[5349] Does watching short videos help you **find your dream**?
+[5350] Does watching reels help **your interest grow**?
+[5352] Does watching short videos help **your interest grow**?
+[5354] Does watching short videos help you **achieve your dream**?
+[5356] What do you think, how many reels did you watch **yesterday**?
+[5358] What do you think, how many short videos did you watch **yesterday**?
+[5361] %1$s reels
+[5363] %1$s short videos
+[5365] Reels help **a little**
+[5368] BrainPal **locks Reels**
+[5377] I'll stop at **%1$s reels**
+[5391] Out of **%1$s reels**
+[5403] **%1$s reels**
+[5405] **%1$s short videos**
+[5460] Estimating your reels while Accessibility is off
+[5523] %1$s to %2$s. Zero reels.
+[5525] Slept with reels closed
+[5534] Reels open at %1$s
+[5540] Reels locked tonight
+[5566] %1$d of %2$d reels today
+[5568] Reels scrolled on mute aren't counted. Turn on accessibility for exact counting.
+[5569] Fewest reels in your battle.
+[5579] Reels Scrolled Today
+[5640] Some reels aren't saved yet
+[5650] You’ve watched %1$d reels today. Your block is on. Want a stricter limit?
+[5652] You’ve watched %1$d reels today. Your block is paused. Turn it back on?
+[5655] Reels are eating your day. Lock them with BrainPal.
+[5656] %1$d reels are bad for your brain. Want to lock them?
+[5660] You’ve watched %1$d reels today. Want to block Shorts?
+[5663] Yes, Lock Reels
+[5665] BrainPal cannot detect reels without these permissions
+[5666] Fix the permissions for BrainPal to detect reels.
+[5676] Reels Wrapped
+[5677] Your weekly Reels Wrapped, delivered silently on Sunday night
+[5692] Lock reels for 1 hour
+[5693] Lock reels till 7 am
+[5705] Lock reels for today?
+[5707] Lock reels for 1 hour?
+[5708] Lock reels for tonight?
+[5709] Your reels hour starts now
+[5715] %1$d reels in %2$d seconds.
+[5721] Lock reels till morning
+[5734] %1$d hours of reels a day
+[5735] Your limit: %1$d reels a day
+[5745] 100 reels
+[5746] 150 reels
+[5747] 25 reels
+[5748] 50 reels
+[5749] How many reels a day feels okay?
+[5769] How much time do you spend on Reels/Shorts daily?
+[5771] %1$s new reels a day. Nothing stays.
+[5772] reels a year
+[5773] reels a year.
+[5774] That is what your reels take. Picture it back.
+[5783] Late-night reels
+[5785] Reels cut into
+[5791] Can you name the last 3 reels you watched?
+[5833] See your reels count in home screen
+[5840] BrainPal only counts reels.
+[5920] Reels blocked — Karan slept early ������ ⭐
+[5923] Reels paused — Neha finished her task ✅
+[5929] Reels Blocked from
+[5935] **%1$s** reels a day.
+[5948] Reels cost you
+[5964] %1$d reels a day
+[5968] Amazing app. I used to watch 500 reels a day. Within just [[two weeks, it dropped to 45 reels a day]]. A really useful app for quitting doomscrolling.
+[5969] It honestly [[changed my life I stopped scrolling]], and I became a profitable trader making better money. Social media reels were disturbing my focus, and I’m really thankful ������������
+[5970] From the first day itself this app already started helping me. The UI is amazing ������, and [[the scroll counter feature makes me more aware.]] I can clearly feel myself watching fewer reels.
+[5995] Pay %1$s and full access unlocks. Reels get blocked, your time comes back.
+[5996] Full access unlocks. Reels get blocked, your time comes back.
+[6010] To count reels
+[6017] To send daily reels count
+[6019] To show reels count
+[6062] Block reels and take control
+[6072] Lock reels anytime
+[6076] A roast every 50 reels
+[6079] Close reels all day
+[6080] Reels close now. Unlock %1$d in BrainPal. Next unlock %2$s later.
+[6095] Reels per unlock
+[6118] **%1$d reels** at %2$s
+[6124] **%1$d reels** in %2$d min
+[6127] Lock reels from tomorrow
+[6131] My reels bill today. Beat it, I dare you. brainpalapp.ai
+[6132] My reels bill today: %1$d. I'm scrolling less with BrainPal. Join me?
+[6135] BrainPal shows you the reels count to keep you in control.
+[6147] Reels are closed
+[6148] Reels stay closed till then.
+[6149] Reels are closed · next unlock %1$s
+[6150] Reels are closed all day
+[6151] Reels are closed · unlock in BrainPal
+[6153] Pick the hours reels stay closed.
+[6156] Reels at a time
+[6168] On now · reels open at %1$s
+[6178] Reels open again at
+[6183] A strict lock runs to its end. Reels open by themselves then.
+[6189] Close reels
+[6191] Reels are closed · %1$s
+[6209] Reels you’ll watch by %1$s.
+[6216] Accessibility: Lets BrainPal detect and count the reels you watch.
+[6226] Enable permissions to start counting reels
+[6232] Zero reels yesterday. Your brain thanks you.
+[6233] You scrolled %1$d reels yesterday
+[6237] No reels on this day
+[6238] Chart shows %1$d of %2$d reels. The rest have no hourly data.
+[6246] Total Reels
+[6253] Reels drained
+[6292] To open Reels, you must
+[6299] 45 reels
+[6300] 500 reels
+[6301] Reels, locked.
+[6340] reels (%1$d min)
+[6353] See my reels at a glance
+[6362] BrainPal · Reels Wrapped
+[6363] No reels recorded yet. Your first wrap arrives on Sunday night.
+[6366] Your Reels Wrapped is ready
+[6368] Lock Reels and Shorts
+[6371] Your week in reels
+[6372] Your week by time of day, midnight to midnight. Each mark is one stretch of reels.
+[6375] %1$d%% of your reels went into these two hours.
+[6383] Reels before the day has even started.
+[6391] A few reels, then out. Again and again.
+[6396] Your week in reels is ready.
+[6405] Reels Wrapped (sample week)
+[6406] My Reels Wrapped on BrainPal
+[6836] Reels ถูกล็อก
+[6839] ปลดล็อก Reels
+[6903] ปลดล็อกเพื่อดู Reels/Shorts ได้ด้วยการทำชาเลนจ์ออกแรง
+[7688] ดู Reels/Shorts วันละกี่ชั่วโมง?
+[8113] จะเปิด Reels ต้อง
+[8289] Chặn Reels kiểu cũ: Tắt
+[8290] Chặn Reels kiểu cũ: Bật
+[8406] Khóa Reels
+[8417] Reels đã bị khóa
+[8420] Mở khóa Reels
+[8469] Thoát Reels
+[8486] Bạn có thể mở khóa để xem Reels/Shorts bằng cách hoàn thành thử thách vận động
+[8623] Khóa reels
+[8630] Thoát reels
+[8634] Reels sẽ khóa sau 10 phút
+[8635] Đã khóa reels
+[8637] 0 reels sau %1$s
+[8641] Mở reels
+[8642] 5 giây để nghĩ mỗi lần mở reels.
+[8643] Dừng trước reels
+[8644] Vẫn muốn xem reels?
+[8658] Xem nhiều reels nhất lúc %1$s
+[8664] Pro đã chặn %1$s reels cho bạn. Bật lại nhé?
+[8665] Reels đã mở lại. Bật lại nhé?
+[8670] Đặt một khóa và reels sẽ tự đóng.
+[8688] Bộ đếm reels của bạn đang tạm dừng
+[8747] Bạn có được nhờ bắt đầu. Hôm nay xem dưới %1$d reels để giữ nó.
+[8750] Hôm qua bạn đã xem %1$d trên %2$d reels
+[8886] BrainPal **khóa Reels**
+[8887] Đã khóa Reels
+[9030] %1$s đến %2$s. Không reels nào.
+[9032] Đã ngủ khi reels đóng
+[9042] Reels mở lúc %1$s
+[9048] Reels bị khóa tối nay
+[9075] Ít reels nhất trong battle của bạn.
+[9155] Reels đang ngốn cả ngày của bạn. Khóa chúng bằng BrainPal.
+[9161] Có, khóa Reels
+[9174] Reels Wrapped hằng tuần của bạn, gửi lặng lẽ vào tối Chủ nhật
+[9189] Khóa reels 1 giờ
+[9190] Khóa reels đến 7 giờ sáng
+[9197] Ngủ đáng hơn một reels nữa.
+[9200] Khóa reels cho hôm nay?
+[9202] Khóa reels 1 giờ?
+[9203] Khóa reels tối nay?
+[9204] Giờ xem reels của bạn bắt đầu rồi
+[9210] %1$d reels trong %2$d giây.
+[9216] Khóa reels đến sáng
+[9263] Mỗi ngày bạn dành bao lâu cho Reels/Shorts?
+[9265] %1$s reels mới mỗi ngày. Chẳng gì đọng lại.
+[9266] reels mỗi năm
+[9267] reels mỗi năm.
+[9268] Đó là những gì reels lấy đi. Hãy hình dung lấy lại được.
+[9277] Reels đêm khuya
+[9279] Reels cắt ngang
+[9285] Bạn kể được 3 reels gần nhất đã xem không?
+[9338] Đã chặn Reels — Karan ngủ sớm ������ ⭐
+[9341] Đã tạm dừng Reels — Neha làm xong việc ✅
+[9347] Chặn Reels từ
+[9366] Reels làm bạn mất
+[9387] reels mỗi ngày
+[9484] Đóng reels cả ngày
+[9485] Reels đóng ngay. Mở %1$d trong BrainPal. Lần mở tiếp theo sau %2$s.
+[9500] Reels mỗi lần mở
+[9531] Khóa reels từ ngày mai
+[9535] Hóa đơn reels hôm nay của mình. Dám vượt không? brainpalapp.ai
+[9536] Hóa đơn reels hôm nay của mình: %1$d. Mình đang lướt ít hơn với BrainPal. Tham gia cùng nhé?
+[9548] Chế độ nghiêm ngặt đang bật nên không mở khóa reels. Bạn vẫn có thể tắt Cả ngày.
+[9552] Reels đang đóng
+[9553] Reels vẫn đóng đến lúc đó.
+[9554] Reels đang đóng · lần mở tiếp theo %1$s
+[9555] Reels đóng cả ngày
+[9556] Reels đang đóng · mở trong BrainPal
+[9558] Chọn giờ reels đóng lại.
+[9561] Số reels mỗi lượt
+[9574] Đang bật · reels mở lúc %1$s
+[9582] Reels mở lại lúc
+[9587] Khóa nghiêm ngặt chạy đến hết. Khi đó reels tự mở.
+[9593] Đóng reels
+[9595] Reels đang đóng · %1$s
+[9612] Số reels bạn sẽ xem đến %1$s.
+[9655] Reels đã rút cạn
+[9694] Muốn mở Reels, bạn phải
+[9763] Reels Wrapped của bạn đã sẵn sàng
+[9765] Khóa Reels và Shorts
+[9800] Reels Wrapped (tuần mẫu)
+[9801] Reels Wrapped của mình trên BrainPal
+[11868] Şimdi izlediğin reels sayılmıyor.
+[11908] Kısa videoları algılamak, izlediğin reels sayısını görmek, bunları engellemek ve sana kendi dilinde meme göstermek için BrainPal’in erişilebilirlik verilerine ihtiyacı var.
+[11910] Reels sayısını görmek için Erişilebilirlik izni ver
+[11914] Reels saymaya başlamak için izin ver
+[11940] Eski Reels Engeli: Kapalı
+[11941] Eski Reels Engeli: Açık
+[11994] Reels bağımlısını çağır ������
+[12008] En az reels sende. Taç sende kalsın.
+[12061] Sonra Reels’i kilitle
+[12062] Reels’i kilitle
+[12073] Reels kilitlendi
+[12076] Reels’i aç
+[12086] Reels izlemek için NFC kartını okut
+[12097] Kartlara dokun, reels izle
+[12124] Sınırlı sayıda reels’i bilinçli izle
+[12125] Limite gelince reels kilitlenir, mola bitene kadar açılmaz.
+[12126] %1$d Reels izin ver
+[12127] Reels’ten çık
+[12128] Reels %1$s sonra açılacak
+[12129] İzinli reels sayısı güncellendi
+[12131] İzin verilecek Reels sayısı
+[12144] Fiziksel görevleri tamamlayarak Reels/Shorts kilidini açıp izleyebilirsin
+[12147] Reels sayını gör
+[12254] Günün kalanında reels kilitlensin mi?
+[12280] Reels'i kilitle
+[12281] Reels kilidi
+[12289] Reels'ten çık
+[12294] Reels 10 dakika sonra kilitlenecek
+[12295] Reels kilitli
+[12302] Reels'i aç
+[12303] Reels'i her açışta düşünmek için 5 saniye.
+[12304] Reels öncesi mola
+[12305] Hâlâ reels mi istiyorsun?
+[12319] En çok reels saat %1$s
+[12325] Senin için %1$s reels engelledi. Tekrar açalım mı?
+[12326] Reels yeniden açık. Tekrar açalım mı?
+[12331] Bir kilit kur, reels kendiliğinden kapansın.
+[12407] Dün %1$d reels
+[12433] Ama tüm bu **%1$s reels**
+[12441] Günde **%1$s** reels
+[12444] Ayda **%1$s** reels
+[12447] Haftada **%1$s** reels
+[12450] Yılda **%1$s** reels
+[12456] günde reels
+[12457] ayda reels
+[12458] haftada reels
+[12459] yılda reels
+[12472] **Reels limitin** ne?
+[12478] Reels şirketleri senin
+[12484] **Milyonlarca** kişi de reels'te sıkışıp kaldı
+[12498] **Genelde** ne zaman reels izliyorsun?
+[12512] Reels yüzünden hangi **sağlık sorunlarını** yaşıyorsun?
+[12527] Reels izlemek **hayaline ulaşmana** yardım ediyor mu?
+[12528] Reels izlemek **hayalini bulmana** yardım ediyor mu?
+[12531] Reels izlemek **ilgi alanının gelişmesine** yardım ediyor mu?
+[12536] Sence **dün** kaç reels izledin?
+[12541] %1$s reels
+[12545] Reels **biraz** işe yarar
+[12548] BrainPal **Reels'i kilitler**
+[12571] **%1$s reels** içinden
+[12583] **Başkalarının** yaptığı **%1$s reels**
+[12668] Reels'lerini saymak için
+[12688] %1$s – %2$s. Sıfır reels.
+[12690] Reels kapalıyken uyudun
+[12699] Reels %1$s saatinde açılır
+[12705] Reels bu gece kilitli
+[12717] Reels kilitle
+[12733] Sessizde kaydırılan reels sayılmıyor. Tam sayım için erişilebilirliği aç.
+[12734] Battle'da en az reels sende.
+[12744] Bugün kaydırılan Reels
+[12819] Reels gününü yiyip bitiriyor. BrainPal ile kilitle.
+[12826] Evet, Reels kilitlensin
+[12839] Haftalık Reels Wrapped’in, pazar gecesi sessizce gelir
+[12854] Reels’i 1 saat kilitle
+[12855] Reels’i sabah 7’ye kadar kilitle
+[12862] Uyku bir reels daha iyidir.
+[12866] Reels bugünlük kilitlensin mi?
+[12868] Reels 1 saat kilitlensin mi?
+[12869] Reels bu gece kilitlensin mi?
+[12870] Reels saatin şimdi başlıyor
+[12876] %2$d saniyede %1$d reels.
+[12882] Reels’i sabaha kadar kilitle
+[12896] Günde %1$d saat reels
+[12926] Reels/Shorts'a günde ne kadar vakit harcıyorsun?
+[12928] Günde %1$s yeni reels. Hiçbiri kalmıyor.
+[12929] reels yılda
+[12930] reels yılda.
+[12931] Reels'ın aldığı bu. Geri geldiğini düşün.
+[12935] İçine sinen günlük bir sayı seç. Her reels'ı seninle sayıyoruz.
+[12940] Gece reels'ları
+[12941] Bir reels daha, bir saat daha oluyor. Ertesi gün yorgun başlıyor.
+[12942] Reels
+[12948] İzlediğin son 3 reels'i sayabilir misin?
+[12985] Reels sayını ana ekranda gör
+[12989] BrainPal sadece reels sayar.
+[13000] Reels kilitlendi — Karan erken yattı ������ ⭐
+[13003] Reels durdu — Neha işini bitirdi ✅
+[13009] Reels engellendiği yer
+[13028] Reels'in maliyeti
+[13046] Gerçekten hayatım değişti, [[scroll etmeyi bıraktım]], odaklanıp daha kârlı bir trader oldum. Reels’ler dikkatim dağılıyordu, şimdi çok minnettarım ������������
+[13065] %1$s öde, tam erişim açılsın. Reels kilitlenir, zamanın sana kalır.
+[13066] Tam erişim açılır. Reels kilitlenir, zamanın sana geri döner.
+[13080] Reels saymak için
+[13087] Günlük reels sayısı için
+[13089] Reels sayısını göstermek için
+[13133] Reels'i kilitle, kontrolü al
+[13143] Reels'i istediğin zaman kilitle
+[13144] Sayacın her Reels'te canlı
+[13149] Her 50 Reels'te bir gömme
+[13150] Reels’i tüm gün kapat
+[13151] Reels şimdi kapanıyor. BrainPal’da %1$d tane aç. Sonraki açılış %2$s sonra.
+[13166] Açılış başına reels
+[13188] Reels'i 1 saat kilitle
+[13190] Saat %2$s, **%1$d reels**
+[13196] %2$d dakikada **%1$d reels**
+[13198] Reels'i yarından itibaren kilitle
+[13202] Bugünkü reels hesabım. Geçebilirsen geç. brainpalapp.ai
+[13203] Bugünkü reels hesabım: %1$d. BrainPal ile daha az kaydırıyorum. Katılır mısın?
+[13206] BrainPal izlediğin reels sayısını gösterip kontrolü sana verir.
+[13221] Reels kapalı
+[13222] O zamana kadar reels kapalı kalır.
+[13224] Reels kapalı · sonraki açma %1$s
+[13225] Reels tüm gün kapalı
+[13226] Reels kapalı · BrainPal'da aç
+[13228] Reels'in kapalı kalacağı saatleri seç.
+[13245] Aktif · reels %1$s'de açılır
+[13252] Reels tekrar açılış saati
+[13257] Sıkı kilit sonuna kadar sürer. Sonra reels kendiliğinden açılır.
+[13262] Reels %1$s'de açılır
+[13264] Reels'i kapat
+[13266] Reels kapalı · %1$s
+[13283] %1$s saatine kadar izleyeceğin Reels.
+[13289] Erişilebilirlik: BrainPal’in izlediğin Reels’leri tespit edip saymasını sağlar.
+[13299] Reels sayısını tutmak için izinleri aç
+[13318] Toplam Reels
+[13324] Reels
+[13363] Reels’den kontrolü geri aldın
+[13364] Reels açmak için önce fiziksel bir görev yap
+[13371] Reels kilitli.
+[13434] Reels Wrapped’in hazır
+[13436] Reels ve Shorts’u kilitle
+[13471] Reels Wrapped (örnek hafta)
+[13472] BrainPal’deki Reels Wrapped’im
+[13778] Reels yang kamu tonton sekarang tidak dihitung.
+[13796] BrainPal perlu akses fitur aksesibilitas untuk mendeteksi konten pendek, menghitung reels, memblokirnya, dan menampilkan meme dalam bahasamu.
+[13798] Aktifkan izin Aksesibilitas untuk menghitung reels
+[13799] ������ Biarkan ini ON untuk hitung reels kamu ������
+[13801] Izinkan dulu biar kami bisa mulai hitung reels
+[13826] Blokir Reels Lama: Mati
+[13827] Blokir Reels Lama: Aktif
+[13886] Reels kamu lebih sedikit. Lanjutkan.
+[13890] Reels kamu paling sedikit. Pertahankan mahkotanya.
+[13893] %1$d reels di belakang %2$s
+[13927] Kamu bisa nonton %1$d reels
+[13939] Sisa %1$d reels lagi!
+[13940] Lalu kunci reels selama
+[13941] Kunci Reels
+[13952] Reels Dikunci
+[13955] Buka Reels
+[13964] Kamu janji cuma %1$d reels
+[13965] Tempel kartu NFC tiap mau nonton reels
+[13975] Tap kartu mana saja buat nonton reels
+[13980] Kami cuma buka reels kamu
+[14000] Nonton reels secukupnya, lebih sadar
+[14001] Begitu kena limit, reels bakal ke-lock sampai cooldown selesai.
+[14002] Izinkan %1$d Reels
+[14003] Tutup Reels
+[14004] Reels kebuka dalam %1$s
+[14005] Batas reels diperbarui
+[14007] Atur jumlah reels yang diizinkan
+[14012] Sisa %1$d reels
+[14021] Kamu bisa buka kuncinya dan nonton Reels/Shorts setelah beres tantangan fisik
+[14024] Lihat jumlah reels kamu
+[14071] Penghitung reels kamu aktif
+[14072] Tanpa bayar. Ia menghitung setiap reels yang kamu tonton.
+[14089] Kamu sudah nonton %1$s reels hari ini
+[14097] Kunci reels sampai akhir hari?
+[14117] reels sehari
+[14124] Kunci reels
+[14130] Keluar dari reels
+[14135] Reels dikunci 10 menit lagi
+[14136] Reels dikunci
+[14138] 0 reels setelah %1$s
+[14142] Buka reels
+[14143] 5 detik untuk berpikir tiap kali reels dibuka.
+[14144] Jeda sebelum reels
+[14145] Masih mau reels?
+[14159] Reels terbanyak pukul %1$s
+[14165] Pro memblokir %1$s reels untukmu. Aktifkan lagi?
+[14166] Reels terbuka lagi. Aktifkan lagi?
+[14171] Pasang satu kunci dan reels tertutup sendiri.
+[14247] %1$d reels kemarin
+[14252] Kemarin kamu menonton %1$d dari %2$d reels
+[14272] Tapi semua **%1$s reels** ini
+[14280] **%1$s** reels sehari
+[14283] **%1$s** reels sebulan
+[14286] **%1$s** reels seminggu
+[14289] **%1$s** reels setahun
+[14295] reels per hari
+[14296] reels per bulan
+[14297] reels per minggu
+[14298] reels per tahun
+[14311] Berapa **batas reels** kamu?
+[14317] Perusahaan reels ingin kamu
+[14323] **Jutaan** orang juga terjebak di reels
+[14337] Kapan kamu **biasanya** nonton reels?
+[14351] **Masalah kesehatan** apa yang kamu alami karena reels?
+[14366] Apa nonton reels membantumu **meraih mimpimu**?
+[14367] Apa nonton reels membantumu **menemukan mimpimu**?
+[14370] Apa nonton reels membantu **minatmu berkembang**?
+[14375] Menurutmu, berapa reels yang kamu tonton **kemarin**?
+[14380] %1$s reels
+[14384] Reels membantu **sedikit**
+[14387] BrainPal **mengunci Reels**
+[14388] Reels terkunci
+[14397] Aku berhenti di **%1$s reels**
+[14411] Dari **%1$s reels**
+[14423] **%1$s reels** dibuat **orang lain**
+[14442] Mengira jumlah reels saat Aksesibilitas mati
+[14495] %1$s sampai %2$s. Nol reels.
+[14497] Tidur dengan reels tertutup
+[14506] Reels buka pukul %1$s
+[14512] Reels dikunci malam ini
+[14536] Reels yang di-scroll tanpa suara nggak kehitung. Aktifkan aksesibilitas biar akurat.
+[14537] Reels paling sedikit di battle-mu.
+[14547] Reels hari ini
+[14607] Kamu sudah nonton %1$d reels hari ini. Blokirmu aktif. Mau batas yang lebih ketat?
+[14609] Kamu sudah nonton %1$d reels hari ini. Blokirmu dijeda. Nyalakan lagi?
+[14611] Reels menghabiskan harimu. Kunci pakai BrainPal.
+[14612] %1$d reels bikin otak tumpul. Mau dikunci aja?
+[14616] Kamu sudah nonton %1$d reels hari ini. Mau blokir Shorts?
+[14618] Ya, kunci Reels
+[14620] BrainPal nggak bisa deteksi reels tanpa izin ini
+[14621] Perbaiki izin supaya BrainPal bisa mendeteksi reels.
+[14630] Reels Wrapped mingguan kamu, dikirim tanpa suara tiap Minggu malam
+[14645] Kunci reels 1 jam
+[14646] Kunci reels sampai jam 7
+[14653] Tidur lebih baik dari satu reels lagi.
+[14656] Kunci reels untuk hari ini?
+[14658] Kunci reels 1 jam?
+[14659] Kunci reels malam ini?
+[14660] Jam reels kamu dimulai sekarang
+[14666] %1$d reels dalam %2$d detik.
+[14672] Kunci reels sampai pagi
+[14685] %1$d jam reels sehari
+[14686] Batasmu: %1$d reels sehari
+[14696] Berapa reels sehari yang masih oke?
+[14716] Berapa lama kamu nonton Reels/Shorts tiap hari?
+[14718] %1$s reels baru sehari. Nggak ada yang nempel.
+[14719] reels setahun
+[14720] reels setahun.
+[14721] Itulah yang diambil reels. Bayangkan kalau kembali.
+[14730] Reels tengah malam
+[14732] Reels memotong
+[14738] Kamu bisa sebut 3 reels terakhir yang kamu tonton?
+[14759] Tenang, kamu tetap dapat penghitung reels gratis
+[14772] Lihat hitungan reels di layar utama
+[14776] BrainPal cuma hitung reels.
+[14786] Reels ke-blok — Karan tidur cepat ������ ⭐
+[14789] Reels ke-pause — Neha beresin tugas ✅
+[14795] Reels Diblokir dari
+[14815] Reels bikin rugi
+[14828] %1$d reels sehari
+[14831] Aplikasinya keren banget. Dulu aku nonton 500 reels sehari. Cuma dalam [[dua minggu, turun jadi 45 reels sehari]]. Beneran berguna buat berhenti doomscrolling.
+[14832] Jujur, ini beneran ngubah hidup aku: aku berhenti scroll nggak jelas, jadi bisa fokus trading dan cuan lebih bagus. Reels sosmed dulu ngacauin fokus, sekarang aku bener-bener bersyukur ������������
+[14833] Dari hari pertama aja aplikasi ini sudah kerasa banget bantuin. UI-nya keren ������, dan fitur penghitung scroll bikin aku lebih sadar. Sekarang aku jelas ngerasa nonton reels jauh lebih sedikit.
+[14851] Bayar %1$s, langsung kebuka full akses. Reels ke-blok, waktumu balik lagi.
+[14852] Akses penuh kebuka. Reels ke-blok, waktumu balik.
+[14866] Buat hitung reels
+[14873] Untuk kirim laporan reels harian
+[14875] Untuk menampilkan hitungan reels
+[14917] Blokir reels, balik kendali
+[14928] Kunci reels kapan pun kamu mau
+[14932] Di-roasting tiap 50 reels
+[14934] Tutup reels sepanjang hari
+[14935] Reels tertutup sekarang. Buka %1$d di BrainPal. Buka berikutnya %2$s kemudian.
+[14949] Reels per buka
+[14973] **%1$d reels** jam %2$s
+[14978] **%1$d reels** dalam %2$d menit
+[14980] Kunci reels mulai besok
+[14984] Tagihan reels-ku hari ini. Coba kalahkan. brainpalapp.ai
+[14985] Tagihan reels-ku hari ini: %1$d. Aku lagi kurangin scroll pakai BrainPal. Ikut?
+[14987] BrainPal ngitung jumlah reels biar kamu tetap pegang kendali.
+[14997] Mode ketat aktif, jadi tidak ada buka kunci reels. Kamu tetap bisa mematikan Sepanjang hari.
+[15001] Reels ditutup
+[15002] Reels tetap tutup sampai saat itu.
+[15004] Reels ditutup · buka berikutnya %1$s
+[15005] Reels ditutup seharian
+[15006] Reels ditutup · buka di BrainPal
+[15008] Pilih jam saat reels tetap tertutup.
+[15011] Reels sekali jalan
+[15027] Aktif · reels buka pukul %1$s
+[15035] Reels buka lagi pukul
+[15040] Kunci ketat berjalan sampai selesai. Lalu reels terbuka sendiri.
+[15046] Tutup reels
+[15047] Reels ditutup · %1$s
+[15063] Reels yang kamu tonton sampai %1$s.
+[15068] Aksesibilitas: bantu BrainPal mendeteksi dan menghitung reels yang kamu tonton.
+[15078] Aktifkan izin biar kami bisa mulai hitung reels
+[15084] Kemarin nol reels. Otakmu berterima kasih.
+[15085] Kemarin kamu nonton %1$d reels
+[15087] Nggak ada reels hari itu
+[15088] Grafik menampilkan %1$d dari %2$d reels. Sisanya nggak ada data per jam.
+[15095] Total reels
+[15101] Reels menguras
+[15138] Kamu balik kendali dari Reels
+[15139] Buat buka Reels, kamu harus lewat tantangan fisik dulu
+[15141] Reels dikunci.
+[15179] reels (%1$d mnt)
+[15198] Belum ada reels yang tercatat. Rekap pertama kamu datang Minggu malam.
+[15201] Reels Wrapped kamu sudah siap
+[15203] Kunci Reels dan Shorts
+[15206] Minggu kamu dalam reels
+[15207] Minggu kamu menurut jam, dari tengah malam ke tengah malam. Tiap tanda adalah satu rentetan reels.
+[15210] %1$d%% reels kamu ada di dua jam ini.
+[15216] Reels bahkan sebelum hari dimulai.
+[15224] Beberapa reels, lalu keluar. Lagi dan lagi.
+[15229] Rekap reels kamu minggu ini sudah siap.
+[15238] Reels Wrapped (contoh minggu)
+[15239] Reels Wrapped aku di BrainPal
+[15243] Reels, die du jetzt schaust, werden nicht gezählt.
+[15261] BrainPal braucht Zugriff auf Bedienungshilfen, um Kurzvideos zu erkennen, Reels zu zählen, sie zu blockieren und dir Memes in deiner Sprache zu zeigen.
+[15263] Bedienungshilfe erlauben, um Reels zu zählen
+[15266] Bitte Berechtigung geben, um Reels zu zählen
+[15290] Alter Reels-Block: Aus
+[15291] Alter Reels-Block: An
+[15347] Weniger Reels als sie. Weiter so.
+[15351] Wenigste Reels von allen. Krone bleibt bei dir.
+[15354] %1$d Reels hinter %2$s
+[15366] Battle-Stats
+[15380] Wer scrollt weniger Reels? Tritt gegen Freunde an
+[15388] Du darfst %1$d Reels schauen
+[15401] Noch %1$d Reels übrig!
+[15402] Dann Reels sperren für
+[15403] Reels sperren
+[15413] Reels gesperrt
+[15416] Reels entsperren
+[15425] Du wolltest nur %1$d Reels
+[15426] Mit NFC-Karte tippen, um Reels zu schauen
+[15435] Wie viele Reels willst du schauen?
+[15436] Tippe eine Karte, um Reels zu schauen
+[15441] Wir entsperren nur deine Reels
+[15461] Bewusst nur wenige Reels schauen
+[15462] Wenn du dein Limit erreichst, werden Reels bis zum Ende der Abkühlzeit gesperrt.
+[15463] %1$d Reels erlauben
+[15464] Reels schließen
+[15465] Reels entsperrt in %1$s
+[15468] Anzahl erlaubter Reels festlegen
+[15473] %1$d Reels übrig
+[15482] Du kannst sie mit echten Challenges kurz für Reels/Shorts entsperren
+[15485] 500+ Reels
+[15486] Sieh deinen Reels-Count
+[15555] Du hast heute %1$s Reels geschaut
+[15563] Reels für den Rest des Tages sperren?
+[15583] Reels am Tag
+[15590] Reels-Sperre
+[15598] Reels verlassen
+[15603] Reels sperren in 10 Minuten
+[15605] 0 Reels nach %1$s
+[15609] Reels öffnen
+[15610] 5 Sekunden zum Nachdenken, jedes Mal wenn Reels starten.
+[15611] Pause vor Reels
+[15612] Willst du wirklich Reels?
+[15626] Die meisten Reels um %1$s
+[15632] Es hat %1$s Reels für dich blockiert. Wieder einschalten?
+[15633] Reels sind wieder offen. Wieder einschalten?
+[15638] Stell eine Sperre ein und Reels schließen sich von selbst.
+[15715] %1$d Reels gestern
+[15717] Du hast ihn dir mit dem Start verdient. Bleib heute unter %1$d Reels, um ihn zu behalten.
+[15720] Du hast gestern %1$d von %2$d Reels geschaut
+[15740] Aber all diese **%1$s Reels**
+[15748] **%1$s** Reels am Tag
+[15751] **%1$s** Reels pro Monat
+[15754] **%1$s** Reels pro Woche
+[15757] **%1$s** Reels pro Jahr
+[15761] Reels pro Tag
+[15762] Reels pro Monat
+[15763] Reels pro Woche
+[15764] Reels pro Jahr
+[15789] **Millionen** stecken auch in Reels fest
+[15803] Wann schaust du **meistens** Reels?
+[15817] Welche **gesundheitlichen Probleme** hast du wegen Reels?
+[15832] Helfen dir Reels, **deinen Traum zu erreichen**?
+[15833] Helfen dir Reels, **deinen Traum zu finden**?
+[15836] Helfen dir Reels, **dein Interesse wachsen zu lassen**?
+[15841] Was meinst du, wie viele Reels hast du **gestern** geschaut?
+[15846] %1$s Reels
+[15850] Reels helfen **ein bisschen**
+[15853] sperrt BrainPal **die Reels**
+[15862] Ich höre bei **%1$s Reels** auf
+[15873] Von **%1$s Reels**
+[15885] **%1$s Reels**, gemacht von **anderen Leuten**
+[15904] Schätze deine Reels, während Bedienungshilfe aus ist
+[15961] %1$s bis %2$s. Null Reels.
+[15963] Mit geschlossenen Reels geschlafen
+[15973] Reels öffnen um %1$s
+[15978] Reels heute Nacht gesperrt
+[16001] %1$d von %2$d Reels heute
+[16003] Stumm gescrollte Reels werden nicht gezählt. Aktiviere die Bedienungshilfen für genaues Zählen.
+[16004] Die wenigsten Reels in deinem Battle.
+[16014] Heute gescrolte Reels
+[16073] Reels noch nicht gesichert
+[16076] Du hast heute %1$d Reels geschaut. Deine Sperre ist an. Willst du ein strengeres Limit?
+[16078] Du hast heute %1$d Reels geschaut. Deine Sperre ist pausiert. Wieder einschalten?
+[16082] Reels fressen deinen Tag. Sperr sie mit BrainPal.
+[16083] %1$d Reels schaden deinem Gehirn. Willst du sie sperren?
+[16087] Du hast heute %1$d Reels geschaut. Willst du Shorts blockieren?
+[16089] Ja, Reels sperren
+[16090] BrainPal kann Reels ohne diese Berechtigungen nicht zählen
+[16091] Gib BrainPal die nötigen Rechte, um Reels zu erkennen.
+[16100] Dein wöchentliches Reels Wrapped, still zugestellt am Sonntagabend
+[16114] Reels 1 Stunde sperren
+[16115] Reels bis 7 Uhr sperren
+[16125] Reels für heute sperren?
+[16127] Reels für 1 Stunde sperren?
+[16128] Reels für heute Nacht sperren?
+[16129] Deine Reels-Stunde beginnt jetzt
+[16135] %1$d Reels in %2$d Sekunden.
+[16141] Reels bis morgen früh sperren
+[16154] %1$d Stunden Reels am Tag
+[16155] Dein Limit: %1$d Reels am Tag
+[16166] 100 Reels
+[16167] 150 Reels
+[16168] 25 Reels
+[16169] 50 Reels
+[16170] Wie viele Reels am Tag sind okay für dich?
+[16189] Wie viel Zeit verbringst du täglich mit Reels/Shorts?
+[16191] %1$s neue Reels am Tag. Nichts bleibt hängen.
+[16192] Reels im Jahr
+[16193] Reels im Jahr.
+[16194] So viel nehmen dir Reels. Stell dir vor, du hast es zurück.
+[16203] Späte Reels
+[16205] Reels stören
+[16211] Kannst du die letzten 3 Reels nennen, die du gesehen hast?
+[16249] Reels-Zähler direkt auf dem Homescreen
+[16255] BrainPal zählt nur Reels.
+[16265] Reels geblockt – Karan geht früh pennen ������ ⭐
+[16268] Reels gestoppt – Neha ist fertig ✅
+[16274] Reels blockiert seit
+[16280] **%1$s** Reels am Tag.
+[16293] Reels kosten dich
+[16306] %1$d Reels am Tag
+[16309] Geniale App. Früher hab ich 500 Reels am Tag geschaut. Nach nur [[zwei Wochen waren es noch 45 Reels am Tag]]. Echt hilfreich, um mit dem Doomscrolling aufzuhören.
+[16310] Hat mein Leben echt verändert: Ich hab mit dem Scrollen aufgehört, kann mich wieder auf Trading konzentrieren und verdiene besser. Reels haben mich nur abgelenkt – bin mega dankbar ������������
+[16311] Schon am ersten Tag hat mir die App geholfen. Das UI ist mega ������ und [[der Scroll-Counter macht mich viel bewusster.]] Ich merke richtig, wie ich weniger Reels schaue.
+[16329] Zahl %1$s, schalte alles frei. Reels werden geblockt, deine Zeit kommt zurück.
+[16330] Voller Zugriff, volle Ruhe: Reels weg, Zeit zurück.
+[16344] Reels zählen
+[16351] Damit du deine tägliche Reels-Zahl bekommst
+[16353] Damit wir deine Reels zählen können
+[16397] Reels blocken, Kontrolle zurückholen
+[16406] Sperr Reels, wann du willst
+[16409] Ein Roast alle 50 Reels
+[16411] Reels den ganzen Tag schließen
+[16412] Reels schließen jetzt. Schalte %1$d in BrainPal frei. Nächste Freischaltung %2$s später.
+[16429] Reels pro Freischaltung
+[16451] **%1$d Reels** um %2$s
+[16457] **%1$d Reels** in %2$d Min.
+[16459] Reels ab morgen sperren
+[16463] Meine Reels-Rechnung heute. Schlag sie, wenn du kannst. brainpalapp.ai
+[16464] Meine Reels-Rechnung heute: %1$d. Ich scrolle weniger mit BrainPal. Machst du mit?
+[16467] BrainPal zählt deine Reels, damit du die Kontrolle behältst.
+[16475] Reels pro Entsperrung
+[16480] Reels sind zu
+[16481] Bis dahin bleiben Reels zu.
+[16483] Reels sind zu · nächste Entsperrung %1$s
+[16484] Reels sind den ganzen Tag zu
+[16485] Reels sind zu · in BrainPal entsperren
+[16487] Wähl die Stunden, in denen Reels zu bleiben.
+[16490] Reels am Stück
+[16500] Aktiv · Reels öffnen um %1$s
+[16509] Reels öffnen wieder um
+[16514] Eine strenge Sperre läuft bis zum Ende. Dann öffnen Reels von selbst.
+[16521] Reels sind zu · %1$s
+[16538] Reels, die du bis %1$s schaust.
+[16543] Bedienungshilfe: Ermöglicht BrainPal, deine Reels zu erkennen und zu zählen.
+[16553] Berechtigungen aktivieren, um Reels zu zählen
+[16559] Gestern 0 Reels. Dein Gehirn feiert dich.
+[16560] Gestern %1$d Reels gescrollt
+[16562] Keine Reels an diesem Tag
+[16563] Das Diagramm zeigt %1$d von %2$d Reels. Für den Rest gibt es keine Stundendaten.
+[16570] Reels gesamt
+[16577] Reels haben
+[16614] Du hast Reels wieder im Griff
+[16615] Um Reels zu öffnen, mach erst eine Challenge
+[16618] 45 Reels
+[16619] 500 Reels
+[16620] Reels, gesperrt.
+[16658] Reels (%1$d Min.)
+[16670] Meine Reels auf einen Blick
+[16679] Noch keine Reels erfasst. Dein erstes Wrapped kommt am Sonntagabend.
+[16682] Dein Reels Wrapped ist fertig
+[16684] Reels und Shorts sperren
+[16687] Deine Woche in Reels
+[16688] Deine Woche nach Uhrzeit, von Mitternacht bis Mitternacht. Jede Markierung ist eine Reels-Phase.
+[16691] %1$d%% deiner Reels fielen in diese zwei Stunden.
+[16697] Reels, bevor der Tag überhaupt angefangen hat.
+[16705] Ein paar Reels, dann raus. Immer wieder.
+[16710] Deine Woche in Reels ist fertig.
+[16719] Reels Wrapped (Beispielwoche)
+[16720] Mein Reels Wrapped auf BrainPal
+[16774] Blokada starych Reels: wył.
+[16775] Blok starych Reels: włączony
+[16823] Zaproś króla Reelsów ������
+[16833] Mniej reelsów niż oni. Tak trzymaj.
+[16837] Najmniej reelsów ze wszystkich. Trzymaj koronę.
+[16889] Zostało %1$d reelsów!
+[16891] Zablokuj Reels
+[16902] Reels zablokowane
+[16905] Odblokuj Reels
+[16914] Miało być tylko %1$d reelsów
+[16953] Zamknij Reels
+[16954] Reels odblokują się za %1$s
+[16957] Ustaw limit dozwolonych reelsów
+[16962] Zostało %1$d reelsów
+[16972] Na pewno chcesz włączyć blokadę Reelsów?
+[16975] Zobacz swój licznik reelsów
+[16978] Każdy reels jeszcze bardziej męczy mózg.
+[17024] Licznik reelsów włączony
+[17574] Tak, zablokuj Reels
+[17576] BrainPal nie wykryje reelsów bez tych uprawnień
+[17586] Twoje cotygodniowe Reels Wrapped, dostarczane po cichu w niedzielę wieczorem
+[17672] Ile czasu dziennie spędzasz na Reels/Shorts?
+[17715] Spoko, licznik reelsów dalej za darmo
+[17729] Licznik reelsów na ekranie głównym
+[17743] Reels zablokowane — Karan poszedł spać wcześniej ������ ⭐
+[17746] Reels wstrzymane — Neha ogarnęła zadanie ✅
+[17752] Reels zablokowane od
+[17771] Reels kosztują Cię
+[17789] Serio, [[odkleiłem się od scrollowania]] i w końcu zacząłem zarabiać na tradingu. Reelsy totalnie rozwalały mi fokus, więc jestem mega wdzięczny ������������
+[17809] Zapłać %1$s, odblokuj pełny dostęp. Reelsy zablokowane, czas wraca do ciebie.
+[17810] Odblokuj pełny dostęp. Reelsy zablokowane, czas wraca do ciebie.
+[17830] Aby wysyłać dzienny licznik reelsów
+[17832] Aby pokazywać licznik reelsów
+[17923] Podoba ci się licznik reelsów? Oceń apkę.
+[18026] Wyświetlanie nad innymi aplikacjami: pozwala BrainPalowi pokazywać licznik reelsów na wierzchu.
+[18039] Wczoraj zero reelsów. Mózg dziękuje.
+[18050] Wszystkie Reelsy
+[18095] Odzyskałeś kontrolę nad Reelsami
+[18096] Żeby włączyć Reelsy, zrób najpierw wyzwanie fizyczne
+[18100] Reelsy zablokowane.
+[18162] Twoje Reels Wrapped jest gotowe
+[18164] Zablokuj Reels i Shorts
+[18198] Reels Wrapped (przykładowy tydzień)
+[18199] Moje Reels Wrapped w BrainPal
+[18993] உன் battle-ல் குறைந்த reels.
+[19089] ஞாயிறு இரவு சத்தமில்லாமல் வரும் உங்க வாராந்திர Reels Wrapped
+[19181] தினமும் Reels/Shorts-ல் எவ்வளவு நேரம் செலவிடுகிறீர்கள்?
+[19289] Reels-ஆல் நீங்கள் இழப்பது
+[19712] உங்க Reels Wrapped ரெடி
+[19714] Reels, Shorts-ஐ லாக் பண்ணுங்க
+[19749] Reels Wrapped (மாதிரி வாரம்)
+[19751] BrainPal-ல் என் Reels Wrapped
+[19755] Os reels que você assistir agora não são contados.
+[19774] O BrainPal precisa do acesso de acessibilidade para detectar vídeos curtos, contar reels, bloqueá-los e mostrar memes no seu idioma.
+[19776] Permitir Acessibilidade para contar reels
+[19777] O BrainPal precisa do serviço de acessibilidade para detectar vídeos curtos, contar reels, bloquear tudo isso e mostrar memes no seu idioma.
+[19779] Dê permissão pra começar a contar os reels
+[19805] Bloqueio antigo de Reels: desligado
+[19806] Bloqueio antigo de Reels: ativado
+[19854] Chama o viciado em Reels ������
+[19864] Menos reels que eles. Continua assim.
+[19868] Menos reels que todo mundo. Segura a coroa.
+[19871] %1$d reels atrás de %2$s
+[19898] Dispute com amigos quem rola menos reels
+[19906] Você pode ver %1$d reels
+[19918] Faltam %1$d reels!
+[19919] Depois, bloquear Reels por
+[19920] Travar Reels
+[19931] Reels bloqueados
+[19934] Liberar Reels
+[19943] Você prometeu só %1$d reels
+[19944] Encoste qualquer cartão NFC para ver reels
+[19953] Quantos reels você quer ver?
+[19954] Toque em um cartão para ver reels
+[19959] A gente só libera seus reels
+[19980] Veja só alguns reels, com consciência
+[19981] Quando bater o limite, os reels travam até acabar o cooldown.
+[19982] Permitir %1$d Reels
+[19983] Sair dos Reels
+[19984] Reels liberados em %1$s
+[19985] Limite de reels atualizado
+[19987] Definir nº de reels permitidos
+[19992] %1$d reels restantes
+[20001] Você pode desbloquear e ver Reels/Shorts cumprindo desafios físicos
+[20002] Tem certeza de que quer ativar o Bloqueio de Reels?
+[20004] Veja quantos reels você viu
+[20069] Contador de reels ativado
+[20080] Ocultar contador de reels para
+[20085] Você viu %1$s reels hoje
+[20093] Bloquear reels pelo resto do dia?
+[20113] reels por dia
+[20120] Bloquear reels
+[20121] Bloqueio de reels
+[20129] Sair dos reels
+[20134] Os reels bloqueiam em 10 minutos
+[20136] 0 reels depois das %1$s
+[20140] Abrir reels
+[20141] 5 segundos para pensar sempre que abrir os reels.
+[20142] Pausa antes dos reels
+[20143] Ainda quer reels?
+[20157] Mais reels às %1$s
+[20163] Ele bloqueou %1$s reels para você. Quer ativar de novo?
+[20164] Os reels estão liberados de novo. Quer ativar de novo?
+[20169] Ative um bloqueio e os reels fecham sozinhos.
+[20188] Sua contagem de reels está pausada
+[20246] %1$d reels ontem
+[20248] Você ganhou ao começar. Fique abaixo de %1$d reels hoje para mantê-lo.
+[20251] Ontem você assistiu %1$d de %2$d reels
+[20272] Mas todos esses **%1$s reels**
+[20280] **%1$s** reels por dia
+[20283] **%1$s** reels por mês
+[20286] **%1$s** reels por semana
+[20289] **%1$s** reels por ano
+[20295] reels por mês
+[20296] reels por semana
+[20297] reels por ano
+[20310] Qual é o seu **limite de reels**?
+[20316] As empresas de reels querem que você
+[20322] **Milhões** de pessoas também estão presas nos reels
+[20336] Quando você **costuma** ver reels?
+[20350] Que **problemas de saúde** você tem por causa dos reels?
+[20365] Ver reels te ajuda a **realizar seu sonho**?
+[20366] Ver reels te ajuda a **encontrar seu sonho**?
+[20369] Ver reels ajuda **seu interesse a crescer**?
+[20374] Quantos reels você acha que viu **ontem**?
+[20379] %1$s reels
+[20383] Os reels ajudam **um pouco**
+[20386] O BrainPal **bloqueia os reels**
+[20395] Vou parar em **%1$s reels**
+[20408] De **%1$s reels**
+[20420] **%1$s reels** feitos por **outras pessoas**
+[20439] Estimando seus reels com a Acessibilidade desligada
+[20493] %1$s às %2$s. Zero reels.
+[20495] Dormiu com os reels fechados
+[20505] Os reels abrem às %1$s
+[20511] Reels bloqueados hoje à noite
+[20521] %1$s · seu horário com mais reels
+[20535] %1$d de %2$d reels hoje
+[20537] Reels vistos no mudo não são contados. Ative a acessibilidade pra contagem exata.
+[20538] Menos reels na sua battle.
+[20548] Reels rolados hoje
+[20606] Tem reels não salvos
+[20609] Você já viu %1$d reels hoje. Seu bloqueio está ativo. Quer um limite mais rígido?
+[20610] Você já viu %1$d reels hoje. Seu bloqueio está pausado. Ativar de novo?
+[20614] Os reels estão comendo seu dia. Tranque com o BrainPal.
+[20615] %1$d reels fazem mal pro seu cérebro. Quer bloquear?
+[20619] Você já viu %1$d reels hoje. Quer bloquear os Shorts?
+[20621] Sim, bloquear Reels
+[20623] O BrainPal não consegue contar reels sem essas permissões
+[20624] Ajuste as permissões para o BrainPal contar reels.
+[20633] Seu Reels Wrapped semanal, entregue em silêncio no domingo à noite
+[20647] Bloquear reels por 1 hora
+[20648] Bloquear reels até as 7h
+[20658] Bloquear reels por hoje?
+[20661] Bloquear reels por 1 hora?
+[20662] Bloquear reels hoje à noite?
+[20663] Sua hora de reels começa agora
+[20669] %1$d reels em %2$d segundos.
+[20675] Bloquear reels até de manhã
+[20688] %1$d horas de reels por dia
+[20689] Seu limite: %1$d reels por dia
+[20699] Quantos reels por dia tá bom pra você?
+[20720] Quanto tempo você passa em Reels/Shorts por dia?
+[20722] %1$s reels novos por dia. Nada fica.
+[20723] reels por ano.
+[20724] É isso que os reels tiram de você. Imagine de volta.
+[20733] Reels de madrugada
+[20735] Os reels cortam
+[20741] Você consegue dizer os 3 últimos reels que viu?
+[20748] Veja seus reels na hora direto da tela inicial.
+[20763] Relaxa, o contador de reels continua grátis
+[20776] Veja seus reels na tela inicial
+[20780] O BrainPal só conta reels.
+[20791] Reels bloqueados — Karan dormiu cedo ������ ⭐
+[20794] Reels pausados — Neha terminou a tarefa ✅
+[20800] Reels bloqueados de
+[20806] **%1$s** reels por dia.
+[20819] Os Reels te custam
+[20833] %1$d reels por dia
+[20836] App incrível. Eu assistia 500 reels por dia. Em só [[duas semanas, caiu pra 45 reels por dia]]. Um app muito útil pra largar o doomscrolling.
+[20837] Sinceramente, [[mudou minha vida, parei de rolar o feed]] e virei um trader lucrativo, ganhando bem melhor. Os reels tavam destruindo meu foco, sou muito grato ������������
+[20838] Desde o primeiro dia o app já começou a me ajudar. A interface é incrível ������ e [[o contador de rolagens me deixa muito mais consciente.]] Dá pra sentir que tô vendo bem menos reels.
+[20856] Pague %1$s, libere tudo. Reels bloqueados, seu tempo de volta.
+[20857] Libera tudo: bloqueia os Reels, recupera seu tempo.
+[20871] Pra contar reels
+[20878] Para enviar o resumo diário de reels
+[20880] Pra mostrar a contagem de reels
+[20920] Bloqueie os reels e assuma o controle
+[20930] Bloqueie os Reels quando quiser
+[20934] Uma zoada a cada 50 Reels
+[20935] Fechar reels o dia todo
+[20936] Os reels fecham agora. Libere %1$d no BrainPal. Próxima liberação %2$s depois.
+[20950] Reels por liberação
+[20966] Curtiu contar os reels? Avalie sua experiência.
+[20972] **%1$d reels** às %2$s
+[20977] **%1$d reels** em %2$d min
+[20979] Bloquear reels a partir de amanhã
+[20983] Minha conta de reels hoje. Duvido você bater. brainpalapp.ai
+[20984] Minha conta de reels hoje: %1$d. Estou rolando menos com o BrainPal. Bora junto?
+[20986] O BrainPal mostra quantos reels você viu pra você mandar no controle.
+[20996] Reels por desbloqueio
+[20997] O modo rígido está ativo, então não há desbloqueios de reels. Você ainda pode desativar O dia todo.
+[21001] Reels estão fechados
+[21002] Os reels ficam fechados até lá.
+[21004] Reels estão fechados · próximo desbloqueio %1$s
+[21005] Reels estão fechados o dia todo
+[21006] Reels estão fechados · desbloqueie no BrainPal
+[21008] Escolha as horas em que os reels ficam fechados.
+[21011] Reels de uma vez
+[21023] Ativo · reels abrem às %1$s
+[21032] Reels abrem de novo às
+[21037] Um bloqueio rígido vai até o fim. Aí os reels abrem sozinhos.
+[21042] Reels abrem às %1$s
+[21044] Fechar reels
+[21046] Reels estão fechados · %1$s
+[21063] Reels que você vai ver até %1$s.
+[21068] Acessibilidade: deixa o BrainPal detectar e contar os reels que você vê.
+[21069] Início automático: faz o BrainPal abrir junto com o celular pra seu contador de reels estar sempre pronto.
+[21070] Segundo plano: deixa o BrainPal rodando em segundo plano pra seu contador de reels seguir atualizando.
+[21071] Mostrar sobre outros apps: deixa o BrainPal exibir seu contador de reels por cima.
+[21079] Ative as permissões para contar seus reels
+[21085] Zero reels ontem. Seu cérebro agradece.
+[21086] Ontem você viu %1$d reels
+[21089] O gráfico mostra %1$d de %2$d reels. O resto não tem dados por hora.
+[21096] Reels totais
+[21102] Os reels esgotaram
+[21141] Você retomou o controle dos Reels
+[21142] Pra abrir Reels, encare um desafio físico
+[21144] Reels, bloqueados.
+[21194] Meus reels num relance
+[21205] Seu Reels Wrapped está pronto
+[21207] Bloqueie Reels e Shorts
+[21210] Sua semana em reels
+[21211] Sua semana por hora do dia, de meia-noite a meia-noite. Cada marca é uma sequência de reels.
+[21214] %1$d%% dos seus reels foram nessas duas horas.
+[21220] Reels antes mesmo de o dia começar.
+[21228] Uns reels e pronto. De novo e de novo.
+[21233] Sua semana em reels está pronta.
+[21242] Reels Wrapped (semana de exemplo)
+[21243] Meu Reels Wrapped no BrainPal
+[21246] Les reels que tu regardes maintenant ne sont pas comptés.
+[21264] BrainPal a besoin de l’accessibilité pour repérer les formats courts, compter les reels, les bloquer et te montrer des mèmes dans ta langue.
+[21266] Autoriser l’accès Accessibilité pour compter les reels
+[21267] BrainPal a besoin de l’accès accessibilité pour repérer les formats courts, compter les reels, les bloquer et te montrer des mèmes dans ta langue.
+[21269] Autorise le comptage des reels
+[21295] Blocage anciens Reels : désactivé
+[21296] Blocage anciens Reels : activé
+[21345] Invite le accro aux Reels ������
+[21355] Moins de reels qu’eux. Continue.
+[21359] Moins de reels que tout le monde. Garde la couronne.
+[21362] %1$d reels de retard sur %2$s
+[21375] Stats de combat
+[21389] Défie tes amis : qui scrolle le moins de reels ?
+[21398] Tu peux regarder %1$d reels
+[21411] Encore %1$d reels !
+[21412] Puis bloquer les reels pendant
+[21413] Bloquer les Reels
+[21424] Reels bloqués
+[21427] Débloquer les Reels
+[21436] Tu avais dit seulement %1$d reels
+[21437] Passe une carte NFC pour regarder des reels
+[21444] Combien de reels tu veux regarder ?
+[21445] Tape une carte pour voir des reels
+[21450] On déverrouille seulement tes reels
+[21470] Regarde tes reels avec parcimonie
+[21471] Une fois ton quota atteint, les reels se bloquent jusqu’à la fin du cooldown.
+[21472] Autoriser %1$d Reels
+[21473] Quitter Reels
+[21474] Reels déverrouillés dans %1$s
+[21475] Nombre de reels autorisés mis à jour
+[21477] Fixer le nombre de reels autorisés
+[21490] Débloque-les en relevant des défis physiques pour regarder des Reels/Shorts
+[21491] Activer le verrouillage des Reels ?
+[21493] Vois ton nombre de reels
+[21542] Compteur de reels activé
+[21554] Masquer le compteur de reels pour
+[21559] Tu as regardé %1$s reels aujourd'hui
+[21567] Bloquer les reels pour le reste de la journée ?
+[21586] reels par jour
+[21593] Verrouiller les reels
+[21594] Verrou des reels
+[21602] Quitter les reels
+[21607] Les reels se verrouillent dans 10 minutes
+[21608] Reels verrouillés
+[21614] Ouvrir les reels
+[21615] 5 secondes pour réfléchir à chaque ouverture des reels.
+[21616] Pause avant les reels
+[21617] Encore envie de reels ?
+[21631] Le plus de reels à %1$s
+[21637] Il a bloqué %1$s reels pour toi. Tu le réactives ?
+[21638] Les reels sont de nouveau ouverts. Tu le réactives ?
+[21643] Mets un verrou et les reels se ferment tout seuls.
+[21662] Ton compteur de reels est en pause
+[21717] %1$d reels hier
+[21719] Tu l’as gagné en commençant. Reste sous %1$d reels aujourd’hui pour le garder.
+[21722] Hier, tu as regardé %1$d reels sur %2$d
+[21743] Mais tous ces **%1$s reels**
+[21751] **%1$s** reels par jour
+[21754] **%1$s** reels par mois
+[21757] **%1$s** reels par semaine
+[21760] **%1$s** reels par an
+[21764] reels par mois
+[21765] reels par semaine
+[21766] reels par an
+[21778] Quelle est ta **limite de reels** ?
+[21784] Les entreprises de reels veulent que tu
+[21790] **Des millions** de personnes sont aussi coincées dans les reels
+[21804] **D'habitude**, tu regardes des reels quand ?
+[21818] Quels **problèmes de santé** as-tu à cause des reels ?
+[21833] Les reels t'aident-ils à **réaliser ton rêve** ?
+[21834] Les reels t'aident-ils à **trouver ton rêve** ?
+[21837] Les reels aident-ils **ta passion à grandir** ?
+[21842] À ton avis, combien de reels as-tu regardés **hier** ?
+[21847] %1$s reels
+[21851] Les reels aident **un peu**
+[21854] BrainPal **bloque les reels**
+[21863] Je m'arrête à **%1$s reels**
+[21877] Sur **%1$s reels**
+[21889] **%1$s reels** faits par **d'autres personnes**
+[21908] Estimation de tes reels sans Accessibilité
+[21965] Nuit avec les reels fermés
+[21976] Les reels ouvrent à %1$s
+[21982] Reels bloqués ce soir
+[21994] Bloquer les reels
+[22005] reels aujourd’hui
+[22008] %1$d sur %2$d reels aujourd’hui
+[22011] Les reels scrollés sans le son ne sont pas comptés. Active l'accessibilité pour un comptage exact.
+[22012] Le moins de reels dans ta battle.
+[22022] Reels défilés aujourd’hui
+[22077] Des reels non sauvegardés
+[22080] Tu as regardé %1$d reels aujourd'hui. Ton blocage est actif. Une limite plus stricte ?
+[22082] Tu as regardé %1$d reels aujourd'hui. Ton blocage est en pause. On le réactive ?
+[22085] Les reels te bouffent la journée. Verrouille-les avec BrainPal.
+[22086] %1$d reels, c’est toxique pour ton cerveau. On les bloque ?
+[22090] Tu as regardé %1$d reels aujourd'hui. On bloque les Shorts ?
+[22092] Oui, bloquer les Reels
+[22094] BrainPal ne peut pas détecter les reels sans ces autorisations
+[22095] Corrige les autorisations pour que BrainPal détecte les reels.
+[22104] Ton Reels Wrapped de la semaine, envoyé en silence le dimanche soir
+[22118] Bloquer les reels 1 heure
+[22119] Bloquer les reels jusqu’à 7 h
+[22129] Bloquer les reels pour aujourd’hui ?
+[22132] Bloquer les reels 1 heure ?
+[22133] Bloquer les reels ce soir ?
+[22134] Ton heure de reels commence
+[22140] %1$d reels en %2$d secondes.
+[22147] Bloquer les reels jusqu’à demain matin
+[22159] %1$d heures de reels par jour
+[22160] Ta limite : %1$d reels par jour
+[22170] Combien de reels par jour, ça te va ?
+[22192] Combien de temps passes-tu sur Reels/Shorts par jour ?
+[22194] %1$s nouveaux reels par jour. Rien ne reste.
+[22195] reels par an.
+[22196] Voilà ce que les reels te prennent. Imagine-le rendu.
+[22205] Les reels du soir
+[22207] Les reels coupent
+[22213] Tu peux citer les 3 derniers reels que tu as vus ?
+[22220] Vois ton compteur de reels direct sur ton écran d’accueil.
+[22235] T’inquiète, le compteur de reels reste gratuit
+[22251] Vois ton compteur de reels sur l’écran d’accueil
+[22255] BrainPal compte seulement les reels.
+[22267] Reels bloqués — Karan s’est couché tôt ������ ⭐
+[22270] Reels en pause — Neha a fini sa tâche ✅
+[22276] Reels bloqués depuis
+[22282] **%1$s** reels par jour.
+[22294] Les Reels te coûtent
+[22309] %1$d reels par jour
+[22312] Appli géniale. Je regardais 500 reels par jour. En seulement [[deux semaines, je suis passé à 45 reels par jour]]. Une appli vraiment utile pour arrêter le doomscrolling.
+[22313] Franchement, ça m’a changé la vie : j’ai arrêté de scroller, je suis devenu trader rentable et je gagne mieux ma vie. Les reels me flinguaient la concentration, je suis trop reconnaissant ������������
+[22314] Dès le premier jour, l’app a commencé à m’aider. L’interface est top ������ et [[le compteur de scroll me fait vraiment prendre conscience.]] Je sens que je regarde déjà moins de reels.
+[22332] Paie %1$s, tout se débloque. Les Reels sautent, ton temps revient.
+[22333] Accès complet débloqué. Les Reels sautent, ton temps revient.
+[22347] Pour compter les reels
+[22354] Pour t’envoyer ton nombre de reels quotidien
+[22356] Pour afficher le compteur de reels
+[22405] Bloque les reels, reprends le contrôle
+[22415] Bloque les reels quand tu veux
+[22418] Un clash tous les 50 reels
+[22420] Fermer les reels toute la journée
+[22421] Les reels se ferment maintenant. Débloque-en %1$d dans BrainPal. Prochain déblocage %2$s plus tard.
+[22435] Reels par déblocage
+[22451] Tu aimes le compteur de reels ? Note l’appli.
+[22457] **%1$d reels** à %2$s
+[22462] **%1$d reels** en %2$d min
+[22464] Bloquer les reels dès demain
+[22468] Mon addition de reels aujourd'hui. Fais mieux si tu peux. brainpalapp.ai
+[22469] Mon addition de reels aujourd'hui : %1$d. Je scrolle moins avec BrainPal. Tu viens ?
+[22471] BrainPal compte tes reels pour que tu gardes la main.
+[22481] Reels par déverrouillage
+[22482] Le mode strict est activé, donc pas de déblocage de reels. Tu peux quand même désactiver Toute la journée.
+[22486] Les reels sont fermés
+[22487] Les reels restent fermés jusque-là.
+[22489] Les reels sont fermés · prochain déverrouillage %1$s
+[22490] Les reels sont fermés toute la journée
+[22491] Les reels sont fermés · déverrouille dans BrainPal
+[22493] Choisis les heures où les reels restent fermés.
+[22496] Reels d'affilée
+[22508] Actif · les reels rouvrent à %1$s
+[22517] Les reels rouvrent à
+[22522] Un verrou strict va jusqu'au bout. Les reels s'ouvrent alors tout seuls.
+[22527] Les reels rouvrent à %1$s
+[22529] Fermer les reels
+[22531] Les reels sont fermés · %1$s
+[22549] Reels que tu regarderas avant %1$s.
+[22554] Accessibilité : permet à BrainPal de repérer et compter les reels que tu regardes.
+[22555] Démarrage auto : lance BrainPal avec ton téléphone pour que ton compteur de reels soit toujours prêt.
+[22556] Arrière-plan : laisse BrainPal tourner en fond pour que ton compteur de reels reste à jour.
+[22557] Afficher par‑dessus les autres apps : permet à BrainPal de montrer ton compteur de reels partout.
+[22564] Active les autorisations pour compter les reels
+[22570] Zéro reels hier. Ton cerveau te dit merci.
+[22571] Hier, tu as scrollé %1$d reels
+[22574] Le graphique montre %1$d reels sur %2$d. Les autres n'ont pas de données horaires.
+[22581] Total de reels
+[22587] Les reels ont vidé
+[22625] Tu as repris la main sur les Reels
+[22626] Pour ouvrir les Reels, tu dois relever un défi physique
+[22628] Reels, bloqués.
+[22679] Mes reels en un coup d’œil
+[22691] Ton Reels Wrapped est prêt
+[22693] Verrouille Reels et Shorts
+[22696] Ta semaine en reels
+[22697] Ta semaine selon l'heure, de minuit à minuit. Chaque trait est une série de reels.
+[22700] %1$d%% de tes reels sont passés dans ces deux heures.
+[22706] Des reels avant même que la journée commence.
+[22714] Quelques reels, puis stop. Encore et encore.
+[22719] Ta semaine en reels est prête.
+[22728] Reels Wrapped (semaine exemple)
+[22729] Mon Reels Wrapped sur BrainPal
+[22963] 허용 리 reels 개수 변경됨
+[23662] 하루에 Reels/Shorts를 얼마나 보나요?
+[23760] Reels에 드는 비용
+[24197] Los reels que veas ahora no se cuentan.
+[24216] BrainPal necesita acceso a los datos de accesibilidad para detectar contenido corto, contar reels, poder bloquearlos y mostrarte memes en tu idioma.
+[24218] Activa Accesibilidad para contar reels
+[24219] BrainPal necesita acceso a los datos de accesibilidad para detectar contenido corto, contar reels, bloquearlos y mostrarte memes en tu idioma.
+[24221] Activa el permiso para contar reels
+[24242] Bloqueo Reels antiguo: desactivado
+[24243] Bloqueo Reels antiguos: Activado
+[24290] Invita al adicto a Reels ������
+[24300] Has visto menos reels que ellos. Sigue así.
+[24304] Menos reels que nadie. Mantén la corona.
+[24307] %1$d reels por detrás de %2$s
+[24332] Compite con tus amigos por ver menos reels
+[24340] Puedes ver %1$d reels
+[24352] ¡Te quedan %1$d reels!
+[24353] Luego bloquea los reels durante
+[24354] Bloquear Reels
+[24365] Desbloquear Reels
+[24372] Dijiste solo %1$d reels
+[24373] Acerca tu tarjeta NFC para ver reels
+[24382] ¿Cuántos reels quieres ver?
+[24383] Toca una tarjeta para ver reels
+[24388] Solo desbloqueamos tus reels
+[24407] Mira solo un número limitado de reels con calma
+[24408] Cuando llegues a tu límite, los reels se bloquean hasta que pase el enfriamiento.
+[24409] Salir de Reels
+[24410] Los Reels se desbloquean en %1$s
+[24411] Límite de reels actualizado
+[24413] Elige cuántos reels permitir
+[24426] Desbloquéalo haciendo retos físicos para ver Reels/Shorts
+[24427] ¿Seguro que quieres activar el bloqueo de Reels?
+[24429] Mira cuántos reels ves
+[24482] Contador de reels activado
+[24498] Hoy has visto %1$s reels
+[24504] ¿Bloqueas los reels el resto del día?
+[24524] reels al día
+[24531] Bloqueo de reels
+[24535] Salir de reels
+[24540] Los reels se bloquean en 10 minutos
+[24542] 0 reels después de las %1$s
+[24547] 5 segundos para pensar cada vez que abres reels.
+[24548] Pausa antes de reels
+[24549] ¿Aún quieres reels?
+[24563] Más reels a las %1$s
+[24569] Te bloqueó %1$s reels. ¿Lo vuelves a activar?
+[24570] Los reels vuelven a estar abiertos. ¿Lo vuelves a activar?
+[24575] Pon un bloqueo y los reels se cierran solos.
+[24594] Tu contador de reels está en pausa
+[24648] %1$d reels ayer
+[24650] Te lo ganaste al empezar. Quédate por debajo de %1$d reels hoy para mantenerlo.
+[24653] Ayer viste %1$d de %2$d reels
+[24672] Pero todos estos **%1$s reels**
+[24680] **%1$s** reels al día
+[24683] **%1$s** reels al mes
+[24686] **%1$s** reels a la semana
+[24689] **%1$s** reels al año
+[24693] reels al mes
+[24694] reels a la semana
+[24695] reels al año
+[24708] ¿Cuál es tu **límite de reels**?
+[24714] Las empresas de reels quieren que
+[24720] **Millones** de personas también están atrapadas en los reels
+[24733] ¿Cuándo ves reels **normalmente**?
+[24743] ¿Qué **problemas de salud** te causan los reels?
+[24758] ¿Ver reels te ayuda a **cumplir tu sueño**?
+[24759] ¿Ver reels te ayuda a **encontrar tu sueño**?
+[24762] ¿Ver reels ayuda a que **tu interés crezca**?
+[24767] ¿Cuántos reels crees que viste **ayer**?
+[24772] %1$s reels
+[24776] Los reels ayudan **un poco**
+[24779] BrainPal **bloquea los reels**
+[24788] Pararé en **%1$s reels**
+[24810] **%1$s reels** hechos por **otras personas**
+[24829] Calculando tus reels con Accesibilidad desactivada
+[24884] %1$s a %2$s. Cero reels.
+[24886] Dormiste con los reels cerrados
+[24895] Los reels abren a las %1$s
+[24901] Reels bloqueados esta noche
+[24911] %1$s · tu momento con más reels
+[24924] %1$d de %2$d reels hoy
+[24926] Los reels vistos en silencio no se cuentan. Activa la accesibilidad para un conteo exacto.
+[24927] Menos reels que nadie en tu battle.
+[24937] Reels vistos hoy
+[24993] Hay reels sin guardar
+[24996] Hoy has visto %1$d reels. Tu bloqueo está activo. ¿Quieres un límite más estricto?
+[24997] Hoy has visto %1$d reels. Tu bloqueo está en pausa. ¿Lo vuelves a activar?
+[24999] Los reels se comen tu día. Bloquéalos con BrainPal.
+[25000] %1$d reels le sientan fatal a tu cerebro. ¿Los bloqueamos?
+[25002] Hoy has visto %1$d reels. ¿Quieres bloquear Shorts?
+[25004] Sí, bloquear Reels
+[25005] BrainPal no puede contar reels sin estos permisos
+[25006] Activa los permisos para que BrainPal detecte reels.
+[25015] Tu Reels Wrapped semanal, entregado en silencio el domingo por la noche
+[25028] Bloquear reels 1 hora
+[25029] Bloquear reels hasta las 7
+[25040] ¿Bloquear reels por hoy?
+[25042] ¿Bloquear reels 1 hora?
+[25043] ¿Bloquear reels esta noche?
+[25044] Empieza tu hora de reels
+[25050] %1$d reels en %2$d segundos.
+[25056] Bloquear reels hasta mañana
+[25069] %1$d horas de reels al día
+[25070] Tu límite: %1$d reels al día
+[25080] ¿Cuántos reels al día te parecen bien?
+[25095] ¿Cuánto tiempo pasas al día en Reels/Shorts?
+[25097] %1$s reels nuevos al día. No queda nada.
+[25098] reels al año.
+[25099] Eso es lo que te quitan los reels. Imagínalo de vuelta.
+[25108] Los reels nocturnos
+[25110] Los reels cortan
+[25116] ¿Puedes nombrar los 3 últimos reels que viste?
+[25123] Mira tus reels al instante en la pantalla de inicio.
+[25137] Tranquilo, el contador de reels sigue siendo gratis
+[25149] Mira tus reels en la pantalla de inicio
+[25153] BrainPal solo cuenta reels.
+[25163] Reels bloqueados — Karan se fue a dormir pronto ������ ⭐
+[25166] Reels en pausa — Neha ha terminado ✅
+[25172] Reels bloqueados desde
+[25178] **%1$s** reels al día.
+[25191] Los Reels te cuestan
+[25202] %1$d reels al día
+[25205] App increíble. Antes veía 500 reels al día. En solo [[dos semanas, bajé a 45 reels al día]]. Una app muy útil para dejar el doomscrolling.
+[25206] De verdad me cambió la vida: dejé de hacer scroll sin parar y empecé a ser un trader rentable, ganando mejor. Los reels me destrozaban la concentración y estoy muy agradecido ������������
+[25207] Desde el primer día la app ya me estaba ayudando. La interfaz es una pasada ������ y el contador de scroll me hace mucho más consciente. Noto claramente que veo menos reels.
+[25225] Paga %1$s y desbloquea todo. Adiós reels, vuelve tu tiempo.
+[25226] Desbloqueas todo. Se bloquean los reels, recuperas tu tiempo.
+[25237] Para contar reels
+[25244] Para enviarte el recuento diario de reels
+[25246] Para mostrar el contador de reels
+[25289] Bloquea reels y recupera el control
+[25299] Bloquea los reels cuando quieras
+[25302] Un roast cada 50 reels
+[25303] Cerrar reels todo el día
+[25304] Los reels se cierran ya. Desbloquea %1$d en BrainPal. El siguiente, %2$s después.
+[25316] Reels por desbloqueo
+[25331] ¿Te mola lo de contar reels? Valora la app.
+[25337] **%1$d reels** a las %2$s
+[25344] Bloquea los reels desde mañana
+[25348] Mi cuenta de reels de hoy. Supérala si puedes. brainpalapp.ai
+[25349] Mi cuenta de reels de hoy: %1$d. Estoy scrolleando menos con BrainPal. ¿Te unes?
+[25350] BrainPal te enseña cuántos reels ves para que mandes tú
+[25359] El modo estricto está activo, así que no hay desbloqueos de reels. Aún puedes desactivar Todo el día.
+[25363] Los reels están cerrados
+[25364] Los reels siguen cerrados hasta entonces.
+[25366] Los reels están cerrados · próximo desbloqueo %1$s
+[25367] Los reels están cerrados todo el día
+[25368] Los reels están cerrados · desbloquea en BrainPal
+[25370] Elige las horas en que los reels siguen cerrados.
+[25373] Reels seguidos
+[25381] Activo · los reels se abren a las %1$s
+[25389] Los reels vuelven a abrirse a las
+[25394] Un bloqueo estricto dura hasta el final. Luego los reels se abren solos.
+[25399] Los reels se abren a las %1$s
+[25401] Cerrar reels
+[25402] Los reels están cerrados · %1$s
+[25419] Reels que verás antes de las %1$s.
+[25424] Accesibilidad: permite a BrainPal detectar y contar los reels que ves.
+[25425] Inicio automático: hace que BrainPal se abra con el móvil para que tu contador de reels siempre esté listo.
+[25426] Segundo plano: deja que BrainPal siga activo y tu contador de reels se actualice solo.
+[25427] Mostrar sobre otras apps: permite a BrainPal enseñar tu contador de reels encima.
+[25434] Activa los permisos para contar tus reels
+[25440] Ayer, cero reels. Tu cerebro te lo agradece.
+[25441] Ayer viste %1$d reels
+[25443] Sin reels este día
+[25444] El gráfico muestra %1$d de %2$d reels. El resto no tiene datos por hora.
+[25451] Reels totales
+[25457] Los reels agotaron
+[25494] Has recuperado el control de los Reels
+[25495] Para abrir Reels, haz un reto físico
+[25542] Mis reels de un vistazo
+[25551] Aún no hay reels registrados. Tu primer resumen llega el domingo por la noche.
+[25553] Tu Reels Wrapped está listo
+[25555] Bloquea Reels y Shorts
+[25558] Tu semana en reels
+[25559] Tu semana por hora del día, de medianoche a medianoche. Cada marca es una racha de reels.
+[25562] El %1$d%% de tus reels fue a parar a estas dos horas.
+[25568] Reels antes de que el día empiece.
+[25576] Unos reels y fuera. Una y otra vez.
+[25581] Tu semana en reels está lista.
+[25590] Reels Wrapped (semana de ejemplo)
+[25591] Mi Reels Wrapped en BrainPal
+[25643] Blocco vecchi Reels: off
+[25644] Blocco vecchi Reels: attivo
+[25759] Blocca Reels
+[25772] Sblocca i Reels
+[25818] Chiudi Reels
+[25836] Puoi sbloccarlo e guardare Reels/Shorts completando sfide fisiche
+[26305] %1$s – %2$s. Zero reels.
+[26307] Hai dormito con i reels chiusi
+[26429] Sì, blocca i Reels
+[26441] Il tuo Reels Wrapped settimanale, consegnato in silenzio la domenica sera
+[26526] Quanto tempo passi su Reels/Shorts ogni giorno?
+[26624] I Reels ti costano
+[26740] Chiudi i reels tutto il giorno
+[26741] I reels si chiudono ora. Sbloccane %1$d in BrainPal. Prossimo sblocco %2$s dopo.
+[26755] Reels per sblocco
+[26942] Hai ripreso il controllo dai Reels
+[26943] Per aprire i Reels devi superare una sfida fisica
+[27008] Il tuo Reels Wrapped è pronto
+[27010] Blocca Reels e Shorts
+[27045] Reels Wrapped (settimana di esempio)
+[27046] Il mio Reels Wrapped su BrainPal
