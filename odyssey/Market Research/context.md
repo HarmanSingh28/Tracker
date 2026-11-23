@@ -721,6 +721,24 @@ ID-format and timeout rules, added the skip to the failure ledger, and linked
 unread; the fix is to search `Market Research/` for an existing guide before
 using any MCP server.
 
+### 2026-11-24 — Focus time wheel slides instead of snapping
+
+**Owner:** "make the time dial sliding not snaping." `drum-wheel.tsx` now uses
+pointer events: the whole column translates continuously with the drag
+(`dragDelta` in pixels, `touch-none`, pointer capture), and on release the
+nearest row is selected. Tap without drag still selects, and all rows stay
+real `role=option` buttons for keyboard and screen readers.
+
+**Bug caught during verification:** my first absolute-positioned version used
+`- i * ROW_HEIGHT` as the transform origin, so only index 0 centred in the
+lens; 25m was painted 118px above the viewport. Fixed to
+`(index - i) * ROW_HEIGHT` and corrected the drag clamp to
+`[-(len-1-index)*ROW, index*ROW]`. Verified with a scripted pointer drag:
+25m row transform moved 62px → 42px mid-drag (continuous), and a 72px drag
+settled on 15m, exactly two rows. `npm run verify` EXIT 0 - 55 suites / 706
+tests, lint 0 errors / 70 warnings, build with `/focus`. Zero console errors;
+server stopped, 3000 untouched. Screenshot `focus-wheel-slide-dark-390.png`.
+
 ### 2026-11-24 — P8F-2 rebuilt from the owner's Stitch project (SHIPPED)
 
 **Source used:** the owner provided
