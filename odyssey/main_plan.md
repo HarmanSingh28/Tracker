@@ -85,6 +85,7 @@ to implement twice, they are the same feature seen from two documents.
 | **5** | Wallpaper and widgets |
 | **6** | Polish, non-AI Pro features, third-party integrations |
 | **7** | AI |
+| **8** | Focus page & short-form counting — `/focus` fifth tab, honest focus home/progress, native-only Shorts/Reels count. Added by owner decision 2026-11-23; spec in `plans/phase-8.md`. `BP-1` (from Phase 2) and `XL16` (from Phase 5) moved here. |
 
 This order is **deliberate and overrides** the phase numbering in `DEVELOPMENT_PLAN.md`
 §4 and `PRODUCTION_PLAN.md`. See contradiction **C1** in §9.
@@ -345,13 +346,14 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 91 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 25 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 93 lines, 25 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 22 lines, 10 open |
-| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 28 lines, 14 open |
+| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 7 lines, 3 open |
 
 ### phase-1
 
@@ -550,12 +552,11 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **HD26** -- Modular feature pricing. `NOT BUILT` · spec: `plans/phase-2.md L133`
 - [ ] **HD27** -- 7-day trial conversion hook. `NOT BUILT` · spec: `plans/phase-2.md L134`
 **4.7 BrainPal-inspired features — Phase 2**
-- [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-2.md L140`
-- [ ] **BP-2** -- Landing-page particle motion. `NOT BUILT` · spec: `plans/phase-2.md L141`
+- [ ] **BP-2** -- Landing-page particle motion. `NOT BUILT` · spec: `plans/phase-2.md L144`
 **4.8 UI platform — design-system adoption (owner decision 2026-11-10)**
-- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L161`
-- [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L162`
-- [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L163`
+- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L164`
+- [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L165`
+- [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L166`
 
 ### phase-3
 
@@ -674,14 +675,13 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **FD18** -- Circadian sky gradient background. `DECLINED` · spec: `plans/phase-5.md L74`
 - [ ] **FD19** -- Ghost schedule overlay. `DECLINED` · spec: `plans/phase-5.md L75`
 **7.4 Widgets & ambient surfaces**
-- [ ] **XL12** -- Android Glance home-screen widgets (2×2 and 4×1). `NOT BUILT` · spec: `plans/phase-5.md L79`
-- [ ] **XL13** -- Persistent notification-shade progress HUD. `NOT BUILT` · spec: `plans/phase-5.md L80`
-- [ ] **XL15** -- Daily schedule replay video generator. `NOT BUILT` · spec: `plans/phase-5.md L81`
-- [ ] **HD28** -- Shareable timetable image exporter. `NOT BUILT` · spec: `plans/phase-5.md L82`
-- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `DECLINED` · spec: `plans/phase-5.md L83`
+- [ ] **XL12** -- Android Glance home-screen widgets (2×2 and 4×1). `NOT BUILT` · spec: `plans/phase-5.md L82`
+- [ ] **XL13** -- Persistent notification-shade progress HUD. `NOT BUILT` · spec: `plans/phase-5.md L83`
+- [ ] **XL15** -- Daily schedule replay video generator. `NOT BUILT` · spec: `plans/phase-5.md L84`
+- [ ] **HD28** -- Shareable timetable image exporter. `NOT BUILT` · spec: `plans/phase-5.md L85`
 **7.5 Wallpaper items relocated from Phases 1–2**
-- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `DECLINED` · spec: `plans/phase-5.md L96`
-- [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L98`
+- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `DECLINED` · spec: `plans/phase-5.md L98`
+- [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L100`
 
 ### phase-6
 
@@ -762,6 +762,18 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 **9.4 Focus atmosphere (deferred, owner-moved 2026-11-12)**
 - [ ] **HD14** -- Focus audio soundscapes. `NOT BUILT` · spec: `plans/phase-7.md L58`
 - [ ] **HD15** -- Breathing pacer widget (4-7-8 / Box). `NOT BUILT` · spec: `plans/phase-7.md L59`
+
+### phase-8
+
+**10.1 The new focus surface**
+- [ ] **P8F-1** -- Fifth `/focus` tab: new client-only route, bottom-nav item, keep-alive registration and warm order. `NOT BUILT` · spec: `plans/phase-8.md L37`
+- [ ] **P8F-2** -- Focus home: an honest at-a-glance page. `NOT BUILT` · spec: `plans/phase-8.md L39`
+- [ ] **P8F-3** -- Focus progress on the page: Day / Week / Month views with focus minutes, a session list and the daily-goal.... `NOT BUILT` · spec: `plans/phase-8.md L41`
+- [ ] **P8F-4** -- Shorts/Reels count state on the focus page. `BLOCKED` · spec: `plans/phase-8.md L43`
+- [ ] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `GATED` · spec: `plans/phase-8.md L45`
+**10.2 Counting features moved into this phase**
+- [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-8.md L52`
+- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `DECLINED` · spec: `plans/phase-8.md L54`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->

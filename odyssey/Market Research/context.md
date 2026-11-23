@@ -180,6 +180,13 @@ Two rules worth not re-deriving:
 `/profile` is correctly excluded from bottom-nav as a dead route (CONS-3
 SHIPPED).
 
+**Planned, not shipped:** a fifth `/focus` tab (`P8F-1`, Phase 8) will join the
+bottom nav and the shell's keep-alive route table as a hub over the existing
+`D1` session, `D2` timers and `E7` focus minutes. Until it ships, the four tab
+routes above are the complete list. The Phase 8 reels/Shorts count is
+native-only and `BLOCKED`/`GATED`; there is no manual counter and no placeholder
+number.
+
 ---
 
 ## 4. DATA MODEL — `src/lib/db.ts` IS THE CANONICAL SCHEMA
@@ -686,6 +693,50 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > **Rolling window: the newest entries live here.** Older entries are preserved in
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
+
+### 2026-11-23 — Phase 8 created from the ai.regainapp reverse-engineering package (PLAN ONLY)
+
+**What changed: documentation and plan, no app code.** The 229-file
+`AppReverseEngineering/` package (APK, split APKs, 8 reports, 107 screenshots,
+101 UI-hierarchy XMLs, raw dumps, JADX jar) was committed as `1edb525f` (234 MB,
+including two 79 MB APKs and the 40.6 MB jar — all force-added because
+`*.png` is git-ignored at the workspace root). Two unrelated workspace-root
+changes (`.mcp-servers/*`, deleted `README.md`) were left unstaged.
+
+**Analysis finding that changes the plan:** the APK's only `reelsScrolledCount`
+is an `int` field of `ai.blox100.services.MyMonitorInAppBlockService` — a
+**scroll detector**, not a user-facing tally. Decompiled with the package's own
+scoped JADX 0.7.1 server: `extractNumbersFromReels` parses integers from
+accessibility-node text/content descriptions; `checkIfScrolled` set-diffs the
+current numbers against `lastLikesDigest`, treats differences within ±2 as no
+change, and increments the field only for YouTube under tag `ScrollDetector`;
+`isReelsInProgress` uses an Instagram comment-field marker for the first reel;
+`resetReels` clears only the digest. Static xrefs found only the field's
+synthetic getter/setter and `checkIfScrolled` — no reader proving a displayed
+count. Evidence recorded in `AppReverseEngineering/reports/Reels_Scroll_Counter_Finding.md`.
+
+**Owner decisions this session:** Phase 8 scope is focus page + reels count only
+(everything else in the analysed app reviewed-and-declined with reasons in
+`plans/phase-8.md §10.4`); the count source is **native detection only** — no
+manual tap counter, no UsageStats time proxy, no zero placeholder, honest
+"counting unavailable" state until then; `/focus` becomes a **fifth** bottom-nav
+tab; this session is **plan only**, with feature 1 briefed before code.
+
+**Plan/status:** new `plans/phase-8.md` with `P8F-1..P8F-5` (`NOT BUILT`,
+`BLOCKED`, `GATED`), plus `BP-1` moved from Phase 2 and `XL16` moved from Phase 5
+(statuses unchanged: `GATED`, `DECLINED`). `scripts/plan.js` PHASE_ORDER extended
+with `phase-8.md`; `main_plan.md` §0.4 gained the Phase 8 row; index regenerated.
+`plan.js check` OK: 355 lines / 341 ids / index fresh. `plan.js refs` swept all
+seven touched IDs; the old Phase 2/5 references in the §12 changelog are
+historical and were left intact.
+
+**Not done:** no app code, no `npm run verify` (nothing to compile), no visual
+pass, no `/verify` queue entry (nothing shipped), no ADR or policy decision —
+`P8F-5` and `BP-1` stay gated. The scoped JADX HTTP server used for decompilation
+was stopped after the analysis; REA's own Android provider remains unavailable
+until `REA_JADX_MCP_JAR` points at the JAR in this session. Hindsight
+`sync_retain` failed again with `api_key_revoked` (401), so this durable finding
+lives only in this §9 entry and in the new report.
 
 ### 2026-11-20 — HD2: planner left-rail structured timeline layout (SHIPPED)
 
@@ -1372,10 +1423,10 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-20 (working tree = HD2 shipped, pending this commit):** Planner left-rail (Structured-style) implemented: category icon strip stretched across block duration in merged/single-hour timeline cards (`animated-block-group.tsx`, `timeline-hour-slot.tsx`), using existing category theme styles. `plan.js done HD2`, queued for `/verify`. `npm run verify` green. Unrelated `.mcp-servers`/`scroll*` left unstaged.
-- **HEAD:** `6991fdce` (before this commit).
-- **Servers:** no dev server of mine running; port 3000 untouched (owner).
-- **Next feature:** owner pick via `node scripts/plan.js next` / `show <ID>`. `/verify` queue is full (5/5) — owner may run `/verify`.
+- **2026-11-23 (plan only, pending this commit):** Phase 8 plan created in `plans/phase-8.md`; `BP-1` and `XL16` moved into it; `scripts/plan.js` PHASE_ORDER + `main_plan.md` §0.4 updated and index regenerated. `AppReverseEngineering/` committed as `1edb525f`; its new static finding on the reels scroll detector is committed with this plan. No app code touched. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
+- **HEAD:** `1edb525f` before this commit (the reverse-engineering package commit).
+- **Servers:** no dev server of mine running; the scoped JADX HTTP server on 8090 was stopped; port 3000 untouched (owner).
+- **Next feature:** `P8F-1` (fifth `/focus` tab) — briefed, awaiting owner approval before any code. `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

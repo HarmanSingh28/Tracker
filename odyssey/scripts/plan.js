@@ -31,7 +31,7 @@ const QUEUE_LIMIT = 5;
 
 const PHASE_ORDER = [
   'phase-1.md', 'phase-2.md', 'phase-3.md', 'phase-4.md',
-  'phase-performance.md', 'phase-5.md', 'phase-6.md', 'phase-7.md',
+  'phase-performance.md', 'phase-5.md', 'phase-6.md', 'phase-7.md', 'phase-8.md',
 ];
 
 const STATUSES = [
