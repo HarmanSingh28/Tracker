@@ -21,9 +21,16 @@ export const DEFAULT_FOCUS_CONFIG: FocusConfig = {
   breakCount: 2,
 };
 
-export const DEFAULT_DAILY_TARGET_MIN = 60;
-export const TARGET_OPTIONS = [45, 60, 90, 120];
+/** 0 means the owner has not chosen a daily target yet. */
+export const DEFAULT_DAILY_TARGET_MIN = 0;
+/** 0 is the "Not selected" option, shown first in the target wheel. */
+export const NOT_SELECTED = 0;
+export const TARGET_OPTIONS = [NOT_SELECTED, 45, 60, 90, 120];
 export const BREAK_LENGTHS = [5, 10, 15, 30];
+/** Pomodoro focus lengths: 5..600 minutes in steps of 5. */
+export const POMODORO_FOCUS_MINUTES = Array.from({ length: 120 }, (_, i) => (i + 1) * 5);
+/** Pomodoro break lengths: 5..30 minutes in steps of 5. */
+export const POMODORO_BREAK_MINUTES = Array.from({ length: 6 }, (_, i) => (i + 1) * 5);
 
 export function isValidFocusConfig(config: FocusConfig): boolean {
   if (!Number.isFinite(config.focusMin) || config.focusMin <= 0) return false;

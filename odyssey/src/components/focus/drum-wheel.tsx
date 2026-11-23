@@ -1,18 +1,20 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
- * A sliding drum wheel from the Stitch Focus reference.
+ * A drum wheel from the Stitch Focus reference.
  *
- * The whole column moves with the pointer, in continuous pixels; on release the
- * nearest value is selected. Row height is fixed so the math is exact. The
- * lens frame stays still. Tap a row (without dragging) still selects it, and
- * every row remains a real option for keyboard and screen-reader users.
+ * Every move lands on one of the listed values, never between them. The column
+ * slides to the next row with a short CSS transition, so motion feels smooth
+ * but the lens always frames a real value. Pointer drag advances a row each
+ * time the finger crosses half a row; a trackpad wheel consumes its own event
+ * and advances one row per gesture step, so the Focus page never scrolls.
  */
 
 const ROW_HEIGHT = 36;
 const LENS_CENTER = 80;
+const clampIndex = (i: number, length: number) => Math.max(0, Math.min(length - 1, i));
 
 interface DrumWheelProps {
   label: string;
@@ -22,41 +24,69 @@ interface DrumWheelProps {
   suffix?: string;
   compact?: boolean;
   showLabel?: boolean;
+  formatValue?: (value: number) => string;
 }
 
-export function DrumWheel({ label, values, value, onChange, suffix, compact, showLabel = true }: DrumWheelProps) {
-  const [dragDelta, setDragDelta] = useState(0);
+export function DrumWheel({ label, values, value, onChange, suffix, compact, showLabel = true, formatValue }: DrumWheelProps) {
   const pointer = useRef<{ id: number; startY: number } | null>(null);
-  const moved = useRef(false);
+  const dragged = useRef(false);
+  const dragAccum = useRef(0);
+  const wheelAccum = useRef(0);
+  const viewport = useRef<HTMLDivElement | null>(null);
   const index = Math.max(0, values.indexOf(value));
-  const visualIndex = index - dragDelta / ROW_HEIGHT;
 
-  const clamp = (i: number) => Math.max(0, Math.min(values.length - 1, i));
+  const stepBy = (steps: number) => {
+    const next = clampIndex(index + steps, values.length);
+    if (next !== index) onChange(values[next]);
+  };
+
+  // Native non-passive listener: React's wheel listener is passive, so
+  // preventDefault there is ignored and the page scrolls instead of the wheel.
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+      wheelAccum.current += event.deltaY;
+      const threshold = ROW_HEIGHT / 2;
+      if (Math.abs(wheelAccum.current) < threshold) return;
+      const steps = Math.trunc(wheelAccum.current / threshold);
+      wheelAccum.current -= steps * threshold;
+      // Wheel down -> show the next value down the list. The rows above the
+      // lens are the higher indices, so advancing the index moves them down;
+      // invert the sign so a downward scroll moves the column upward.
+      stepBy(-steps);
+    };
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => element.removeEventListener("wheel", onWheel);
+  });
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 && event.pointerType === "mouse") return;
     pointer.current = { id: event.pointerId, startY: event.clientY };
-    moved.current = false;
+    dragged.current = false;
+    dragAccum.current = 0;
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!pointer.current || pointer.current.id !== event.pointerId) return;
     const delta = event.clientY - pointer.current.startY;
-    if (Math.abs(delta) > 4) moved.current = true;
-    // Resist dragging past the ends so the first and last values stay in the lens.
-    const min = -(values.length - 1 - index) * ROW_HEIGHT;
-    const max = index * ROW_HEIGHT;
-    setDragDelta(Math.max(min, Math.min(max, delta)));
+    if (Math.abs(delta) > 4) dragged.current = true;
+    dragAccum.current += delta;
+    pointer.current.startY = event.clientY;
+    const threshold = ROW_HEIGHT / 2;
+    if (Math.abs(dragAccum.current) >= threshold) {
+      const steps = Math.trunc(dragAccum.current / threshold);
+      dragAccum.current -= steps * threshold;
+      stepBy(steps);
+    }
   };
 
-  const settle = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!pointer.current || pointer.current.id !== event.pointerId) return;
-    const steps = Math.round(dragDelta / ROW_HEIGHT);
-    const next = clamp(index + steps);
-    pointer.current = null;
-    setDragDelta(0);
-    if (next !== index) onChange(values[next]);
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (pointer.current?.id === event.pointerId) pointer.current = null;
+    dragAccum.current = 0;
   };
 
   return (
@@ -67,11 +97,12 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
         </p>
       ) : null}
       <div
-        className="relative h-40 overflow-hidden touch-none cursor-grab active:cursor-grabbing"
+        ref={viewport}
+        className="relative h-40 overflow-hidden touch-none overscroll-contain cursor-grab active:cursor-grabbing"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={settle}
-        onPointerCancel={settle}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
       >
         <div className="absolute inset-x-1 top-1/2 -translate-y-1/2 h-12 rounded-2xl border border-primary/50 bg-surface-container/80 pointer-events-none z-20" />
         <div className="absolute left-1 top-0 bottom-0 flex flex-col justify-between py-4 opacity-30 pointer-events-none z-20" aria-hidden="true">
@@ -81,10 +112,12 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
         </div>
         <div className="absolute inset-0">
           {values.map((option, i) => {
-            const distance = Math.abs(i - visualIndex);
-            const selected = distance < 0.5;
-            const opacity = selected ? 1 : distance < 1.5 ? 0.7 : 0.4;
-            const fontSize = selected ? (compact ? 26 : 28) : distance < 1.5 ? 18 : 15;
+            const distance = Math.abs(i - index);
+            const selected = distance === 0;
+            // The centre row is brightest; each step away is visibly dimmer.
+            const opacity = selected ? 1 : distance === 1 ? 0.5 : 0.22;
+            const fontSize = selected ? (compact ? 26 : 28) : distance === 1 ? 18 : 15;
+            const scale = selected ? 1 : distance === 1 ? 0.92 : 0.82;
             return (
               <button
                 key={`${option}-${i}`}
@@ -92,17 +125,20 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
                 role="option"
                 aria-selected={selected}
                 aria-label={`${label} ${option}${suffix ?? ""}`}
-                onClick={() => { if (!moved.current) onChange(option); }}
+                onClick={() => {
+                  if (dragged.current) return;
+                  if (i !== index) onChange(values[i]);
+                }}
                 style={{
-                  transform: `translateY(${LENS_CENTER - ROW_HEIGHT / 2 + (index - i) * ROW_HEIGHT + dragDelta}px)`,
+                  transform: `translateY(${LENS_CENTER - ROW_HEIGHT / 2 + (index - i) * ROW_HEIGHT}px) scale(${scale})`,
                   opacity,
                   fontSize,
                 }}
-                className={`absolute left-0 right-0 h-9 leading-9 text-center tabular-nums transition-[opacity,font-size,transform] duration-75 select-none ${
-                  selected ? "font-extrabold text-on-surface" : "font-semibold text-on-surface-variant"
+                className={`absolute left-0 right-0 h-9 leading-9 text-center tabular-nums transition-all duration-200 ease-out select-none ${
+                  selected ? "font-extrabold text-primary" : "font-semibold text-on-surface"
                 }`}
               >
-                {String(option).padStart(2, "0")}
+                {formatValue ? formatValue(option) : String(option).padStart(2, "0")}
               </button>
             );
           })}

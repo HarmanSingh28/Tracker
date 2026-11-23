@@ -51,18 +51,16 @@ export function FocusCompleteModal({
           <Sparkles className="w-7 h-7 text-primary" />
         </div>
         <h2 className="text-lg font-bold text-on-surface text-center mb-4">Focus session complete!</h2>
-        <FocusRing
-          compact
-          progress={target > 0 ? to / target : 0}
-          label=""
-          caption="today total"
-        />
-        <div className="absolute" style={{ top: 0, left: 0 }} aria-hidden="true" />
-        <div className="mt-[-146px] mb-8 flex flex-col items-center pointer-events-none">
-          <div className="flex items-baseline">
-            <AnimatedTotal from={from} to={to} />
-            <span className="ml-0.5 text-lg font-bold text-primary">m</span>
-          </div>
+        <div className="mb-6">
+          <FocusRing compact progress={target > 0 ? to / target : 0} label="">
+            <div className="flex items-baseline">
+              <AnimatedTotal from={from} to={to} />
+              <span className="ml-0.5 text-lg font-bold text-primary">m</span>
+            </div>
+            <span className="mt-1.5 text-[10px] font-mono uppercase tracking-wider font-semibold text-on-surface-variant">
+              today total
+            </span>
+          </FocusRing>
         </div>
         <div className="w-full rounded-2xl bg-surface-container-low p-4 text-sm text-on-surface-variant text-center">
           <span className="font-bold text-on-surface">{minutes}m</span> of focused time added to your day.

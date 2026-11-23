@@ -84,7 +84,8 @@ export function FocusContent() {
   }, [config, todayMinutes, habits, todayLogs, linkedHabitId, setHabitLogValue, refresh]);
 
   const countdown = useFocusCountdown({
-    plannedMs: config.focusMin * 60_000,
+    // Stopwatch has no planned end: only the user's Stop button ends it.
+    plannedMs: config.mode === "stopwatch" ? Number.MAX_SAFE_INTEGER : config.focusMin * 60_000,
     startedAt: startAt,
     accumulatedMs: bankedMs,
     onElapsed: () => {},
@@ -128,16 +129,16 @@ export function FocusContent() {
       <section className="flex flex-col items-center my-4">
         <FocusRing
           progress={targetMin > 0 ? Math.min(1, todayMinutes / targetMin) : 0}
-          label={running ? countdown.text : String(todayMinutes)}
+          label={running ? (config.mode === "stopwatch" ? countdown.elapsedText : countdown.text) : String(todayMinutes)}
           unit={running ? undefined : "m"}
-          caption={running ? `${config.mode} session` : `of ${targetMin}m target`}
+          caption={running ? `${config.mode} session` : targetMin > 0 ? `of ${targetMin}m target` : "no target set"}
         />
         <button
           type="button"
           onClick={() => setTargetOpen(true)}
           className="mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-primary hover:bg-surface-container transition-colors cursor-pointer"
         >
-          <span className="text-xs font-medium">Daily target {targetMin}m · tap to edit</span>
+          <span className="text-xs font-medium">{targetMin > 0 ? `Daily target ${targetMin}m · tap to edit` : "Set a daily target"}</span>
           <Pencil className="w-3.5 h-3.5" />
         </button>
       </section>

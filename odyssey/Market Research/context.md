@@ -721,6 +721,30 @@ ID-format and timeout rules, added the skip to the failure ledger, and linked
 unread; the fix is to search `Market Research/` for an existing guide before
 using any MCP server.
 
+### 2026-11-24 — Focus dial and mode fixes from owner feedback
+
+A long batch of owner corrections to the Stitch-based Focus page, all applied
+and verified. `drum-wheel.tsx`: a native non-passive `wheel` listener consumes
+trackpad two-finger scrolling so the Focus page never scrolls, each gesture
+advances exactly one listed value, direction corrected (down moves the column
+down), clicking a visible row animates the dial to it, out-of-range positions
+were removed so no value between the shown ones can be selected, the centred
+row is `text-primary` at opacity 1 while neighbours dim to 0.5/0.22 and scale
+0.92/0.82 over a 200ms transition. `focus-setup-sheet.tsx`: Timer hours 0-24;
+Pomodoro shows Focus (5..600 by 5, default 25) and Break (5..30 by 5, default
+5) wheels side by side and no longer shows the generic Breaks section;
+Stopwatch only shows break count. `focus-content.tsx`: stopwatch counts up from
+00:00 and has no auto-complete, daily target starts at "Not selected" (0) with
+matching copy. `focus-complete-modal.tsx` no longer overlaps ring and caption.
+`app-routes.tsx` RouteView now applies `view-transition` only while active so
+the animation replays on every tab switch.
+
+**Gates:** `npm run verify` EXIT 0 - 55 suites / 706 tests, lint 0 errors / 70
+warnings, build with `/focus`. Browser checked: click 25 -> 35, wheel down
+35 -> 5, Pomodoro 25/5 side by side without Breaks section, Stopwatch 00:00,
+target "Not selected", tab class `hidden` -> `view-transition`, 0 console
+errors. Server stopped, 3000 untouched.
+
 ### 2026-11-24 — Focus time wheel slides instead of snapping
 
 **Owner:** "make the time dial sliding not snaping." `drum-wheel.tsx` now uses

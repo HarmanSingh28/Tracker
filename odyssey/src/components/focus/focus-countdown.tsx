@@ -53,6 +53,8 @@ export function useFocusCountdown({
     elapsed,
     remaining,
     text: formatCountdown(remaining),
+    /** Stopwatch reads elapsed time upward from zero, never a countdown. */
+    elapsedText: formatCountdown(elapsed),
     progress: plannedMs > 0 ? Math.min(1, elapsed / plannedMs) : 0,
   };
 }

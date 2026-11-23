@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import type { FocusConfig, FocusMode } from "@/lib/utils/focus-timer";
-import { BREAK_LENGTHS, isValidFocusConfig, splitDuration } from "@/lib/utils/focus-timer";
+import { BREAK_LENGTHS, isValidFocusConfig, POMODORO_BREAK_MINUTES, POMODORO_FOCUS_MINUTES, splitDuration } from "@/lib/utils/focus-timer";
 import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { DrumWheel } from "./drum-wheel";
 
@@ -12,8 +12,14 @@ const MODES: Array<{ id: FocusMode; label: string }> = [
   { id: "stopwatch", label: "Stopwatch" },
   { id: "pomodoro", label: "Pomodoro" },
 ];
-const HOURS = Array.from({ length: 6 }, (_, i) => i);
+const HOURS = Array.from({ length: 25 }, (_, i) => i);
 const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
+
+/** Pomodoro starts at 25/5 unless the owner has picked another value. */
+const focusMinForMode = (config: FocusConfig) =>
+  POMODORO_FOCUS_MINUTES.includes(config.focusMin) ? config.focusMin : 25;
+const breakMinForMode = (config: FocusConfig) =>
+  POMODORO_BREAK_MINUTES.includes(config.breakMin) ? config.breakMin : 5;
 
 /** P8F-2: the Start focus sheet, modelled on the Stitch 3-tab reference. */
 export function FocusSetupSheet({
@@ -32,6 +38,9 @@ export function FocusSetupSheet({
   if (!open) return null;
 
   const parts = splitDuration(draft.focusMin);
+  // Pomodoro defaults: 25 minutes focus, 5 minutes break.
+  const pomodoroFocus = focusMinForMode(draft);
+  const pomodoroBreak = breakMinForMode(draft);
 
   return (
     <div onClick={onClose} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-surface-container-lowest/80 p-0 sm:p-4 animate-in fade-in duration-200">
@@ -65,7 +74,11 @@ export function FocusSetupSheet({
               type="button"
               role="tab"
               aria-selected={draft.mode === mode.id}
-              onClick={() => setDraft({ ...draft, mode: mode.id })}
+              onClick={() => setDraft(
+                mode.id === "pomodoro"
+                  ? { ...draft, mode: mode.id, focusMin: 25, breakMin: 5 }
+                  : { ...draft, mode: mode.id }
+              )}
               className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 draft.mode === mode.id
                   ? "bg-surface-container-lowest text-primary shadow-sm"
@@ -77,12 +90,37 @@ export function FocusSetupSheet({
           ))}
         </div>
 
-        {draft.mode !== "stopwatch" ? (
+        {draft.mode === "pomodoro" ? (
           <section className="mb-5">
             <div className="relative bg-surface-container-low rounded-2xl p-4 border border-outline/10 overflow-hidden">
               <div className="grid grid-cols-2 gap-3 pb-1 border-b border-outline/10 text-center mb-1">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">{draft.mode === "pomodoro" ? "FOCUS" : "HOURS"}</span>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">MINUTES</span>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Focus</span>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Break</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <DrumWheel
+                  label="Focus minutes"
+                  values={POMODORO_FOCUS_MINUTES}
+                  value={pomodoroFocus}
+                  showLabel={false}
+                  onChange={(minutes) => setDraft({ ...draft, focusMin: minutes })}
+                />
+                <DrumWheel
+                  label="Break minutes"
+                  values={POMODORO_BREAK_MINUTES}
+                  value={pomodoroBreak}
+                  showLabel={false}
+                  onChange={(minutes) => setDraft({ ...draft, breakMin: minutes })}
+                />
+              </div>
+            </div>
+          </section>
+        ) : draft.mode === "timer" ? (
+          <section className="mb-5">
+            <div className="relative bg-surface-container-low rounded-2xl p-4 border border-outline/10 overflow-hidden">
+              <div className="grid grid-cols-2 gap-3 pb-1 border-b border-outline/10 text-center mb-1">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Hours</span>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Minutes</span>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <DrumWheel
@@ -104,6 +142,7 @@ export function FocusSetupSheet({
           </section>
         ) : null}
 
+        {draft.mode !== "pomodoro" ? (
         <section className="mb-6">
           <div className="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-3">
             <div className="flex items-center justify-between">
@@ -151,6 +190,7 @@ export function FocusSetupSheet({
             </div>
           </div>
         </section>
+        ) : null}
 
         <button
           type="button"

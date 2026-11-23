@@ -7,12 +7,14 @@ export function FocusRing({
   unit,
   caption,
   compact,
+  children,
 }: {
   progress: number;
   label: string;
   unit?: string;
   caption?: string;
   compact?: boolean;
+  children?: React.ReactNode;
 }) {
   const radius = compact ? 72 : 86;
   const circumference = 2 * Math.PI * radius;
@@ -49,11 +51,15 @@ export function FocusRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center select-none">
-        <span className={`${compact ? "text-3xl" : "text-4xl"} font-extrabold leading-none tracking-tight text-on-surface tabular-nums`}>
-          {label}
-          {unit ? <span className="ml-0.5 text-lg font-semibold text-secondary">{unit}</span> : null}
-        </span>
-        {caption ? <span className="mt-1.5 text-[11px] font-medium tracking-wide text-on-surface-variant">{caption}</span> : null}
+        {children ?? (
+          <>
+            <span className={`${compact ? "text-3xl" : "text-4xl"} font-extrabold leading-none tracking-tight text-on-surface tabular-nums`}>
+              {label}
+              {unit ? <span className="ml-0.5 text-lg font-semibold text-secondary">{unit}</span> : null}
+            </span>
+            {caption ? <span className="mt-1.5 text-[11px] font-medium tracking-wide text-on-surface-variant">{caption}</span> : null}
+          </>
+        )}
       </div>
     </div>
   );

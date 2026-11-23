@@ -94,7 +94,7 @@ export const RouteView = memo(
     return (
       <div
         data-route={route}
-        className={`page-transition min-h-full ${active ? "" : "hidden"}`}
+        className={`min-h-full ${active ? "view-transition" : "hidden"}`}
         aria-hidden={!active}
       >
         {children}
