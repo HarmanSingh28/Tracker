@@ -1464,7 +1464,7 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 - **2026-11-23 (plan only, second pass, pending this commit):** Phase 8 respecified from the BrainPal package in `plans/phase-8.md` (10 feature lines: `P8F-1..P8F-8`, `BP-1`, `XL16`); `main_plan.md` §0.4 row updated and index regenerated. Packages committed: Regain `1edb525f`, BrainPal `f1170265`. No app code touched. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
 - **HEAD:** `f1170265` before this commit (the BrainPal package commit).
 - **Servers:** no dev server of mine running; the scoped JADX HTTP server on 8090 was stopped earlier; port 3000 untouched (owner).
-- **Next feature:** `P8F-1` (fifth `/focus` tab) — briefed, awaiting owner approval before any code. `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
+- **Next feature:** `P8F-1` (fifth `/focus` tab) — briefed, awaiting owner approval before any code. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

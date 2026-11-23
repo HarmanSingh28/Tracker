@@ -90,6 +90,10 @@ to implement twice, they are the same feature seen from two documents.
 This order is **deliberate and overrides** the phase numbering in `DEVELOPMENT_PLAN.md`
 §4 and `PRODUCTION_PLAN.md`. See contradiction **C1** in §9.
 
+**Owner priority 2026-11-23:** Phase 8 is completed first, ahead of the remaining
+phases; work then returns to the table order above. Recorded per rule 9 — phase
+priority is the owner's decision, not an implementation detail.
+
 **The performance phase is `DEFERRED`-friendly and GATED-free**: it needs no backend, no
 account, no Play policy decision, and no legal review. It is also the only phase that
 makes every later phase cheaper and safer to build, which is why it sits before the
