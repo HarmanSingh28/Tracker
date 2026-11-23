@@ -1,0 +1,166 @@
+"use client";
+
+import { useState } from "react";
+import { X } from "lucide-react";
+import type { FocusConfig, FocusMode } from "@/lib/utils/focus-timer";
+import { BREAK_LENGTHS, isValidFocusConfig, splitDuration } from "@/lib/utils/focus-timer";
+import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
+import { DrumWheel } from "./drum-wheel";
+
+const MODES: Array<{ id: FocusMode; label: string }> = [
+  { id: "timer", label: "Timer" },
+  { id: "stopwatch", label: "Stopwatch" },
+  { id: "pomodoro", label: "Pomodoro" },
+];
+const HOURS = Array.from({ length: 6 }, (_, i) => i);
+const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
+
+/** P8F-2: the Start focus sheet, modelled on the Stitch 3-tab reference. */
+export function FocusSetupSheet({
+  open,
+  config,
+  onStart,
+  onClose,
+}: {
+  open: boolean;
+  config: FocusConfig;
+  onStart: (config: FocusConfig) => void;
+  onClose: () => void;
+}) {
+  const [draft, setDraft] = useState<FocusConfig>(config);
+  useEscapeDismiss(open, onClose);
+  if (!open) return null;
+
+  const parts = splitDuration(draft.focusMin);
+
+  return (
+    <div onClick={onClose} className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-surface-container-lowest/80 p-0 sm:p-4 animate-in fade-in duration-200">
+      <div
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Start focus"
+        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 animate-in slide-in-from-bottom-6 duration-300"
+      >
+        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-full mx-auto mb-4" />
+        <div className="flex items-start justify-between mb-4">
+          <div>
+            <h2 className="text-lg font-bold tracking-tight text-on-surface">Start focus</h2>
+            <p className="text-xs text-on-surface-variant">Set your deep work boundary</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div role="tablist" aria-label="Focus mode" className="p-1 bg-surface-container-low rounded-xl flex items-center gap-1 mb-5">
+          {MODES.map((mode) => (
+            <button
+              key={mode.id}
+              type="button"
+              role="tab"
+              aria-selected={draft.mode === mode.id}
+              onClick={() => setDraft({ ...draft, mode: mode.id })}
+              className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                draft.mode === mode.id
+                  ? "bg-surface-container-lowest text-primary shadow-sm"
+                  : "text-on-surface-variant hover:text-on-surface"
+              }`}
+            >
+              {mode.label}
+            </button>
+          ))}
+        </div>
+
+        {draft.mode !== "stopwatch" ? (
+          <section className="mb-5">
+            <div className="relative bg-surface-container-low rounded-2xl p-4 border border-outline/10 overflow-hidden">
+              <div className="grid grid-cols-2 gap-3 pb-1 border-b border-outline/10 text-center mb-1">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">{draft.mode === "pomodoro" ? "FOCUS" : "HOURS"}</span>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">MINUTES</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <DrumWheel
+                  label="Hours"
+                  values={HOURS}
+                  value={parts.hours}
+                  showLabel={false}
+                  onChange={(h) => setDraft({ ...draft, focusMin: h * 60 + parts.minutes })}
+                />
+                <DrumWheel
+                  label="Minutes"
+                  values={MINUTES}
+                  value={parts.minutes}
+                  showLabel={false}
+                  onChange={(m) => setDraft({ ...draft, focusMin: parts.hours * 60 + m })}
+                />
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <section className="mb-6">
+          <div className="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-on-surface">Breaks</p>
+                <p className="text-xs text-on-surface-variant">Rest periods between focus blocks</p>
+              </div>
+              <div className="flex items-center gap-1 bg-surface-container-lowest rounded-full p-1">
+                <button
+                  type="button"
+                  aria-label="Decrease intervals"
+                  disabled={draft.breakCount <= 0}
+                  onClick={() => setDraft({ ...draft, breakCount: Math.max(0, draft.breakCount - 1) })}
+                  className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
+                >
+                  −
+                </button>
+                <span className="w-7 text-center text-sm font-bold tabular-nums text-on-surface">{draft.breakCount}</span>
+                <button
+                  type="button"
+                  aria-label="Increase intervals"
+                  disabled={draft.breakCount >= 8}
+                  onClick={() => setDraft({ ...draft, breakCount: Math.min(8, draft.breakCount + 1) })}
+                  className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div className="flex gap-2 overflow-x-auto">
+              {BREAK_LENGTHS.map((length) => (
+                <button
+                  key={length}
+                  type="button"
+                  onClick={() => setDraft({ ...draft, breakMin: length })}
+                  className={`px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer transition-colors ${
+                    draft.breakMin === length
+                      ? "bg-primary text-on-primary font-semibold"
+                      : "bg-surface-container-lowest text-on-surface-variant hover:text-on-surface"
+                  }`}
+                >
+                  {length}m
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <button
+          type="button"
+          disabled={!isValidFocusConfig(draft)}
+          onClick={() => onStart(draft)}
+          className="w-full h-12 rounded-full bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+        >
+          Start session
+        </button>
+      </div>
+    </div>
+  );
+}

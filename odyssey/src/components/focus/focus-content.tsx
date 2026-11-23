@@ -1,25 +1,198 @@
 "use client";
 
-/**
- * P8F-1 shell. The timer UI was removed on owner instruction 2026-11-23
- * pending reference images. Only the tab and an honest empty page remain.
- */
+import { useCallback, useEffect, useState } from "react";
+import { Link2, ChevronRight, Pencil, Timer as TimerIcon } from "lucide-react";
+import { useHabitStore } from "@/lib/stores/habit-store";
+import { useUserStore } from "@/lib/stores/user-store";
+import { addFocusLog, FOCUS_LOGGED_EVENT, focusHoursByDate, getFocusLogs } from "@/lib/utils/focus-time";
+import { readNumber, writeNumber, readString, writeString } from "@/lib/utils/logger";
+import { getLocalTodayStr } from "@/lib/utils/habit-colors";
+import { clampCountedValue } from "@/lib/utils/habit-units";
+import {
+  DEFAULT_DAILY_TARGET_MIN,
+  DEFAULT_FOCUS_CONFIG,
+  focusMinutesFromElapsed,
+  type FocusConfig,
+} from "@/lib/utils/focus-timer";
+import { useFocusCountdown } from "./focus-countdown";
+import { FocusRing } from "./focus-ring";
+import { FocusSetupSheet } from "./focus-setup-sheet";
+import { DailyTargetModal } from "./daily-target-modal";
+import { FocusCompleteModal } from "./focus-complete-modal";
+import { HabitSessionConnectSheet } from "@/components/habits/habit-session-connect";
+
+const TARGET_KEY = "odyssey_focus_daily_target_minutes";
+const LINK_KEY = "odyssey_focus_linked_habit";
+
+/** P8F-2: the Focus page, built from the owner's Stitch project HTML. */
 export function FocusContent() {
+  const [config, setConfig] = useState<FocusConfig>(DEFAULT_FOCUS_CONFIG);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [targetOpen, setTargetOpen] = useState(false);
+  const [targetMin, setTargetMin] = useState(() => readNumber(TARGET_KEY, 0) || DEFAULT_DAILY_TARGET_MIN);
+  const [todayMinutes, setTodayMinutes] = useState(0);
+  const [startAt, setStartAt] = useState<number | null>(null);
+  const [bankedMs, setBankedMs] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [complete, setComplete] = useState<{ from: number; to: number; minutes: number } | null>(null);
+  const [connectOpen, setConnectOpen] = useState(false);
+  const [linkedHabitId, setLinkedHabitId] = useState(() => readString(LINK_KEY, "") || null);
+
+  const userId = useUserStore((state) => state.user?.id ?? "");
+  const habits = useHabitStore((state) => state.habits);
+  const todayLogs = useHabitStore((state) => state.todayLogs);
+  const setHabitLogValue = useHabitStore((state) => state.setHabitLogValue);
+
+  const refresh = useCallback(async (id: string) => {
+    if (!id) return;
+    const logs = await getFocusLogs(id);
+    const hours = focusHoursByDate(logs)[getLocalTodayStr()] ?? 0;
+    setTodayMinutes(Math.round(hours * 60));
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const load = async () => {
+      if (!userId) return;
+      const logs = await getFocusLogs(userId);
+      if (active) setTodayMinutes(Math.round((focusHoursByDate(logs)[getLocalTodayStr()] ?? 0) * 60));
+    };
+    void load();
+    return () => { active = false; };
+  }, [userId]);
+
+  useEffect(() => {
+    const onLogged = () => void refresh(userId);
+    window.addEventListener(FOCUS_LOGGED_EVENT, onLogged);
+    return () => window.removeEventListener(FOCUS_LOGGED_EVENT, onLogged);
+  }, [refresh, userId]);
+
+  const finish = useCallback(async (elapsed: number, id: string) => {
+    const minutes = focusMinutesFromElapsed(config, elapsed);
+    const from = todayMinutes;
+    if (minutes > 0 && id) {
+      await addFocusLog({ userId: id, date: getLocalTodayStr(), minutes });
+      const habit = habits.find((h) => h.id === linkedHabitId && h.type === "counted");
+      if (habit && linkedHabitId) {
+        const existing = typeof todayLogs[linkedHabitId]?.value === "number" ? todayLogs[linkedHabitId].value : 0;
+        await setHabitLogValue(id, linkedHabitId, getLocalTodayStr(), clampCountedValue(existing + minutes));
+      }
+      await refresh(id);
+    }
+    setRunning(false);
+    setComplete({ from, to: from + minutes, minutes });
+  }, [config, todayMinutes, habits, todayLogs, linkedHabitId, setHabitLogValue, refresh]);
+
+  const countdown = useFocusCountdown({
+    plannedMs: config.focusMin * 60_000,
+    startedAt: startAt,
+    accumulatedMs: bankedMs,
+    onElapsed: () => {},
+    onComplete: () => { if (startAt !== null) void finish(Date.now() - startAt + bankedMs, userId); },
+  });
+
+  const start = (next: FocusConfig) => {
+    setConfig(next);
+    setSetupOpen(false);
+    setBankedMs(0);
+    setStartAt(Date.now());
+    setRunning(true);
+  };
+
+  const stop = () => {
+    void finish(bankedMs + (startAt === null ? 0 : Math.max(0, Date.now() - startAt)), userId);
+  };
+
+  const pause = () => {
+    if (startAt === null) return;
+    setBankedMs(bankedMs + Math.max(0, Date.now() - startAt));
+    setStartAt(null);
+  };
+
+  const saveTarget = (minutes: number) => {
+    setTargetMin(minutes);
+    writeNumber(TARGET_KEY, minutes);
+    setTargetOpen(false);
+  };
+
+  const connectValues = Object.fromEntries(
+    Object.entries(todayLogs).filter(([, log]) => typeof log?.value === "number").map(([id, log]) => [id, log.value as number])
+  );
+
   return (
-    <div className="w-full max-w-xl sm:max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
-      <header className="item-enter">
-        <h1 className="text-xl font-bold tracking-tight text-on-surface">Focus</h1>
-        <p className="text-sm text-on-surface-variant">Your focus day, in one place.</p>
-      </header>
-      <section
-        className="item-enter flex flex-col items-center text-center gap-3 rounded-2xl border border-outline/10 bg-surface-container-low px-6 py-10"
-        style={{ animationDelay: "30ms" }}
-      >
-        <p className="text-sm font-bold text-on-surface">Focus</p>
-        <p className="text-sm text-on-surface-variant max-w-xs">
-          A new focus timer is being designed. Nothing is measured here yet.
-        </p>
+    <div className="w-full max-w-xl sm:max-w-2xl mx-auto px-4 py-5 flex flex-col gap-4">
+      <section className="px-1">
+        <h1 className="text-2xl font-bold tracking-tight text-on-surface">Focus</h1>
       </section>
+
+      <section className="flex flex-col items-center my-4">
+        <FocusRing
+          progress={targetMin > 0 ? Math.min(1, todayMinutes / targetMin) : 0}
+          label={running ? countdown.text : String(todayMinutes)}
+          unit={running ? undefined : "m"}
+          caption={running ? `${config.mode} session` : `of ${targetMin}m target`}
+        />
+        <button
+          type="button"
+          onClick={() => setTargetOpen(true)}
+          className="mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-primary hover:bg-surface-container transition-colors cursor-pointer"
+        >
+          <span className="text-xs font-medium">Daily target {targetMin}m · tap to edit</span>
+          <Pencil className="w-3.5 h-3.5" />
+        </button>
+      </section>
+
+      {!running ? (
+        <button
+          type="button"
+          onClick={() => setSetupOpen(true)}
+          className="w-full h-12 rounded-full bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <TimerIcon className="w-5 h-5" /> Start focus
+        </button>
+      ) : (
+        <div className="flex gap-2">
+          <button type="button" onClick={startAt === null ? () => setStartAt(Date.now()) : pause} className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
+            {startAt === null ? "Resume" : "Pause"}
+          </button>
+          <button type="button" onClick={stop} className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
+            Stop
+          </button>
+        </div>
+      )}
+
+      <section className="mt-3">
+        <button
+          type="button"
+          onClick={() => setConnectOpen(true)}
+          className="w-full bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center justify-between gap-3 text-left cursor-pointer"
+        >
+          <div className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+            <Link2 className="w-5 h-5" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-1.5">
+              <h2 className="text-sm font-semibold text-on-surface truncate">Connect a time-based habit</h2>
+              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-surface-container text-secondary">Auto</span>
+            </div>
+          </div>
+          <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
+        </button>
+      </section>
+
+      <FocusSetupSheet open={setupOpen} config={config} onStart={start} onClose={() => setSetupOpen(false)} />
+      <DailyTargetModal open={targetOpen} value={targetMin} onSave={saveTarget} onClose={() => setTargetOpen(false)} />
+      {complete ? (
+        <FocusCompleteModal open from={complete.from} to={complete.to} target={targetMin} minutes={complete.minutes} onClose={() => setComplete(null)} />
+      ) : null}
+      <HabitSessionConnectSheet
+        open={connectOpen}
+        habits={habits}
+        todayValues={connectValues}
+        linkedHabitId={linkedHabitId}
+        onPick={(id) => { writeString(LINK_KEY, id); setLinkedHabitId(id); setConnectOpen(false); }}
+        onClose={() => setConnectOpen(false)}
+      />
     </div>
   );
 }

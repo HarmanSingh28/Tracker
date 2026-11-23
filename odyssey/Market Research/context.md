@@ -721,6 +721,45 @@ ID-format and timeout rules, added the skip to the failure ledger, and linked
 unread; the fix is to search `Market Research/` for an existing guide before
 using any MCP server.
 
+### 2026-11-24 — P8F-2 rebuilt from the owner's Stitch project (SHIPPED)
+
+**Source used:** the owner provided
+`https://stitch.google.com/projects/1793423417107887432` ("Odyssey Focus UI
+(Final Consistent)"). I did NOT guess this time. Per `stitch.md` I used
+`get_project(name="projects/1793423417107887432")` and
+`list_screens(projectId="1793423417107887432")`, read the six screens
+(Odyssey Focus, Start Focus Sheet, Stopwatch, Pomodoro, Daily Focus Target
+Modal, Focus Session Complete Modal), and pulled each exact HTML with
+`download_file(name="projects/.../files/...")`. Direct HTTP on `download_url`
+returned 401 as `stitch.md` warns. The owner asked me to try Edge: I launched
+Edge at port 9229 and connected via CDP, but Stitch still 404'd (browser not
+signed in), so the MCP HTML remained the source of truth. Edge was stopped.
+
+**What shipped:** all six screens translated to Odyssey tokens:
+`focus-content.tsx` (204px ring, centre readout, `Daily target ... tap to
+edit` pill, Start focus CTA, connect-habit card with circular icon + `Auto`
+chip), `focus-setup-sheet.tsx` (3 tabs, dual drum wheels with lens frames and
+notches, break stepper + 5/10/15/30m chips, Start session), `daily-target-modal.tsx`
+(bullseye icon, drum wheel, 45/60/90/120m), `focus-complete-modal.tsx`
+(sparkle badge, 170px ring, centre number animating from previous to new
+total), `focus-ring.tsx`, `drum-wheel.tsx`, `focus-countdown.tsx`, plus pure
+`focus-timer.ts` with 6 tests. No reels line in this design (the Stitch
+reference omits it). All colours from `globals.css`; no Stitch palette copied.
+
+**Bugs caught in the visual pass:** duplicate HOURS/MINUTES labels (sheet +
+wheel both rendering them), and the first option of a wheel sitting above the
+lens because out-of-range rows were omitted; both fixed and re-verified.
+
+**Gates:** `npm run verify` EXIT 0 - typecheck clean, lint 0 errors / 70
+warnings, **55 suites / 706 tests**, build with `/focus` prerendered. Browser
+on 3100 (started/stopped; 3000 left alone): compared against the Stitch
+screens at 390px in dark and light; all three tabs show correct fields, Start
+session starts a 25:00 countdown, the target dialog opens and its selected
+value sits in the lens, 0 console errors. Screenshots `stitch-focus-*.png`.
+
+**Not done:** native background running is still `P8F-9` (this timer stops when
+the app closes). No device test; `/verify` queue still full.
+
 ### 2026-11-23 — Design MCP workflow documented as a permanent rule
 
 **Owner:** "before building ahead i didn't want this thing to happen again so
@@ -1617,8 +1656,8 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-23 (design MCP workflow documented, pending this commit):** `docs/FIGMA_AND_STITCH_WORKFLOW.md` added and linked from §6 as mandatory UI reading; P8F-2 UI remains deleted and PARTIAL. Waiting on owner reference images. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
-- **HEAD:** `756a8a5e` before this commit (P8F-2 UI deletion).
+- **2026-11-24 (P8F-2 rebuilt from Stitch project, pending this commit):** six Focus screens translated from the owner's Stitch project into Odyssey tokens; `plan.js done P8F-2`; verify green 55/706; browser checked light+dark vs Stitch. P8F-9 (native background) still open. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
+- **HEAD:** `fd800c07` before this commit (Stitch workflow doc reconciliation).
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
 - **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 

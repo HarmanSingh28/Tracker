@@ -1,0 +1,77 @@
+/**
+ * Focus timer math. Wall-clock based: elapsed time is derived from Date.now()
+ * at read time, never accrued by an interval, so a hidden tab or a backgrounded
+ * app returns the true value on its next read. Every function takes `now` so
+ * tests pin the accounting without a fake clock.
+ */
+
+export type FocusMode = "timer" | "stopwatch" | "pomodoro";
+
+export interface FocusConfig {
+  mode: FocusMode;
+  focusMin: number;
+  breakMin: number;
+  breakCount: number;
+}
+
+export const DEFAULT_FOCUS_CONFIG: FocusConfig = {
+  mode: "timer",
+  focusMin: 25,
+  breakMin: 10,
+  breakCount: 2,
+};
+
+export const DEFAULT_DAILY_TARGET_MIN = 60;
+export const TARGET_OPTIONS = [45, 60, 90, 120];
+export const BREAK_LENGTHS = [5, 10, 15, 30];
+
+export function isValidFocusConfig(config: FocusConfig): boolean {
+  if (!Number.isFinite(config.focusMin) || config.focusMin <= 0) return false;
+  if (!Number.isFinite(config.breakCount) || config.breakCount < 0) return false;
+  if (config.mode === "stopwatch") return true;
+  return Number.isFinite(config.breakMin) && config.breakMin > 0;
+}
+
+/** Focus minutes that count toward the daily total. Breaks never count. */
+export function focusMinutesFromElapsed(config: FocusConfig, elapsedMs: number): number {
+  if (!Number.isFinite(elapsedMs) || elapsedMs <= 0) return 0;
+  const capped = config.mode === "stopwatch" ? elapsedMs : Math.min(elapsedMs, config.focusMin * 60_000);
+  return Math.floor(capped / 60_000);
+}
+
+/** Countdown remaining, clamped at zero. */
+export function remainingMs(plannedMs: number, elapsedMs: number): number {
+  if (!Number.isFinite(plannedMs) || plannedMs <= 0) return 0;
+  const elapsed = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
+  return Math.max(0, plannedMs - elapsed);
+}
+
+/** mm:ss below an hour, h:mm:ss at or past it. Never renders a negative value. */
+export function formatCountdown(ms: number): string {
+  const total = Number.isFinite(ms) && ms > 0 ? Math.floor(ms / 1000) : 0;
+  const seconds = total % 60;
+  const minutes = Math.floor(total / 60) % 60;
+  const hours = Math.floor(total / 3600);
+  const two = (value: number) => String(value).padStart(2, "0");
+  return hours > 0 ? `${hours}:${two(minutes)}:${two(seconds)}` : `${two(minutes)}:${two(seconds)}`;
+}
+
+/** Hours/minutes parts of a minute count, for the drum wheels. */
+export function splitDuration(totalMin: number): { hours: number; minutes: number } {
+  const safe = Number.isFinite(totalMin) && totalMin > 0 ? Math.floor(totalMin) : 0;
+  return { hours: Math.floor(safe / 60), minutes: safe % 60 };
+}
+
+/** Ring dash offset for a fraction of a circle with the given radius. */
+export function ringOffset(progress: number, radius: number): number {
+  const circumference = 2 * Math.PI * radius;
+  const clamped = Number.isFinite(progress) ? Math.max(0, Math.min(1, progress)) : 0;
+  return circumference * (1 - clamped);
+}
+
+export function formatMinutes(totalMin: number): string {
+  const safe = Number.isFinite(totalMin) && totalMin > 0 ? Math.floor(totalMin) : 0;
+  const h = Math.floor(safe / 60);
+  const m = safe % 60;
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
