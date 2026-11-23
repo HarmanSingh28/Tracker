@@ -334,12 +334,13 @@ export function PlannerContent() {
     setFocusGuardDismissVersion((v) => v + 1);
   }, [todayStr]);
 
-  // ── D1/ADR 0009: focus session opened from a Deep Focus block's icon ────
+  // P8F-2 (owner 2026-11-23): the Deep Focus icon now opens the dedicated
+  // Focus page. The old in-modal session still exists for other callers, but
+  // this entry point no longer mounts it.
   const handleOpenFocus = useCallback((block: ScheduleBlock) => {
     markFocusGuardAddressed(block.id);
-    setFocusBlock(block);
-    setFocusConnectOpen(false);
-  }, [markFocusGuardAddressed, setFocusBlock, setFocusConnectOpen]);
+    router.push("/focus");
+  }, [markFocusGuardAddressed, router]);
 
   // A missing/deleted/archived habit resolves to "no habit" (ADR 0009): the
   // stored id is left alone , no silent cleanup mutation , and the session

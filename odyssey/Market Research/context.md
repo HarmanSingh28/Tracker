@@ -693,6 +693,42 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
 
+### 2026-11-23 — P8F-2: the Focus timer page is live (SHIPPED, web half)
+
+**What shipped:** `/focus` is now a real timer page, owner-redesigned this
+session after rejecting the earlier focus-home brief. It shows a ring of today's
+measured focus total (from the E7 ledger), a Start focus button and the muted
+"Reels count unavailable" line; no schedule card, no banners, no mascot. Start
+opens a three-tab sheet: Timer (hour/minute wheels, break count + length),
+Stopwatch (break count only), Pomodoro (focus + break durations). A daily focus
+target is asked once (30m/1h/2h/4h) and stays editable from the page. On session
+end a window animates the ring's centre number from the old daily total to the
+new one; minutes also bank into a connected time habit through the existing
+store write path. The Planner's Deep Focus icon now routes to `/focus` instead
+of opening the old session modal. A focused, calm visual reference was made in
+Figma (`Yu4Zpe3drUGQxGmWGOJKIB`) and Stitch; both are references only, all
+colour comes from `globals.css` tokens. Reused the existing Base UI button,
+sheets, wheels and habit picker; added `writeNumber` to the logger and pure
+`focus-timer.ts` math with 5 tests.
+
+**Gates:** `npm run verify` EXIT 0 - typecheck clean, lint 0 errors / 70
+pre-existing warnings, **55 suites / 705 tests**, build with `/focus`
+prerendered. Browser on the agent's own server (3100, started and stopped in
+this task; 3000 left alone): dark `#0b1326` and light `#f8f5fb`, three tabs show
+the right fields, a running countdown shows Pause/Stop, Pause/Resume keeps the
+elapsed time (a real bug found and fixed this session), Stop opens the animated
+result window, the connect-habit sheet opens, 0 horizontal scroll at 360/390/430,
+0 console errors. Screenshots `focus-setup-fixed-dark-390.png` and
+`focus-light-final-390.png`. Figma/stitch output was NOT copied into code as a
+flattened image.
+
+**Not done:** the countdown does NOT yet keep running in the background; that
+is the separate native feature `P8F-9`, added to the plan this session, and it
+needs Kotlin + APK rebuild + version bump. No `/verify` queue entry (26/5 full).
+`plan.js done P8F-2` + refs swept; `plan.js check` OK. The Planner icon route was
+verified in source; its on-screen icon was not clicked in-browser (no Deep Focus
+block with a focus icon was present on the viewed day).
+
 ### 2026-11-23 — P8F-1: the Focus tab is live (SHIPPED)
 
 **What shipped:** a fifth **Focus** tab in the bottom bar, opening a new
@@ -1484,10 +1520,10 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-23 (P8F-1 shipped, pending this commit):** Focus tab, `/focus` page shell, warm-order/nav/shortcut wiring and parity test implemented and verified. `plan.js done P8F-1`. Packages committed earlier: Regain `1edb525f`, BrainPal `f1170265`; plan priority commit `fca152c8`. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
-- **HEAD:** `fca152c8` before this commit (Phase 8 priority note).
-- **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 untouched (owner).
-- **Next feature:** owner pick from Phase 8 (`P8F-2` focus home is next in phase order). **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
+- **2026-11-23 (P8F-2 web half shipped, pending this commit):** Focus timer page with three-tab setup sheet, one-time target, connect-habit row, animated result and Planner focus-icon routing; pure `focus-timer.ts` + 5 tests; `writeNumber` logger helper. `plan.js done P8F-2`; P8F-9 added for the native background half. Packages committed earlier: Regain `1edb525f`, BrainPal `f1170265`; priority note `fca152c8`; P8F-1 `730ce8b0`. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
+- **HEAD:** `730ce8b0` before this commit (P8F-1).
+- **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
+- **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 

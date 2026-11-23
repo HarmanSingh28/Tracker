@@ -118,6 +118,12 @@ export function writeString(key: string, value: string): boolean {
   }
 }
 
+/** Writes a finite number. Returns false on failure. */
+export function writeNumber(key: string, value: number): boolean {
+  if (!Number.isFinite(value)) return false;
+  return writeString(key, String(value));
+}
+
 /** Writes a JSON value. Returns false on failure. */
 export function writeJson(key: string, value: unknown): boolean {
   try {
