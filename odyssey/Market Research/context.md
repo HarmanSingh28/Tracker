@@ -693,6 +693,27 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
 
+### 2026-11-23 — P8F-2 UI deleted; waiting on owner reference images (PARTIAL)
+
+**Owner instruction:** "delete this ui of the focus page, i will give you images
+for reference of the UI, why are you not using the stitch mcp server?" I had
+used Stitch (project `13539081923338901748`, generated + downloaded the
+"Start Focus Setup" screen HTML) but treated it as a loose hint and overrode
+its palette with our tokens, so the result missed the bar. The owner will now
+supply reference images; Stitch's image-to-UI project types are the route to
+take, not another text prompt guessed from memory.
+
+**What was removed:** `focus-countdown.tsx`, `focus-setup-sheet.tsx`,
+`wheel-column.tsx`, `focus-timer.ts` + its test. `focus-content.tsx` is back to
+a simple, honest empty shell ("A new focus timer is being designed. Nothing is
+measured here yet."). The `/focus` tab and its route stay so the app builds.
+`plan.js status P8F-2 PARTIAL` with the reason recorded. `plan.js check` OK;
+`npm run typecheck` and `npm run build` green (13 routes).
+
+**Next:** wait for the owner's images, then use Stitch image-to-UI with them
+and rebuild the Focus page from scratch. No code until the images arrive. No
+native background work (`P8F-9`) until the UI is settled.
+
 ### 2026-11-23 — P8F-2 UI rebuilt after owner rejection (still SHIPPED)
 
 **Owner:** "what is this shit UI ... use the MCP servers properly." The first
@@ -1545,8 +1566,8 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-23 (P8F-2 UI rebuilt, pending this commit):** setup sheet rebuilt from the Stitch reference: centred wheel with highlight band, faded neighbours, stepper + chips; old `duration-wheel.tsx` deleted. `npm run verify` green; browser light/dark 390 verified. P8F-9 (native background) still open. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
-- **HEAD:** `0c881d46` before this commit (P8F-2 first half).
+- **2026-11-23 (P8F-2 UI deleted, pending this commit):** timer UI, picker and pure timer logic removed; `/focus` tab kept as an empty shell; `plan.js status P8F-2 PARTIAL`; typecheck + build green. Waiting on owner reference images before rebuilding via Stitch image-to-UI. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
+- **HEAD:** `ea27d9d4` before this commit (P8F-2 UI rebuild).
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
 - **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 

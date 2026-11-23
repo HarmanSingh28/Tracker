@@ -334,9 +334,7 @@ export function PlannerContent() {
     setFocusGuardDismissVersion((v) => v + 1);
   }, [todayStr]);
 
-  // P8F-2 (owner 2026-11-23): the Deep Focus icon now opens the dedicated
-  // Focus page. The old in-modal session still exists for other callers, but
-  // this entry point no longer mounts it.
+  // P8F-2 (owner 2026-11-23): the Deep Focus icon opens the Focus page.
   const handleOpenFocus = useCallback((block: ScheduleBlock) => {
     markFocusGuardAddressed(block.id);
     router.push("/focus");
