@@ -85,7 +85,7 @@ to implement twice, they are the same feature seen from two documents.
 | **5** | Wallpaper and widgets |
 | **6** | Polish, non-AI Pro features, third-party integrations |
 | **7** | AI |
-| **8** | Focus page & short-form counting — `/focus` fifth tab, honest focus home/progress, native-only Shorts/Reels count. Added by owner decision 2026-11-23; spec in `plans/phase-8.md`. `BP-1` (from Phase 2) and `XL16` (from Phase 5) moved here. |
+| **8** | Focus page & short-form counting — `/focus` fifth tab, honest focus home/progress, native-only Shorts/Reels count modelled on BrainPal's verified loop. Added by owner decision 2026-11-23 and respecified the same day from the BrainPal package (`f1170265`); spec in `plans/phase-8.md`. `BP-1` (from Phase 2) and `XL16` (from Phase 5) moved here. |
 
 This order is **deliberate and overrides** the phase numbering in `DEVELOPMENT_PLAN.md`
 §4 and `PRODUCTION_PLAN.md`. See contradiction **C1** in §9.
@@ -353,7 +353,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 7 lines, 3 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 10 lines, 5 open |
 
 ### phase-1
 
@@ -766,14 +766,18 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 ### phase-8
 
 **10.1 The new focus surface**
-- [ ] **P8F-1** -- Fifth `/focus` tab: new client-only route, bottom-nav item, keep-alive registration and warm order. `NOT BUILT` · spec: `plans/phase-8.md L37`
-- [ ] **P8F-2** -- Focus home: an honest at-a-glance page. `NOT BUILT` · spec: `plans/phase-8.md L39`
-- [ ] **P8F-3** -- Focus progress on the page: Day / Week / Month views with focus minutes, a session list and the daily-goal.... `NOT BUILT` · spec: `plans/phase-8.md L41`
-- [ ] **P8F-4** -- Shorts/Reels count state on the focus page. `BLOCKED` · spec: `plans/phase-8.md L43`
-- [ ] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `GATED` · spec: `plans/phase-8.md L45`
+- [ ] **P8F-1** -- Fifth `/focus` tab: new client-only route, bottom-nav item, keep-alive registration and warm order. `NOT BUILT` · spec: `plans/phase-8.md L50`
+- [ ] **P8F-2** -- Focus home: an honest at-a-glance page combining focus minutes and the reels jar. `NOT BUILT` · spec: `plans/phase-8.md L52`
+- [ ] **P8F-3** -- Focus progress on the page: Day / Week / Month views with focus minutes, a session list, the daily-goal edi.... `NOT BUILT` · spec: `plans/phase-8.md L54`
+- [ ] **P8F-4** -- Shorts/Reels count state on the focus page. `BLOCKED` · spec: `plans/phase-8.md L56`
+- [ ] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `GATED` · spec: `plans/phase-8.md L58`
 **10.2 Counting features moved into this phase**
-- [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-8.md L52`
-- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `DECLINED` · spec: `plans/phase-8.md L54`
+- [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-8.md L65`
+- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `DECLINED` · spec: `plans/phase-8.md L67`
+**10.4 Behaviour features on the focus page (BrainPal-derived, in scope)**
+- [ ] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `NOT BUILT` · spec: `plans/phase-8.md L108`
+- [ ] **P8F-7** -- Counting-health banner with a one-tap fix path. `NOT BUILT` · spec: `plans/phase-8.md L110`
+- [ ] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `GATED` · spec: `plans/phase-8.md L112`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->

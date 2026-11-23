@@ -694,6 +694,44 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
 
+### 2026-11-23 — Phase 8 respecified from the BrainPal package (PLAN ONLY, second pass)
+
+**What changed: documentation and plan, no app code.** The owner added
+`AppReverseEngineering/brainpal/` (214 files, 110 MB: `com.brainrot.android`
+v24.0.703 APK + splits, 9 reports, ~90 screenshots/XML pairs, manifest/Room/
+Remote-Config/accessibility-config dumps, JADX logs); committed as `f1170265`.
+This replaces the second-hand BrainPal notes the first Phase 8 draft relied on.
+
+**Verified mechanics now driving the spec** (✅ runtime / 🔍 decompiled, per
+`brainpal/reports/Reverification_Addendum.md`, read first): UI is **Jetpack
+Compose, not Flutter**; counting watches six hard-coded packages (TikTok,
+`com.ss.android.ugc.trill` = a TikTok variant not Triller, YouTube, Instagram,
+Snapchat, Facebook) via a foreground TTL session fed by window-content/scroll
+events; increments are **throttled/heuristic — 23 swipes produced 16 counts**, so
+one event is not one reel; data is `reels_events` → per-app/per-day/per-hour
+splits; daily limit 10–50 takes effect **next day** and produces **one soft nudge,
+never a block** without Pro locks; a permission-health banner ("stopped counting /
+Fix in 1 tap") fires on periodic/boot/pre-lock triggers; a foreground fallback
+estimates reels from watch time; the accessibility config includes
+**`canPerformGestures`** (tap/swipe injection) which Odyssey must drop. BrainPal
+**does upload** per-app counts and view durations to `api.brainpalapp.ai`, so its
+"nothing leaves your phone" claim is not a privacy model to copy.
+
+**Plan/status:** `plans/phase-8.md` rewritten: `P8F-2`/`P8F-3` now carry the
+BrainPal Today/Progress layout in Odyssey tokens (weekly history free, unblurred);
+`P8F-4`/`P8F-5`/`BP-1` respecified to the verified loop (status notes appended via
+`plan.js status`, statuses unchanged); three new lines `P8F-6` (daily limit +
+one nudge), `P8F-7` (health banner, foreground/boot checks only), `P8F-8`
+(opt-in floating bubble, `GATED`). `XL16` stays `DECLINED`. §10.5 declines locks,
+paywall, Battle/login, roast copy, unverified challenge features, backend sync and
+PairIP with reasons. `plan.js check` OK: 358 lines / 344 ids / index fresh;
+`refs` swept for every touched id.
+
+**Not done:** no app code, no `npm run verify`, no visual pass, no queue entry,
+no ADR — `P8F-5`, `BP-1`, `P8F-8` stay gated. Hindsight storage remains unavailable
+(`api_key_revoked` from the earlier attempt this day); the durable facts live in
+this entry and the committed BrainPal reports.
+
 ### 2026-11-23 — Phase 8 created from the ai.regainapp reverse-engineering package (PLAN ONLY)
 
 **What changed: documentation and plan, no app code.** The 229-file
@@ -1423,9 +1461,9 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-23 (plan only, pending this commit):** Phase 8 plan created in `plans/phase-8.md`; `BP-1` and `XL16` moved into it; `scripts/plan.js` PHASE_ORDER + `main_plan.md` §0.4 updated and index regenerated. `AppReverseEngineering/` committed as `1edb525f`; its new static finding on the reels scroll detector is committed with this plan. No app code touched. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
-- **HEAD:** `1edb525f` before this commit (the reverse-engineering package commit).
-- **Servers:** no dev server of mine running; the scoped JADX HTTP server on 8090 was stopped; port 3000 untouched (owner).
+- **2026-11-23 (plan only, second pass, pending this commit):** Phase 8 respecified from the BrainPal package in `plans/phase-8.md` (10 feature lines: `P8F-1..P8F-8`, `BP-1`, `XL16`); `main_plan.md` §0.4 row updated and index regenerated. Packages committed: Regain `1edb525f`, BrainPal `f1170265`. No app code touched. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
+- **HEAD:** `f1170265` before this commit (the BrainPal package commit).
+- **Servers:** no dev server of mine running; the scoped JADX HTTP server on 8090 was stopped earlier; port 3000 untouched (owner).
 - **Next feature:** `P8F-1` (fifth `/focus` tab) — briefed, awaiting owner approval before any code. `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
