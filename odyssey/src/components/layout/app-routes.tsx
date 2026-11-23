@@ -17,6 +17,7 @@ const LazyPlanner = dynamic(() => import("@/app/planner/page"), { ssr: false });
 const LazyHabits = dynamic(() => import("@/app/habits/page"), { ssr: false });
 const LazyJourney = dynamic(() => import("@/app/journey/page"), { ssr: false });
 const LazyStats = dynamic(() => import("@/app/stats/page"), { ssr: false });
+const LazyFocus = dynamic(() => import("@/app/focus/page"), { ssr: false });
 const LazyStatsHabits = dynamic(() => import("@/app/stats/habits/page"), { ssr: false });
 const LazyProfile = dynamic(() => import("@/app/profile/page"), { ssr: false });
 const LazyDaySchedule = dynamic(() => import("@/app/day-schedule/page"), { ssr: false });
@@ -27,6 +28,7 @@ export const routeTable: Record<string, ReactNode> = {
   "/habits": <LazyHabits />,
   "/journey": <LazyJourney />,
   "/stats": <LazyStats />,
+  "/focus": <LazyFocus />,
   "/stats/habits": <LazyStatsHabits />,
   "/profile": <LazyProfile />,
   "/day-schedule": <LazyDaySchedule />,
@@ -36,7 +38,7 @@ export const routeTable: Record<string, ReactNode> = {
  * P0-T10 -- the order screens warm in, owner instruction 2026-11-13. The
  * screen the user opens renders immediately and is never kept waiting by the
  * others; the rest then load one at a time, in the order the owner named:
- * planner, habits, journey, stats, then the sub-screens.
+ * planner, habits, journey, stats, focus (P8F-1), then the sub-screens.
  *
  * "one at a time" is the load-bearing part. Mounting every screen at once put
  * all ten screens' chunk fetches and first data reads on the same frames as
@@ -55,7 +57,9 @@ export const warmOrder = [
   "/habits",
   "/journey",
   "/stats",
-  // Sub-screens: after the four main tabs, so they never compete with a
+  // P8F-1: the fifth main tab (owner 2026-11-23), warmed with the other four.
+  "/focus",
+  // Sub-screens: after the main tabs, so they never compete with a
   // screen the user may open first.
   "/stats/habits",
   "/profile",
@@ -82,7 +86,7 @@ export interface RouteViewProps {
  *
  * When navigating between tabs, only the leaving tab (active: true -> false)
  * and entering tab (active: false -> true) re-render to toggle `.hidden`.
- * The other 8 keep-alive tabs have active: false -> false, so React bails out
+ * The other keep-alive tabs have active: false -> false, so React bails out
  * without inspecting, diffing, or running any component effects within them.
  */
 export const RouteView = memo(

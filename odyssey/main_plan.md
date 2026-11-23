@@ -357,7 +357,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 10 lines, 5 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 10 lines, 4 open |
 
 ### phase-1
 
@@ -770,7 +770,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 ### phase-8
 
 **10.1 The new focus surface**
-- [ ] **P8F-1** -- Fifth `/focus` tab: new client-only route, bottom-nav item, keep-alive registration and warm order. `NOT BUILT` · spec: `plans/phase-8.md L50`
+- [x] **P8F-1** -- Fifth `/focus` tab: new client-only route, bottom-nav item, keep-alive registration and warm order. `SHIPPED` · spec: `plans/phase-8.md L50`
 - [ ] **P8F-2** -- Focus home: an honest at-a-glance page combining focus minutes and the reels jar. `NOT BUILT` · spec: `plans/phase-8.md L52`
 - [ ] **P8F-3** -- Focus progress on the page: Day / Week / Month views with focus minutes, a session list, the daily-goal edi.... `NOT BUILT` · spec: `plans/phase-8.md L54`
 - [ ] **P8F-4** -- Shorts/Reels count state on the focus page. `BLOCKED` · spec: `plans/phase-8.md L56`

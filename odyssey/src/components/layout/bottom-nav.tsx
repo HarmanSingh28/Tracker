@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Calendar, CheckCircle2, Compass, BarChart3 } from "lucide-react";
+import { Calendar, CheckCircle2, Compass, BarChart3, Target } from "lucide-react";
 
-const navItems = [
+/** Exported for the nav/shortcut parity test (C10 / CONS-3). */
+export const navItems = [
   { path: "/planner", label: "Schedule", Icon: Calendar },
   { path: "/habits", label: "Habits", Icon: CheckCircle2 },
   { path: "/journey", label: "Journey", Icon: Compass },
   { path: "/stats", label: "Stats", Icon: BarChart3 },
+  { path: "/focus", label: "Focus", Icon: Target },
 ];
 
 export function BottomNav() {

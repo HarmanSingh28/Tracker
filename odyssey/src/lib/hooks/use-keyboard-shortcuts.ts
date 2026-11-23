@@ -4,12 +4,14 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { dismissTopEscape, hasOpenDismissible } from "@/lib/utils/escape-dismiss";
 
-/** C10: 1-4 switch main screens; Escape closes the newest open panel. */
-const TAB_KEYS: Record<string, string> = {
+/** C10: 1-5 switch main screens; Escape closes the newest open panel.
+ * Exported for the nav/shortcut parity test (CONS-3). */
+export const TAB_KEYS: Record<string, string> = {
   "1": "/planner",
   "2": "/habits",
   "3": "/journey",
   "4": "/stats",
+  "5": "/focus",
 };
 
 function isTextEntry(target: EventTarget | null): boolean {

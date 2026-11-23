@@ -180,12 +180,11 @@ Two rules worth not re-deriving:
 `/profile` is correctly excluded from bottom-nav as a dead route (CONS-3
 SHIPPED).
 
-**Planned, not shipped:** a fifth `/focus` tab (`P8F-1`, Phase 8) will join the
-bottom nav and the shell's keep-alive route table as a hub over the existing
-`D1` session, `D2` timers and `E7` focus minutes. Until it ships, the four tab
-routes above are the complete list. The Phase 8 reels/Shorts count is
-native-only and `BLOCKED`/`GATED`; there is no manual counter and no placeholder
-number.
+**Fifth tab (P8F-1, SHIPPED 2026-11-23):** `/focus` is now in the bottom nav and
+the shell's keep-alive route table. Its page is an honest empty shell; the focus
+ring, `D1` session, `D2` timers and `E7` focus minutes arrive in later Phase 8
+features. The reels/Shorts count is native-only and `BLOCKED`/`GATED`; there is
+no manual counter and no placeholder number.
 
 ---
 
@@ -693,6 +692,30 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > **Rolling window: the newest entries live here.** Older entries are preserved in
 > Hindsight memory (see `docs/HINDSIGHT.md`, use the REST API on Windows) instead of
 > re-reading this file. Trim this window whenever it passes ~8 entries.
+
+### 2026-11-23 — P8F-1: the Focus tab is live (SHIPPED)
+
+**What shipped:** a fifth **Focus** tab in the bottom bar, opening a new
+client-only `/focus` page. The page is an honest empty shell — "Nothing here yet
+… nothing is measured here yet" — so no focus or reel number appears before its
+source exists. The tab joins the shell's keep-alive route table and warm order,
+and the 1–5 number shortcuts now include it. A parity test ties the nav items to
+the shortcuts so one can no longer drift from the other.
+
+**Gates:** `npm run verify` EXIT 0 — typecheck clean, lint 0 errors / 70
+pre-existing warnings, **54 suites / 700 tests**, production build with `/focus`
+prerendered. Browser on the agent's own server (3100, production build, started
+and stopped in this task; 3000 untouched): five nav labels in the owner's order;
+dark `--background` `#0b1326` and light `#f8f5fb` read from the document element;
+Focus opens from the tab and from key 5, key 1 returns to Planner; the Focus
+wrapper stays mounted after leaving and recorded **0 mutations** across three
+hidden tab switches; nav overflow and document horizontal scroll **0 px** at
+360/390/430; 0 console errors. Screenshots: `focus-tab-{dark,light}-390.png`.
+
+**Not done:** no focus data, jar, count or limit in this step (later Phase 8
+features). No queue entry: `/verify` is 26/5 and full; owner should run `/verify`
+and clear it. No Astryx adoption, so no bundle comparison was owed. No device
+test. `plan.js done P8F-1` + `refs` swept; `plan.js check` OK.
 
 ### 2026-11-23 — Phase 8 respecified from the BrainPal package (PLAN ONLY, second pass)
 
@@ -1461,10 +1484,10 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-23 (plan only, second pass, pending this commit):** Phase 8 respecified from the BrainPal package in `plans/phase-8.md` (10 feature lines: `P8F-1..P8F-8`, `BP-1`, `XL16`); `main_plan.md` §0.4 row updated and index regenerated. Packages committed: Regain `1edb525f`, BrainPal `f1170265`. No app code touched. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
-- **HEAD:** `f1170265` before this commit (the BrainPal package commit).
-- **Servers:** no dev server of mine running; the scoped JADX HTTP server on 8090 was stopped earlier; port 3000 untouched (owner).
-- **Next feature:** `P8F-1` (fifth `/focus` tab) — briefed, awaiting owner approval before any code. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
+- **2026-11-23 (P8F-1 shipped, pending this commit):** Focus tab, `/focus` page shell, warm-order/nav/shortcut wiring and parity test implemented and verified. `plan.js done P8F-1`. Packages committed earlier: Regain `1edb525f`, BrainPal `f1170265`; plan priority commit `fca152c8`. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
+- **HEAD:** `fca152c8` before this commit (Phase 8 priority note).
+- **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 untouched (owner).
+- **Next feature:** owner pick from Phase 8 (`P8F-2` focus home is next in phase order). **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 
 ### 2026-11-14 - UNLOCK-1: currency economy removed (XP/diamonds/vault/frog/keystone → day-count only, ADR 0010)
 
