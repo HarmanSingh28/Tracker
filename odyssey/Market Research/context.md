@@ -743,6 +743,24 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — Daily focus totals only, chart labels and cards
+
+Owner: remove the session list and stop recording individual session lengths.
+`addFocusLog` now upserts one row keyed by user and date; `focusHoursByDate`
+prefers that daily row over older per-session rows, so legacy data is left in
+place but can never be counted twice. The hourly chart and session list are
+gone. Week/Month charts now carry right-side y-axis values derived from the
+visible maximum, a theme-coloured target line at 80% of plot height, a legend
+with target and achieved, and a detail card on tap or drag across bars. Day
+shows today's total.
+
+**Gates:** `npm run verify` EXIT 0 — 56 suites / 715 tests, lint 0 errors /
+69 warnings. Browser: a seeded daily row of 60m plus legacy 25+35 rows read as
+1h (no double count) with no session rows; ticks `1h, 0.8h, 0.5h, 0.3h, 0h`;
+target line at `top: 20%` with the primary border; legend `target 1.5h ·
+achieved 1h`; click produced a card for 11-25, drag for 11-28; 0 console
+errors. No device check.
+
 ### 2026-11-24 — P8F-3 shipped: focus progress (focus half)
 
 Owner approved a focus-only scope. The Focus page now has Day / Week / Month
@@ -1031,8 +1049,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-3 SHIPPED, focus half only):** Focus page progress with Day/Week/Month views, hourly chart, session list and reused goal editor; all values derived from measured logs with live updates. Reels half still gated on P8F-5/BP-1. PERF-21, PERF-20 and S26 remain SHIPPED.
-- **HEAD:** `e62e370b` before this commit (PERF-21 stretch-proof fallback).
+- **2026-11-24 (P8F-3 refined, still SHIPPED):** One focus total row per day, no session list or hourly chart; weekly/monthly chart has dynamic right-side values, a theme target line at 80% height and tap/drag detail cards. Legacy session rows remain stored but are ignored for days with a daily total. Web-only.
+- **HEAD:** `55d741df` before this commit (P8F-3 focus progress).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `P8F-6` (daily reel limit) and `P8F-7` (counting-health banner) both wait on counting; `P8F-4`/`P8F-5`/`BP-1`/`P8F-8` are still gated on the Accessibility-policy ADR. The next buildable Phase 8 work is the reels half of `P8F-3` once that ADR lands. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 1/5 — P8F-3 is queued; four more before the owner runs `/verify`.

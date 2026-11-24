@@ -1,11 +1,11 @@
 /**
  * E7: the measured focus-time ledger (ADR 0012) and its pure readers.
  *
- * One row per finished session portion; a day's hours are the SUM of its rows.
- * The writers only ever append, so a paused/resumed session cannot double count.
+ * One row per DAY, keyed by user and date, holding the day's measured total.
+ * Older builds wrote one row per session portion; those rows are still counted
+ * for days that have no daily row, but new sessions only add to the daily row.
  */
 
-import { v4 as uuidv4 } from "uuid";
 import { db, type FocusLog } from "@/lib/db";
 import { addDays } from "./habit-lifecycle";
 import { localDateStr } from "./shared-clock";
@@ -21,18 +21,26 @@ export interface FocusLogInput {
   blockId?: string;
 }
 
+/** Stable key for the one total row a user has on a given day. */
+export const DAILY_FOCUS_ID_PREFIX = "day_";
+export function focusLogIdForDay(userId: string, date: string): string {
+  return `${DAILY_FOCUS_ID_PREFIX}${userId}_${date}`;
+}
+
 export async function addFocusLog(input: FocusLogInput): Promise<void> {
   if (!Number.isFinite(input.minutes) || input.minutes <= 0) return;
+  const id = focusLogIdForDay(input.userId, input.date);
+  const existing = await db.focusLogs.get(id);
   const log: FocusLog = {
-    id: uuidv4(),
+    id,
     userId: input.userId,
     date: input.date,
-    minutes: Math.round(input.minutes),
-    habitId: input.habitId,
-    blockId: input.blockId,
+    minutes: (existing?.minutes ?? 0) + Math.round(input.minutes),
+    habitId: input.habitId ?? existing?.habitId,
+    blockId: input.blockId ?? existing?.blockId,
     loggedAt: new Date().toISOString(),
   };
-  await db.focusLogs.add(log);
+  await db.focusLogs.put(log);
   if (typeof window !== "undefined") window.dispatchEvent(new Event(FOCUS_LOGGED_EVENT));
 }
 
@@ -49,11 +57,18 @@ export function weekDates(dateStr: string): string[] {
   return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
 }
 
-/** Summed focus minutes per date, converted to hours. */
+/** Summed focus minutes per date, converted to hours. A daily total row wins
+ * over older per-session rows so the same day is never counted twice. */
 export function focusHoursByDate(logs: FocusLog[]): Record<string, number> {
   const totals: Record<string, number> = {};
+  const hasDailyRow = new Set(
+    logs
+      .filter((log) => log.id.startsWith(DAILY_FOCUS_ID_PREFIX))
+      .map((log) => `${log.userId}_${log.date}`)
+  );
   for (const log of logs) {
     if (!Number.isFinite(log.minutes) || log.minutes <= 0) continue;
+    if (hasDailyRow.has(`${log.userId}_${log.date}`) && !log.id.startsWith(DAILY_FOCUS_ID_PREFIX)) continue;
     totals[log.date] = (totals[log.date] ?? 0) + log.minutes / 60;
   }
   return totals;
@@ -84,19 +99,6 @@ export function focusBarSeries(logs: FocusLog[], todayStr: string): FocusBarPoin
     });
   }
   return points;
-}
-
-/** Minutes recorded in each local hour of one day, from real session logs. */
-export function focusHourlyMinutes(logs: FocusLog[], dateStr: string): number[] {
-  const minutesByHour = Array.from({ length: 24 }, () => 0);
-  for (const log of logs) {
-    if (log.date !== dateStr || !Number.isFinite(log.minutes) || log.minutes <= 0) continue;
-    const at = new Date(log.loggedAt);
-    const hour = Number.isNaN(at.getTime()) ? -1 : at.getHours();
-    if (hour < 0 || hour > 23) continue;
-    minutesByHour[hour] += log.minutes;
-  }
-  return minutesByHour;
 }
 
 /** Every local date in the month containing `dateStr`. */

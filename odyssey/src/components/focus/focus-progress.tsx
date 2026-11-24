@@ -1,12 +1,11 @@
 "use client";
 
-/** P8F-3: focus progress on the Focus page, from measured session logs only. */
+/** P8F-3: daily focus totals on the Focus page, from measured session time. */
 
 import { useMemo, useState } from "react";
 import type { FocusLog } from "@/lib/db";
 import { useSharedClock, localDateStr } from "@/lib/utils/shared-clock";
 import {
-  focusHourlyMinutes,
   focusHoursByDate,
   formatFocusHours,
   monthDates,
@@ -14,8 +13,7 @@ import {
   type FocusBarPoint,
 } from "@/lib/utils/focus-time";
 import { formatGoalOption } from "@/lib/utils/focus-timer";
-import { FocusHoursBarChart } from "@/components/stats/focus-hours-bar-chart";
-import { FocusHourlyChart } from "./focus-hourly-chart";
+import { FocusProgressChart } from "./focus-progress-chart";
 
 type ProgressView = "day" | "week" | "month";
 const VIEWS: Array<{ id: ProgressView; label: string }> = [
@@ -23,21 +21,6 @@ const VIEWS: Array<{ id: ProgressView; label: string }> = [
   { id: "week", label: "Week" },
   { id: "month", label: "Month" },
 ];
-
-function SessionRow({ log }: { log: FocusLog }) {
-  const at = new Date(log.loggedAt);
-  const time = Number.isNaN(at.getTime())
-    ? ""
-    : ` · ${at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
-  return (
-    <li className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-surface-container-low text-xs">
-      <span className="text-on-surface-variant tabular-nums truncate">
-        {log.date.slice(5)}{time}
-      </span>
-      <span className="font-bold text-on-surface tabular-nums shrink-0">{log.minutes}m</span>
-    </li>
-  );
-}
 
 export function FocusProgress({
   logs,
@@ -67,14 +50,6 @@ export function FocusProgress({
       shortLabel: date.slice(5).replace("-", "/"),
     }));
   }, [logs, dates]);
-  const sessions = useMemo(
-    () => logs
-      .filter((log) => dates.includes(log.date))
-      .slice()
-      .sort((a, b) => b.loggedAt.localeCompare(a.loggedAt)),
-    [logs, dates]
-  );
-  const hourly = useMemo(() => focusHourlyMinutes(logs, todayStr), [logs, todayStr]);
 
   return (
     <section className="bg-surface-container-lowest rounded-2xl border border-outline/10 p-4 shadow-sm space-y-4">
@@ -113,22 +88,16 @@ export function FocusProgress({
         ))}
       </div>
 
-      {view === "day" ? <FocusHourlyChart minutes={hourly} /> : <FocusHoursBarChart points={points} />}
-
-      <div className="space-y-2">
-        <h3 className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-          Sessions
-        </h3>
-        {sessions.length === 0 ? (
-          <p className="text-xs text-on-surface-variant rounded-xl bg-surface-container-low px-3 py-4 text-center">
-            no focus time recorded yet
-          </p>
-        ) : (
-          <ul className="space-y-1.5">
-            {sessions.map((log) => <SessionRow key={log.id} log={log} />)}
-          </ul>
-        )}
-      </div>
+      {view === "day" ? (
+        <div className="rounded-xl bg-surface-container-low px-4 py-5 text-center">
+          <span className="text-3xl font-extrabold tabular-nums text-on-surface">
+            {formatFocusHours(totalHours)}
+          </span>
+          <p className="mt-1 text-[11px] text-on-surface-variant">focused today</p>
+        </div>
+      ) : (
+        <FocusProgressChart points={points} targetHours={targetMin / 60} />
+      )}
     </section>
   );
 }

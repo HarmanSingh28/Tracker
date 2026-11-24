@@ -2,8 +2,8 @@ import { describe, it, expect } from "vitest";
 import type { FocusLog } from "@/lib/db";
 import {
   focusBarSeries,
-  focusHourlyMinutes,
   focusHoursByDate,
+  focusLogIdForDay,
   formatFocusHours,
   monthDates,
   weekDates,
@@ -56,19 +56,19 @@ describe("E7  -  measured focus time", () => {
     expect(formatFocusHours(2.5)).toBe("2.5h");
   });
 
-  it("places sessions in their local hour for the day chart", () => {
-    const at = (hour: number) => new Date(2026, 10, 20, hour, 30).toISOString();
+  it("uses the daily total row and ignores older per-session rows for that day", () => {
+    const dailyId = focusLogIdForDay("u1", "2026-11-20");
     const rows: FocusLog[] = [
-      { ...log("2026-11-20", 25), loggedAt: at(9) },
-      { ...log("2026-11-20", 35, "later"), loggedAt: at(9) },
-      { ...log("2026-11-20", 10, "other"), loggedAt: at(14) },
-      { ...log("2026-11-19", 60, "other day"), loggedAt: at(9) },
+      log("2026-11-20", 60, dailyId),
+      log("2026-11-20", 25),
+      log("2026-11-20", 35, "later"),
+      log("2026-11-19", 30, "legacy only"),
     ];
-    const hours = focusHourlyMinutes(rows, "2026-11-20");
-    expect(hours).toHaveLength(24);
-    expect(hours[9]).toBe(60);
-    expect(hours[14]).toBe(10);
-    expect(hours.reduce((a, b) => a + b, 0)).toBe(70);
+    expect(focusHoursByDate(rows)).toEqual({ "2026-11-20": 1, "2026-11-19": 0.5 });
+  });
+
+  it("uses a stable per-user per-day key", () => {
+    expect(focusLogIdForDay("u1", "2026-11-20")).toBe("day_u1_2026-11-20");
   });
 
   it("lists every date in the month, including a non-leap February", () => {
