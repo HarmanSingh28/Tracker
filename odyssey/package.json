@@ -12,6 +12,7 @@
     "verify": "npm run typecheck && npm run lint && npm run test && npm run build",
     "postinstall": "git config core.hooksPath .githooks",
     "plan": "node scripts/plan.js",
+    "context:size": "node scripts/context-size.js",
     "measure-bundle": "node scripts/measure-bundle.js",
     "analyze": "next experimental-analyze --output",
     "measure-routes": "node scripts/measure-routes.js",

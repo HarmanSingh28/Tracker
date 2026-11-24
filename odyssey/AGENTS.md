@@ -12,7 +12,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # ⚠️ MANDATORY: Read `Market Research/context.md` FIRST, then `main_plan.md` sections 0–2.5
 
-**`Market Research/context.md` is the entry point for every session** (~800 lines).
+**`Market Research/context.md` is the entry point for every session** — and it never grows
+past **30,000 tokens** (`npm run context:size`; rule 29).
 It carries the product brief, stack, routes, data model, environment quirks,
 durable learnings and the live task state, so you never have to ask for context
 you could have read.
@@ -33,10 +34,10 @@ you found wrong, and a §10 overwrite (working tree / HEAD / next feature — §
 ONE live entry, never history).
 Protocol in `context.md` §0.2. `context.md` never holds feature status.
 
-**Session log is a rolling window** — the newest ~6 entries live in `context.md`
-§9; older historical entries are preserved directly in Hindsight memory.
-Store durable learnings in Hindsight (see the memory section below);
-recall from it instead of maintaining archive log files.
+**Session log compresses by age** (rule 29): the newest 3 entries stay verbatim, the next
+5 are cut to 2–3 lines, and anything older is evicted to Hindsight memory. Store the
+learning in Hindsight (see the memory section below) and recall it instead of maintaining
+archive log files. `npm run context:size` reports the standing budget.
 
 `main_plan.md` is the single source of truth for what gets built, in what order,
 and its status. Read it before starting any task. It contains:
@@ -191,6 +192,29 @@ selector does not.
 lives read-only outside the workspace at `%USERPROFILE%\Downloads\ponytail`. Rule 3 already
 encodes its reuse ladder. Source: `.agents\rules\ponytail.md`.
 
+### 29 — the `context.md` budget (adopted 2026-11-24)
+
+29. **`context.md` never exceeds 30,000 tokens.** `npm run context:size` measures it
+    (conservative estimate: chars ÷ 3.5 — the usual ÷ 4 undercounts markdown by ~12%
+    here) and exits 1 over budget. It stays under by
+    **compressing as it grows, by age** — not in one emergency pass once it is at 60K:
+    - **Protected, never shortened for size:** §0–§8 and §10 — reference facts and binding
+      rules. Corrected when wrong, nothing else. A shorter version of a fact is a worse one.
+    - **A §9 entry that holds a permanent rule, an ADR decision, or a data-loss/security bug
+      and its real fix** is promoted into its home section **first** (§3 / §4 / §7 in
+      `context.md`, or a rule in this file), and only then may the entry shrink. The rule
+      outlives the story that produced it.
+    - **Newest 3 entries: verbatim.** The next session needs the detail — exact gate counts,
+      the file that broke, the trap that cost the hour.
+    - **Next 5: 2–3 lines** — what shipped (ID), the one non-obvious fact, the gate result.
+    - **Older than that: one ledger line here, full text deleted here.** Each evicted entry
+      leaves `date — ID — what happened` in the §9 ledger; the full text is retained in
+      Hindsight (or, until that works, in `git log` — the pre-compression file is in HEAD).
+      No archive file, and no entry silently disappears.
+    The compression runs **inside the §0.2 write-back, in the same commit as the code**. A
+    commit that leaves the file over budget is not done, and "I'll trim the log next time"
+    is exactly how it reached 58 entries and 45K tokens.
+
 ### The commit sequence — order matters
 
 No exceptions, no "I'll do the docs at the end". A commit is the boundary of a feature,
@@ -207,7 +231,8 @@ and both documents describe that feature.
 The pre-commit hook (`.githooks/pre-commit`, wired by `npm run postinstall`) runs
 `node scripts/plan.js check` and **blocks** a commit that touches app code but
 updates neither the plan nor `context.md`, or whose generated index is stale.
-Bypass with `--no-verify` only for genuinely docs-exempt commits (comment-only
+Step 4 ends with `npm run context:size` — a green budget is part of the write-back
+(rule 29), not an optional audit. Bypass with `--no-verify` only for genuinely docs-exempt commits (comment-only
 fixes) and say so in the message.
 
 If step 3 or 4 is skipped the feature is **in progress**, not done — the same status an

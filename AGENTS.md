@@ -18,7 +18,8 @@ odyssey work. It is the only copy; this file only orients you.
 
 ## The 60-second version
 
-- **Read first:** `odyssey/Market Research/context.md` (~800 lines), then
+- **Read first:** `odyssey/Market Research/context.md` (≤30K tokens — it is compressed
+  by age, §0.4), then
   `odyssey/main_plan.md` **§0–§2.5 only** (rules + generated feature index).
   Full specs live in `odyssey/plans/phase-*.md` — read only the phase file of
   the feature you are working on.
