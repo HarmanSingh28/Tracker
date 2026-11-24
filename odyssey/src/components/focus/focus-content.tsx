@@ -13,7 +13,9 @@ import {
   DEFAULT_FOCUS_CONFIG,
   focusMinutesFromElapsed,
   formatGoalOption,
+  isValidFocusConfig,
   type FocusConfig,
+  type FocusMode,
 } from "@/lib/utils/focus-timer";
 import {
   hasNativeFocusSession,
@@ -32,6 +34,33 @@ import { HabitSessionConnectSheet } from "@/components/habits/habit-session-conn
 const TARGET_KEY = "odyssey_focus_daily_target_minutes";
 const GOAL_PROMPTED_KEY = "odyssey_focus_goal_prompted";
 const LINK_KEY = "odyssey_focus_linked_habit";
+const LAST_CONFIG_KEY = "odyssey_focus_last_config";
+
+function readLastFocusConfig(): FocusConfig | null {
+  try {
+    const raw = readString(LAST_CONFIG_KEY, "");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<FocusConfig>;
+    const mode: FocusMode | null =
+      parsed.mode === "timer" || parsed.mode === "stopwatch" || parsed.mode === "pomodoro"
+        ? parsed.mode
+        : null;
+    if (!mode) return null;
+    const config: FocusConfig = {
+      mode,
+      focusMin: typeof parsed.focusMin === "number" ? parsed.focusMin : DEFAULT_FOCUS_CONFIG.focusMin,
+      breakMin: typeof parsed.breakMin === "number" ? parsed.breakMin : DEFAULT_FOCUS_CONFIG.breakMin,
+      breakCount: typeof parsed.breakCount === "number" ? parsed.breakCount : DEFAULT_FOCUS_CONFIG.breakCount,
+    };
+    return isValidFocusConfig(config) ? config : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLastFocusConfig(config: FocusConfig) {
+  writeString(LAST_CONFIG_KEY, JSON.stringify(config));
+}
 
 /** P8F-2: the Focus page, built from the owner's Stitch project HTML. */
 export function FocusContent() {
@@ -41,10 +70,12 @@ export function FocusContent() {
   const restored = sessionAtMount.running;
   const restoredMode: NativeFocusMode = sessionAtMount.mode;
   const restoredFocusMin = Math.max(1, Math.round(sessionAtMount.durationMs / 60_000));
-  const [config, setConfig] = useState<FocusConfig>(() => restored
-    ? { ...DEFAULT_FOCUS_CONFIG, mode: restoredMode, focusMin: restoredFocusMin }
-    : DEFAULT_FOCUS_CONFIG
-  );
+  const [config, setConfig] = useState<FocusConfig>(() => {
+    if (restored) {
+      return { ...DEFAULT_FOCUS_CONFIG, mode: restoredMode, focusMin: restoredFocusMin };
+    }
+    return readLastFocusConfig() ?? DEFAULT_FOCUS_CONFIG;
+  });
   const [setupOpen, setSetupOpen] = useState(false);
   // First visit with no focus goal opens the dialog immediately. The "prompted"
   // flag makes it first-visit-only: picking "Not selected" is a real answer and
@@ -146,6 +177,7 @@ export function FocusContent() {
   const start = (next: FocusConfig) => {
     const now = Date.now();
     setConfig(next);
+    writeLastFocusConfig(next);
     setSetupOpen(false);
     setBankedMs(0);
     setStartAt(now);
@@ -288,7 +320,16 @@ export function FocusContent() {
         </button>
       </section>
 
-      <FocusSetupSheet open={setupOpen} config={config} onStart={start} onClose={() => setSetupOpen(false)} />
+      <FocusSetupSheet
+        open={setupOpen}
+        config={config}
+        onStart={start}
+        onClose={() => setSetupOpen(false)}
+        onConfigChange={(next) => {
+          setConfig(next);
+          writeLastFocusConfig(next);
+        }}
+      />
       <DailyTargetModal open={targetOpen} value={targetMin} onSave={saveTarget} onClose={() => setTargetOpen(false)} />
       {complete ? (
         <FocusCompleteModal open from={complete.from} to={complete.to} target={targetMin} minutes={complete.minutes} onClose={() => setComplete(null)} />

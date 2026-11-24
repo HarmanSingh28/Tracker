@@ -27,11 +27,13 @@ export function FocusSetupSheet({
   config,
   onStart,
   onClose,
+  onConfigChange,
 }: {
   open: boolean;
   config: FocusConfig;
   onStart: (config: FocusConfig) => void;
   onClose: () => void;
+  onConfigChange?: (config: FocusConfig) => void;
 }) {
   const [draft, setDraft] = useState<FocusConfig>(config);
   const [phase, setPhase] = useState<"idle" | "closing" | "opening">("idle");
@@ -48,9 +50,11 @@ export function FocusSetupSheet({
     if (switchTimer.current !== null) window.clearTimeout(switchTimer.current);
     // 200ms matches .modal-sheet-out; 320ms matches .modal-sheet-in.
     switchTimer.current = window.setTimeout(() => {
-      setDraft(mode === "pomodoro"
+      const next = mode === "pomodoro"
         ? { ...draft, mode, focusMin: 25, breakMin: 5 }
-        : { ...draft, mode });
+        : { ...draft, mode };
+      setDraft(next);
+      onConfigChange?.(next);
       setPhase("opening");
       switchTimer.current = window.setTimeout(() => setPhase("idle"), 340);
     }, 200);
