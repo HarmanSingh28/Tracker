@@ -743,6 +743,17 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — Reclaim back arrow moved and Daily pill removed
+
+Owner: remove the last Daily pill and the small app icon/name row on detail,
+and put the back arrow above the Analytics/Reclaim tabs instead. The arrow now
+appears only while an app detail is open and returns to the app list.
+
+**Gates:** `npm run verify` EXIT 0 - 56 suites / 717 tests, lint 0 errors /
+69 warnings. Browser at 390: no Daily pill on the list, no back arrow there;
+on detail the arrow's bottom is above the tab row and tapping it restores the
+list and hides the arrow; 0 console errors. No device check.
+
 ### 2026-11-24 — Reclaim chrome trimmed further
 
 Owner: remove the Help buttons, the Weekly option (Daily only), the "Usage
@@ -1187,8 +1198,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-11/P8F-12 trimmed, still SHIPPED):** Reclaim shows Daily only, no Help buttons, no Usage Stats title, no detail Daily dropdown or name/Help header; list and detail navigation and app categories remain.
-- **HEAD:** `497e06b6` before this commit (Reclaim rebuilt from owner images).
+- **2026-11-24 (P8F-11 trimmed, still SHIPPED):** Daily pill and detail app icon/name row removed; back arrow sits above the Analytics/Reclaim tabs while an app detail is open. Web-only.
+- **HEAD:** `484b3799` before this commit (Reclaim chrome trimmed).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 5/5 — run `/verify` to batch-audit P8F-3, P8F-10, P8F-5, P8F-11 and P8F-12, then clear the queue.

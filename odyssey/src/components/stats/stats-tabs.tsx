@@ -3,6 +3,7 @@
 /** P8F-11: swipeable tabs on the Stats screen. Both screens stay mounted. */
 
 import { useRef, useState } from "react";
+import { ChevronLeft } from "lucide-react";
 import { StatsContent } from "./stats-content";
 import { ReclaimContent } from "./reclaim-content";
 
@@ -14,6 +15,7 @@ const TABS: Array<{ id: StatsTab; label: string }> = [
 
 export function StatsTabs() {
   const [tab, setTab] = useState<StatsTab>("analytics");
+  const [detailApp, setDetailApp] = useState<string | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
   const onTouchStart = (event: React.TouchEvent) => {
@@ -33,6 +35,18 @@ export function StatsTabs() {
 
   return (
     <div className="flex-1 flex flex-col" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      {detailApp && tab === "reclaim" && (
+        <div className="w-full max-w-xl mx-auto px-4 pt-2">
+          <button
+            type="button"
+            onClick={() => setDetailApp(null)}
+            aria-label="Back to usage list"
+            className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5 text-on-surface" />
+          </button>
+        </div>
+      )}
       <div className="w-full max-w-xl mx-auto px-4 mt-2">
         <div
           className="flex items-center gap-5 overflow-x-auto py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
@@ -61,7 +75,7 @@ export function StatsTabs() {
         <StatsContent />
       </div>
       <div className={tab === "reclaim" ? "flex-1 flex flex-col touch-pan-y" : "hidden"} aria-hidden={tab !== "reclaim"}>
-        <ReclaimContent />
+        <ReclaimContent selected={detailApp} onSelect={setDetailApp} />
       </div>
     </div>
   );

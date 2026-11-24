@@ -5,7 +5,7 @@
 
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, Search, Minus, Plus,
+  ChevronDown, ChevronLeft, ChevronRight, Search, Minus, Plus,
   Camera, Globe, MessageCircle, BookOpen, PlaySquare, CalendarDays, ShoppingBag, Phone, RotateCcw,
 } from "lucide-react";
 import { readString, writeString } from "@/lib/utils/logger";
@@ -77,11 +77,16 @@ function Chart({ tall }: { tall: boolean }) {
   );
 }
 
-export function ReclaimContent() {
+export function ReclaimContent({
+  selected,
+  onSelect,
+}: {
+  selected: string | null;
+  onSelect: (app: string | null) => void;
+}) {
   const [settings, setSettings] = useState(loadSettings);
   const [filter, setFilter] = useState("All apps");
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
 
   const save = (next: Record<string, Setting>) => {
     setSettings(next);
@@ -96,7 +101,6 @@ export function ReclaimContent() {
   const setting = selected ? settings[selected] : null;
 
   if (app && setting) {
-    const Icon = app.Icon;
     const cycle = () => {
       const next = CATEGORIES[(CATEGORIES.indexOf(setting.category) + 1) % CATEGORIES.length];
       save({ ...settings, [app.id]: { ...setting, category: next } });
@@ -107,13 +111,6 @@ export function ReclaimContent() {
     };
     return (
       <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-5">
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={() => setSelected(null)} aria-label="Back to usage list" className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center cursor-pointer">
-            <ArrowLeft className="w-5 h-5 text-on-surface" />
-          </button>
-          <span className="w-9 h-9 rounded-xl bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
-        </div>
-
         <div className="text-center space-y-1">
           <p className="text-4xl font-extrabold tabular-nums text-on-surface">-- h -- m</p>
           <div className="flex items-center justify-center gap-4 text-xs text-on-surface-variant">
@@ -154,7 +151,6 @@ export function ReclaimContent() {
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-4">
-      <div className="flex justify-center"><span className="px-5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold">Daily</span></div>
       <div className="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
         {["All apps", "Distracting", "Productive", "Others"].map((item) => (
           <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item}
@@ -188,7 +184,7 @@ export function ReclaimContent() {
           const Icon = item.Icon;
           const value = settings[item.id];
           return (
-            <button key={item.id} type="button" onClick={() => setSelected(item.id)} className="w-full flex items-center justify-between gap-3 rounded-2xl bg-surface-container-low p-3 cursor-pointer text-left">
+            <button key={item.id} type="button" onClick={() => onSelect(item.id)} className="w-full flex items-center justify-between gap-3 rounded-2xl bg-surface-container-low p-3 cursor-pointer text-left">
               <span className="flex items-center gap-3 min-w-0">
                 <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
                 <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{item.label}</span><span className="flex items-center gap-1.5 text-[10px] text-on-surface-variant"><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
