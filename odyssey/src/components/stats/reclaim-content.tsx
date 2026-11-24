@@ -10,7 +10,7 @@ import {
   Camera, Globe, MessageCircle, BookOpen, PlaySquare, CalendarDays, ShoppingBag, Phone, RotateCcw,
   type LucideIcon,
 } from "lucide-react";
-import { DrumWheel } from "@/components/focus/drum-wheel";
+import { LimitModal, formatLimit } from "./limit-modal";
 import { readString, writeString } from "@/lib/utils/logger";
 import { readInstalledApps, type InstalledApp } from "@/lib/utils/android-bridge";
 
@@ -18,9 +18,6 @@ type Category = "Distracting" | "Need Friction" | "Useful";
 type Setting = { category: Category; limit: number };
 const CATEGORIES: Category[] = ["Distracting", "Need Friction", "Useful"];
 const SETTINGS_KEY = "odyssey_reclaim_app_settings";
-const LIMIT_VALUES = Array.from({ length: 60 }, (_, index) => (index + 1) * 5);
-const formatLimit = (minutes: number) =>
-  minutes < 60 ? `${minutes}m` : minutes % 60 === 0 ? `${minutes / 60}h` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
 const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const INITIAL: Record<string, Category> = { whatsapp: "Need Friction", youtube: "Distracting", chrome: "Need Friction" };
 const ICONS: Record<string, LucideIcon> = {
@@ -156,6 +153,7 @@ function UsageDetail({
   onLimit: (minutes: number) => void;
 }) {
   const [showCategories, setShowCategories] = useState(false);
+  const [limitOpen, setLimitOpen] = useState(false);
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-5">
       <div className="text-center space-y-1">
@@ -191,12 +189,23 @@ function UsageDetail({
           )}
         </div>
         {setting.category === "Distracting" && (
-          <div className="mt-2 rounded-2xl bg-surface-container-low border border-outline/10 p-3">
-            <p className="mb-1 text-center text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Daily limit</p>
-            <DrumWheel label="Daily limit" values={LIMIT_VALUES} value={setting.limit} onChange={onLimit} compact formatValue={formatLimit} />
+          <div className="mt-2 flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3">
+            <div>
+              <p className="text-[11px] text-on-surface-variant">Daily limit</p>
+              <p className="text-sm font-bold tabular-nums text-on-surface">{formatLimit(setting.limit)}</p>
+            </div>
+            <button type="button" onClick={() => setLimitOpen(true)} aria-label={`Edit daily limit for ${app.label}`} className="px-3 py-1.5 rounded-full bg-surface-container text-primary text-xs font-semibold cursor-pointer">
+              Edit
+            </button>
           </div>
         )}
         {setting.category === "Need Friction" && <p className="text-xs text-on-surface-variant">30 second wait before launch</p>}
+        <LimitModal
+          open={limitOpen}
+          value={setting.limit}
+          onSave={(minutes) => { onLimit(minutes); setLimitOpen(false); }}
+          onClose={() => setLimitOpen(false)}
+        />
       </section>
       <section className="space-y-2">
         <h3 className="text-sm font-bold text-on-surface">Manage Blocks</h3>
