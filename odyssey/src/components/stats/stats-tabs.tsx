@@ -70,10 +70,16 @@ export function StatsTabs() {
   };
 
   const panelClass = (id: StatsTab) => {
-    if (!transition) return id === tab ? "" : "hidden";
+    if (!transition) return id === tab ? "touch-pan-y" : "hidden";
     const forward = TABS.indexOf(transition.to) > TABS.indexOf(transition.from);
-    if (id === transition.from) return forward ? "nav-slide-out-left" : "nav-slide-out-right";
-    if (id === transition.to) return forward ? "nav-slide-in-right" : "nav-slide-in-left";
+    if (id === transition.from) {
+      return `absolute inset-x-0 top-0 z-10 pointer-events-none ${
+        forward ? "nav-slide-out-left" : "nav-slide-out-right"
+      }`;
+    }
+    if (id === transition.to) {
+      return `touch-pan-y ${forward ? "nav-slide-in-right" : "nav-slide-in-left"}`;
+    }
     return "hidden";
   };
 
@@ -113,11 +119,11 @@ export function StatsTabs() {
           ))}
         </div>
       </div>
-      <div className="relative flex-1 overflow-hidden">
-        <div className={`absolute inset-0 overflow-y-auto touch-pan-y ${panelClass("analytics")}`} aria-hidden={tab !== "analytics"}>
+      <div className="relative flex flex-col overflow-hidden">
+        <div className={panelClass("analytics")} aria-hidden={tab !== "analytics"}>
           <StatsContent />
         </div>
-        <div className={`absolute inset-0 overflow-y-auto touch-pan-y ${panelClass("reclaim")}`} aria-hidden={tab !== "reclaim"}>
+        <div className={panelClass("reclaim")} aria-hidden={tab !== "reclaim"}>
           <ReclaimContent selected={detailApp} phase={detailPhase} onSelect={openApp} />
         </div>
       </div>

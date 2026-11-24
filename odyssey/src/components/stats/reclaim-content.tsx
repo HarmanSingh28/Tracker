@@ -215,9 +215,18 @@ export function ReclaimContent({
     const detail = <UsageDetail app={app} setting={setting} onCycle={cycle} onStep={step} />;
     if (phase !== "idle") {
       return (
-        <div className="relative flex-1 overflow-hidden">
-          <div className={`absolute inset-0 overflow-y-auto ${phase === "open" ? "nav-slide-out-left" : "nav-slide-in-left"}`}>{list}</div>
-          <div className={`absolute inset-0 overflow-y-auto ${phase === "open" ? "nav-slide-in-right" : "nav-slide-out-right"}`}>{detail}</div>
+        <div className="relative flex flex-col overflow-hidden">
+          {phase === "open" ? (
+            <>
+              <div className="absolute inset-x-0 top-0 z-10 pointer-events-none nav-slide-out-left">{list}</div>
+              <div className="nav-slide-in-right">{detail}</div>
+            </>
+          ) : (
+            <>
+              <div className="absolute inset-x-0 top-0 z-10 pointer-events-none nav-slide-out-right">{detail}</div>
+              <div className="nav-slide-in-left">{list}</div>
+            </>
+          )}
         </div>
       );
     }

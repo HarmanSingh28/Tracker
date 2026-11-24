@@ -743,6 +743,20 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — Stats page collapse fixed
+
+Owner: Stats was not working. The slide animation had put both tab panels in
+absolute-positioned wrappers, but the parent has auto height, so each panel
+computed to height 0 and every screen was clipped. The active panel now stays
+in normal document flow at its content height; only the outgoing panel is
+absolute for the 300ms slide, so the page scrolls and both tabs render.
+
+**Gates:** `npm run verify` EXIT 0 - 56 suites / 717 tests, lint 0 errors /
+69 warnings. Browser at 390: Analytics panel height 823px, Reclaim 1393px,
+document scrollHeight 1067 to 1637 across tabs, slide classes still present
+during the change, detail and back both work, 0 console errors. No device
+check.
+
 ### 2026-11-24 — P8F-13 shipped and slide transitions added
 
 Owner: the Reclaim app list should follow the apps installed on the phone, and
@@ -1216,8 +1230,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-13 SHIPPED, P8F-11/P8F-12 refined):** Reclaim uses installed phone apps via a bridge with a browser fallback; tab and list/detail navigation slide directionally; app categories and limits persist by package id. `main_plan.md` §13 records the remaining work. Web + native bridge, APK 1.5.3.
-- **HEAD:** `67e28742` before this commit (back arrow above Stats tabs).
+- **2026-11-24 (Stats fix, still SHIPPED):** Animated tab panels no longer collapse to zero height; active panel stays in flow, outgoing overlays for the slide. Web-only.
+- **HEAD:** `76dfbc9b` before this commit (installed apps and slide transitions).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 6/5 — run `/verify` to batch-audit P8F-3, P8F-10, P8F-5, P8F-11, P8F-12 and P8F-13, then clear the queue.
