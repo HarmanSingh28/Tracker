@@ -743,6 +743,21 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — Chart axis and target line refined
+
+Owner: move y values to the left, use the greatest integer below each calculated
+value, and do not hard-code the target line. The axis now starts at the value
+that puts the target at 80% of plot height (`target / 0.8`) and grows when a
+bar exceeds it, so the line moves down with the left-side labels. Ticks are
+floored whole hours. The line is dashed in the theme's primary colour with a
+small bordered target label; tap and drag cards still work.
+
+**Gates:** `npm run verify` EXIT 0 — 56 suites / 716 tests, lint 0 errors /
+69 warnings. Browser: 90m target with no large bar gave left labels `1h, 0h`
+and the line at `top: 20%` (80% height), dashed with a solid-bordered chip;
+after adding a 3h day, labels became `3h, 2h, 1h, 0h` and the line moved to
+`top: 50%`; click card still appeared; 0 console errors. No device check.
+
 ### 2026-11-24 — Daily focus totals only, chart labels and cards
 
 Owner: remove the session list and stop recording individual session lengths.
@@ -1049,8 +1064,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-3 refined, still SHIPPED):** One focus total row per day, no session list or hourly chart; weekly/monthly chart has dynamic right-side values, a theme target line at 80% height and tap/drag detail cards. Legacy session rows remain stored but are ignored for days with a daily total. Web-only.
-- **HEAD:** `55d741df` before this commit (P8F-3 focus progress).
+- **2026-11-24 (P8F-3 chart refined, still SHIPPED):** Left-side integer hour labels, axis scaled so the target line starts at 80% and drops when bars exceed it, dashed themed line with bordered target label. Web-only.
+- **HEAD:** `612239bf` before this commit (daily focus totals and chart).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `P8F-6` (daily reel limit) and `P8F-7` (counting-health banner) both wait on counting; `P8F-4`/`P8F-5`/`BP-1`/`P8F-8` are still gated on the Accessibility-policy ADR. The next buildable Phase 8 work is the reels half of `P8F-3` once that ADR lands. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 1/5 — P8F-3 is queued; four more before the owner runs `/verify`.

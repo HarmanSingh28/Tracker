@@ -101,6 +101,19 @@ export function focusBarSeries(logs: FocusLog[], todayStr: string): FocusBarPoin
   return points;
 }
 
+/** Axis values and target-line position for the focus chart. The axis starts
+ * at the value that puts the target at 80% height, and grows when bars exceed
+ * it, which moves the target line down with the left-side labels. */
+export function focusChartAxis(targetHours: number, maxBarHours: number) {
+  const max = Math.max(1, targetHours > 0 ? targetHours / 0.8 : 0, maxBarHours);
+  const top = Math.floor(max);
+  const step = Math.max(1, Math.ceil(top / 4));
+  const ticks: number[] = [];
+  for (let value = top; value >= 0; value -= step) ticks.push(value);
+  if (ticks[ticks.length - 1] !== 0) ticks.push(0);
+  return { max, ticks, linePercent: max > 0 ? (targetHours / max) * 100 : 0 };
+}
+
 /** Every local date in the month containing `dateStr`. */
 export function monthDates(dateStr: string): string[] {
   const [year, month] = dateStr.split("-").map(Number);

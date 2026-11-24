@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { FocusLog } from "@/lib/db";
 import {
   focusBarSeries,
+  focusChartAxis,
   focusHoursByDate,
   focusLogIdForDay,
   formatFocusHours,
@@ -69,6 +70,18 @@ describe("E7  -  measured focus time", () => {
 
   it("uses a stable per-user per-day key", () => {
     expect(focusLogIdForDay("u1", "2026-11-20")).toBe("day_u1_2026-11-20");
+  });
+
+  it("scales the chart axis so the target starts at 80 percent and drops when bars exceed it", () => {
+    const small = focusChartAxis(1.5, 1);
+    expect(small.max).toBeCloseTo(1.875);
+    expect(small.ticks).toEqual([1, 0]);
+    expect(small.linePercent).toBeCloseTo(80);
+
+    const large = focusChartAxis(1.5, 3);
+    expect(large.max).toBe(3);
+    expect(large.ticks).toEqual([3, 2, 1, 0]);
+    expect(large.linePercent).toBe(50);
   });
 
   it("lists every date in the month, including a non-leap February", () => {

@@ -1,10 +1,10 @@
 "use client";
 
-/** P8F-3: daily focus bars with right-side values, a target line and tap cards. */
+/** P8F-3: daily focus bars with left-side values, a target line and tap cards. */
 
 import { useRef, useState } from "react";
 import type { FocusBarPoint } from "@/lib/utils/focus-time";
-import { formatFocusHours } from "@/lib/utils/focus-time";
+import { focusChartAxis, formatFocusHours } from "@/lib/utils/focus-time";
 
 const PAD_X = 8;
 
@@ -17,8 +17,8 @@ export function FocusProgressChart({
 }) {
   const plotRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
-  const maxHours = Math.max(1, ...points.map((point) => point.hours));
-  const ticks = [1, 0.75, 0.5, 0.25, 0].map((ratio) => maxHours * ratio);
+  const maxBarHours = Math.max(0, ...points.map((point) => point.hours));
+  const axis = focusChartAxis(targetHours, maxBarHours);
   const total = points.reduce((sum, point) => sum + point.hours, 0);
   const step = Math.max(1, Math.ceil(points.length / 4));
 
@@ -35,6 +35,12 @@ export function FocusProgressChart({
   return (
     <div className="space-y-2">
       <div className="flex gap-2">
+        <div className="flex w-10 flex-col justify-between py-2 text-left text-[9px] font-mono text-on-surface-variant">
+          {axis.ticks.map((tick) => (
+            <span key={tick}>{tick}h</span>
+          ))}
+        </div>
+
         <div
           ref={plotRef}
           onPointerDown={(event) => pickFromPointer(event.clientX)}
@@ -42,8 +48,11 @@ export function FocusProgressChart({
           className="relative h-40 flex-1 min-w-0 cursor-crosshair rounded-xl bg-surface-container-high/40 border border-outline/[0.06] px-2 pt-2 pb-5 touch-pan-y"
         >
           {targetHours > 0 && (
-            <div className="absolute inset-x-2 border-t-2 border-primary/80 pointer-events-none" style={{ top: "20%" }}>
-              <span className="absolute right-0 -top-4 text-[9px] font-mono font-bold text-primary">
+            <div
+              className="absolute inset-x-2 border-t-2 border-dashed border-primary/80 pointer-events-none"
+              style={{ top: `${100 - axis.linePercent}%` }}
+            >
+              <span className="absolute left-0 -top-4 rounded border border-primary/40 bg-surface-container-lowest px-1 text-[9px] font-mono font-bold text-primary">
                 target {formatFocusHours(targetHours)}
               </span>
             </div>
@@ -62,7 +71,7 @@ export function FocusProgressChart({
               >
                 <span
                   className={`w-full rounded-t-[3px] transition-all ${index === active ? "bg-secondary" : "bg-primary"}`}
-                  style={{ height: point.hours > 0 ? `${Math.max(3, (point.hours / maxHours) * 100)}%` : "0%" }}
+                  style={{ height: point.hours > 0 ? `${Math.max(3, (point.hours / axis.max) * 100)}%` : "0%" }}
                 />
               </button>
             ))}
@@ -84,16 +93,10 @@ export function FocusProgressChart({
             ))}
           </div>
         </div>
-
-        <div className="flex w-12 flex-col justify-between py-2 text-right text-[9px] font-mono text-on-surface-variant">
-          {ticks.map((tick, index) => (
-            <span key={index}>{formatFocusHours(tick)}</span>
-          ))}
-        </div>
       </div>
 
       <div className="flex items-center gap-1.5 text-[10px] font-mono text-on-surface-variant">
-        <span className="w-4 h-0.5 rounded-full bg-primary" />
+        <span className="w-4 border-t-2 border-dashed border-primary" />
         target {formatFocusHours(targetHours)} · achieved {formatFocusHours(total)}
       </div>
     </div>
