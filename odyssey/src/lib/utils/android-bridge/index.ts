@@ -55,3 +55,10 @@ export {
   startNativeFocusSession,
   stopNativeFocusSession,
 } from "./focus-session";
+
+export {
+  type InstalledApp,
+  DEFAULT_INSTALLED_APPS,
+  parseInstalledApps,
+  readInstalledApps,
+} from "./apps";

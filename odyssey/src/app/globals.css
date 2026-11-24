@@ -668,6 +668,33 @@ button, a, input, select {
   animation-name: twZoomIn;
 }
 
+@keyframes navSlideOutLeft {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-100%); opacity: 0.35; }
+}
+
+@keyframes navSlideInRight {
+  from { transform: translateX(100%); opacity: 0.35; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes navSlideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0.35; }
+}
+
+@keyframes navSlideInLeft {
+  from { transform: translateX(-100%); opacity: 0.35; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-slide-out-left { animation: navSlideOutLeft 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .nav-slide-in-right { animation: navSlideInRight 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .nav-slide-out-right { animation: navSlideOutRight 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .nav-slide-in-left { animation: navSlideInLeft 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
 /* C2 -- the ring around the hour a drag would land a block on. It carries its
    own box-shadow instead of Tailwind's `ring-2 ring-primary`, because those two
    classes are also how the current hour and a just-saved block are marked: a

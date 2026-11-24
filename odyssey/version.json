@@ -1,9 +1,9 @@
 {
-  "versionCode": 18,
-  "versionName": "1.5.2",
+  "versionCode": 19,
+  "versionName": "1.5.3",
   "releaseDate": "2026-11-24",
   "mandatory": false,
   "changelog": [
-    "Fixed the top and bottom bars disappearing after opening the app"
+    "Reclaim app list now follows the apps installed on your phone"
   ]
 }

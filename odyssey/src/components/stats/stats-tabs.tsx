@@ -1,22 +1,58 @@
 "use client";
 
-/** P8F-11: swipeable tabs on the Stats screen. Both screens stay mounted. */
+/** P8F-11: swipeable Stats tabs with directional slide transitions. */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { StatsContent } from "./stats-content";
 import { ReclaimContent } from "./reclaim-content";
 
 type StatsTab = "analytics" | "reclaim";
-const TABS: Array<{ id: StatsTab; label: string }> = [
-  { id: "analytics", label: "Analytics" },
-  { id: "reclaim", label: "Reclaim" },
-];
+const TABS: StatsTab[] = ["analytics", "reclaim"];
 
 export function StatsTabs() {
   const [tab, setTab] = useState<StatsTab>("analytics");
+  const [transition, setTransition] = useState<{ from: StatsTab; to: StatsTab } | null>(null);
   const [detailApp, setDetailApp] = useState<string | null>(null);
+  const [detailPhase, setDetailPhase] = useState<"idle" | "open" | "close">("idle");
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const timer = useRef<number | null>(null);
+  const detailTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    if (detailTimer.current !== null) window.clearTimeout(detailTimer.current);
+  }, []);
+
+  const openApp = (id: string) => {
+    setDetailPhase("open");
+    setDetailApp(id);
+    if (detailTimer.current !== null) window.clearTimeout(detailTimer.current);
+    detailTimer.current = window.setTimeout(() => {
+      setDetailPhase("idle");
+      detailTimer.current = null;
+    }, 300);
+  };
+  const closeApp = () => {
+    setDetailPhase("close");
+    if (detailTimer.current !== null) window.clearTimeout(detailTimer.current);
+    detailTimer.current = window.setTimeout(() => {
+      setDetailApp(null);
+      setDetailPhase("idle");
+      detailTimer.current = null;
+    }, 300);
+  };
+
+  const switchTab = (next: StatsTab) => {
+    if (next === tab) return;
+    setTransition({ from: tab, to: next });
+    setTab(next);
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      setTransition(null);
+      timer.current = null;
+    }, 300);
+  };
 
   const onTouchStart = (event: React.TouchEvent) => {
     const point = event.touches[0];
@@ -30,7 +66,15 @@ export function StatsTabs() {
     const dx = point.clientX - start.x;
     const dy = point.clientY - start.y;
     if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return;
-    setTab(dx < 0 ? "reclaim" : "analytics");
+    switchTab(dx < 0 ? "reclaim" : "analytics");
+  };
+
+  const panelClass = (id: StatsTab) => {
+    if (!transition) return id === tab ? "" : "hidden";
+    const forward = TABS.indexOf(transition.to) > TABS.indexOf(transition.from);
+    if (id === transition.from) return forward ? "nav-slide-out-left" : "nav-slide-out-right";
+    if (id === transition.to) return forward ? "nav-slide-in-right" : "nav-slide-in-left";
+    return "hidden";
   };
 
   return (
@@ -39,7 +83,7 @@ export function StatsTabs() {
         <div className="w-full max-w-xl mx-auto px-4 pt-2">
           <button
             type="button"
-            onClick={() => setDetailApp(null)}
+            onClick={closeApp}
             aria-label="Back to usage list"
             className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center cursor-pointer"
           >
@@ -53,29 +97,29 @@ export function StatsTabs() {
           role="tablist"
           aria-label="Stats views"
         >
-          {TABS.map((item) => (
+          {TABS.map((id) => (
             <button
-              key={item.id}
+              key={id}
               type="button"
               role="tab"
-              aria-selected={tab === item.id}
-              onClick={() => setTab(item.id)}
+              aria-selected={tab === id}
+              onClick={() => switchTab(id)}
               className={`shrink-0 rounded-full px-4 py-2 text-base font-semibold cursor-pointer transition-colors ${
-                tab === item.id
-                  ? "bg-surface-container-high text-primary"
-                  : "text-on-surface-variant hover:text-on-surface"
+                tab === id ? "bg-surface-container-high text-primary" : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
-              {item.label}
+              {id === "analytics" ? "Analytics" : "Reclaim"}
             </button>
           ))}
         </div>
       </div>
-      <div className={tab === "analytics" ? "flex-1 flex flex-col touch-pan-y" : "hidden"} aria-hidden={tab !== "analytics"}>
-        <StatsContent />
-      </div>
-      <div className={tab === "reclaim" ? "flex-1 flex flex-col touch-pan-y" : "hidden"} aria-hidden={tab !== "reclaim"}>
-        <ReclaimContent selected={detailApp} onSelect={setDetailApp} />
+      <div className="relative flex-1 overflow-hidden">
+        <div className={`absolute inset-0 overflow-y-auto touch-pan-y ${panelClass("analytics")}`} aria-hidden={tab !== "analytics"}>
+          <StatsContent />
+        </div>
+        <div className={`absolute inset-0 overflow-y-auto touch-pan-y ${panelClass("reclaim")}`} aria-hidden={tab !== "reclaim"}>
+          <ReclaimContent selected={detailApp} phase={detailPhase} onSelect={openApp} />
+        </div>
       </div>
     </div>
   );

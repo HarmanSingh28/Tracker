@@ -57,6 +57,8 @@ export interface OdysseyBridge {
   readFocusSession?: () => string;
   /** PERF-21: native header and tabs over the WebView. */
   updateNativeChrome?: (json: string) => boolean;
+  /** P8F-13: launcher apps installed on the phone, as JSON. */
+  getInstalledApps?: () => string;
   downloadAndInstallApk?: (apkUrl: string) => boolean;
   isSupported?: () => boolean;
   [key: string]: unknown;

@@ -178,6 +178,30 @@ class OdysseyWallpaperBridge(
     }
 
     @JavascriptInterface
+    fun getInstalledApps(): String {
+        return try {
+            val pm = context.packageManager
+            val launcher = android.content.Intent(android.content.Intent.ACTION_MAIN)
+                .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+            val array = org.json.JSONArray()
+            pm.queryIntentActivities(launcher, 0)
+                .mapNotNull { it.activityInfo?.applicationInfo }
+                .filter { it.enabled }
+                .distinctBy { it.packageName }
+                .map { info -> Pair(info.packageName, pm.getApplicationLabel(info).toString()) }
+                .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.second })
+                .take(100)
+                .forEach { (pkg, label) ->
+                    array.put(org.json.JSONObject().put("id", pkg).put("label", label))
+                }
+            array.toString()
+        } catch (e: Exception) {
+            Log.w("OdysseyBridge", "getInstalledApps failed: ${e.message}")
+            "[]"
+        }
+    }
+
+    @JavascriptInterface
     fun updateNativeChrome(json: String): Boolean {
         return try {
             activity?.updateChrome(json) ?: return false

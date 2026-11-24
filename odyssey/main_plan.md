@@ -357,7 +357,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 14 lines, 3 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 15 lines, 3 open |
 
 ### phase-1
 
@@ -791,6 +791,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L118`
 - [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L120`
 - [x] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `SHIPPED` · spec: `plans/phase-8.md L122`
+- [x] **P8F-13** -- Installed-app list for Reclaim. `SHIPPED` · spec: `plans/phase-8.md L124`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->
@@ -1084,4 +1085,43 @@ superseded archives contribute no features that are absent above.
 | 2026-10-07 | **Adopted `Market Research/context.md` as the agent entry point.** It existed but was structurally corrupted — text severed mid-sentence and re-appended at the end — so every fact was re-verified against source and the file rewritten whole (product, stack, routes, schema, stores, reward economy, pure-logic modules, 7 phases, environment/toolchain/tests/design system, people/memory/research, session log, git + live task state, binding rules). New **§0** defines the mechanism: read `context.md` → `main_plan.md` → cited spec at session start; write back at session end. Propagated here — §0 header + authority order now put `context.md` first **for orientation only**; **Step 1** requires reading it and forbids asking the owner for context already written down; new **Step 9b** requires the write-back in the same commit; **Definition of Done** gained a checkbox; §11 source index and `AGENTS.md` non-negotiables point at it. Status remains exclusive to this file (C10). `.gitignore` no longer ignores `context.md`, so a fresh clone gets it. |
 | 2026-10-05 | **Created.** Migrated the status record from `DEVELOPMENT_PLAN.md` §3 (reconciled against `6b42b74`); consolidated all six backlog docs into the 7 owner-defined phases; recorded 9 contradictions (4 open). Market Research docs un-ignored so they are tracked. |
 | 2026-10-05 | **Propagated the new rules across all docs.** `AGENTS.md` now mandates `main_plan.md` first (status rule, code-beats-docs, battery question added as non-negotiables); `.clinerules` gained a §0 Source of Truth section; `FEATURES.md` dropped its "canonical status of record" claim; `MASTER_TODO_REVISED`, `PRODUCTION_PLAN`, `MASTER_TODO`, `TODO`, `AI_TODO` and `PHASE_0_AUDIT_REPORT` all carry headers pointing here and marking their own phase numbers non-binding; `DEVELOPMENT_PLAN.md` §4 maps its P0–P8 onto Phases 1–7. |
-| 2026-10-05 | **Consolidated all wallpaper work into Phase 5.** Audited Phase 0 carry-overs through Phase 4. `BUG-1`/`BUG-2` → new §7.2 (defects first). `M10` and `E12` moved out of Phases 1–2 into new §7.5 — both had been tagged `→ Phase 5` for weeks without ever being moved; `E12` is the same feature as `G11`/`XL15` and is now marked do-not-build-three-times. `M10` corrected `NOT BUILT` → `PARTIAL` because `G2` already ships the fraction. `CONS-1`, `B5` and `C4` mention the wallpaper but span card/strip/planner/header too, so they **stay** in their phases with a note naming the Phase 5 share. Phase 4 (Social) has no wallpaper work. Fixed two pre-existing numbering bugs: two sections both numbered 7.3, and two contradiction entries both numbered C9 (now C10). Added **C8** — `XL14` means three different things across three sources, same class of bug as C7. |
+| 2026-10-05 | **Consolidated all wallpaper work into Phase 5.** Audited Phase 0 carry-overs through Phase 4. `BUG-1`/`BUG-2` → new §7.2 (defects first). `M10` and `E12` moved out of Phases 1–2 into new §7.5 — both had been tagged `→ Phase 5` for weeks without ever being moved; `E12` is the same feature as `G11`/`XL15` and is now marked do-not-build-three-times. `M10` corrected `NOT BUILT` → `PARTIAL` because `G2` already ships the fraction. `CONS-1`, `B5` and `C4` mention the wallpaper but span card/strip/planner/header too, so they **stay** in their phases with a note naming the Phase 5 share. Phase 4 (Social) has no wallpaper work. Fixed two pre-existing numbering bugs: two sections both numbered 7.3, and two contradiction entries both numbered C9 (now C10).
+
+## 13. Reclaim: remaining work for a functional screen
+
+This section records, in one place, what still has to exist before the Reclaim
+tab on Stats shows real, enforceable app behaviour. It is a work breakdown,
+not a status change: the canonical status of each item stays in its phase file
+and the generated §2.5 index.
+
+1. **Installed apps (P8F-13).** The list now comes from the Android launcher
+   query through `getInstalledApps`, with the fixed list kept only as a browser
+   fallback. Remaining: refresh the list on app foreground, handle
+   uninstallation without deleting the user's category choice (choices are
+   keyed by package id), and cap/deduplicate very long lists.
+2. **Real usage numbers (BP-1).** No screen-time figures exist yet. Native side
+   must collect per-app foreground time and the count-only short-form events
+   allowed by ADR 0013, aggregate into per-day and per-hour splits, and expose
+   them read-only over the bridge. `UsageStatsManager` is the fallback when
+   Accessibility is unavailable; its result is labelled **minutes**, never
+   reels. Web mirror derives "today" from local midnight, shows an explicit
+   unavailable state until data exists, and never writes a second copy.
+3. **Charts and figures.** The hero total, weekly bars and legend are
+   placeholders today. Once BP-1 returns data they must use the same values
+   as the app list, keep the left-side axis labels, and show no invented
+   comparison such as a percentage change without a real baseline.
+4. **Enforcement (D10, Phase 2).** Distracting apps get the stored hard daily
+   limit, Need Friction apps get the 30-second intentional wait, Useful apps
+   stay unrestricted. This needs its own policy decision because ADR 0013
+   approves a count-only service, not blocking. Constraints: no gesture
+   injection, no screen text, no uploads, no wake loops, one-tap off, and the
+   earlier refusal of coercive lock-style blocking still applies.
+5. **Presentation and motion.** Tab changes and list/detail navigation now
+   slide with directional keyframes. Verify light and dark at 360, 390 and
+   430, reduced motion, keyboard reachability, and that the slide never traps
+   a fixed control or hides the back arrow.
+6. **Gates before calling any of this SHIPPED.** Kotlin compiles with JBR 17
+   and Gradle 8.4 offline; `version.json` is bumped and the APK rebuilt and
+   copied to `public/downloads/` in the same change; `npm run verify` is
+   green; browser checks use a mocked bridge and a no-bridge control; a
+   physical-device pass remains owed for every native behaviour. Added **C8** — `XL14` means three different things across three sources, same class of bug as C7. |
