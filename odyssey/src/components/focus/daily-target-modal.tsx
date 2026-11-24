@@ -5,21 +5,23 @@ import { X } from "lucide-react";
 import { NOT_SELECTED, TARGET_OPTIONS } from "@/lib/utils/focus-timer";
 import { DrumWheel } from "./drum-wheel";
 
-/** Focus goal dialog: slide or scroll to a value, then press Select. */
-export function DailyTargetModal({
-  open,
-  value,
-  onSave,
-  onClose,
-}: {
-  open: boolean;
+interface FocusGoalProps {
   value: number;
   onSave: (minutes: number) => void;
   onClose: () => void;
-}) {
-  const [draft, setDraft] = useState(() => TARGET_OPTIONS.includes(value) ? value : NOT_SELECTED);
-  const [picked, setPicked] = useState(false);
+}
+
+/** Focus goal dialog: slide or scroll to a value, then press Select. */
+export function DailyTargetModal({ open, value, onSave, onClose }: FocusGoalProps & { open: boolean }) {
+  // Mounting the body only while open gives it the saved value on every visit;
+  // a closed dialog used to keep a stale draft (and an armed Select button).
   if (!open) return null;
+  return <FocusGoalDialog value={value} onSave={onSave} onClose={onClose} />;
+}
+
+function FocusGoalDialog({ value, onSave, onClose }: FocusGoalProps) {
+  const [draft, setDraft] = useState(() => (TARGET_OPTIONS.includes(value) ? value : NOT_SELECTED));
+  const [picked, setPicked] = useState(false);
   const format = (option: number) => (option === NOT_SELECTED ? "Not selected" : `${option}m`);
 
   const pick = (option: number) => {

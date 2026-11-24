@@ -41,18 +41,19 @@ export function FocusSetupSheet({
     if (switchTimer.current !== null) window.clearTimeout(switchTimer.current);
   }, []);
 
-  /** Switching a mode closes the window downward, then reopens it with that type selected. */
+  /** Switching a mode drops the window down, then brings it back with that type selected. */
   const switchMode = (mode: FocusMode) => {
-    if (mode === draft.mode) return;
+    if (mode === draft.mode || phase === "closing") return;
     setPhase("closing");
     if (switchTimer.current !== null) window.clearTimeout(switchTimer.current);
+    // 200ms matches .modal-sheet-out; 320ms matches .modal-sheet-in.
     switchTimer.current = window.setTimeout(() => {
       setDraft(mode === "pomodoro"
         ? { ...draft, mode, focusMin: 25, breakMin: 5 }
         : { ...draft, mode });
       setPhase("opening");
-      switchTimer.current = window.setTimeout(() => setPhase("idle"), 220);
-    }, 180);
+      switchTimer.current = window.setTimeout(() => setPhase("idle"), 340);
+    }, 200);
   };
   if (!open) return null;
 
@@ -74,9 +75,9 @@ export function FocusSetupSheet({
         aria-label="Start focus"
         className={`w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 ${
           phase === "closing"
-            ? "animate-out slide-out-to-bottom duration-200"
+            ? "modal-sheet-out pointer-events-none"
             : phase === "opening"
-              ? "animate-in slide-in-from-bottom-6 duration-200"
+              ? "modal-sheet-in"
               : ""
         }`}
       >
@@ -153,7 +154,12 @@ export function FocusSetupSheet({
                   values={HOURS}
                   value={parts.hours}
                   showLabel={false}
-                  onChange={(h) => setDraft({ ...draft, focusMin: h * 60 + parts.minutes })}
+                  onChange={(h) => {
+                    // Dropping to zero hours while minutes are 00 would leave an
+                    // unstartable 0m session behind a wheel that reads "05".
+                    const minutes = h === 0 && parts.minutes === 0 ? 5 : parts.minutes;
+                    setDraft({ ...draft, focusMin: h * 60 + minutes });
+                  }}
                 />
                 <DrumWheel
                   label="Minutes"

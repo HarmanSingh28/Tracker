@@ -721,6 +721,40 @@ ID-format and timeout rules, added the skip to the failure ledger, and linked
 unread; the fix is to search `Market Research/` for an existing guide before
 using any MCP server.
 
+### 2026-11-24 — Focus completion loop and first-visit goal prompt
+
+**Owner:** the session-complete window was very laggy and "today total" kept
+climbing once it appeared. One bug caused both. `useFocusCountdown` runs one
+interval per session, but its effect listed the parent's `onComplete` closure as
+a dependency, and the parent passes a new arrow on every render. Each one-second
+repaint therefore tore the effect down, reset the `completeRef` guard, and called
+`onComplete` again while the clock read zero — an unbounded loop of `finish()`
+calls that appended the same session to `focusLogs` and re-animated the total
+forever. Fixed by holding the callback in `onCompleteRef` and dropping it from
+the deps; `finish()` now also clears the wall clock (`startAt`, `bankedMs`)
+before its first await and uses a `finishing` ref, so a double Stop or a racing
+tick can only write once.
+
+Same pass, from the earlier owner list: the goal dialog only mounts its body
+while open, so reopening shows the saved goal with Select disabled instead of a
+stale draft; a "prompted" flag makes the first-visit goal ask one-time even if
+"Not selected" is chosen; the timer's hour wheel cannot leave a 0m draft behind
+a minute wheel reading 05; the focus-window type switch now uses the existing
+`.modal-sheet-out`/`.modal-sheet-in` classes at 200/320ms — the previous
+`animate-out slide-out-to-bottom` classes were never defined in `globals.css`,
+so that close animation never ran.
+
+**Gates:** `npm run verify` EXIT 0 - 55 suites / 706 tests, lint 0 errors / 70
+warnings, build with `/focus`. Browser: first visit opens the goal dialog and
+dismissing it does not re-ask; a saved 45m reappears on reopen with Select
+disabled, and discarding a 30m pick leaves 45m; 0h has no 00 option and reads 05
+after hours 1 -> 0; the switch shows `modalSheetSlideDown` then
+`modalSheetSlideUp` with correct computed midpoints; stopwatch 00:03 -> 00:07;
+Pause reveals Resume/Stop on one row; Stop opens the result with 0m added and no
+new ledger row; a timer completed by jumping the clock past zero shows 25m
+stable across 5s with exactly one new `focusLogs` row, and a later 1-hour clock
+jump does not re-fire; 0 console errors. Server stopped, 3000 untouched.
+
 ### 2026-11-24 — Focus goal, controls and per-second tick
 
 Owner batch: the "target" wording is now "focus goal" in the dialog and page;
@@ -1721,8 +1755,8 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-2 rebuilt from Stitch project, pending this commit):** six Focus screens translated from the owner's Stitch project into Odyssey tokens; `plan.js done P8F-2`; verify green 55/706; browser checked light+dark vs Stitch. P8F-9 (native background) still open. Unrelated `.mcp-servers/*` and the deleted workspace-root `README.md` remain unstaged.
-- **HEAD:** `fd800c07` before this commit (Stitch workflow doc reconciliation).
+- **2026-11-24 (P8F-2 shipped; latest Focus refinement batch):** Fixes the session-complete loop (laggy modal + today total climbing): the countdown no longer restarts on every render, `finish()` clears the wall clock before awaiting and has a one-write guard. Also: goal prompt is first-visit-only, the goal dialog resets to the saved value on open, the timer's 0h state cannot leave a 0m draft, and the focus-window type switch uses the existing sheet animations. `plan.js status P8F-2 SHIPPED`; verify green 55/706; browser checks in §9. P8F-9 (native background) still open.
+- **HEAD:** `9acb41dd` before this commit (P8F-2 Focus goal Select and per-second tick).
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
 - **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 

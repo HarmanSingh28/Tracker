@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link2, ChevronRight, Pencil, Timer as TimerIcon } from "lucide-react";
 import { useHabitStore } from "@/lib/stores/habit-store";
 import { useUserStore } from "@/lib/stores/user-store";
@@ -22,14 +22,19 @@ import { FocusCompleteModal } from "./focus-complete-modal";
 import { HabitSessionConnectSheet } from "@/components/habits/habit-session-connect";
 
 const TARGET_KEY = "odyssey_focus_daily_target_minutes";
+const GOAL_PROMPTED_KEY = "odyssey_focus_goal_prompted";
 const LINK_KEY = "odyssey_focus_linked_habit";
 
 /** P8F-2: the Focus page, built from the owner's Stitch project HTML. */
 export function FocusContent() {
   const [config, setConfig] = useState<FocusConfig>(DEFAULT_FOCUS_CONFIG);
   const [setupOpen, setSetupOpen] = useState(false);
-  // First visit with no focus goal opens the goal dialog immediately.
-  const [targetOpen, setTargetOpen] = useState(() => readNumber(TARGET_KEY, 0) <= 0);
+  // First visit with no focus goal opens the dialog immediately. The "prompted"
+  // flag makes it first-visit-only: picking "Not selected" is a real answer and
+  // must not re-open the dialog on every later visit.
+  const [targetOpen, setTargetOpen] = useState(
+    () => readString(GOAL_PROMPTED_KEY, "") !== "1" && readNumber(TARGET_KEY, 0) <= 0
+  );
   const [targetMin, setTargetMin] = useState(() => readNumber(TARGET_KEY, 0) || DEFAULT_DAILY_TARGET_MIN);
   const [todayMinutes, setTodayMinutes] = useState(0);
   const [startAt, setStartAt] = useState<number | null>(null);
@@ -39,6 +44,9 @@ export function FocusContent() {
   const [connectOpen, setConnectOpen] = useState(false);
   const [sessionControlsOpen, setSessionControlsOpen] = useState(false);
   const [linkedHabitId, setLinkedHabitId] = useState(() => readString(LINK_KEY, "") || null);
+  // One write per session: a double Stop, or a countdown tick racing the stop,
+  // must not append the same session to the ledger twice.
+  const finishing = useRef(false);
 
   const userId = useUserStore((state) => state.user?.id ?? "");
   const habits = useHabitStore((state) => state.habits);
@@ -69,7 +77,21 @@ export function FocusContent() {
     return () => window.removeEventListener(FOCUS_LOGGED_EVENT, onLogged);
   }, [refresh, userId]);
 
+  // Remember that the first-visit prompt has been shown.
+  useEffect(() => {
+    if (readString(GOAL_PROMPTED_KEY, "") !== "1") writeString(GOAL_PROMPTED_KEY, "1");
+  }, []);
+
   const finish = useCallback(async (elapsed: number, id: string) => {
+    if (finishing.current) return;
+    finishing.current = true;
+    // Stop the wall clock before awaiting IndexedDB: a still-running countdown
+    // would otherwise call finish again on its next tick and add the same
+    // session to today's total repeatedly (unbounded modal + lag).
+    setRunning(false);
+    setStartAt(null);
+    setBankedMs(0);
+    setSessionControlsOpen(false);
     const minutes = focusMinutesFromElapsed(config, elapsed);
     const from = todayMinutes;
     if (minutes > 0 && id) {
@@ -81,7 +103,6 @@ export function FocusContent() {
       }
       await refresh(id);
     }
-    setRunning(false);
     setComplete({ from, to: from + minutes, minutes });
   }, [config, todayMinutes, habits, todayLogs, linkedHabitId, setHabitLogValue, refresh]);
 
@@ -101,6 +122,7 @@ export function FocusContent() {
     setStartAt(Date.now());
     setRunning(true);
     setSessionControlsOpen(false);
+    finishing.current = false;
   };
 
   const stop = () => {

@@ -21,6 +21,14 @@ export function useFocusCountdown({
   onComplete: () => void;
 }) {
   const completeRef = useRef(false);
+  // The parent passes a fresh closure every render. Holding it in a ref keeps
+  // this effect mounted for the whole session: with the closure in the deps,
+  // each one-second repaint restarted the effect, reset the completion guard
+  // and fired onComplete again every second once the clock reached zero.
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
   // One tick state per second forces the displayed value to refresh. Time is
   // still read from Date.now(); this only re-paints the derived number.
   const [, setTick] = useState(0);
@@ -37,7 +45,7 @@ export function useFocusCountdown({
       const elapsed = read();
       if (remainingMs(plannedMs, elapsed) === 0 && !completeRef.current) {
         completeRef.current = true;
-        onComplete();
+        onCompleteRef.current();
       }
     };
     const frame = () => { tick(); setTick((value) => value + 1); };
@@ -51,7 +59,7 @@ export function useFocusCountdown({
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [startedAt, plannedMs, read, onComplete]);
+  }, [startedAt, plannedMs, read]);
 
   const elapsed = startedAt === null ? accumulatedMs : read();
   const remaining = remainingMs(plannedMs, elapsed);
