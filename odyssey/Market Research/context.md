@@ -721,6 +721,22 @@ ID-format and timeout rules, added the skip to the failure ledger, and linked
 unread; the fix is to search `Market Research/` for an existing guide before
 using any MCP server.
 
+### 2026-11-24 — Start focus window slides in on open
+
+The setup sheet only carried the slide-in class while a mode switch was
+reopening it, so tapping **Start focus** made it appear instantly. The idle
+state now keeps `modal-sheet-in` too: the dialog mounts with the animation,
+and because the class string does not change when the switch phase returns to
+idle, the reopen animation is not replayed a second time. The backdrop still
+fades in with it.
+
+**Gates:** `npm run verify` EXIT 0 - 55 suites / 708 tests, lint 0 errors / 70
+warnings, build with `/focus`. Browser: on open the dialog has
+`modalSheetSlideUp` at 0.32s; advancing its frames shows
+translateY 610px -> 17px -> 0 at scale 0.96 -> 1. Mode switch still goes
+`modalSheetSlideDown` then `modalSheetSlideUp`; 0 console errors. Server
+stopped, 3000 untouched.
+
 ### 2026-11-24 — Focus goal window, dial ticks and pause animation
 
 Owner batch. The goal window lost its "Slide or scroll" subtitle and its chip
@@ -1788,8 +1804,8 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-2 shipped; Focus goal window + dial check):** Goal window cleaned up (no subtitle/chips; 30-minute steps labelled 30 min/1h/1h 30 min; "Not selected" first and removed only after a real choice, while the window is closed). Pause/Resume cross-fade uses one matched 300ms transition. Dial ticks now share the number rows' transform, scale and timing; the selection band no longer dims the centre text, and edge masks stop the minute/break wheels leaving trails at the top. `plan.js status P8F-2 SHIPPED`; verify green 55/708; browser + screenshots checked in §9. P8F-9 (native background) still open.
-- **HEAD:** `d9f71df5` before this commit (Focus completion loop fix).
+- **2026-11-24 (P8F-2 shipped; Start focus window entrance):** The setup sheet now slides up when Start focus is tapped, not only after a mode switch. `plan.js status P8F-2 SHIPPED`; verify green 55/708; animation frames checked in §9. P8F-9 (native background) still open.
+- **HEAD:** `642bfd47` before this commit (Focus goal window and dial motion).
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
 - **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 
