@@ -355,9 +355,9 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 24 lines, 10 open |
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
-| [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
+| [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 38 lines, 36 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 15 lines, 3 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 19 lines, 7 open |
 
 ### phase-1
 
@@ -707,7 +707,6 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **D6** -- App/site blocking + Study Mode. `NOT BUILT` · spec: `plans/phase-6.md L29`
 - [ ] **XL5** -- App & website blocker integration. `NOT BUILT` · spec: `plans/phase-6.md L30`
 - [ ] **XL6** -- Task-unlock gate (complete habit to open blocked app). `NOT BUILT` · spec: `plans/phase-6.md L31`
-- [ ] **INT-1** -- Screen-time dashboard (time by app/category + trends). `NOT BUILT` · spec: `plans/phase-6.md L32`
 - [ ] **INT-2** -- Routine voice transitions for timer-guided stacks. `NOT BUILT` · spec: `plans/phase-6.md L33`
 - [ ] **SC7** -- Cosmetic marketplace (needs moderation, ownership, fraud, economy rules). `NOT BUILT` · spec: `plans/phase-6.md L34`
 **8.3 Polish, hardening & behavioural systems**
@@ -782,16 +781,21 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 **10.2 Counting features moved into this phase**
 - [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-8.md L65`
 - [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `NOT BUILT` · spec: `plans/phase-8.md L67`
+- [ ] **INT-1** -- Screen-time dashboard & app-open counter (`UsageStatsManager`). `NOT BUILT` · spec: `plans/phase-8.md L69`
 **10.4 Behaviour features on the focus page (BrainPal-derived, in scope)**
-- [ ] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `NOT BUILT` · spec: `plans/phase-8.md L108`
-- [ ] **P8F-7** -- Counting-health banner with a one-tap fix path. `NOT BUILT` · spec: `plans/phase-8.md L110`
-- [ ] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `GATED` · spec: `plans/phase-8.md L112`
+- [ ] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `NOT BUILT` · spec: `plans/phase-8.md L110`
+- [ ] **P8F-7** -- Counting-health banner with a one-tap fix path. `NOT BUILT` · spec: `plans/phase-8.md L112`
+- [ ] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `GATED` · spec: `plans/phase-8.md L114`
 **10.4b Background running (second commit of the timer, owner decision 2026-11-23)**
-- [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L116`
-- [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L118`
-- [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L120`
-- [x] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `SHIPPED` · spec: `plans/phase-8.md L122`
-- [x] **P8F-13** -- Installed-app list for Reclaim. `SHIPPED` · spec: `plans/phase-8.md L124`
+- [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L118`
+- [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L120`
+- [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L122`
+- [x] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `SHIPPED` · spec: `plans/phase-8.md L124`
+- [x] **P8F-13** -- Installed-app list for Reclaim. `SHIPPED` · spec: `plans/phase-8.md L126`
+**10.4c Reclaim friction copy, usage nudges & focus-session blocking (owner decisions 2026-11-25)**
+- [ ] **P8F-14** -- Calm 30s delay copy, 10-min productive break, and usage-milestone messages. `NOT BUILT` · spec: `plans/phase-8.md L130`
+- [ ] **P8F-15** -- Next-day limit deduction for over-limit usage on `Distracting` apps (50% cap). `NOT BUILT` · spec: `plans/phase-8.md L132`
+- [ ] **P8F-16** -- Focus-session app blocking & Manage App allow-list toggle. `NOT BUILT` · spec: `plans/phase-8.md L134`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->

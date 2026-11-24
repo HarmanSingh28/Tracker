@@ -29,7 +29,7 @@ graphs stay free.
 - [ ] **D6** — App/site blocking + Study Mode. `NOT BUILT` — needs Accessibility/UsageStats · also: `XL5`, `XL6`
 - [ ] **XL5** — App & website blocker integration. `NOT BUILT` · `GATED` — see **C4**
 - [ ] **XL6** — Task-unlock gate (complete habit to open blocked app). `NOT BUILT` · `GATED` · also: `D7`
-- [ ] **INT-1** — Screen-time dashboard (time by app/category + trends). `NOT BUILT` · src: `§12 L656`
+`INT-1` (screen-time dashboard / `UsageStatsManager` usage + app-open counts) moved to **Phase 8 §10.2** by owner decision 2026-11-25.
 - [ ] **INT-2** — Routine voice transitions for timer-guided stacks. `NOT BUILT` · src: `§12 L657`
 - [ ] **SC7** — Cosmetic marketplace (needs moderation, ownership, fraud, economy rules). `NOT BUILT` · `GATED` · also: `F9`
 Keyboard shortcuts (C10) were pulled forward from this phase and shipped in Phase 2 on

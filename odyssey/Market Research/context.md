@@ -743,6 +743,32 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-25 — Phase 8 plan extended: P8F-14/15/16, INT-1, ADR 0014 (PLAN ONLY)
+
+No code changed this session. Plan additions:
+
+- **INT-1** moved from phase-6 into phase-8 §10.2: per-app open counts (all categories) via
+  `UsageStatsManager`; backed-out/resisted opens never counted.
+- **P8F-14** added (§10.4c): calm 30s delay copy ("close this once your work is done"),
+  10-min combined productive-check + milestone prompt (merged when both are ON), milestone
+  nudges at 5m/10m/30m/1h/1h30m/2h+; per-app toggles for the 10m check and nudges (Need
+  Friction + Distracting only).
+- **P8F-15** added (§10.4c): 50 % next-day borrow cap — after Distracting limit hit, up to
+  50 % of tomorrow's allowance borrowed; then hard-lock until midnight; debt deducted at
+  local midnight, no multi-day carry.
+- **P8F-16** added (§10.4c): Focus-session app blocking; Useful allowed by default; Need
+  Friction / Distracting blocked unless Manage App "allow in focus" toggle + Focus setup
+  selection opts them in.
+- **ADR 0014** created (`docs/adr/0014-reclaim-app-interception-and-usage-access.md`):
+  policy gate for `PACKAGE_USAGE_STATS` + `SYSTEM_ALERT_WINDOW` / Activity interception;
+  unblocks D10, INT-1, P8F-14/15/16; local-only hard red lines.
+- **P8F-12 skip-delay toggle**: `allowSkipDelay` boolean added to `Setting` type in
+  `reclaim-content.tsx`; Switch import added; Need Friction card renders toggle.
+
+**Gates (previous session):** `npm run verify` EXIT 0 — 56 suites / 717 tests, lint 0
+errors / 69 warnings. `node scripts/plan.js check` PASS: 370 lines, 356 unique ids, index
+fresh, no conflicts. Skip-delay toggle verified in browser at 390px.
+
 ### 2026-11-24 — Limit dial moved into an Edit window
 
 Owner: the detail page should simply state the current limit, with an Edit
@@ -1268,8 +1294,20 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-12 refined, still SHIPPED):** Distracting limit shown as plain text with an Edit action; the Focus-style dial now lives in a Select dialog. Web-only.
-- **HEAD:** `dd3d68c8` before this commit (inline drum wheel for limits).
-- **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
-- **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
-- **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 6/5 — run `/verify` to batch-audit P8F-3, P8F-10, P8F-5, P8F-11, P8F-12 and P8F-13, then clear the queue.
+- **2026-11-25 (plan-only session):** P8F-14, P8F-15, P8F-16, INT-1 added to phase-8; ADR 0014
+  created; P8F-12 skip-delay toggle shipped in `reclaim-content.tsx`.
+- **HEAD:** `dd3d68c8` — the upcoming commit covers P8F-12 skip-delay toggle + plan updates
+  (P8F-14/15/16, INT-1 moved, ADR 0014). Uncommitted: `plans/phase-2.md`,
+  `plans/phase-6.md`, `plans/phase-8.md`, `main_plan.md`, `verify-queue.json`,
+  `docs/adr/0014-reclaim-app-interception-and-usage-access.md`,
+  `src/components/stats/reclaim-content.tsx`, `src/app/globals.css`.
+- **Docs 2026-11-25:** `context.md` §0.4 caps the file at 30K tokens; Hindsight LLM key
+  still revoked — older full text is in git history only.
+- **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
+  never touched).
+- **Next feature:** `INT-1` (UsageStatsManager bridge — open counts + foreground duration)
+  needs its own brief before code; it unblocks the `-- h -- m` placeholder in Reclaim.
+  After INT-1: `BP-1` (native accessibility counter), then `P8F-4`/`P8F-6`/`P8F-7`.
+  D10 enforcement (30s delay, hard limit, focus blocking) can be paralleled with INT-1 once
+  ADR 0014 is committed. **Owner priority: Phase 8 completes before other phases resume.**
+  `/verify` queue cleared last session; next queue entries after the upcoming commit.
