@@ -343,7 +343,16 @@
     touch-action: pan-y;
     -webkit-text-size-adjust: 100%;
   }
-  
+
+  /* PERF-21 fallback: when the phone's native bars never confirm, the web bars
+     stay inside the WebView. Disable the page's edge stretch so those bars
+     cannot stretch either; the native handoff removes this flag. */
+  html[data-no-overscroll],
+  html[data-no-overscroll] body {
+    overscroll-behavior: none;
+    overscroll-behavior-y: none;
+  }
+
   body {
     overflow-x: hidden;
     font-family: var(--font-inter), "Inter", sans-serif;

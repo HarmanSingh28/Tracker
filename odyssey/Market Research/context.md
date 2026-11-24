@@ -758,6 +758,21 @@ still had Today at delta 0px; switching to Habits also delta 0; tapping a past
 pill centred that pill (delta 1px); 0 console errors. Web-only change, no APK
 rebuild. `/verify` queue is full at 30/5.
 
+### 2026-11-24 — Bars stretch again: stretch-proof fallback
+
+Owner: after the native-bar change the top and bottom bars were stretching on
+the phone. The native handoff had not completed there, so the web bars stayed
+inside the WebView and the page stretch moved them. Inside the APK the web
+shell now disables the page's edge stretch while native bars are unconfirmed;
+once native confirms, the flag is removed and the bounce returns. Desktop
+browsers are untouched. Web-only fix, no APK rebuild.
+
+**Gates:** `npm run verify` EXIT 0 — 56 suites / 712 tests, lint 0 errors /
+69 warnings. Browser with an Android WebView UA: no bridge or no ready event →
+`data-no-overscroll=1`, computed `overscroll-behavior-y: none`, web bars still
+visible; bridge + ready → flag gone, bounce restored, web bars hidden; desktop
+→ unchanged. 0 console errors. Device check still owed.
+
 ### 2026-11-24 — Missing mobile bars after cold start
 
 Owner: on the phone both bars were gone. Cause: on a cold start the app is
@@ -995,8 +1010,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (S26 SHIPPED, web-only):** Both Planner and Habits day strips centre Today on first mount/open even with a remembered date or `?date=` deep link; tapping a date still centres that date. No APK rebuild needed. PERF-21 and P8F-9 remain SHIPPED.
-- **HEAD:** `cd8af84e` before this commit (PERF-21 missing-bars fix).
+- **2026-11-24 (stretch-proof fallback on PERF-21):** Inside the APK, unconfirmed native chrome now disables the page's edge stretch so web bars cannot stretch; confirmed native chrome restores the bounce. Web-only, no APK rebuild. S26 and PERF-21 remain SHIPPED.
+- **HEAD:** `a8af7733` before this commit (S26 day sliders).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `P8F-3` (focus progress Day/Week/Month + session list) is the next buildable Phase 8 item; its reels half still waits on the P8F-5 accessibility ADR. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 30/5 — owner must run `/verify` and clear it before more features ship.

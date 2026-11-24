@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Header } from "./header";
 import { BottomNav } from "./bottom-nav";
 import { FloatingFeedbackButton } from "@/components/feedback/feedback-modal";
-import { syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
+import { isAndroidApp, syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
 import { hasNativeChrome, readChromeColors, syncNativeChrome } from "@/lib/utils/native-chrome";
 import { useUserStore } from "@/lib/stores/user-store";
 import { setActiveRoute } from "@/lib/utils/route-active";
@@ -50,6 +50,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("odyssey:chrome-ready", onReady);
     return () => window.removeEventListener("odyssey:chrome-ready", onReady);
   }, []);
+  const isNativeApp = useSyncExternalStore(
+    () => () => {},
+    () => isAndroidApp(),
+    () => false
+  );
+  // Inside the APK, bars that are still drawn by the page must not stretch.
+  // Only the confirmed native handoff is allowed to restore the page bounce.
+  const needsNoBounce = isNativeApp && !(nativeChrome && chromeReady);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (needsNoBounce) root.dataset.noOverscroll = "1";
+    else delete root.dataset.noOverscroll;
+    return () => { delete root.dataset.noOverscroll; };
+  }, [needsNoBounce]);
+
   const daysComplied = useUserStore((state) => state.daysComplied);
   useKeyboardShortcuts();
 
