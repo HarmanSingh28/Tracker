@@ -276,7 +276,24 @@ class MainActivity : AppCompatActivity() {
 
     /** Called from the JS bridge on its own thread; the overlay hops to UI. */
     fun updateChrome(json: String) {
-        if (::chromeOverlay.isInitialized) chromeOverlay.update(json)
+        runOnUiThread {
+            if (!::chromeOverlay.isInitialized) return@runOnUiThread
+            chromeOverlay.update(json)
+            // Only confirm when the native bars are actually visible. On a cold
+            // start the first update can be for "/", where the shell has no
+            // chrome; confirming there would hide the web bars too early.
+            val visible = try {
+                org.json.JSONObject(json).optBoolean("visible", false)
+            } catch (_: Exception) {
+                false
+            }
+            if (visible) {
+                webView.evaluateJavascript(
+                    "window.dispatchEvent(new CustomEvent('odyssey:chrome-ready'));",
+                    null
+                )
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

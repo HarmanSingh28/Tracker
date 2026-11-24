@@ -42,6 +42,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     () => hasNativeChrome(),
     () => false
   );
+  // The native shell confirms it has drawn its bars. Until then the web bars
+  // stay put, so a bridge call that never lands cannot leave no chrome at all.
+  const [chromeReady, setChromeReady] = useState(false);
+  useEffect(() => {
+    const onReady = () => setChromeReady(true);
+    window.addEventListener("odyssey:chrome-ready", onReady);
+    return () => window.removeEventListener("odyssey:chrome-ready", onReady);
+  }, []);
   const daysComplied = useUserStore((state) => state.daysComplied);
   useKeyboardShortcuts();
 
@@ -308,7 +316,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (!routes.includes(pathname)) {
     return (
       <>
-        {!nativeChrome && <Header />}
+        {!chromeReady && <Header />}
         <main className="flex-1 pt-14 sm:pt-16 pb-app-content w-full touch-pan-y">
           <div key={pathname} className="page-transition min-h-full">
             {children}
@@ -316,7 +324,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
         <FloatingFeedbackButton />
         {afterPaint && <AppUpdateModal />}
-        {!nativeChrome && <BottomNav />}
+        {!chromeReady && <BottomNav />}
         <EveningReminderModal />
       </>
     );
@@ -324,7 +332,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {!nativeChrome && !bypassChrome && <Header />}
+      {!chromeReady && !bypassChrome && <Header />}
       {/* BUG-25: routeViews live in ONE stable tree position. Toggling them in
           and out of <main> on the day-schedule transition unmounted and
           remounted every keep-alive screen (P0-T10 broken) -- including the
@@ -340,7 +348,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
       {!nativeChrome && !bypassChrome && <FloatingFeedbackButton />}
       {afterPaint && <AppUpdateModal />}
-      {!nativeChrome && !bypassChrome && <BottomNav />}
+      {!chromeReady && !bypassChrome && <BottomNav />}
       {!bypassChrome && <EveningReminderModal />}
     </>
   );

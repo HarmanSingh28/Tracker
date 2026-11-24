@@ -1,9 +1,9 @@
 {
-  "versionCode": 16,
-  "versionName": "1.5.0",
+  "versionCode": 18,
+  "versionName": "1.5.2",
   "releaseDate": "2026-11-24",
   "mandatory": false,
   "changelog": [
-    "Page keeps its edge bounce again while the header and bottom tabs stay still"
+    "Fixed the top and bottom bars disappearing after opening the app"
   ]
 }
