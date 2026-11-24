@@ -1,10 +1,9 @@
 {
-  "versionCode": 14,
-  "versionName": "1.4.0",
+  "versionCode": 15,
+  "versionName": "1.4.1",
   "releaseDate": "2026-11-24",
   "mandatory": false,
   "changelog": [
-    "Focus timer keeps counting in a quiet notification when you leave the app",
-    "Stop ends a focus session, clears its notification and stops all background work"
+    "Fixed header and bottom tabs no longer stretch when you scroll past the top or bottom edge"
   ]
 }

@@ -161,6 +161,12 @@
       "brief": "background focus timer keeps counting in a quiet notification, Stop ends it and clears the alert",
       "status": "SHIPPED",
       "added": "2026-11-24"
+    },
+    {
+      "id": "PERF-20",
+      "brief": "fixed header and bottom tabs no longer stretch when scrolling past the top or bottom edge",
+      "status": "SHIPPED",
+      "added": "2026-11-24"
     }
   ]
 }

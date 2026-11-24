@@ -118,6 +118,10 @@ class MainActivity : AppCompatActivity() {
 
         webView = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
+            // PERF-20: the WebView's edge stretch scales its entire surface,
+            // including the fixed header and bottom tab bar. Disable it so the
+            // chrome stays still at the top and bottom of a scroll.
+            overScrollMode = View.OVER_SCROLL_NEVER
 
             settings.apply {
                 javaScriptEnabled = true

@@ -743,6 +743,21 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — PERF-20: fixed bars stay still at scroll edges
+
+Owner reported that scrolling past the top/bottom made the fixed header and
+bottom tab bar stretch. The WebView rubber-bands its WHOLE surface, so CSS
+`position: fixed` cannot opt out. The native shell now sets the WebView's
+over-scroll mode to never; both bars stay put, and the page's edge bounce goes
+away too (owner approved that tradeoff). No CSS or new UI control changed.
+
+**Gates:** Gradle 8.4 offline JBR-17 `assembleDebug` BUILD SUCCESSFUL;
+`npm run verify` EXIT 0 — 56 suites / 712 tests, lint 0 errors / 69 warnings;
+version 1.4.1 / code 15, APK rebuilt and copied. Browser at 390: header
+(0–57px) and bottom bar (779–844px) stayed `fixed` with unchanged rects; 0
+console errors. No device check of the native stretch itself. `/verify` queue
+is full at 28/5.
+
 ### 2026-11-24 — P8F-9 shipped: focus timer runs in the background
 
 The phone keeps a Timer or Pomodoro session alive in a quiet foreground
@@ -930,8 +945,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-9 SHIPPED):** Focus timer keeps running in a quiet native notification; Stop ends it everywhere. Absolute end time only, no alarm/wake-lock; restored on cold start; unreadable state is "no session running". Stopwatch is web-only. Kotlin compile + APK rebuild done (1.4.0 / code 14). Verified with a mocked bridge and in a no-bridge browser context; no physical-device test. P8F-2 remains SHIPPED; XL16 is now NOT BUILT.
-- **HEAD:** `5789279f` before this commit (XL16 status change).
+- **2026-11-24 (PERF-20 SHIPPED):** WebView edge stretch disabled; fixed header and bottom tabs no longer stretch at page edges (page bounce also gone by owner-approved tradeoff). Version 1.4.0 → 1.4.1 (code 15), APK rebuilt. Both features outside/at the end of Phase 8 are committed; P8F-2 and P8F-9 remain SHIPPED.
+- **HEAD:** `631fd0f0` before this commit (P8F-9 background focus timer).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 was free when checked (owner-controlled, never touched).
-- **Next feature:** `P8F-3` (focus progress Day/Week/Month + session list) is the next buildable Phase 8 item; its reels half still waits on the P8F-5 accessibility ADR. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 27/5 — owner must run `/verify` and clear it before more features ship.
+- **Next feature:** `P8F-3` (focus progress Day/Week/Month + session list) is the next buildable Phase 8 item; its reels half still waits on the P8F-5 accessibility ADR. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 28/5 — owner must run `/verify` and clear it before more features ship.
