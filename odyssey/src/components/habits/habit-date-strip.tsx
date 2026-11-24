@@ -12,6 +12,7 @@ import { type Habit, type HabitLog } from "@/lib/db";
 import { useHabitStore } from "@/lib/stores/habit-store";
 import { getHabitColor, isHabitScheduledOnDate } from "@/lib/utils/habit-colors";
 import { useSharedClock, localDateStr } from "@/lib/utils/shared-clock";
+import { useOnBecomeActive } from "@/lib/utils/route-active";
 
 interface HabitDateStripProps {
   selectedDate: string; // YYYY-MM-DD
@@ -525,6 +526,34 @@ export function HabitDateStrip({
     // Mount-only by design; see the comment above.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // P0-T10 keep-alive: screens stay mounted but hidden. When the user opens
+  // this page again, put today in the middle so the strip always greets them
+  // at today, not wherever they last scrolled.
+  const onBecomeActive = useCallback(() => {
+    setTimeout(() => {
+      centerDate(todayStr, false);
+    }, 50);
+  }, [centerDate, todayStr]);
+  useOnBecomeActive("/habits", onBecomeActive);
+
+  // Re-center when app resumes from minimized/background state
+  useEffect(() => {
+    const handleResume = () => {
+      if (document.visibilityState === "visible") {
+        setTimeout(() => {
+          centerDate(todayStr, false);
+        }, 50);
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleResume);
+    window.addEventListener("focus", handleResume);
+    return () => {
+      document.removeEventListener("visibilitychange", handleResume);
+      window.removeEventListener("focus", handleResume);
+    };
+  }, [centerDate, todayStr]);
 
   // Prepend earlier past days seamlessly
   const prependDays = useCallback(() => {

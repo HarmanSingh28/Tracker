@@ -40,6 +40,7 @@ interface InfiniteDateStripProps {
 }
 
 import { getHabitColor, isHabitScheduledOnDate } from "@/lib/utils/habit-colors";
+import { useOnBecomeActive } from "@/lib/utils/route-active";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -322,9 +323,8 @@ export function InfiniteDateStrip({
   useEffect(() => {
     const handleResume = () => {
       if (document.visibilityState === "visible") {
-        const target = selectedDate || todayStr;
         setTimeout(() => {
-          centerDate(target, false);
+          centerDate(todayStr, false);
         }, 50);
       }
     };
@@ -335,7 +335,17 @@ export function InfiniteDateStrip({
       document.removeEventListener("visibilitychange", handleResume);
       window.removeEventListener("focus", handleResume);
     };
-  }, [centerDate, selectedDate, todayStr]);
+  }, [centerDate, todayStr]);
+
+  // P0-T10 keep-alive: screens stay mounted but hidden. When the user opens
+  // this page again, put today in the middle so the strip always greets them
+  // at today, not wherever they last scrolled.
+  const onBecomeActive = useCallback(() => {
+    setTimeout(() => {
+      centerDate(todayStr, false);
+    }, 50);
+  }, [centerDate, todayStr]);
+  useOnBecomeActive("/planner", onBecomeActive);
 
   // Prepend earlier past days seamlessly without scroll jumping
   const prependDays = useCallback(() => {
