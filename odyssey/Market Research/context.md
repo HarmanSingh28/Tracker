@@ -743,6 +743,18 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — Distracting limit uses the Focus drum wheel
+
+Owner: choosing Distracting should show the same dial used on the Focus page,
+not a stepper. The detail screen now renders `DrumWheel` with minute-only
+values from 5m to 5h in 5m steps, formatted 55m, 1h, 1h 5m and so on. The
+chosen limit is stored per installed app id and restored on reopen.
+
+**Gates:** `npm run verify` EXIT 0 - 56 suites / 717 tests, lint 0 errors /
+69 warnings. Browser at 390: 60 wheel values, first `5`, last `300`, default
+`30m`, labels at 55/60/65 were `55m`, `1h`, `1h 5m`; selecting 90m read `1h
+30m` and survived a reload; 0 console errors. No device check.
+
 ### 2026-11-24 — Category dropdown and Reclaim colours
 
 Owner: tapping the category badge must not silently cycle it; it should open a
@@ -1244,8 +1256,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-11/P8F-12 refined, still SHIPPED):** Explicit category dropdown with colour dots and three choices; category colours use new globals tokens (orange/amber/green); Stats tab chips smaller. Web-only.
-- **HEAD:** `4b576966` before this commit (Stats collapse fix).
+- **2026-11-24 (P8F-12 refined, still SHIPPED):** Distracting limit now uses the Focus drum wheel, minute-only 5m to 5h in 5m steps with 1h style labels, persisted per app. Web-only.
+- **HEAD:** `7442401d` before this commit (category dropdown and colours).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 6/5 — run `/verify` to batch-audit P8F-3, P8F-10, P8F-5, P8F-11, P8F-12 and P8F-13, then clear the queue.

@@ -6,10 +6,11 @@
 
 import { useMemo, useState } from "react";
 import {
-  ChevronDown, ChevronLeft, ChevronRight, Search, Minus, Plus, Grid2x2,
+  ChevronDown, ChevronLeft, ChevronRight, Search, Grid2x2,
   Camera, Globe, MessageCircle, BookOpen, PlaySquare, CalendarDays, ShoppingBag, Phone, RotateCcw,
   type LucideIcon,
 } from "lucide-react";
+import { DrumWheel } from "@/components/focus/drum-wheel";
 import { readString, writeString } from "@/lib/utils/logger";
 import { readInstalledApps, type InstalledApp } from "@/lib/utils/android-bridge";
 
@@ -17,6 +18,9 @@ type Category = "Distracting" | "Need Friction" | "Useful";
 type Setting = { category: Category; limit: number };
 const CATEGORIES: Category[] = ["Distracting", "Need Friction", "Useful"];
 const SETTINGS_KEY = "odyssey_reclaim_app_settings";
+const LIMIT_VALUES = Array.from({ length: 60 }, (_, index) => (index + 1) * 5);
+const formatLimit = (minutes: number) =>
+  minutes < 60 ? `${minutes}m` : minutes % 60 === 0 ? `${minutes / 60}h` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
 const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const INITIAL: Record<string, Category> = { whatsapp: "Need Friction", youtube: "Distracting", chrome: "Need Friction" };
 const ICONS: Record<string, LucideIcon> = {
@@ -35,7 +39,7 @@ function loadSettings(apps: InstalledApp[]): Record<string, Setting> {
       if (!defaults[id] || !value || typeof value !== "object") continue;
       const entry = value as Partial<Setting>;
       if (CATEGORIES.includes(entry.category as Category)) defaults[id].category = entry.category as Category;
-      if (typeof entry.limit === "number" && entry.limit >= 5 && entry.limit <= 120) defaults[id].limit = entry.limit;
+      if (typeof entry.limit === "number" && entry.limit >= 5 && entry.limit <= 300) defaults[id].limit = entry.limit;
     }
   } catch { /* stored settings are optional */ }
   return defaults;
@@ -144,12 +148,12 @@ function UsageList({
 }
 
 function UsageDetail({
-  app, setting, onCategory, onStep,
+  app, setting, onCategory, onLimit,
 }: {
   app: InstalledApp;
   setting: Setting;
   onCategory: (category: Category) => void;
-  onStep: (delta: number) => void;
+  onLimit: (minutes: number) => void;
 }) {
   const [showCategories, setShowCategories] = useState(false);
   return (
@@ -187,13 +191,9 @@ function UsageDetail({
           )}
         </div>
         {setting.category === "Distracting" && (
-          <div className="flex items-center justify-between rounded-xl bg-surface-container-low px-3 py-2">
-            <span className="text-xs text-on-surface-variant">{setting.limit}m daily limit</span>
-            <div className="flex items-center gap-1">
-              <button type="button" aria-label={`Decrease ${app.label} limit`} onClick={() => onStep(-5)} className="w-7 h-7 rounded-full bg-surface-container cursor-pointer"><Minus className="w-3.5 h-3.5 mx-auto" /></button>
-              <span className="w-9 text-center text-xs font-mono text-on-surface">{setting.limit}m</span>
-              <button type="button" aria-label={`Increase ${app.label} limit`} onClick={() => onStep(5)} className="w-7 h-7 rounded-full bg-surface-container cursor-pointer"><Plus className="w-3.5 h-3.5 mx-auto" /></button>
-            </div>
+          <div className="mt-2 rounded-2xl bg-surface-container-low border border-outline/10 p-3">
+            <p className="mb-1 text-center text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Daily limit</p>
+            <DrumWheel label="Daily limit" values={LIMIT_VALUES} value={setting.limit} onChange={onLimit} compact formatValue={formatLimit} />
           </div>
         )}
         {setting.category === "Need Friction" && <p className="text-xs text-on-surface-variant">30 second wait before launch</p>}
@@ -237,11 +237,7 @@ export function ReclaimContent({
     const setCategory = (category: Category) => {
       save({ ...settings, [app.id]: { ...setting, category } });
     };
-    const step = (delta: number) => {
-      const limit = Math.min(120, Math.max(5, setting.limit + delta));
-      save({ ...settings, [app.id]: { ...setting, limit } });
-    };
-    const detail = <UsageDetail app={app} setting={setting} onCategory={setCategory} onStep={step} />;
+    const detail = <UsageDetail app={app} setting={setting} onCategory={setCategory} onLimit={(limit) => save({ ...settings, [app.id]: { ...setting, limit } })} />;
     if (phase !== "idle") {
       return (
         <div className="relative flex flex-col overflow-hidden">

@@ -1111,7 +1111,8 @@ and the generated §2.5 index.
    as the app list, keep the left-side axis labels, and show no invented
    comparison such as a percentage change without a real baseline.
 4. **Enforcement (D10, Phase 2).** Distracting apps get the stored hard daily
-   limit, Need Friction apps get the 30-second intentional wait, Useful apps
+   limit chosen on the Focus drum wheel (5 minutes to 5 hours in 5-minute
+   steps, shown as 55m then 1h, 1h 5m and so on), Need Friction apps get the 30-second intentional wait, Useful apps
    stay unrestricted. This needs its own policy decision because ADR 0013
    approves a count-only service, not blocking. Constraints: no gesture
    injection, no screen text, no uploads, no wake loops, one-tap off, and the
