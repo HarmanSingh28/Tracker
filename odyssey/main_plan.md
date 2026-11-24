@@ -777,7 +777,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **P8F-2** -- Focus timer page (owner-redesigned 2026-11-23; replaces the earlier focus-home brief). `SHIPPED` · spec: `plans/phase-8.md L52`
 - [x] **P8F-3** -- Focus progress on the page: Day / Week / Month views with focus minutes, a session list, the daily-goal edi.... `SHIPPED` · spec: `plans/phase-8.md L54`
 - [ ] **P8F-4** -- Shorts/Reels count state on the focus page. `BLOCKED` · spec: `plans/phase-8.md L56`
-- [ ] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `GATED` · spec: `plans/phase-8.md L58`
+- [x] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `SHIPPED` · spec: `plans/phase-8.md L58`
 **10.2 Counting features moved into this phase**
 - [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-8.md L65`
 - [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `NOT BUILT` · spec: `plans/phase-8.md L67`

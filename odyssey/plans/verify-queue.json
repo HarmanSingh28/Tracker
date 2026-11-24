@@ -11,6 +11,12 @@
       "brief": "focus session crosses midnight: save the previous day and restart the same session type",
       "status": "SHIPPED",
       "added": "2026-11-24"
+    },
+    {
+      "id": "P8F-5",
+      "brief": "ADR 0013: narrow opt-in count-only short-form detection policy",
+      "status": "SHIPPED",
+      "added": "2026-11-24"
     }
   ]
 }

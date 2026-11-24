@@ -743,6 +743,20 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — P8F-5 decided: count-only Accessibility opt-in
+
+Owner chose the narrow, default-off count-only Accessibility service after the
+policy brief. ADR 0013 records the decision without code: four event types with
+a 500 ms timeout, six packages, a throttled heuristic count, no gestures, no
+node text, no uploads, one-tap off, local-midnight "today", and a minutes
+fallback labelled honestly. The Play Accessibility-policy review risk is
+accepted; if review rejects it, the minutes fallback ships. Regain `[A10]` and
+`[A13]` and BrainPal `A03`/`A13`/`A14` are resolved in the ADR. XL5's refusal to
+use Accessibility for blocking is untouched. This unblocks BP-1, P8F-4, P8F-6
+and P8F-7; P8F-8 still needs its overlay opt-in and XL16 still needs XL12.
+
+**Gate:** `plan.js done`/`refs` clean. No code shipped in this step.
+
 ### 2026-11-24 — P8F-10: midnight rollover, goal capped at 24h
 
 Owner: a session crossing local midnight must announce it, bank only the
@@ -1095,8 +1109,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-10 SHIPPED):** Midnight rollover for focus sessions with a message, previous-day-only banking and same-type restart; goal wheel capped at 24h. Web-only.
-- **HEAD:** `d3b0494e` before this commit (P8F-3 chart clamp and chrome cleanup).
+- **2026-11-24 (P8F-5 SHIPPED as policy):** ADR 0013 accepts a narrow opt-in count-only Accessibility service with honest minutes fallback; no counting code yet. BP-1 is the next Phase 8 build item. P8F-1/2/3/9/10 remain SHIPPED.
+- **HEAD:** `bd73f80f` before this commit (P8F-10 midnight rollover).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
-- **Next feature:** `P8F-6` (daily reel limit) and `P8F-7` (counting-health banner) both wait on counting; `P8F-4`/`P8F-5`/`BP-1`/`P8F-8` are still gated on the Accessibility-policy ADR. The next buildable Phase 8 work is the reels half of `P8F-3` once that ADR lands. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 2/5 — P8F-3 and P8F-10 are queued; three more before the owner runs `/verify`.
+- **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 3/5 — P8F-3, P8F-10 and P8F-5 are queued; two more before the owner runs `/verify`.
