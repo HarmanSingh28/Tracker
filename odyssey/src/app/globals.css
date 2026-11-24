@@ -43,6 +43,9 @@
   --on-primary-fixed: #260052;
   --on-primary-fixed-variant: #4A2180;
   --inverse-primary: #6C00FF;
+  --category-distracting: #C2410C;
+  --category-friction: #D97706;
+  --category-useful: #15803D;
   --secondary: #7751A2;
   --on-secondary: #FFFFFF;
   --secondary-container: #E9DDF7;
@@ -165,6 +168,9 @@
   --on-primary-fixed: #002114;
   --on-primary-fixed-variant: #005137;
   --inverse-primary: #006c4b;
+  --category-distracting: #FB7185;
+  --category-friction: #FBBF24;
+  --category-useful: #4ADE80;
   --secondary: #bdc2ff;
   --on-secondary: #131e8c;
   --secondary-container: #2f3aa3;

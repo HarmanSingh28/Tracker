@@ -97,28 +97,30 @@ export function StatsTabs() {
           </button>
         </div>
       )}
-      <div className="w-full max-w-xl mx-auto px-4 mt-2">
-        <div
-          className="flex items-center gap-5 overflow-x-auto py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-          role="tablist"
-          aria-label="Stats views"
-        >
-          {TABS.map((id) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => switchTab(id)}
-              className={`shrink-0 rounded-full px-4 py-2 text-base font-semibold cursor-pointer transition-colors ${
-                tab === id ? "bg-surface-container-high text-primary" : "text-on-surface-variant hover:text-on-surface"
-              }`}
-            >
-              {id === "analytics" ? "Analytics" : "Reclaim"}
-            </button>
-          ))}
+      {!(detailApp && tab === "reclaim") && (
+        <div className="w-full max-w-xl mx-auto px-4 mt-2">
+          <div
+            className="flex items-center gap-5 overflow-x-auto py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            role="tablist"
+            aria-label="Stats views"
+          >
+            {TABS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={tab === id}
+                onClick={() => switchTab(id)}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold cursor-pointer transition-colors ${
+                  tab === id ? "bg-surface-container-high text-primary" : "text-on-surface-variant hover:text-on-surface"
+                }`}
+              >
+                {id === "analytics" ? "Analytics" : "Reclaim"}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
       <div className="relative flex flex-col overflow-hidden">
         <div className={panelClass("analytics")} aria-hidden={tab !== "analytics"}>
           <StatsContent />

@@ -42,7 +42,17 @@ function loadSettings(apps: InstalledApp[]): Record<string, Setting> {
 }
 
 const dotColor = (category: Category) =>
-  category === "Distracting" ? "bg-primary" : category === "Need Friction" ? "bg-on-surface-variant" : "bg-secondary";
+  category === "Distracting"
+    ? "bg-[var(--category-distracting)]"
+    : category === "Need Friction"
+    ? "bg-[var(--category-friction)]"
+    : "bg-[var(--category-useful)]";
+const categoryColor = (category: Category) =>
+  category === "Distracting"
+    ? "text-[var(--category-distracting)]"
+    : category === "Need Friction"
+    ? "text-[var(--category-friction)]"
+    : "text-[var(--category-useful)]";
 const chipLabel = (category: Category) =>
   category === "Need Friction" ? "Others" : category === "Useful" ? "Productive" : category;
 
@@ -103,7 +113,7 @@ function UsageList({
         <p className="text-center text-xs text-on-surface-variant">Today, 24 Nov</p>
         <Chart tall={false} />
         <div className="flex items-center justify-center gap-4 pt-1">
-          {[["Distracting", "bg-primary"], ["Productive", "bg-secondary"], ["Others", "bg-on-surface-variant"]].map(([label, color]) => (
+          {[["Distracting", "bg-[var(--category-distracting)]"], ["Productive", "bg-[var(--category-useful)]"], ["Others", "bg-[var(--category-friction)]"]].map(([label, color]) => (
             <span key={label} className="flex items-center gap-1.5 text-[10px] text-on-surface-variant"><span className={`w-2 h-2 rounded-full ${color}`} />{label}</span>
           ))}
         </div>
@@ -121,7 +131,7 @@ function UsageList({
             <button key={app.id} type="button" onClick={() => onSelect(app.id)} className="w-full flex items-center justify-between gap-3 rounded-2xl bg-surface-container-low p-3 cursor-pointer text-left">
               <span className="flex items-center gap-3 min-w-0">
                 <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
-                <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className="flex items-center gap-1.5 text-[10px] text-on-surface-variant"><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
+                <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
               </span>
               <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">-- h -- m</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
             </button>
@@ -134,13 +144,14 @@ function UsageList({
 }
 
 function UsageDetail({
-  app, setting, onCycle, onStep,
+  app, setting, onCategory, onStep,
 }: {
   app: InstalledApp;
   setting: Setting;
-  onCycle: () => void;
+  onCategory: (category: Category) => void;
   onStep: (delta: number) => void;
 }) {
+  const [showCategories, setShowCategories] = useState(false);
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-5">
       <div className="text-center space-y-1">
@@ -152,10 +163,29 @@ function UsageDetail({
       <section className="rounded-2xl bg-surface-container-low p-4"><Chart tall /></section>
       <section className="space-y-2">
         <h3 className="text-sm font-bold text-on-surface">Usage category</h3>
-        <button type="button" onClick={onCycle} aria-label={`Change category for ${app.label}, currently ${setting.category}`} className="w-full flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3 cursor-pointer">
-          <span className="flex items-center gap-3 text-sm text-on-surface"><span className={`w-2 h-2 rounded-full ${dotColor(setting.category)}`} />{setting.category}</span>
-          <ChevronDown className="w-4 h-4 text-on-surface-variant" />
-        </button>
+        <div className="relative">
+          <button type="button" onClick={() => setShowCategories((open) => !open)} aria-expanded={showCategories} aria-label={`Category for ${app.label}, currently ${setting.category}`} className="w-full flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3 cursor-pointer">
+            <span className={`flex items-center gap-3 text-sm ${categoryColor(setting.category)}`}><span className={`w-2 h-2 rounded-full ${dotColor(setting.category)}`} />{setting.category}</span>
+            <ChevronDown className={`w-4 h-4 text-on-surface-variant transition-transform ${showCategories ? "rotate-180" : ""}`} />
+          </button>
+          {showCategories && (
+            <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-2xl bg-surface-container-high p-1 shadow-xl" role="listbox" aria-label="App categories">
+              {CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  role="option"
+                  aria-selected={category === setting.category}
+                  onClick={() => { onCategory(category); setShowCategories(false); }}
+                  className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-on-surface hover:bg-surface-container-highest cursor-pointer"
+                >
+                  <span className={`w-2.5 h-2.5 rounded-full ${dotColor(category)}`} />
+                  <span className={categoryColor(category)}>{category}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         {setting.category === "Distracting" && (
           <div className="flex items-center justify-between rounded-xl bg-surface-container-low px-3 py-2">
             <span className="text-xs text-on-surface-variant">{setting.limit}m daily limit</span>
@@ -204,15 +234,14 @@ export function ReclaimContent({
   );
 
   if (app && setting) {
-    const cycle = () => {
-      const next = CATEGORIES[(CATEGORIES.indexOf(setting.category) + 1) % CATEGORIES.length];
-      save({ ...settings, [app.id]: { ...setting, category: next } });
+    const setCategory = (category: Category) => {
+      save({ ...settings, [app.id]: { ...setting, category } });
     };
     const step = (delta: number) => {
       const limit = Math.min(120, Math.max(5, setting.limit + delta));
       save({ ...settings, [app.id]: { ...setting, limit } });
     };
-    const detail = <UsageDetail app={app} setting={setting} onCycle={cycle} onStep={step} />;
+    const detail = <UsageDetail app={app} setting={setting} onCategory={setCategory} onStep={step} />;
     if (phase !== "idle") {
       return (
         <div className="relative flex flex-col overflow-hidden">

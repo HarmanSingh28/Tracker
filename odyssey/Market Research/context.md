@@ -743,6 +743,20 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — Category dropdown and Reclaim colours
+
+Owner: tapping the category badge must not silently cycle it; it should open a
+dropdown showing the colour and name of each choice, and the user selects one.
+Added three theme tokens in `globals.css`: reddish-orange for Distracting,
+amber for Need Friction and green for Useful, applied to dots and labels on
+both the app list and the detail screen. Stats tab chips reduced from 16px to
+14px text.
+
+**Gates:** `npm run verify` EXIT 0 - 56 suites / 717 tests, lint 0 errors /
+69 warnings. Browser at 390: chip computed 14px / 6px 12px, dropdown showed the
+three coloured options, selecting Need Friction removed the limit stepper and
+showed the 30s wait label, 0 console errors. No device check.
+
 ### 2026-11-24 — Stats page collapse fixed
 
 Owner: Stats was not working. The slide animation had put both tab panels in
@@ -1230,8 +1244,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (Stats fix, still SHIPPED):** Animated tab panels no longer collapse to zero height; active panel stays in flow, outgoing overlays for the slide. Web-only.
-- **HEAD:** `76dfbc9b` before this commit (installed apps and slide transitions).
+- **2026-11-24 (P8F-11/P8F-12 refined, still SHIPPED):** Explicit category dropdown with colour dots and three choices; category colours use new globals tokens (orange/amber/green); Stats tab chips smaller. Web-only.
+- **HEAD:** `4b576966` before this commit (Stats collapse fix).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 6/5 — run `/verify` to batch-audit P8F-3, P8F-10, P8F-5, P8F-11, P8F-12 and P8F-13, then clear the queue.
