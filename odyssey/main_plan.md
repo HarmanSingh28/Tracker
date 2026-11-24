@@ -357,7 +357,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 14 lines, 4 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 14 lines, 3 open |
 
 ### phase-1
 
@@ -790,7 +790,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L116`
 - [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L118`
 - [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L120`
-- [ ] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `NOT BUILT` · spec: `plans/phase-8.md L122`
+- [x] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `SHIPPED` · spec: `plans/phase-8.md L122`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->

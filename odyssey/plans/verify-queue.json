@@ -23,6 +23,12 @@
       "brief": "Stats Reclaim tab with screen-time layout and swipeable tabs",
       "status": "SHIPPED",
       "added": "2026-11-24"
+    },
+    {
+      "id": "P8F-12",
+      "brief": "App categories and local limits on the Reclaim screen",
+      "status": "SHIPPED",
+      "added": "2026-11-24"
     }
   ]
 }

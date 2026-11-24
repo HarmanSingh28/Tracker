@@ -743,6 +743,25 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — P8F-12 shipped: single Reclaim usage screen
+
+Owner: delete the Controls page and the Insights/Controls switch, and rebuild
+Reclaim from the new reference images. Stitch text generation produced the
+layout (project `17310430262666061543`, screen
+`b0a2425a5e834ba38c73341a30275c39`); the app adapts it to Odyssey tokens. The
+single screen has a Daily/Weekly pill, an honest "-- hrs -- min" hero, a neutral
+seven-day chart, a category filter, app search, an app list with tap-to-cycle
+badges for Distracting / Need Friction / Useful, a 5 to 120 minute limit stepper
+on Distracting apps, a 30-second wait label on Need Friction apps, and Manage
+Blocks. Categories, limits and the limit switch are stored locally; enforcement
+stays in `D10`. No invented usage numbers.
+
+**Gates:** `npm run verify` EXIT 0 - 56 suites / 717 tests, lint 0 errors /
+69 warnings. Browser at 390: no Controls or Insights text, both period chips,
+six apps with category badges, Chrome cycling Need Friction to Useful and
+surviving a reload, 30m stepper visible on Distracting apps, 0 console errors.
+No device check.
+
 ### 2026-11-24 — Stats tabs restyled and Reclaim trimmed
 
 Owner: show the Stats tabs like YouTube's horizontal chip row, in Odyssey's
@@ -1140,8 +1159,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-11 refined, still SHIPPED):** YouTube-style Stats tab chips centred with the content column, arrows removed, Reclaim copy and By-category card trimmed. Web-only.
-- **HEAD:** `cfbd0960` before this commit (P8F-11 Reclaim tab).
+- **2026-11-24 (P8F-12 SHIPPED, P8F-11 refined):** Reclaim is one usage screen, no Controls page or Insights/Controls switch; app categories Distracting/Need Friction/Useful and local limits are stored on the device. Enforcement stays in `D10`. Web-only.
+- **HEAD:** `767a5198` before this commit (Stats tabs restyled).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
-- **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 4/5 — P8F-3, P8F-10, P8F-5 and P8F-11 are queued; one more before the owner runs `/verify`.
+- **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 5/5 — run `/verify` to batch-audit P8F-3, P8F-10, P8F-5, P8F-11 and P8F-12, then clear the queue.
