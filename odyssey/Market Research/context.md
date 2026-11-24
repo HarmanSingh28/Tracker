@@ -904,6 +904,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-19 - Release: rebuilt debug APK published
 - 2026-11-20 - E7 shipped: measured focus hours on Stats
 - 2026-11-20 - BUG-27: four Stats KPI cards removed
+- 2026-11-24 - Owner changed XL16 from DECLINED to NOT BUILT via plan.js (no code; still waits on BP-1 and XL12). P8F-3 blockers checked: focus-minutes half reuses E7 and the goal editor, reels half waits on P8F-4 -> BP-1 -> P8F-5 ADR.
 
 ---
 
@@ -914,8 +915,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-2 shipped; Start focus window entrance):** The setup sheet now slides up when Start focus is tapped, not only after a mode switch. `plan.js status P8F-2 SHIPPED`; verify green 55/708; animation frames checked in §9. P8F-9 (native background) still open.
-- **HEAD:** `7d005461` before this commit (Focus window entrance; docs-only budget work now).
+- **2026-11-24 (plan-only change):** Owner changed XL16 (home-screen Reels/Shorts tally) from DECLINED to NOT BUILT via `plan.js status`; nothing implemented, and it still depends on `BP-1` (count, gated on the P8F-5 Accessibility-policy ADR) and `XL12` (widget surface). The older "status stays DECLINED" wording in the spec line is historical and superseded by the new status note. Phase 8 statuses reviewed: 2 shipped, 4 not built, 3 gated, 1 blocked (P8F-4), XL16 now not built. P8F-3 has no hard blocker on its focus-minutes half (reuses E7 data + goal editor); only its reels half waits on counting, and its ordering is behind P8F-9.
+- **HEAD:** `dd0fc19f` before this commit (context token budget / compression).
 - **Docs 2026-11-24:** added `AGENTS.md` rule 29, `context.md` §0.4 and
   `npm run context:size`; compressed §9 from 58 entries to 3 verbatim + 5 digests +
   a 50-line ledger (45.4K → 16.0K real tokens, cl100k_base). Hindsight retain failed — its LLM key is

@@ -357,7 +357,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 11 lines, 4 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 11 lines, 5 open |
 
 ### phase-1
 
@@ -777,7 +777,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `GATED` · spec: `plans/phase-8.md L58`
 **10.2 Counting features moved into this phase**
 - [ ] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `GATED` · spec: `plans/phase-8.md L65`
-- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `DECLINED` · spec: `plans/phase-8.md L67`
+- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `NOT BUILT` · spec: `plans/phase-8.md L67`
 **10.4 Behaviour features on the focus page (BrainPal-derived, in scope)**
 - [ ] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `NOT BUILT` · spec: `plans/phase-8.md L108`
 - [ ] **P8F-7** -- Counting-health banner with a one-tap fix path. `NOT BUILT` · spec: `plans/phase-8.md L110`
