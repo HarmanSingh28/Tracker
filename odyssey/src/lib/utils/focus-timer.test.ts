@@ -52,7 +52,7 @@ describe("focus timer math (Stitch Focus page)", () => {
     expect(TARGET_OPTIONS[0]).toBe(NOT_SELECTED);
     expect(TARGET_OPTIONS.slice(1, 5)).toEqual([30, 60, 90, 120]);
     expect(TARGET_OPTIONS.slice(1).every((minutes) => minutes % 30 === 0)).toBe(true);
-    expect(TARGET_OPTIONS.at(-1)).toBe(720);
+    expect(TARGET_OPTIONS.at(-1)).toBe(1440);
   });
 
   it("labels goal steps the way the owner reads them", () => {
@@ -62,5 +62,6 @@ describe("focus timer math (Stitch Focus page)", () => {
     expect(formatGoalOption(90)).toBe("1h 30 min");
     expect(formatGoalOption(120)).toBe("2h");
     expect(formatGoalOption(720)).toBe("12h");
+    expect(formatGoalOption(1440)).toBe("24h");
   });
 });

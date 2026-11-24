@@ -5,6 +5,12 @@
       "brief": "Focus page progress: Day/Week/Month focus time, session list and goal editor",
       "status": "SHIPPED",
       "added": "2026-11-24"
+    },
+    {
+      "id": "P8F-10",
+      "brief": "focus session crosses midnight: save the previous day and restart the same session type",
+      "status": "SHIPPED",
+      "added": "2026-11-24"
     }
   ]
 }

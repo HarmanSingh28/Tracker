@@ -117,6 +117,17 @@ export function focusChartAxis(targetHours: number, maxBarHours: number) {
   return { max, ticks, linePercent: Math.min(92, Math.max(12, rawPercent)) };
 }
 
+/** Next local midnight strictly after `ms`. */
+export function localMidnightAfter(ms: number): number {
+  const at = new Date(ms);
+  return new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 0, 0, 0, 0).getTime();
+}
+
+/** Local date string for the day that ended at this midnight. */
+export function dateBeforeMidnight(midnightMs: number): string {
+  return localDateStr(new Date(midnightMs - 1));
+}
+
 /** Every local date in the month containing `dateStr`. */
 export function monthDates(dateStr: string): string[] {
   const [year, month] = dateStr.split("-").map(Number);

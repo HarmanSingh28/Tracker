@@ -25,8 +25,8 @@ export const DEFAULT_FOCUS_CONFIG: FocusConfig = {
 export const DEFAULT_DAILY_TARGET_MIN = 0;
 /** 0 is the "Not selected" option, shown first in the goal wheel. */
 export const NOT_SELECTED = 0;
-/** Daily goal steps: every 30 minutes from 30 min up to 12 hours. */
-export const TARGET_OPTIONS = [NOT_SELECTED, ...Array.from({ length: 24 }, (_, i) => (i + 1) * 30)];
+/** Daily goal steps: every 30 minutes from 30 min up to 24 hours. */
+export const TARGET_OPTIONS = [NOT_SELECTED, ...Array.from({ length: 48 }, (_, i) => (i + 1) * 30)];
 export const BREAK_LENGTHS = [5, 10, 15, 30];
 /** Pomodoro focus lengths: 5..600 minutes in steps of 5. */
 export const POMODORO_FOCUS_MINUTES = Array.from({ length: 120 }, (_, i) => (i + 1) * 5);

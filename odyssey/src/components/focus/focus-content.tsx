@@ -5,7 +5,7 @@ import { Link2, ChevronRight, Timer as TimerIcon } from "lucide-react";
 import { useHabitStore } from "@/lib/stores/habit-store";
 import type { FocusLog } from "@/lib/db";
 import { useUserStore } from "@/lib/stores/user-store";
-import { addFocusLog, FOCUS_LOGGED_EVENT, focusHoursByDate, getFocusLogs } from "@/lib/utils/focus-time";
+import { addFocusLog, FOCUS_LOGGED_EVENT, focusHoursByDate, getFocusLogs, dateBeforeMidnight, localMidnightAfter } from "@/lib/utils/focus-time";
 import { readNumber, writeNumber, readString, writeString } from "@/lib/utils/logger";
 import { getLocalTodayStr } from "@/lib/utils/habit-colors";
 import { clampCountedValue } from "@/lib/utils/habit-units";
@@ -13,6 +13,7 @@ import {
   DEFAULT_DAILY_TARGET_MIN,
   DEFAULT_FOCUS_CONFIG,
   focusMinutesFromElapsed,
+  formatCountdown,
   formatGoalOption,
   isValidFocusConfig,
   type FocusConfig,
@@ -99,6 +100,7 @@ export function FocusContent() {
   const [complete, setComplete] = useState<{ from: number; to: number; minutes: number } | null>(null);
   const [connectOpen, setConnectOpen] = useState(false);
   const [sessionControlsOpen, setSessionControlsOpen] = useState(false);
+  const [rolloverMessage, setRolloverMessage] = useState<string | null>(null);
   const [linkedHabitId, setLinkedHabitId] = useState(() => readString(LINK_KEY, "") || null);
   // One write per session: a double Stop, or a countdown tick racing the stop,
   // must not append the same session to the ledger twice.
@@ -106,6 +108,7 @@ export function FocusContent() {
   // True only while the phone owns a live session. A restored session counts
   // too, so finishing it clears the notification as well.
   const nativeRunning = useRef(restored);
+  const rolloverBusy = useRef(false);
 
   const userId = useUserStore((state) => state.user?.id ?? "");
   const habits = useHabitStore((state) => state.habits);
@@ -169,6 +172,66 @@ export function FocusContent() {
     }
     setComplete({ from, to: from + minutes, minutes });
   }, [config, todayMinutes, habits, todayLogs, linkedHabitId, setHabitLogValue, refresh]);
+
+  /** Crossing local midnight banks the part of the session already done to
+   * the day that just ended, then restarts the same mode for the new day. */
+  const handleRollover = useCallback(async () => {
+    if (!running || startAt === null || rolloverBusy.current) return;
+    const now = Date.now();
+    const sessionStart = startAt - bankedMs;
+    const midnight = localMidnightAfter(sessionStart);
+    if (midnight > now) return;
+    rolloverBusy.current = true;
+    finishing.current = true;
+    if (nativeRunning.current) {
+      stopNativeFocusSession();
+      nativeRunning.current = false;
+    }
+    setRolloverMessage("Day changed. Auto stopping session and restarting for the next day.");
+
+    const elapsedBefore = Math.max(0, Math.min(midnight, now) - sessionStart);
+    const minutes = focusMinutesFromElapsed(config, elapsedBefore);
+    const previousDate = dateBeforeMidnight(midnight);
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+
+    if (minutes > 0 && userId) {
+      await addFocusLog({ userId, date: previousDate, minutes });
+      const habit = habits.find((h) => h.id === linkedHabitId && h.type === "counted");
+      if (habit && linkedHabitId) {
+        const existing = typeof todayLogs[linkedHabitId]?.value === "number" ? todayLogs[linkedHabitId].value : 0;
+        await setHabitLogValue(userId, linkedHabitId, previousDate, clampCountedValue(existing + minutes));
+      }
+      await refresh(userId);
+    }
+
+    const restartAt = Date.now();
+    setStartAt(restartAt);
+    setSessionControlsOpen(false);
+    if (config.mode === "stopwatch") {
+      setBankedMs(0);
+      setRolloverMessage(`Day changed. Saved ${minutes}m for ${previousDate}. Stopwatch restarted from zero.`);
+    } else {
+      const remaining = Math.max(0, config.focusMin * 60_000 - elapsedBefore);
+      // Bank the minutes already spent before midnight so the mirrored clock
+      // shows the same remaining time as the message and the phone timer.
+      setBankedMs(elapsedBefore);
+      if (remaining > 0 && hasNativeFocusSession()) {
+        nativeRunning.current = startNativeFocusSession(restartAt + remaining, remaining, config.mode);
+      }
+      setRolloverMessage(`Day changed. Saved ${minutes}m for ${previousDate}. Restarted with ${formatCountdown(remaining)} left.`);
+    }
+    finishing.current = false;
+    rolloverBusy.current = false;
+    window.setTimeout(() => setRolloverMessage(null), 5000);
+  }, [running, startAt, bankedMs, config, userId, habits, todayLogs, linkedHabitId, setHabitLogValue, refresh]);
+
+  useEffect(() => {
+    if (!running || startAt === null) return;
+    // One timeout to the next local midnight, never a polling interval.
+    const delay = Math.max(1000, localMidnightAfter(Date.now()) - Date.now() + 1000);
+    const timer = window.setTimeout(() => { void handleRollover(); }, delay);
+    return () => window.clearTimeout(timer);
+  }, [running, startAt, handleRollover]);
 
   const countdown = useFocusCountdown({
     // Stopwatch has no planned end: only the user's Stop button ends it.
@@ -237,6 +300,16 @@ export function FocusContent() {
       <section className="px-1">
         <h1 className="text-2xl font-bold tracking-tight text-on-surface">Focus</h1>
       </section>
+
+      {rolloverMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed left-1/2 top-20 z-[80] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-primary/40 bg-surface-container-lowest px-4 py-3 text-center text-xs font-semibold text-on-surface shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200"
+        >
+          {rolloverMessage}
+        </div>
+      )}
 
       <section className="flex flex-col items-center my-4">
         <FocusRing

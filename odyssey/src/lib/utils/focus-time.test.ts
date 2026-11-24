@@ -5,6 +5,8 @@ import {
   focusChartAxis,
   focusHoursByDate,
   focusLogIdForDay,
+  dateBeforeMidnight,
+  localMidnightAfter,
   formatFocusHours,
   monthDates,
   weekDates,
@@ -70,6 +72,14 @@ describe("E7  -  measured focus time", () => {
 
   it("uses a stable per-user per-day key", () => {
     expect(focusLogIdForDay("u1", "2026-11-20")).toBe("day_u1_2026-11-20");
+  });
+
+  it("finds the midnight a session crosses and the day that ended", () => {
+    const beforeMidnight = new Date(2026, 10, 24, 23, 30).getTime();
+    const midnight = localMidnightAfter(beforeMidnight);
+    expect(new Date(midnight).getHours()).toBe(0);
+    expect(new Date(midnight).getDate()).toBe(25);
+    expect(dateBeforeMidnight(midnight)).toBe("2026-11-24");
   });
 
   it("scales the chart axis so the target starts at 80 percent and drops when bars exceed it", () => {

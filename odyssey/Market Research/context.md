@@ -743,6 +743,22 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — P8F-10: midnight rollover, goal capped at 24h
+
+Owner: a session crossing local midnight must announce it, bank only the
+minutes done before midnight to the day that just ended, then restart the same
+type for the new day. Timer/Pomodoro restart with the remaining duration (the
+mirror clock banks that elapsed portion); Stopwatch saves its recorded time and
+starts at zero. A single timeout to local midnight does the work, no polling;
+the phone timer is stopped and restarted and a linked counted habit uses the
+previous day's date. Separately, the goal wheel now tops out at 24h (1440m).
+
+**Gates:** `npm run verify` EXIT 0 — 56 suites / 717 tests, lint 0 errors /
+69 warnings. Browser with a clamped fake clock: a 25m timer started at 23:58
+and joined at 00:00:10 showed the message, wrote `2m` to 2026-11-24, and
+restarted with `23:00` left; a stopwatch wrote `2m` and restarted at `00:00`;
+goal wheel had 49 options ending at `24h`; 0 console errors. No device check.
+
 ### 2026-11-24 — Clamped target line, Week/Month only, goal pill removed
 
 Owner screenshot showed the target line sitting on the date labels when one
@@ -1079,8 +1095,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-3 refined, still SHIPPED):** Target line clamped inside the chart; only Week and Month views; daily goal pill removed from under the ring, Edit goal stays in the progress card. Web-only.
-- **HEAD:** `ab488495` before this commit (chart axis around target line).
+- **2026-11-24 (P8F-10 SHIPPED):** Midnight rollover for focus sessions with a message, previous-day-only banking and same-type restart; goal wheel capped at 24h. Web-only.
+- **HEAD:** `d3b0494e` before this commit (P8F-3 chart clamp and chrome cleanup).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
-- **Next feature:** `P8F-6` (daily reel limit) and `P8F-7` (counting-health banner) both wait on counting; `P8F-4`/`P8F-5`/`BP-1`/`P8F-8` are still gated on the Accessibility-policy ADR. The next buildable Phase 8 work is the reels half of `P8F-3` once that ADR lands. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 1/5 — P8F-3 is queued; four more before the owner runs `/verify`.
+- **Next feature:** `P8F-6` (daily reel limit) and `P8F-7` (counting-health banner) both wait on counting; `P8F-4`/`P8F-5`/`BP-1`/`P8F-8` are still gated on the Accessibility-policy ADR. The next buildable Phase 8 work is the reels half of `P8F-3` once that ADR lands. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 2/5 — P8F-3 and P8F-10 are queued; three more before the owner runs `/verify`.
