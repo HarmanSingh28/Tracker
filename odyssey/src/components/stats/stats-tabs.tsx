@@ -33,23 +33,29 @@ export function StatsTabs() {
 
   return (
     <div className="flex-1 flex flex-col" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <div className="p-1 mx-4 mt-2 rounded-full bg-surface-container grid grid-cols-2 gap-1" role="tablist" aria-label="Stats views">
-        {TABS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === item.id}
-            onClick={() => setTab(item.id)}
-            className={`py-2 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-              tab === item.id
-                ? "bg-primary text-on-primary shadow-sm"
-                : "text-on-surface-variant hover:text-on-surface"
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div className="w-full max-w-xl mx-auto px-4 mt-2">
+        <div
+          className="flex items-center gap-5 overflow-x-auto py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          role="tablist"
+          aria-label="Stats views"
+        >
+          {TABS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === item.id}
+              onClick={() => setTab(item.id)}
+              className={`shrink-0 rounded-full px-4 py-2 text-base font-semibold cursor-pointer transition-colors ${
+                tab === item.id
+                  ? "bg-surface-container-high text-primary"
+                  : "text-on-surface-variant hover:text-on-surface"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
       <div className={tab === "analytics" ? "flex-1 flex flex-col touch-pan-y" : "hidden"} aria-hidden={tab !== "analytics"}>
         <StatsContent />

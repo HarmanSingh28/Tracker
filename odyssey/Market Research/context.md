@@ -743,6 +743,19 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — Stats tabs restyled and Reclaim trimmed
+
+Owner: show the Stats tabs like YouTube's horizontal chip row, in Odyssey's
+theme, remove the little left/right arrows, and keep the tab row aligned with
+the centred content on wide screens. Reclaim also loses the "Awaiting data"
+pill, the daily-average line, the subtitle, the "By category" card and the
+restriction-enforcement note.
+
+**Gates:** `npm run verify` EXIT 0 - 56 suites / 717 tests, lint 0 errors /
+69 warnings. Browser at 1440 and 390: no arrow icons in the tab row, tab left
+edge equals content left edge (448px wide, 16px mobile), all five removed
+strings absent, 0 console errors. No device check.
+
 ### 2026-11-24 — P8F-11 shipped: Reclaim tab on Stats
 
 Owner: Stats gets a second tab for screen-time distribution and short-form
@@ -1127,8 +1140,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-11 SHIPPED):** Stats has swipeable Analytics/Reclaim tabs; Reclaim is a Stitch-derived layout with honest unavailable states and locally stored reels/shorts limit and app choices. No enforcement; `D10` is the new Phase 2 blocking item. P8F-1/2/3/9/10 remain SHIPPED.
-- **HEAD:** `60531c48` before this commit (P8F-5 ADR).
+- **2026-11-24 (P8F-11 refined, still SHIPPED):** YouTube-style Stats tab chips centred with the content column, arrows removed, Reclaim copy and By-category card trimmed. Web-only.
+- **HEAD:** `cfbd0960` before this commit (P8F-11 Reclaim tab).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 4/5 — P8F-3, P8F-10, P8F-5 and P8F-11 are queued; one more before the owner runs `/verify`.

@@ -74,7 +74,7 @@ catalogue lands here.
 - [ ] **D4** — Focus rooms/presence. `NOT BUILT` · → **Phase 4**
 - [ ] **D6** — App/site blocking + Study Mode (allow-list YouTube). `NOT BUILT` · → **Phase 6**
 - [ ] **D7** — Social unlock with avatar consequences. `NOT BUILT` · → **Phase 3** — see **C4**
-- [ ] **D10** — Enforce the app and reels/shorts restrictions chosen in the Stats Reclaim tab. `NOT BUILT` — Owner 2026-11-24: blocking is a separate feature from the Reclaim tab UI (`P8F-11`) and from counting (`BP-1`). ADR 0013 approves a count-only Accessibility service, not blocking, so enforcement needs its own policy decision and native design before any code. Must not inject gestures, read screen text, upload data, or add wake loops; the owner's earlier refusal of coercive/lock-style blocking still applies. · also: `D6`, `XL5`, `P8F-11`, ADR 0013
+- [ ] **D10** — Enforce the app and reels/shorts restrictions chosen in the Stats Reclaim tab. `NOT BUILT` — Owner 2026-11-24: enforces the app categorization rules (hard usage limits for Distracting apps, 30-second intentional launch delay for Need Friction apps, no restriction on Useful apps) and reels/shorts limits configured in the Stats Reclaim tab (`P8F-11`, `P8F-12`). Blocking/interception is a separate feature from the Reclaim tab UI and from counting (`BP-1`). ADR 0013 approves a count-only Accessibility service, not blocking, so enforcement needs its own policy decision and native design before any code. Must not inject gestures, read screen text, upload data, or add wake loops; the owner's earlier refusal of coercive/lock-style blocking still applies. · also: `D6`, `XL5`, `P8F-11`, `P8F-12`, ADR 0013
 
 ### 4.5 Stats & reflection — `§5 E L274–300`
 

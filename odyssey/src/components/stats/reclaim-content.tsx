@@ -29,14 +29,10 @@ function Insights() {
   return (
     <div className="space-y-4">
       <Card className="space-y-2">
-        <div className="flex items-center justify-between">
+        <div>
           <span className="text-[11px] font-mono uppercase tracking-wider text-on-surface-variant">This week</span>
-          <span className="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-mono">
-            Awaiting data
-          </span>
         </div>
         <p className="text-3xl font-extrabold tabular-nums text-on-surface">-- hrs -- min</p>
-        <p className="text-xs text-on-surface-variant">Daily average will calculate automatically.</p>
       </Card>
 
       <Card className="text-center space-y-2">
@@ -44,29 +40,6 @@ function Insights() {
         <p className="text-xs text-on-surface-variant">
           Your daily usage and patterns will appear here once tracking begins.
         </p>
-      </Card>
-
-      <Card className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-on-surface">By category</h3>
-          <span className="text-[10px] font-mono text-on-surface-variant">Weekly</span>
-        </div>
-        {[
-          ["Social", "bg-primary"],
-          ["Video", "bg-secondary"],
-          ["Productivity", "bg-primary/70"],
-          ["Other", "bg-outline"],
-        ].map(([label, color]) => (
-          <div key={label} className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-on-surface">{label}</span>
-              <span className="font-mono text-on-surface-variant">--</span>
-            </div>
-            <div className="h-2 rounded-full bg-surface-container-high overflow-hidden">
-              <div className={`h-full w-0 rounded-full ${color}`} />
-            </div>
-          </div>
-        ))}
       </Card>
 
       <Card className="space-y-3">
@@ -147,7 +120,6 @@ function Controls() {
       <Card className="space-y-3">
         <div>
           <h3 className="text-sm font-bold text-on-surface">App and platform choices</h3>
-          <p className="text-xs text-on-surface-variant">Choices stay on this device. Restriction enforcement is not built yet.</p>
         </div>
         {APPS.map(({ id, label, Icon }) => (
           <div key={id} className="flex items-center justify-between gap-3 rounded-xl bg-surface-container-high p-3">
@@ -175,7 +147,6 @@ export function ReclaimContent() {
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-4">
       <div className="pt-1">
         <h2 className="text-xl font-bold tracking-tight text-on-surface">Reclaim</h2>
-        <p className="text-xs text-on-surface-variant">Understand and manage your daily screen time.</p>
       </div>
       <div className="p-1 rounded-full bg-surface-container grid grid-cols-2 gap-1">
         {(["insights", "controls"] as const).map((id) => (
