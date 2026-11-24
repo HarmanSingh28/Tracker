@@ -8,6 +8,7 @@
 import { v4 as uuidv4 } from "uuid";
 import { db, type FocusLog } from "@/lib/db";
 import { addDays } from "./habit-lifecycle";
+import { localDateStr } from "./shared-clock";
 
 /** Lets the always-mounted Stats screen refresh without a polling timer. */
 export const FOCUS_LOGGED_EVENT = "odyssey:focus-logged";
@@ -83,6 +84,35 @@ export function focusBarSeries(logs: FocusLog[], todayStr: string): FocusBarPoin
     });
   }
   return points;
+}
+
+/** Minutes recorded in each local hour of one day, from real session logs. */
+export function focusHourlyMinutes(logs: FocusLog[], dateStr: string): number[] {
+  const minutesByHour = Array.from({ length: 24 }, () => 0);
+  for (const log of logs) {
+    if (log.date !== dateStr || !Number.isFinite(log.minutes) || log.minutes <= 0) continue;
+    const at = new Date(log.loggedAt);
+    const hour = Number.isNaN(at.getTime()) ? -1 : at.getHours();
+    if (hour < 0 || hour > 23) continue;
+    minutesByHour[hour] += log.minutes;
+  }
+  return minutesByHour;
+}
+
+/** Every local date in the month containing `dateStr`. */
+export function monthDates(dateStr: string): string[] {
+  const [year, month] = dateStr.split("-").map(Number);
+  if (!Number.isFinite(year) || !Number.isFinite(month)) return [];
+  const first = new Date(year, month - 1, 1);
+  const last = new Date(year, month, 0);
+  const dates: string[] = [];
+  let cursor = localDateStr(first);
+  const lastDate = localDateStr(last);
+  while (cursor <= lastDate) {
+    dates.push(cursor);
+    cursor = addDays(cursor, 1);
+  }
+  return dates;
 }
 
 /** "0h", "2.5h", "12h" - one decimal only when it changes the value. */

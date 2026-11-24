@@ -743,6 +743,27 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — P8F-3 shipped: focus progress (focus half)
+
+Owner approved a focus-only scope. The Focus page now has Day / Week / Month
+views of measured focus time, an hourly bar chart for today, a session list and
+an Edit goal button that reuses the existing goal editor. Every figure is
+derived from the saved session logs: adding, deleting or clearing a session
+moves the total and every view at once. Empty history reads "no focus time
+recorded yet". No new table, timer or invented percentage. The reels histogram,
+reel totals, time spent and top apps stay out until counting exists.
+
+UI sources: existing Odyssey pieces only, the Stats daily bar chart and the
+Focus goal editor; styled from the app's own tokens, no Astryx before `DS-2`.
+
+**Gates:** `npm run verify` EXIT 0 — 56 suites / 714 tests, lint 0 errors /
+69 warnings, build with `/focus`. Browser at 390 in dark: empty state before
+seeding; after seeding 25+35+30 minutes, total 1.5h, three session rows, Day
+hour 09 showed 60m with 24 bars; Month showed 14 paged bars; deleting one log
+dropped the total to 0.4h live; Edit goal opened the goal dialog; 0 console
+errors. No device check. The `/verify` batch was cleared by the owner during
+this session; P8F-3 is now 1/5 in the fresh queue.
+
 ### 2026-11-24 — S26: Today centred in both day sliders on open
 
 Owner: opening the app should show Today in the middle of the Planner and
@@ -1010,8 +1031,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (stretch-proof fallback on PERF-21):** Inside the APK, unconfirmed native chrome now disables the page's edge stretch so web bars cannot stretch; confirmed native chrome restores the bounce. Web-only, no APK rebuild. S26 and PERF-21 remain SHIPPED.
-- **HEAD:** `a8af7733` before this commit (S26 day sliders).
+- **2026-11-24 (P8F-3 SHIPPED, focus half only):** Focus page progress with Day/Week/Month views, hourly chart, session list and reused goal editor; all values derived from measured logs with live updates. Reels half still gated on P8F-5/BP-1. PERF-21, PERF-20 and S26 remain SHIPPED.
+- **HEAD:** `e62e370b` before this commit (PERF-21 stretch-proof fallback).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
-- **Next feature:** `P8F-3` (focus progress Day/Week/Month + session list) is the next buildable Phase 8 item; its reels half still waits on the P8F-5 accessibility ADR. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 30/5 — owner must run `/verify` and clear it before more features ship.
+- **Next feature:** `P8F-6` (daily reel limit) and `P8F-7` (counting-health banner) both wait on counting; `P8F-4`/`P8F-5`/`BP-1`/`P8F-8` are still gated on the Accessibility-policy ADR. The next buildable Phase 8 work is the reels half of `P8F-3` once that ADR lands. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 1/5 — P8F-3 is queued; four more before the owner runs `/verify`.

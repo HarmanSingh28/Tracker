@@ -2,8 +2,10 @@ import { describe, it, expect } from "vitest";
 import type { FocusLog } from "@/lib/db";
 import {
   focusBarSeries,
+  focusHourlyMinutes,
   focusHoursByDate,
   formatFocusHours,
+  monthDates,
   weekDates,
 } from "./focus-time";
 
@@ -52,5 +54,27 @@ describe("E7  -  measured focus time", () => {
     expect(formatFocusHours(0)).toBe("0h");
     expect(formatFocusHours(1)).toBe("1h");
     expect(formatFocusHours(2.5)).toBe("2.5h");
+  });
+
+  it("places sessions in their local hour for the day chart", () => {
+    const at = (hour: number) => new Date(2026, 10, 20, hour, 30).toISOString();
+    const rows: FocusLog[] = [
+      { ...log("2026-11-20", 25), loggedAt: at(9) },
+      { ...log("2026-11-20", 35, "later"), loggedAt: at(9) },
+      { ...log("2026-11-20", 10, "other"), loggedAt: at(14) },
+      { ...log("2026-11-19", 60, "other day"), loggedAt: at(9) },
+    ];
+    const hours = focusHourlyMinutes(rows, "2026-11-20");
+    expect(hours).toHaveLength(24);
+    expect(hours[9]).toBe(60);
+    expect(hours[14]).toBe(10);
+    expect(hours.reduce((a, b) => a + b, 0)).toBe(70);
+  });
+
+  it("lists every date in the month, including a non-leap February", () => {
+    const dates = monthDates("2026-02-10");
+    expect(dates).toHaveLength(28);
+    expect(dates[0]).toBe("2026-02-01");
+    expect(dates[27]).toBe("2026-02-28");
   });
 });

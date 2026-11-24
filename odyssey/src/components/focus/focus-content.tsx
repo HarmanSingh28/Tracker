@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link2, ChevronRight, Pencil, Timer as TimerIcon } from "lucide-react";
 import { useHabitStore } from "@/lib/stores/habit-store";
+import type { FocusLog } from "@/lib/db";
 import { useUserStore } from "@/lib/stores/user-store";
 import { addFocusLog, FOCUS_LOGGED_EVENT, focusHoursByDate, getFocusLogs } from "@/lib/utils/focus-time";
 import { readNumber, writeNumber, readString, writeString } from "@/lib/utils/logger";
@@ -29,6 +30,7 @@ import { FocusRing } from "./focus-ring";
 import { FocusSetupSheet } from "./focus-setup-sheet";
 import { DailyTargetModal } from "./daily-target-modal";
 import { FocusCompleteModal } from "./focus-complete-modal";
+import { FocusProgress } from "./focus-progress";
 import { HabitSessionConnectSheet } from "@/components/habits/habit-session-connect";
 
 const TARGET_KEY = "odyssey_focus_daily_target_minutes";
@@ -84,7 +86,11 @@ export function FocusContent() {
     () => readString(GOAL_PROMPTED_KEY, "") !== "1" && readNumber(TARGET_KEY, 0) <= 0
   );
   const [targetMin, setTargetMin] = useState(() => readNumber(TARGET_KEY, 0) || DEFAULT_DAILY_TARGET_MIN);
-  const [todayMinutes, setTodayMinutes] = useState(0);
+  const [focusLogs, setFocusLogs] = useState<FocusLog[]>([]);
+  const todayMinutes = useMemo(
+    () => Math.round((focusHoursByDate(focusLogs)[getLocalTodayStr()] ?? 0) * 60),
+    [focusLogs]
+  );
   const [startAt, setStartAt] = useState<number | null>(
     () => restored ? sessionAtMount.endAt - sessionAtMount.durationMs : null
   );
@@ -109,8 +115,7 @@ export function FocusContent() {
   const refresh = useCallback(async (id: string) => {
     if (!id) return;
     const logs = await getFocusLogs(id);
-    const hours = focusHoursByDate(logs)[getLocalTodayStr()] ?? 0;
-    setTodayMinutes(Math.round(hours * 60));
+    setFocusLogs(logs);
   }, []);
 
   useEffect(() => {
@@ -118,7 +123,7 @@ export function FocusContent() {
     const load = async () => {
       if (!userId) return;
       const logs = await getFocusLogs(userId);
-      if (active) setTodayMinutes(Math.round((focusHoursByDate(logs)[getLocalTodayStr()] ?? 0) * 60));
+      if (active) setFocusLogs(logs);
     };
     void load();
     return () => { active = false; };
@@ -319,6 +324,12 @@ export function FocusContent() {
           <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
         </button>
       </section>
+
+      <FocusProgress
+        logs={focusLogs}
+        targetMin={targetMin}
+        onEditGoal={() => setTargetOpen(true)}
+      />
 
       <FocusSetupSheet
         open={setupOpen}
