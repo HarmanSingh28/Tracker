@@ -259,7 +259,9 @@ export function InfiniteDateStrip({
     const container = containerRef.current;
     if (!container) return;
 
-    const target = selectedDate || todayStr;
+    // S26: a cold open must greet the user at Today even when another date
+    // was remembered as selected.
+    const target = todayStr;
     const targetEl = container.querySelector<HTMLElement>(
       `[data-date-pill="${target}"]`
     );
@@ -278,13 +280,7 @@ export function InfiniteDateStrip({
       checkStickyPosition();
     } else {
       // Instant accurate estimate so the track never paints at past days (scrollLeft = 0)
-      const [ty, tm, td] = todayStr.split("-").map(Number);
-      const [sy, sm, sd] = (selectedDate || todayStr).split("-").map(Number);
-      const diff = Math.round(
-        (new Date(sy, sm - 1, sd).getTime() - new Date(ty, tm - 1, td).getTime()) /
-          86400000
-      );
-      const targetIdx = Math.max(0, pastDaysOffset + diff);
+      const targetIdx = Math.max(0, pastDaysOffset);
       const approxOffset = targetIdx * 54;
       const clientW =
         container.clientWidth ||
@@ -302,7 +298,9 @@ export function InfiniteDateStrip({
     if (didFallbackRef.current) return;
     didFallbackRef.current = true;
 
-    const target = selectedDate || todayStr;
+    // S26: the mount-only fallback also settles on Today, so it cannot pull
+    // the strip back to a remembered date after the initial alignment.
+    const target = todayStr;
     if (!target) return;
 
     let attempts = 0;

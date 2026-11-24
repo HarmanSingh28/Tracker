@@ -173,6 +173,12 @@
       "brief": "page keeps its edge bounce while native header and bottom tabs stay still",
       "status": "SHIPPED",
       "added": "2026-11-24"
+    },
+    {
+      "id": "S26",
+      "brief": "Planner and Habits day sliders open with Today centred",
+      "status": "SHIPPED",
+      "added": "2026-11-24"
     }
   ]
 }

@@ -349,7 +349,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 
 | Phase file | Features |
 |---|---|
-| [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 91 lines, 0 open |
+| [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 92 lines, 0 open |
 | [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 93 lines, 25 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
@@ -453,10 +453,11 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **S23** -- Week-over-week delta card. `SHIPPED` · spec: `plans/phase-1.md L133`
 - [x] **S24** -- Streak milestone popups. `SHIPPED` · spec: `plans/phase-1.md L134`
 - [ ] **S25** -- Daily morning energy check-in. `DECLINED — BY OWNER DECISION 2026-10-25` · spec: `plans/phase-1.md L135`
+- [x] **S26** -- Horizontal day strip opens centred on Today on Planner and Habits. `SHIPPED` · spec: `plans/phase-1.md L137`
 **3.5 Cross-surface consistency (Phase 0 carry-over)**
-- [x] **CONS-1** -- Habit colour + period must match across card, date strip, planner and wallpaper. `SHIPPED` · spec: `plans/phase-1.md L139`
-- [x] **CONS-2** -- Narrow-screen sweep across all 5 main surfaces. `SHIPPED` · spec: `plans/phase-1.md L140`
-- [x] **CONS-3** -- Navigation reachability. `SHIPPED` · spec: `plans/phase-1.md L141`
+- [x] **CONS-1** -- Habit colour + period must match across card, date strip, planner and wallpaper. `SHIPPED` · spec: `plans/phase-1.md L141`
+- [x] **CONS-2** -- Narrow-screen sweep across all 5 main surfaces. `SHIPPED` · spec: `plans/phase-1.md L142`
+- [x] **CONS-3** -- Navigation reachability. `SHIPPED` · spec: `plans/phase-1.md L143`
 
 ### phase-2
 
