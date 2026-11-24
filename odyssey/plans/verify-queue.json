@@ -155,6 +155,12 @@
       "brief": "Planner left-rail: category icon strip spans block duration in timeline cards",
       "status": "SHIPPED",
       "added": "2026-11-20"
+    },
+    {
+      "id": "P8F-9",
+      "brief": "background focus timer keeps counting in a quiet notification, Stop ends it and clears the alert",
+      "status": "SHIPPED",
+      "added": "2026-11-24"
     }
   ]
 }

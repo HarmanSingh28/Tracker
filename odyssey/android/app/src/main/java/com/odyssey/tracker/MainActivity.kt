@@ -32,11 +32,13 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_OPEN_HOUR_EDIT = "EXTRA_OPEN_HOUR_EDIT"
+        const val EXTRA_OPEN_FOCUS = "EXTRA_OPEN_FOCUS"
         private const val PERMISSION_REQUEST_CODE = 8821
     }
 
     private lateinit var webView: WebView
     private var pendingOpenHour: Int = -1
+    private var pendingOpenFocus: Boolean = false
     private var filePathCallback: android.webkit.ValueCallback<Array<Uri>>? = null
 
 
@@ -72,6 +74,10 @@ class MainActivity : AppCompatActivity() {
         // Ensure notification channels are created
         OdysseyCadenceNotificationWorker.ensureNotificationChannel(this)
         OdysseyHabitReminderWorker.ensureChannel(this)
+        OdysseyFocusTimerService.ensureChannel(this)
+        // A background session survives a killed process; restore its own end
+        // time once the app opens instead of starting a fresh countdown.
+        OdysseyFocusTimerService.resumeIfRunning(this)
 
         // Request POST_NOTIFICATIONS permission on Android 13+ (API 33+)
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
@@ -96,6 +102,7 @@ class MainActivity : AppCompatActivity() {
         restoreUserWallpaperOnce(prefs)
 
         pendingOpenHour = intent.getIntExtra(EXTRA_OPEN_HOUR_EDIT, -1)
+        pendingOpenFocus = intent.getBooleanExtra(EXTRA_OPEN_FOCUS, false)
 
         val defaultUrl = getString(R.string.default_vercel_url)
         var targetUrl = intent.getStringExtra("TARGET_URL") ?: prefs.getString("live_vercel_url", defaultUrl) ?: defaultUrl
@@ -103,6 +110,10 @@ class MainActivity : AppCompatActivity() {
         if (pendingOpenHour in 0..23) {
             val delimiter = if (targetUrl.contains("?")) "&" else "?"
             targetUrl = "$targetUrl${delimiter}openHour=$pendingOpenHour"
+        }
+        if (pendingOpenFocus) {
+            val delimiter = if (targetUrl.contains("?")) "&" else "?"
+            targetUrl = "$targetUrl${delimiter}openFocus=1"
         }
 
         webView = WebView(this).apply {
@@ -143,6 +154,11 @@ class MainActivity : AppCompatActivity() {
                         val js = "(function(){ setTimeout(function(){ window.dispatchEvent(new CustomEvent('odyssey:open-hour-edit', { detail: { hour: $pendingOpenHour } })); }, 600); })();"
                         view?.evaluateJavascript(js, null)
                         pendingOpenHour = -1
+                    }
+                    if (pendingOpenFocus) {
+                        val js = "(function(){ setTimeout(function(){ window.dispatchEvent(new CustomEvent('odyssey:open-focus')); }, 600); })();"
+                        view?.evaluateJavascript(js, null)
+                        pendingOpenFocus = false
                     }
                 }
 
@@ -233,6 +249,12 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleOpenHourIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_OPEN_FOCUS, false)) {
+            webView.evaluateJavascript(
+                "window.dispatchEvent(new CustomEvent('odyssey:open-focus'));",
+                null
+            )
+        }
     }
 
     private fun handleOpenHourIntent(intent: Intent) {

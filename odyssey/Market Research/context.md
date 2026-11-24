@@ -178,7 +178,7 @@ workspace hoisting, and declaring one would move dependency resolution out of
 | `/planner` | 24h visual timeline, duration distribution, drag/reschedule, edit-hour modal, live hour marker, infinite date strip, completion-fraction header, clean-slate empty state |
 | `/journey` | Scrollable day map, SVG bézier curves, dynamic past/future counts, today-in-view, 9 ranks |
 | `/stats` | Month-navigable heatmap, tap-for-24h-overview, hold-to-open-planner, rank badge, measured focus hours (E7) |
-| `/focus` | Focus tab and timer: ring, setup sheet, drum wheels, goal dialog, stopwatch / pomodoro / timer, completion modal. Native background while the app is closed is `P8F-9` (open) |
+| `/focus` | Focus tab and timer: ring, setup sheet, drum wheels, goal dialog, stopwatch / pomodoro / timer, completion modal. Native background running is shipped (`P8F-9`); Stopwatch stays web-only |
 | `/day-schedule` | Day schedule detail page |
 | `/profile` | Profile, rank info, theme switcher, settings sheet, local-data trust badge |
 
@@ -743,21 +743,36 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — P8F-9 shipped: focus timer runs in the background
+
+The phone keeps a Timer or Pomodoro session alive in a quiet foreground
+notification. The only stored truth is an absolute end time: no alarm, no wake
+lock and no accruing tick. The notification uses the system countdown
+chronometer, one delayed handler posts "complete" at the end, and Stop clears
+state, notification and service. A killed process is restored from the same end
+time; an unreadable payload reads as "no session running". Notification tap
+brings Focus forward: on a cold start the root page's own redirect won the race,
+so the phone dispatches its event after 600ms and the web defers its
+`?openFocus=1` replace by 1200ms. Stopwatch is deliberately web-only: it has no
+end time to store.
+
+**Gates:** `npm run verify` EXIT 0 — 56 suites / 712 tests, lint 0 errors /
+69 warnings, build with `/focus`; Gradle 8.4 offline JBR-17 `assembleDebug`
+BUILD SUCCESSFUL; version 1.4.0 / code 14, APK copied to
+`public/downloads/odyssey-latest.apk`. Browser with a mocked bridge: start wrote
+a 25m end time, reload restored 24:54, pause cleared it, resume kept 1,492,947ms
+remaining, an expired session banked exactly one 25m log and cleared the native
+state; notification tap and cold `?openFocus=1` both land on Focus; a no-bridge
+context still starts a web-only session; 0 console errors. No device test;
+`/verify` queue is full at 27/5.
+
 ### 2026-11-23 — stitch.md read; workflow doc reconciled with it
 
-The owner asked me to read `Market Research/stitch.md`. I had never opened it,
-even though it is the authoritative Stitch operational guide and existed before
-this session. It corrected two things in my new workflow doc: the exact ID
-formats (raw numeric `projectId` vs full `projects/...` resource names, and
-`download_file` instead of fetching `download_url` over HTTP), and the rule
-that generation calls take 1–3 minutes and must never be retried on timeout —
-poll `list_screens` / `get_screen` instead. I had called
-`generate_screen_from_text` five times. Updated
-`docs/FIGMA_AND_STITCH_WORKFLOW.md` to link `stitch.md` first and record the
-ID-format and timeout rules, added the skip to the failure ledger, and linked
-`stitch.md` from §6. This is the second time a repo document was sitting there
-unread; the fix is to search `Market Research/` for an existing guide before
-using any MCP server.
+Read `Market Research/stitch.md` BEFORE using Stitch: raw numeric `projectId` vs
+full `projects/...` names, `download_file` not HTTP on `download_url` (401), and
+never retry a generation on timeout. Recorded in
+`docs/FIGMA_AND_STITCH_WORKFLOW.md` and §6. Lesson: search `Market Research/`
+for an existing guide first.
 
 ### 2026-11-24 — Start focus window slides in on open
 
@@ -850,7 +865,7 @@ All six Focus screens rebuilt from the owner's Stitch project
 `download_url` returns 401, and Edge/CDP was not signed in (404). Screens ported to
 Odyssey tokens plus pure `focus-timer.ts` (6 tests); the visual pass caught duplicate
 HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 suites /
-706 tests; dark/light at 390px, 0 console errors. Native background is `P8F-9`.
+706 tests; dark/light at 390px, 0 console errors. Native background later shipped as `P8F-9`.
 
 **Older sessions — one-line ledger (full text: git history; durable facts: §0–§8 / Hindsight):**
 
@@ -915,11 +930,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (plan-only change):** Owner changed XL16 (home-screen Reels/Shorts tally) from DECLINED to NOT BUILT via `plan.js status`; nothing implemented, and it still depends on `BP-1` (count, gated on the P8F-5 Accessibility-policy ADR) and `XL12` (widget surface). The older "status stays DECLINED" wording in the spec line is historical and superseded by the new status note. Phase 8 statuses reviewed: 2 shipped, 4 not built, 3 gated, 1 blocked (P8F-4), XL16 now not built. P8F-3 has no hard blocker on its focus-minutes half (reuses E7 data + goal editor); only its reels half waits on counting, and its ordering is behind P8F-9.
-- **HEAD:** `dd0fc19f` before this commit (context token budget / compression).
-- **Docs 2026-11-24:** added `AGENTS.md` rule 29, `context.md` §0.4 and
-  `npm run context:size`; compressed §9 from 58 entries to 3 verbatim + 5 digests +
-  a 50-line ledger (45.4K → 16.0K real tokens, cl100k_base). Hindsight retain failed — its LLM key is
-  revoked — so full older text is in git history only.
-- **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
-- **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
+- **2026-11-24 (P8F-9 SHIPPED):** Focus timer keeps running in a quiet native notification; Stop ends it everywhere. Absolute end time only, no alarm/wake-lock; restored on cold start; unreadable state is "no session running". Stopwatch is web-only. Kotlin compile + APK rebuild done (1.4.0 / code 14). Verified with a mocked bridge and in a no-bridge browser context; no physical-device test. P8F-2 remains SHIPPED; XL16 is now NOT BUILT.
+- **HEAD:** `5789279f` before this commit (XL16 status change).
+- **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
+- **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 was free when checked (owner-controlled, never touched).
+- **Next feature:** `P8F-3` (focus progress Day/Week/Month + session list) is the next buildable Phase 8 item; its reels half still waits on the P8F-5 accessibility ADR. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 27/5 — owner must run `/verify` and clear it before more features ship.

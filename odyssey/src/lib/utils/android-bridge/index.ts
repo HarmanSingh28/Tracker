@@ -43,3 +43,15 @@ export {
   downloadAndInstallNativeApk,
   checkForAppUpdate,
 } from "./app-update";
+
+export {
+  type NativeFocusMode,
+  type NativeFocusSession,
+  NO_NATIVE_FOCUS_SESSION,
+  hasNativeFocusSession,
+  parseNativeFocusSession,
+  nativeFocusRemainingMs,
+  readNativeFocusSession,
+  startNativeFocusSession,
+  stopNativeFocusSession,
+} from "./focus-session";

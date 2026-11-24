@@ -1,10 +1,10 @@
 {
-  "versionCode": 13,
-  "versionName": "1.3.8",
-  "releaseDate": "2026-10-29",
+  "versionCode": 14,
+  "versionName": "1.4.0",
+  "releaseDate": "2026-11-24",
   "mandatory": false,
   "changelog": [
-    "Wallpaper Switch Now Sticks: the Odyssey wallpaper no longer switches itself back on after a phone restart, and opening Wallpaper Studio no longer counts as switching it on",
-    "Battery: with the wallpaper off, no wallpaper work, hourly alarms or XX:57 reminder wake-ups run in the background at all"
+    "Focus timer keeps counting in a quiet notification when you leave the app",
+    "Stop ends a focus session, clears its notification and stops all background work"
   ]
 }

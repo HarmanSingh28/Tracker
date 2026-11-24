@@ -51,6 +51,10 @@ export interface OdysseyBridge {
   armCadenceNotification?: () => boolean;
   getAppVersionCode?: () => number;
   getAppVersionName?: () => string;
+  /** P8F-9: absolute end time, no alarms and no accrued tick. */
+  startFocusSession?: (endAt: number, durationMs: number, mode: string) => boolean;
+  stopFocusSession?: () => boolean;
+  readFocusSession?: () => string;
   downloadAndInstallApk?: (apkUrl: string) => boolean;
   isSupported?: () => boolean;
   [key: string]: unknown;

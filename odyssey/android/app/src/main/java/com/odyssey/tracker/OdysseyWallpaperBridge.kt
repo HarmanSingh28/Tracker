@@ -178,6 +178,45 @@ class OdysseyWallpaperBridge(
     }
 
     @JavascriptInterface
+    fun startFocusSession(endAt: Long, durationMs: Long, mode: String): Boolean {
+        return try {
+            val safeMode = if (mode == "pomodoro") "pomodoro" else "timer"
+            OdysseyFocusTimerService.start(context, endAt, durationMs, safeMode)
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "startFocusSession failed: ${e.message}", e)
+            false
+        }
+    }
+
+    @JavascriptInterface
+    fun stopFocusSession(): Boolean {
+        return try {
+            OdysseyFocusTimerService.stop(context)
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "stopFocusSession failed: ${e.message}", e)
+            false
+        }
+    }
+
+    @JavascriptInterface
+    fun readFocusSession(): String {
+        return try {
+            if (!prefs.getBoolean("focus_session_running", false)) return "{\"running\":false}"
+            val endAt = prefs.getLong("focus_session_end_at", 0L)
+            val durationMs = prefs.getLong("focus_session_duration_ms", 0L)
+            if (endAt <= 0L || durationMs <= 0L) return "{\"running\":false}"
+            val mode = prefs.getString("focus_session_mode", "timer") ?: "timer"
+            // An elapsed but readable session is returned as-is so the web page
+            // can bank its minutes; an unreadable one is never shown as stale.
+            "{\"running\":true,\"endAt\":$endAt,\"durationMs\":$durationMs,\"mode\":\"$mode\"}"
+        } catch (e: Exception) {
+            Log.w("OdysseyBridge", "readFocusSession failed: ${e.message}")
+            "{\"running\":false}"
+        }
+    }
+
+    @JavascriptInterface
     fun downloadAndInstallApk(apkUrl: String): Boolean {
         return try {
             val uri = Uri.parse(apkUrl)

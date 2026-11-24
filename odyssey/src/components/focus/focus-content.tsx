@@ -15,6 +15,13 @@ import {
   formatGoalOption,
   type FocusConfig,
 } from "@/lib/utils/focus-timer";
+import {
+  hasNativeFocusSession,
+  readNativeFocusSession,
+  startNativeFocusSession,
+  stopNativeFocusSession,
+  type NativeFocusMode,
+} from "@/lib/utils/android-bridge";
 import { useFocusCountdown } from "./focus-countdown";
 import { FocusRing } from "./focus-ring";
 import { FocusSetupSheet } from "./focus-setup-sheet";
@@ -28,7 +35,16 @@ const LINK_KEY = "odyssey_focus_linked_habit";
 
 /** P8F-2: the Focus page, built from the owner's Stitch project HTML. */
 export function FocusContent() {
-  const [config, setConfig] = useState<FocusConfig>(DEFAULT_FOCUS_CONFIG);
+  // A session that was running when the app closed is read ONCE, before the
+  // first paint. The phone owns the end time; the page only mirrors it.
+  const [sessionAtMount] = useState(() => readNativeFocusSession());
+  const restored = sessionAtMount.running;
+  const restoredMode: NativeFocusMode = sessionAtMount.mode;
+  const restoredFocusMin = Math.max(1, Math.round(sessionAtMount.durationMs / 60_000));
+  const [config, setConfig] = useState<FocusConfig>(() => restored
+    ? { ...DEFAULT_FOCUS_CONFIG, mode: restoredMode, focusMin: restoredFocusMin }
+    : DEFAULT_FOCUS_CONFIG
+  );
   const [setupOpen, setSetupOpen] = useState(false);
   // First visit with no focus goal opens the dialog immediately. The "prompted"
   // flag makes it first-visit-only: picking "Not selected" is a real answer and
@@ -38,9 +54,11 @@ export function FocusContent() {
   );
   const [targetMin, setTargetMin] = useState(() => readNumber(TARGET_KEY, 0) || DEFAULT_DAILY_TARGET_MIN);
   const [todayMinutes, setTodayMinutes] = useState(0);
-  const [startAt, setStartAt] = useState<number | null>(null);
+  const [startAt, setStartAt] = useState<number | null>(
+    () => restored ? sessionAtMount.endAt - sessionAtMount.durationMs : null
+  );
   const [bankedMs, setBankedMs] = useState(0);
-  const [running, setRunning] = useState(false);
+  const [running, setRunning] = useState(restored);
   const [complete, setComplete] = useState<{ from: number; to: number; minutes: number } | null>(null);
   const [connectOpen, setConnectOpen] = useState(false);
   const [sessionControlsOpen, setSessionControlsOpen] = useState(false);
@@ -48,6 +66,9 @@ export function FocusContent() {
   // One write per session: a double Stop, or a countdown tick racing the stop,
   // must not append the same session to the ledger twice.
   const finishing = useRef(false);
+  // True only while the phone owns a live session. A restored session counts
+  // too, so finishing it clears the notification as well.
+  const nativeRunning = useRef(restored);
 
   const userId = useUserStore((state) => state.user?.id ?? "");
   const habits = useHabitStore((state) => state.habits);
@@ -86,6 +107,12 @@ export function FocusContent() {
   const finish = useCallback(async (elapsed: number, id: string) => {
     if (finishing.current) return;
     finishing.current = true;
+    // Clear the phone timer notification before the ledger write; a finished
+    // session must never keep looking live in the status bar.
+    if (nativeRunning.current) {
+      stopNativeFocusSession();
+      nativeRunning.current = false;
+    }
     // Stop the wall clock before awaiting IndexedDB: a still-running countdown
     // would otherwise call finish again on its next tick and add the same
     // session to today's total repeatedly (unbounded modal + lag).
@@ -117,13 +144,20 @@ export function FocusContent() {
   });
 
   const start = (next: FocusConfig) => {
+    const now = Date.now();
     setConfig(next);
     setSetupOpen(false);
     setBankedMs(0);
-    setStartAt(Date.now());
+    setStartAt(now);
     setRunning(true);
     setSessionControlsOpen(false);
     finishing.current = false;
+    nativeRunning.current = false;
+    // Only countdown modes have an end time. A stopwatch stays web-only.
+    if (next.mode !== "stopwatch" && hasNativeFocusSession()) {
+      const durationMs = next.focusMin * 60_000;
+      nativeRunning.current = startNativeFocusSession(now + durationMs, durationMs, next.mode);
+    }
   };
 
   const stop = () => {
@@ -134,6 +168,21 @@ export function FocusContent() {
     if (startAt === null) return;
     setBankedMs(bankedMs + Math.max(0, Date.now() - startAt));
     setStartAt(null);
+    // Paused means no background work at all: give up the phone session.
+    if (nativeRunning.current) {
+      stopNativeFocusSession();
+      nativeRunning.current = false;
+    }
+  };
+
+  const resume = () => {
+    const now = Date.now();
+    const remaining = Math.max(0, config.focusMin * 60_000 - bankedMs);
+    if (config.mode !== "stopwatch" && remaining > 0 && hasNativeFocusSession()) {
+      nativeRunning.current = startNativeFocusSession(now + remaining, remaining, config.mode);
+    }
+    setStartAt(now);
+    setSessionControlsOpen(false);
   };
 
   const saveTarget = (minutes: number) => {
@@ -211,9 +260,7 @@ export function FocusContent() {
           >
             <button
               type="button"
-              onClick={startAt === null
-                ? () => { setStartAt(Date.now()); setSessionControlsOpen(false); }
-                : pause}
+              onClick={startAt === null ? resume : pause}
               className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
             >
               {startAt === null ? "Resume focus" : "Pause focus"}

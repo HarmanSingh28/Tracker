@@ -71,8 +71,35 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const coldHour = parseOpenHourParam(coldSearch);
     if (coldHour !== null) requestHourEdit(coldHour);
     window.addEventListener("odyssey:open-hour-edit", onOpenHour);
-    return () => window.removeEventListener("odyssey:open-hour-edit", onOpenHour);
-  }, []);
+
+    // P8F-9: the focus notification's tap arrives as a URL param on a cold
+    // start and again as an event once the page settles. One guard, one push.
+    let focusOpened = false;
+    const goFocus = () => {
+      if (focusOpened) return;
+      focusOpened = true;
+      if (pathnameRef.current !== "/focus") routerRef.current.push("/focus");
+    };
+    const onOpenFocus = () => goFocus();
+    // On a cold start the root page also redirects to /planner on mount. Let
+    // that settle first, then replace it so the notification always lands on
+    // Focus instead of racing the redirect and losing.
+    let coldTimer: number | undefined;
+    if (new URLSearchParams(coldSearch).has("openFocus")) {
+      coldTimer = window.setTimeout(() => {
+        if (focusOpened) return;
+        focusOpened = true;
+        if (pathnameRef.current !== "/focus") routerRef.current.replace("/focus");
+      }, 1200);
+    }
+    window.addEventListener("odyssey:open-focus", onOpenFocus);
+
+    return () => {
+      window.removeEventListener("odyssey:open-hour-edit", onOpenHour);
+      window.removeEventListener("odyssey:open-focus", onOpenFocus);
+      if (coldTimer !== undefined) window.clearTimeout(coldTimer);
+    };
+  }, [coldSearch]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setAfterPaint(true));
