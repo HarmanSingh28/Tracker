@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { X } from "lucide-react";
-import { NOT_SELECTED, TARGET_OPTIONS } from "@/lib/utils/focus-timer";
+import { formatGoalOption, NOT_SELECTED, TARGET_OPTIONS } from "@/lib/utils/focus-timer";
 import { DrumWheel } from "./drum-wheel";
 
 interface FocusGoalProps {
@@ -20,9 +20,13 @@ export function DailyTargetModal({ open, value, onSave, onClose }: FocusGoalProp
 }
 
 function FocusGoalDialog({ value, onSave, onClose }: FocusGoalProps) {
-  const [draft, setDraft] = useState(() => (TARGET_OPTIONS.includes(value) ? value : NOT_SELECTED));
+  // Derived from the saved goal, never from the live draft: a real choice drops
+  // "Not selected" while this window is closed, so nobody watches rows vanish.
+  const options = value === NOT_SELECTED
+    ? TARGET_OPTIONS
+    : Array.from(new Set([...TARGET_OPTIONS.filter((option) => option !== NOT_SELECTED), value])).sort((a, b) => a - b);
+  const [draft, setDraft] = useState(() => (options.includes(value) ? value : NOT_SELECTED));
   const [picked, setPicked] = useState(false);
-  const format = (option: number) => (option === NOT_SELECTED ? "Not selected" : `${option}m`);
 
   const pick = (option: number) => {
     setDraft(option);
@@ -40,22 +44,9 @@ function FocusGoalDialog({ value, onSave, onClose }: FocusGoalProps) {
             <div className="w-2 h-2 rounded-full bg-primary" />
           </div>
         </div>
-        <h2 className="text-lg font-bold text-on-surface text-center">Daily focus goal</h2>
-        <p className="mt-1 text-xs text-on-surface-variant text-center">Slide or scroll to pick your focus time.</p>
-        <div className="w-full relative my-5 rounded-2xl bg-surface-container-low py-2 px-3 border border-outline/10 flex items-center justify-center">
-          <DrumWheel label="Goal" values={TARGET_OPTIONS} value={draft} onChange={pick} compact formatValue={format} />
-        </div>
-        <div className="flex flex-wrap gap-2 w-full justify-center">
-          {TARGET_OPTIONS.map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => pick(option)}
-              className={`px-3 py-2 rounded-full text-xs cursor-pointer ${option === draft ? "bg-primary text-on-primary font-bold" : "bg-surface-container-low text-on-surface-variant"}`}
-            >
-              {format(option)}
-            </button>
-          ))}
+        <h2 className="text-lg font-bold text-on-surface text-center mb-3">Daily focus goal</h2>
+        <div className="w-full relative rounded-2xl bg-surface-container-low py-2 px-3 border border-outline/10 flex items-center justify-center">
+          <DrumWheel label="Goal" values={options} value={draft} onChange={pick} compact formatValue={formatGoalOption} />
         </div>
         <button
           type="button"

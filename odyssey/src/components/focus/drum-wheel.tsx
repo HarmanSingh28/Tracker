@@ -15,6 +15,15 @@ import { useEffect, useRef } from "react";
 const ROW_HEIGHT = 36;
 const LENS_CENTER = 80;
 const clampIndex = (i: number, length: number) => Math.max(0, Math.min(length - 1, i));
+/** Rows and ticks share this offset so one scroll moves them identically. */
+const rowTop = (index: number, i: number) => LENS_CENTER - ROW_HEIGHT / 2 + (index - i) * ROW_HEIGHT;
+/** Same size falloff for the number and its tick, with no layout-affecting animation. */
+const wheelScale = (distance: number) => Math.max(0.5, 1 - distance * 0.16);
+// The global `button` rule outranks Tailwind utilities here: without an inline
+// transition the numbers move in 150ms while the ticks move in 200ms, which
+// reads as the ticks lagging behind and leaving a trail at the ends.
+const DIAL_TRANSITION = "transform 200ms ease-out, opacity 200ms ease-out";
+const DIAL_FADE = "linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)";
 
 interface DrumWheelProps {
   label: string;
@@ -104,20 +113,32 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        <div className="absolute inset-x-1 top-1/2 -translate-y-1/2 h-12 rounded-2xl border border-primary/50 bg-surface-container/80 pointer-events-none z-20" />
-        <div className="absolute left-1 top-0 bottom-0 flex flex-col justify-between py-4 opacity-30 pointer-events-none z-20" aria-hidden="true">
-          {[6, 10, 6, 16, 6, 10, 6].map((width, i) => (
-            <span key={i} className="h-px rounded-full bg-primary" style={{ width }} />
-          ))}
+        <div className="absolute inset-x-1 top-1/2 -translate-y-1/2 h-12 rounded-2xl border border-primary/50 bg-transparent pointer-events-none z-20" />
+        {/* One notch per listed value, riding the same column as the numbers:
+            as a value nears the lens centre its mark grows, then shrinks away. */}
+        <div className="absolute left-1 top-0 bottom-0 w-5 pointer-events-none z-20" aria-hidden="true" style={{ maskImage: DIAL_FADE, WebkitMaskImage: DIAL_FADE }}>
+          {values.map((_, i) => {
+            const distance = Math.abs(i - index);
+            return (
+              <span
+                key={`notch-${i}`}
+                className="absolute left-0 top-0 h-px w-[18px] rounded-full bg-primary"
+                style={{
+                  opacity: Math.max(0.08, 0.7 - distance * 0.22),
+                  transform: `translateY(${rowTop(index, i) + ROW_HEIGHT / 2}px) scaleX(${wheelScale(distance)})`,
+                  transition: DIAL_TRANSITION,
+                }}
+              />
+            );
+          })}
         </div>
-        <div className="absolute inset-0">
+        <div className="absolute inset-0" style={{ maskImage: DIAL_FADE, WebkitMaskImage: DIAL_FADE }}>
           {values.map((option, i) => {
             const distance = Math.abs(i - index);
             const selected = distance === 0;
-            // The centre row is brightest; each step away is visibly dimmer.
-            const opacity = selected ? 1 : distance === 1 ? 0.42 : 0.2;
-            const fontSize = selected ? (compact ? 26 : 28) : distance === 1 ? 18 : 15;
-            const scale = selected ? 1 : distance === 1 ? 0.92 : 0.82;
+            // Brightness falls off with every row away from the lens centre;
+            // one token keeps the gradient purely about lightness.
+            const opacity = Math.max(0.14, 1 - distance * 0.24);
             return (
               <button
                 key={`${option}-${i}`}
@@ -130,12 +151,13 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
                   if (i !== index) onChange(values[i]);
                 }}
                 style={{
-                  transform: `translateY(${LENS_CENTER - ROW_HEIGHT / 2 + (index - i) * ROW_HEIGHT}px) scale(${scale})`,
+                  transform: `translateY(${rowTop(index, i)}px) scale(${wheelScale(distance)})`,
                   opacity,
-                  fontSize,
+                  fontSize: compact ? 26 : 28,
+                  transition: DIAL_TRANSITION,
                 }}
-                className={`absolute left-0 right-0 h-9 leading-9 text-center tabular-nums transition-all duration-200 ease-out select-none ${
-                  selected ? "font-extrabold text-on-surface" : "font-semibold text-on-surface-variant"
+                className={`absolute left-0 right-0 h-9 leading-9 text-center tabular-nums text-on-surface select-none ${
+                  selected ? "font-extrabold" : "font-semibold"
                 }`}
               >
                 {formatValue ? formatValue(option) : String(option).padStart(2, "0")}

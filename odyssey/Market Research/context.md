@@ -721,6 +721,39 @@ ID-format and timeout rules, added the skip to the failure ledger, and linked
 unread; the fix is to search `Market Research/` for an existing guide before
 using any MCP server.
 
+### 2026-11-24 — Focus goal window, dial ticks and pause animation
+
+Owner batch. The goal window lost its "Slide or scroll" subtitle and its chip
+row; the wheel now offers half-hour steps from 30 min to 12h, labelled the way
+the owner reads them ("30 min", "1h", "1h 30 min", "2h"...). "Not selected" is
+the default first row, but the option list is derived from the **saved** goal at
+mount, not the live draft: after a real choice it is gone on the next open,
+while the window is closed, so nobody watches a row vanish mid-scroll. The
+pause controls now keep both states mounted and cross-fade with one explicit
+300ms transition in both directions (Resume returns to the single Pause
+button).
+
+The dial had three real defects. (1) The selection band's `bg-surface-container/80`
+sat above the rows at z-20, dimming exactly the centre value the owner wanted
+brightest; it is now transparent. (2) The global `button` rule outranks Tailwind
+utilities, so number rows animated in 150ms with one easing while the tick
+marks animated in 200ms with another: both now carry the same inline
+`transform/opacity 200ms ease-out`. (3) Tick width and number font-size were
+animated as layout properties, which lagged and smeared at the ends; ticks use
+`scaleX` and rows use one constant font size with a shared distance-based
+scale, and both columns fade at the top/bottom mask so the minute and break
+wheels no longer leave a trail at the first value.
+
+**Gates:** `npm run verify` EXIT 0 - 55 suites / 708 tests (2 new), lint 0
+errors / 70 warnings, build with `/focus`. Browser: goal window has no subtitle
+or chips, 25 options starting "Not selected, 30 min, 1h..." through 12h, list
+unchanged while picking 1h 30 min, then 24 options without "Not selected" on
+reopen; page copy says "of 1h 30 min goal"; pause/resume fades matched at
+0.3s ease-out both ways; centre row computed opacity 1 vs 0.76/0.52 away, band
+background transparent; minute and break wheels at their first value have
+correct transforms/opacities with the edge mask; screenshots checked; 0 console
+errors. Server stopped, 3000 untouched.
+
 ### 2026-11-24 — Focus completion loop and first-visit goal prompt
 
 **Owner:** the session-complete window was very laggy and "today total" kept
@@ -1755,8 +1788,8 @@ labels appear, the focus card and heatmap still render, 0 console errors. A
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-2 shipped; latest Focus refinement batch):** Fixes the session-complete loop (laggy modal + today total climbing): the countdown no longer restarts on every render, `finish()` clears the wall clock before awaiting and has a one-write guard. Also: goal prompt is first-visit-only, the goal dialog resets to the saved value on open, the timer's 0h state cannot leave a 0m draft, and the focus-window type switch uses the existing sheet animations. `plan.js status P8F-2 SHIPPED`; verify green 55/706; browser checks in §9. P8F-9 (native background) still open.
-- **HEAD:** `9acb41dd` before this commit (P8F-2 Focus goal Select and per-second tick).
+- **2026-11-24 (P8F-2 shipped; Focus goal window + dial check):** Goal window cleaned up (no subtitle/chips; 30-minute steps labelled 30 min/1h/1h 30 min; "Not selected" first and removed only after a real choice, while the window is closed). Pause/Resume cross-fade uses one matched 300ms transition. Dial ticks now share the number rows' transform, scale and timing; the selection band no longer dims the centre text, and edge masks stop the minute/break wheels leaving trails at the top. `plan.js status P8F-2 SHIPPED`; verify green 55/708; browser + screenshots checked in §9. P8F-9 (native background) still open.
+- **HEAD:** `d9f71df5` before this commit (Focus completion loop fix).
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING (owner-controlled, never stopped).
 - **Next feature:** `P8F-9` (native background timer) is the second commit of the timer; then the rest of Phase 8. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 26/5 — owner should run `/verify` and clear it before more features ship.
 

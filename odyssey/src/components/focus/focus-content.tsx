@@ -12,6 +12,7 @@ import {
   DEFAULT_DAILY_TARGET_MIN,
   DEFAULT_FOCUS_CONFIG,
   focusMinutesFromElapsed,
+  formatGoalOption,
   type FocusConfig,
 } from "@/lib/utils/focus-timer";
 import { useFocusCountdown } from "./focus-countdown";
@@ -160,14 +161,14 @@ export function FocusContent() {
           }
           label={running ? (config.mode === "stopwatch" ? countdown.elapsedText : countdown.text) : String(todayMinutes)}
           unit={running ? undefined : "m"}
-          caption={running ? `${config.mode} session` : targetMin > 0 ? `of ${targetMin}m goal` : "no focus goal set"}
+          caption={running ? `${config.mode} session` : targetMin > 0 ? `of ${formatGoalOption(targetMin)} goal` : "no focus goal set"}
         />
         <button
           type="button"
           onClick={() => setTargetOpen(true)}
           className="mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-primary hover:bg-surface-container transition-colors cursor-pointer"
         >
-          <span className="text-xs font-medium">{targetMin > 0 ? `Daily focus goal ${targetMin}m · tap to edit` : "Set a focus goal"}</span>
+          <span className="text-xs font-medium">{targetMin > 0 ? `Daily focus goal ${formatGoalOption(targetMin)} · tap to edit` : "Set a focus goal"}</span>
           <Pencil className="w-3.5 h-3.5" />
         </button>
       </section>
@@ -180,26 +181,47 @@ export function FocusContent() {
         >
           <TimerIcon className="w-5 h-5" /> Start focus
         </button>
-      ) : !sessionControlsOpen ? (
-        <button
-          type="button"
-          onClick={() => { pause(); setSessionControlsOpen(true); }}
-          className="w-full h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
-        >
-          Pause focus
-        </button>
       ) : (
-        <div className="flex gap-2">
+        // Both states stay mounted so pausing fades the two-button row in while
+        // the single Pause button fades out; resuming reverses the same motion.
+        <div className="relative h-12">
           <button
             type="button"
-            onClick={startAt === null ? () => setStartAt(Date.now()) : pause}
-            className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+            tabIndex={sessionControlsOpen ? -1 : 0}
+            onClick={() => { pause(); setSessionControlsOpen(true); }}
+            style={{
+              translate: sessionControlsOpen ? "0 -4px" : "0 0",
+              transition: "opacity 300ms ease-out, translate 300ms ease-out",
+            }}
+            className={`absolute inset-0 w-full h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer ${
+              sessionControlsOpen ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
           >
-            {startAt === null ? "Resume focus" : "Pause focus"}
+            Pause focus
           </button>
-          <button type="button" onClick={stop} className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
-            Stop session
-          </button>
+          <div
+            inert={!sessionControlsOpen}
+            style={{
+              translate: sessionControlsOpen ? "0 0" : "0 4px",
+              transition: "opacity 300ms ease-out, translate 300ms ease-out",
+            }}
+            className={`absolute inset-0 flex gap-2 ${
+              sessionControlsOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+            }`}
+          >
+            <button
+              type="button"
+              onClick={startAt === null
+                ? () => { setStartAt(Date.now()); setSessionControlsOpen(false); }
+                : pause}
+              className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+            >
+              {startAt === null ? "Resume focus" : "Pause focus"}
+            </button>
+            <button type="button" onClick={stop} className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
+              Stop session
+            </button>
+          </div>
         </div>
       )}
 

@@ -23,9 +23,10 @@ export const DEFAULT_FOCUS_CONFIG: FocusConfig = {
 
 /** 0 means the owner has not chosen a daily target yet. */
 export const DEFAULT_DAILY_TARGET_MIN = 0;
-/** 0 is the "Not selected" option, shown first in the target wheel. */
+/** 0 is the "Not selected" option, shown first in the goal wheel. */
 export const NOT_SELECTED = 0;
-export const TARGET_OPTIONS = [NOT_SELECTED, 45, 60, 90, 120];
+/** Daily goal steps: every 30 minutes from 30 min up to 12 hours. */
+export const TARGET_OPTIONS = [NOT_SELECTED, ...Array.from({ length: 24 }, (_, i) => (i + 1) * 30)];
 export const BREAK_LENGTHS = [5, 10, 15, 30];
 /** Pomodoro focus lengths: 5..600 minutes in steps of 5. */
 export const POMODORO_FOCUS_MINUTES = Array.from({ length: 120 }, (_, i) => (i + 1) * 5);
@@ -74,6 +75,17 @@ export function ringOffset(progress: number, radius: number): number {
   const circumference = 2 * Math.PI * radius;
   const clamped = Number.isFinite(progress) ? Math.max(0, Math.min(1, progress)) : 0;
   return circumference * (1 - clamped);
+}
+
+/** "30 min", "1h", "1h 30 min" - the goal wheel and page copy share this. */
+export function formatGoalOption(totalMin: number): string {
+  if (totalMin === NOT_SELECTED) return "Not selected";
+  const safe = Number.isFinite(totalMin) && totalMin > 0 ? Math.floor(totalMin) : 0;
+  const hours = Math.floor(safe / 60);
+  const minutes = safe % 60;
+  if (hours === 0) return `${minutes} min`;
+  if (minutes === 0) return `${hours}h`;
+  return `${hours}h ${minutes} min`;
 }
 
 export function formatMinutes(totalMin: number): string {

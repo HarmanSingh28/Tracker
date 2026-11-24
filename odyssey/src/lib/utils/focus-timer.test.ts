@@ -3,11 +3,14 @@ import {
   DEFAULT_FOCUS_CONFIG,
   focusMinutesFromElapsed,
   formatCountdown,
+  formatGoalOption,
   formatMinutes,
   isValidFocusConfig,
+  NOT_SELECTED,
   remainingMs,
   ringOffset,
   splitDuration,
+  TARGET_OPTIONS,
 } from "./focus-timer";
 
 describe("focus timer math (Stitch Focus page)", () => {
@@ -43,5 +46,21 @@ describe("focus timer math (Stitch Focus page)", () => {
     expect(ringOffset(1, 86)).toBeCloseTo(0);
     expect(formatMinutes(60)).toBe("1h 0m");
     expect(formatMinutes(42)).toBe("42m");
+  });
+
+  it("offers daily goals in 30-minute steps", () => {
+    expect(TARGET_OPTIONS[0]).toBe(NOT_SELECTED);
+    expect(TARGET_OPTIONS.slice(1, 5)).toEqual([30, 60, 90, 120]);
+    expect(TARGET_OPTIONS.slice(1).every((minutes) => minutes % 30 === 0)).toBe(true);
+    expect(TARGET_OPTIONS.at(-1)).toBe(720);
+  });
+
+  it("labels goal steps the way the owner reads them", () => {
+    expect(formatGoalOption(NOT_SELECTED)).toBe("Not selected");
+    expect(formatGoalOption(30)).toBe("30 min");
+    expect(formatGoalOption(60)).toBe("1h");
+    expect(formatGoalOption(90)).toBe("1h 30 min");
+    expect(formatGoalOption(120)).toBe("2h");
+    expect(formatGoalOption(720)).toBe("12h");
   });
 });
