@@ -743,6 +743,24 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — P8F-11 shipped: Reclaim tab on Stats
+
+Owner: Stats gets a second tab for screen-time distribution and short-form
+activity, with app/reel restriction choices kept there, and left/right swiping
+between the Stats tabs. Stitch generated the reference screen (project
+`7937055932891641693`, screen `6f3103f9c82641c58f41ef7dc221fc5b`); the app
+build adapts its layout to Odyssey tokens rather than copying its palette, per
+`FIGMA_AND_STITCH_WORKFLOW.md`. Insights shows honest unavailable states;
+Controls stores a 5 to 120 minute reels/shorts limit and app switches locally.
+No real blocking or counting: `D10` was added in Phase 2 for enforcement (D9
+was already taken by the retired reward economy). ADR 0013 count-only policy
+still stands.
+
+**Gates:** `npm run verify` EXIT 0 - 56 suites / 717 tests, lint 0 errors /
+69 warnings. Browser at 390 in light and dark: Analytics/Reclaim tabs, swipe
+both directions, reference layout and empty states present, 35m limit and one
+switch persisted after reload, 0 console errors. No device check.
+
 ### 2026-11-24 — P8F-5 decided: count-only Accessibility opt-in
 
 Owner chose the narrow, default-off count-only Accessibility service after the
@@ -1109,8 +1127,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-5 SHIPPED as policy):** ADR 0013 accepts a narrow opt-in count-only Accessibility service with honest minutes fallback; no counting code yet. BP-1 is the next Phase 8 build item. P8F-1/2/3/9/10 remain SHIPPED.
-- **HEAD:** `bd73f80f` before this commit (P8F-10 midnight rollover).
+- **2026-11-24 (P8F-11 SHIPPED):** Stats has swipeable Analytics/Reclaim tabs; Reclaim is a Stitch-derived layout with honest unavailable states and locally stored reels/shorts limit and app choices. No enforcement; `D10` is the new Phase 2 blocking item. P8F-1/2/3/9/10 remain SHIPPED.
+- **HEAD:** `60531c48` before this commit (P8F-5 ADR).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
-- **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 3/5 — P8F-3, P8F-10 and P8F-5 are queued; two more before the owner runs `/verify`.
+- **Next feature:** `BP-1` (native count-only detector) is now unblocked by ADR 0013 and is the next Phase 8 build item; it needs its own brief before code. `P8F-4` follows once the native bridge contract exists, then `P8F-6`/`P8F-7`. `P8F-8` still needs an overlay opt-in; XL16 still needs XL12. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 4/5 — P8F-3, P8F-10, P8F-5 and P8F-11 are queued; one more before the owner runs `/verify`.

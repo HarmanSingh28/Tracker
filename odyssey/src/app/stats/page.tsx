@@ -12,10 +12,10 @@ import { Suspense } from "react";
  * this wrapper is that fix's exact shape: the screen mounts client-side only,
  * and the static shell stays an empty Suspense fallback.
  */
-const StatsContent = dynamic(
+const StatsTabs = dynamic(
   () =>
-    import("@/components/stats/stats-content").then(
-      (mod) => mod.StatsContent
+    import("@/components/stats/stats-tabs").then(
+      (mod) => mod.StatsTabs
     ),
   { ssr: false }
 );
@@ -23,7 +23,7 @@ const StatsContent = dynamic(
 export default function StatsPage() {
   return (
     <Suspense fallback={null}>
-      <StatsContent />
+      <StatsTabs />
     </Suspense>
   );
 }

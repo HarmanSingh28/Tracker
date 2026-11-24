@@ -350,14 +350,14 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 92 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 93 lines, 25 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 26 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 24 lines, 10 open |
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 12 lines, 3 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 13 lines, 3 open |
 
 ### phase-1
 
@@ -514,54 +514,55 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **D4** -- Focus rooms/presence. `NOT BUILT` · spec: `plans/phase-2.md L74`
 - [ ] **D6** -- App/site blocking + Study Mode (allow-list YouTube). `NOT BUILT` · spec: `plans/phase-2.md L75`
 - [ ] **D7** -- Social unlock with avatar consequences. `NOT BUILT` · spec: `plans/phase-2.md L76`
+- [ ] **D10** -- Enforce the app and reels/shorts restrictions chosen in the Stats Reclaim tab. `NOT BUILT` · spec: `plans/phase-2.md L77`
 **4.5 Stats & reflection — `§5 E L274–300`**
-- [x] **E1** -- Monthly heatmap. `SHIPPED` · spec: `plans/phase-2.md L80`
-- [x] **E2** -- Per-habit history separate from global. `SHIPPED` · spec: `plans/phase-2.md L81`
-- [x] **E3** -- Milestones with unique copy. `SHIPPED` · spec: `plans/phase-2.md L82`
-- [x] **E4** -- Weekly comparison/report. `SHIPPED` · spec: `plans/phase-2.md L83`
-- [ ] **E5** -- Time/day performance by period and weekday. `NOT BUILT` · spec: `plans/phase-2.md L84`
-- [ ] **E6** -- Optional 1–5 morning energy log. `NOT BUILT` · spec: `plans/phase-2.md L85`
-- [x] **E7** -- Measured focus hours on Stats (owner-adjusted 2026-11-20; no target, no category split). `SHIPPED` · spec: `plans/phase-2.md L86`
-- [ ] **E8** -- Goals/habit linking (week/month/year). `NOT BUILT` · spec: `plans/phase-2.md L87`
-- [ ] **E9** -- Identity + compound effect projection. `NOT BUILT` · spec: `plans/phase-2.md L88`
-- [ ] **E10** -- Parallel Self weekly actual-vs-perfect. `NOT BUILT` · spec: `plans/phase-2.md L89`
-- [ ] **E11** -- Habit Weather forecast with reasons + uncertainty. `NOT BUILT` · spec: `plans/phase-2.md L90`
-- [ ] **E13** -- Monthly Essentialism audit (Commit/Pause/Archive). `DECLINED` · spec: `plans/phase-2.md L92`
+- [x] **E1** -- Monthly heatmap. `SHIPPED` · spec: `plans/phase-2.md L81`
+- [x] **E2** -- Per-habit history separate from global. `SHIPPED` · spec: `plans/phase-2.md L82`
+- [x] **E3** -- Milestones with unique copy. `SHIPPED` · spec: `plans/phase-2.md L83`
+- [x] **E4** -- Weekly comparison/report. `SHIPPED` · spec: `plans/phase-2.md L84`
+- [ ] **E5** -- Time/day performance by period and weekday. `NOT BUILT` · spec: `plans/phase-2.md L85`
+- [ ] **E6** -- Optional 1–5 morning energy log. `NOT BUILT` · spec: `plans/phase-2.md L86`
+- [x] **E7** -- Measured focus hours on Stats (owner-adjusted 2026-11-20; no target, no category split). `SHIPPED` · spec: `plans/phase-2.md L87`
+- [ ] **E8** -- Goals/habit linking (week/month/year). `NOT BUILT` · spec: `plans/phase-2.md L88`
+- [ ] **E9** -- Identity + compound effect projection. `NOT BUILT` · spec: `plans/phase-2.md L89`
+- [ ] **E10** -- Parallel Self weekly actual-vs-perfect. `NOT BUILT` · spec: `plans/phase-2.md L90`
+- [ ] **E11** -- Habit Weather forecast with reasons + uncertainty. `NOT BUILT` · spec: `plans/phase-2.md L91`
+- [ ] **E13** -- Monthly Essentialism audit (Commit/Pause/Archive). `DECLINED` · spec: `plans/phase-2.md L93`
 **4.6 Medium implementations — Tier 3 (4–8 hrs each)**
-- [x] **HD1** -- Tri-mode habit view switcher. `SHIPPED` · spec: `plans/phase-2.md L98`
-- [x] **HD2** -- Left-rail structured timeline layout. `SHIPPED` · spec: `plans/phase-2.md L99`
-- [ ] **HD3** -- Inbox drawer for unscheduled backlog. `NOT BUILT` · spec: `plans/phase-2.md L100`
-- [ ] **HD4** -- Consistent light theme polish (Lifestack-inspired palette). `PARTIAL` · spec: `plans/phase-2.md L101`
-- [x] **HD31** -- Neon-violet radiant app background: the app's canvas becomes a code-drawn vertical violet light beam (owner.... `SHIPPED` · spec: `plans/phase-2.md L102`
-- [x] **HD6** -- Per-habit reminder time in the edit page's advanced settings (owner-redesigned 2026-11-19; no exact/−5/−15/.... `SHIPPED` · spec: `plans/phase-2.md L103`
-- [ ] **HD7** -- Morning blueprint push 07:00. `NOT BUILT` · spec: `plans/phase-2.md L104`
-- [ ] **HD8** -- Evening defence alert 20:00 - nudge while a habit with a long days-done history is still uncompleted late i.... `DECLINED` · spec: `plans/phase-2.md L105`
-- [x] **HD9** -- "Never miss twice" nudge for fixed-time habits only (owner-redesigned 2026-11-19). `SHIPPED` · spec: `plans/phase-2.md L106`
-- [ ] **HD10** -- Sunday weekly digest. `DECLINED` · spec: `plans/phase-2.md L107`
-- [ ] **HD11** -- Guided morning planning flow. `ON HOLD — 2026-11-04, do not build` · spec: `plans/phase-2.md L108`
-- [ ] **HD12** -- Evening shutdown & reflection modal. `PARTIAL` · spec: `plans/phase-2.md L109`
-- [ ] **HD13** -- Contextual Pomodoro engine. `NOT BUILT` · spec: `plans/phase-2.md L119`
-- [x] **HD16** -- Habit stacking chains. `DECLINED 2026-11-09 by owner decision: do not build; also:` · spec: `plans/phase-2.md L120`
-- [x] **HD17** -- Flexible auto-rollover to next free slot. `DECLINED 2026-11-09 by owner decision: do not build; also:` · spec: `plans/phase-2.md L121`
-- [x] **HD18** -- Habit vacation/pause 1-30 days that never counts a day off against you. `SHIPPED` · spec: `plans/phase-2.md L122`
-- [x] **HD19** -- Auto-archive inactive habits (14+ days). `SHIPPED` · spec: `plans/phase-2.md L123`
-- [x] **HD20** -- Temptation bundling tag. `DECLINED 2026-11-09 by owner decision: do not build; also:` · spec: `plans/phase-2.md L124`
-- [ ] **HD21** -- 52-week annual heatmap. `NOT BUILT` · spec: `plans/phase-2.md L125`
-- [x] **HD22** -- Deep work hour accumulator. `SHIPPED` · spec: `plans/phase-2.md L126`
-- [ ] **HD23** -- Time-of-day performance graph. `NOT BUILT` · spec: `plans/phase-2.md L127`
-- [ ] **HD24** -- Best vs worst day analysis. `NOT BUILT` · spec: `plans/phase-2.md L128`
-- [ ] **HD29** -- Searchable template library. `NOT BUILT` · spec: `plans/phase-2.md L129`
-- [ ] **HD30** -- Sequenced routine runner with audio cues. `SHIPPED` · spec: `plans/phase-2.md L130`
-- [ ] **HD5** -- Habit & category colour picker. `NOT BUILT` · spec: `plans/phase-2.md L131`
-- [ ] **HD25** -- Profession-tailored onboarding + paywall. `NOT APPROVED` · spec: `plans/phase-2.md L132`
-- [ ] **HD26** -- Modular feature pricing. `NOT BUILT` · spec: `plans/phase-2.md L133`
-- [ ] **HD27** -- 7-day trial conversion hook. `NOT BUILT` · spec: `plans/phase-2.md L134`
+- [x] **HD1** -- Tri-mode habit view switcher. `SHIPPED` · spec: `plans/phase-2.md L99`
+- [x] **HD2** -- Left-rail structured timeline layout. `SHIPPED` · spec: `plans/phase-2.md L100`
+- [ ] **HD3** -- Inbox drawer for unscheduled backlog. `NOT BUILT` · spec: `plans/phase-2.md L101`
+- [ ] **HD4** -- Consistent light theme polish (Lifestack-inspired palette). `PARTIAL` · spec: `plans/phase-2.md L102`
+- [x] **HD31** -- Neon-violet radiant app background: the app's canvas becomes a code-drawn vertical violet light beam (owner.... `SHIPPED` · spec: `plans/phase-2.md L103`
+- [x] **HD6** -- Per-habit reminder time in the edit page's advanced settings (owner-redesigned 2026-11-19; no exact/−5/−15/.... `SHIPPED` · spec: `plans/phase-2.md L104`
+- [ ] **HD7** -- Morning blueprint push 07:00. `NOT BUILT` · spec: `plans/phase-2.md L105`
+- [ ] **HD8** -- Evening defence alert 20:00 - nudge while a habit with a long days-done history is still uncompleted late i.... `DECLINED` · spec: `plans/phase-2.md L106`
+- [x] **HD9** -- "Never miss twice" nudge for fixed-time habits only (owner-redesigned 2026-11-19). `SHIPPED` · spec: `plans/phase-2.md L107`
+- [ ] **HD10** -- Sunday weekly digest. `DECLINED` · spec: `plans/phase-2.md L108`
+- [ ] **HD11** -- Guided morning planning flow. `ON HOLD — 2026-11-04, do not build` · spec: `plans/phase-2.md L109`
+- [ ] **HD12** -- Evening shutdown & reflection modal. `PARTIAL` · spec: `plans/phase-2.md L110`
+- [ ] **HD13** -- Contextual Pomodoro engine. `NOT BUILT` · spec: `plans/phase-2.md L120`
+- [x] **HD16** -- Habit stacking chains. `DECLINED 2026-11-09 by owner decision: do not build; also:` · spec: `plans/phase-2.md L121`
+- [x] **HD17** -- Flexible auto-rollover to next free slot. `DECLINED 2026-11-09 by owner decision: do not build; also:` · spec: `plans/phase-2.md L122`
+- [x] **HD18** -- Habit vacation/pause 1-30 days that never counts a day off against you. `SHIPPED` · spec: `plans/phase-2.md L123`
+- [x] **HD19** -- Auto-archive inactive habits (14+ days). `SHIPPED` · spec: `plans/phase-2.md L124`
+- [x] **HD20** -- Temptation bundling tag. `DECLINED 2026-11-09 by owner decision: do not build; also:` · spec: `plans/phase-2.md L125`
+- [ ] **HD21** -- 52-week annual heatmap. `NOT BUILT` · spec: `plans/phase-2.md L126`
+- [x] **HD22** -- Deep work hour accumulator. `SHIPPED` · spec: `plans/phase-2.md L127`
+- [ ] **HD23** -- Time-of-day performance graph. `NOT BUILT` · spec: `plans/phase-2.md L128`
+- [ ] **HD24** -- Best vs worst day analysis. `NOT BUILT` · spec: `plans/phase-2.md L129`
+- [ ] **HD29** -- Searchable template library. `NOT BUILT` · spec: `plans/phase-2.md L130`
+- [ ] **HD30** -- Sequenced routine runner with audio cues. `SHIPPED` · spec: `plans/phase-2.md L131`
+- [ ] **HD5** -- Habit & category colour picker. `NOT BUILT` · spec: `plans/phase-2.md L132`
+- [ ] **HD25** -- Profession-tailored onboarding + paywall. `NOT APPROVED` · spec: `plans/phase-2.md L133`
+- [ ] **HD26** -- Modular feature pricing. `NOT BUILT` · spec: `plans/phase-2.md L134`
+- [ ] **HD27** -- 7-day trial conversion hook. `NOT BUILT` · spec: `plans/phase-2.md L135`
 **4.7 BrainPal-inspired features — Phase 2**
-- [ ] **BP-2** -- Landing-page particle motion. `NOT BUILT` · spec: `plans/phase-2.md L144`
+- [ ] **BP-2** -- Landing-page particle motion. `NOT BUILT` · spec: `plans/phase-2.md L145`
 **4.8 UI platform — design-system adoption (owner decision 2026-11-10)**
-- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L164`
-- [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L165`
-- [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L166`
+- [x] **DS-1** -- Astryx compatibility spike: verify SSR/hydration under Next 16, cascade layering against Tailwind v4 + `glo.... `SHIPPED` · spec: `plans/phase-2.md L165`
+- [ ] **DS-2** -- Token alignment layer: one import seam maps Odyssey's `globals.css` vars onto the Astryx token names, so ad.... `BLOCKED` · spec: `plans/phase-2.md L166`
+- [ ] **DS-3** -- Progressive adoption ladder: adopt vetted Astryx primitives/patterns feature-by-feature where Odyssey lacks.... `BLOCKED` · spec: `plans/phase-2.md L167`
 
 ### phase-3
 
@@ -788,6 +789,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 **10.4b Background running (second commit of the timer, owner decision 2026-11-23)**
 - [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L116`
 - [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L118`
+- [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L120`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->
