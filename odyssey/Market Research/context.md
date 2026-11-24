@@ -743,6 +743,25 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — PERF-21: native chrome so only the page bounces
+
+Owner rejected PERF-20's tradeoff (it removed the page's edge bounce). The
+WebView stretch is back; the header and bottom tabs are now native views drawn
+above it, so they cannot stretch. The web shell hides its own bars through
+`useSyncExternalStore` — a plain `useState` initializer froze the SSR markup in
+place because the server has no bridge (rule 15); the store form reconciles
+after hydration. Colours, active tab, visibility and the day badge flow from
+CSS tokens through `updateNativeChrome`; native taps return as
+`odyssey:navigate` and `odyssey:open-profile` events. PERF-20 remains shipped
+but is superseded for this behaviour.
+
+**Gates:** Gradle 8.4 offline JBR-17 `assembleDebug` BUILD SUCCESSFUL;
+`npm run verify` EXIT 0 — 56 suites / 712 tests, lint 0 errors / 69 warnings;
+version 1.5.0 / code 16, APK rebuilt and copied. Browser with a mocked bridge:
+web bars gone, token/route state pushed, tab tap reached `/focus`, profile tap
+reached `/profile`; with no bridge the web bars still render; 0 console errors.
+No device check of the native bars' exact look. `/verify` queue is full at 29/5.
+
 ### 2026-11-24 — PERF-20: fixed bars stay still at scroll edges
 
 Owner reported that scrolling past the top/bottom made the fixed header and
@@ -945,8 +964,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (PERF-20 SHIPPED):** WebView edge stretch disabled; fixed header and bottom tabs no longer stretch at page edges (page bounce also gone by owner-approved tradeoff). Version 1.4.0 → 1.4.1 (code 15), APK rebuilt. Both features outside/at the end of Phase 8 are committed; P8F-2 and P8F-9 remain SHIPPED.
-- **HEAD:** `631fd0f0` before this commit (P8F-9 background focus timer).
+- **2026-11-24 (PERF-21 SHIPPED, supersedes PERF-20's tradeoff):** Page edge bounce restored; header and bottom tabs are native views above the WebView so only the page stretches. Web bars hide via `useSyncExternalStore` (hydration-safe). Version 1.5.0 / code 16, APK rebuilt. PERF-20 remains shipped but no longer disables the stretch. P8F-2 and P8F-9 remain SHIPPED.
+- **HEAD:** `567989b8` before this commit (PERF-20 fixed bars).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
-- **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 was free when checked (owner-controlled, never touched).
-- **Next feature:** `P8F-3` (focus progress Day/Week/Month + session list) is the next buildable Phase 8 item; its reels half still waits on the P8F-5 accessibility ADR. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 28/5 — owner must run `/verify` and clear it before more features ship.
+- **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
+- **Next feature:** `P8F-3` (focus progress Day/Week/Month + session list) is the next buildable Phase 8 item; its reels half still waits on the P8F-5 accessibility ADR. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 29/5 — owner must run `/verify` and clear it before more features ship.

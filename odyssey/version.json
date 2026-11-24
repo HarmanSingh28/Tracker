@@ -1,9 +1,9 @@
 {
-  "versionCode": 15,
-  "versionName": "1.4.1",
+  "versionCode": 16,
+  "versionName": "1.5.0",
   "releaseDate": "2026-11-24",
   "mandatory": false,
   "changelog": [
-    "Fixed header and bottom tabs no longer stretch when you scroll past the top or bottom edge"
+    "Page keeps its edge bounce again while the header and bottom tabs stay still"
   ]
 }

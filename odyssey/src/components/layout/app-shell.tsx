@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { Header } from "./header";
 import { BottomNav } from "./bottom-nav";
 import { FloatingFeedbackButton } from "@/components/feedback/feedback-modal";
 import { syncCurrentScheduleToNative } from "@/lib/utils/android-bridge";
+import { hasNativeChrome, readChromeColors, syncNativeChrome } from "@/lib/utils/native-chrome";
+import { useUserStore } from "@/lib/stores/user-store";
 import { setActiveRoute } from "@/lib/utils/route-active";
 import { parseOpenHourParam, requestHourEdit } from "@/lib/utils/hour-edit-request";
 import { isLowEndDevice } from "@/lib/utils/low-end";
@@ -32,6 +34,15 @@ const AppUpdateModal = dynamic(
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [afterPaint, setAfterPaint] = useState(false);
+  // The server has no bridge, so a plain useState initializer would freeze the
+  // SSR chrome into the DOM when hydration disagrees. useSyncExternalStore lets
+  // React reconcile against the real client snapshot after hydration.
+  const nativeChrome = useSyncExternalStore(
+    () => () => {},
+    () => hasNativeChrome(),
+    () => false
+  );
+  const daysComplied = useUserStore((state) => state.daysComplied);
   useKeyboardShortcuts();
 
   // P0-T10 means a screen is never remounted, so "I am visible again" is the
@@ -40,6 +51,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setActiveRoute(pathname);
   }, [pathname]);
+
+  // PERF-21: hand the native bars their colours and state. The web shell stops
+  // drawing its own copies when they exist, so the content can keep its edge
+  // stretch without stretching the chrome.
+  const bypassChrome = pathname === "/" || pathname === "/day-schedule";
+  useEffect(() => {
+    if (!nativeChrome) return;
+    syncNativeChrome({
+      visible: !bypassChrome,
+      activeRoute: pathname,
+      days: daysComplied,
+      ...readChromeColors(),
+    });
+  }, [nativeChrome, bypassChrome, pathname, daysComplied, afterPaint]);
 
   // BUG-26: the phone's hourly reminder fires this event when "Update Task"
   // is tapped. The Planner owns the hour-edit window, so hand it the hour and
@@ -61,6 +86,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pathnameRef.current = pathname;
     routerRef.current = router;
   }, [pathname, router]);
+
+  // PERF-21: taps on the native bars arrive as events; forward them to the
+  // existing routes. Runs after the refs above are written.
+  useEffect(() => {
+    if (!nativeChrome) return;
+    const onNavigate = (event: Event) => {
+      const route = (event as CustomEvent<{ route?: unknown }>).detail?.route;
+      if (typeof route === "string" && routes.includes(route) && route !== pathnameRef.current) {
+        routerRef.current.push(route);
+      }
+    };
+    const onProfile = () => routerRef.current.push("/profile");
+    window.addEventListener("odyssey:navigate", onNavigate);
+    window.addEventListener("odyssey:open-profile", onProfile);
+    return () => {
+      window.removeEventListener("odyssey:navigate", onNavigate);
+      window.removeEventListener("odyssey:open-profile", onProfile);
+    };
+  }, [nativeChrome]);
 
   useEffect(() => {
     const onOpenHour = (event: Event) => {
@@ -259,16 +303,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </RouteView>
     ));
 
-  // Hide shell header/bottom-nav on root page and day-schedule (each has its
-  // own header + back nav).
-  const bypassChrome = pathname === "/" || pathname === "/day-schedule";
-
   // A path outside the known route table has no keep-alive entry; render it
   // the plain way rather than showing nothing.
   if (!routes.includes(pathname)) {
     return (
       <>
-        <Header />
+        {!nativeChrome && <Header />}
         <main className="flex-1 pt-14 sm:pt-16 pb-app-content w-full touch-pan-y">
           <div key={pathname} className="page-transition min-h-full">
             {children}
@@ -276,7 +316,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
         <FloatingFeedbackButton />
         {afterPaint && <AppUpdateModal />}
-        <BottomNav />
+        {!nativeChrome && <BottomNav />}
         <EveningReminderModal />
       </>
     );
@@ -284,7 +324,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {!bypassChrome && <Header />}
+      {!nativeChrome && !bypassChrome && <Header />}
       {/* BUG-25: routeViews live in ONE stable tree position. Toggling them in
           and out of <main> on the day-schedule transition unmounted and
           remounted every keep-alive screen (P0-T10 broken) -- including the
@@ -298,9 +338,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {routeViews}
       </main>
-      {!bypassChrome && <FloatingFeedbackButton />}
+      {!nativeChrome && !bypassChrome && <FloatingFeedbackButton />}
       {afterPaint && <AppUpdateModal />}
-      {!bypassChrome && <BottomNav />}
+      {!nativeChrome && !bypassChrome && <BottomNav />}
       {!bypassChrome && <EveningReminderModal />}
     </>
   );

@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -37,6 +38,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private lateinit var webView: WebView
+    private lateinit var chromeOverlay: OdysseyChromeOverlay
     private var pendingOpenHour: Int = -1
     private var pendingOpenFocus: Boolean = false
     private var filePathCallback: android.webkit.ValueCallback<Array<Uri>>? = null
@@ -118,10 +120,9 @@ class MainActivity : AppCompatActivity() {
 
         webView = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
-            // PERF-20: the WebView's edge stretch scales its entire surface,
-            // including the fixed header and bottom tab bar. Disable it so the
-            // chrome stays still at the top and bottom of a scroll.
-            overScrollMode = View.OVER_SCROLL_NEVER
+            // PERF-21: the page keeps its edge stretch; the chrome now lives in
+            // a native overlay above this surface, so it cannot stretch.
+            overScrollMode = View.OVER_SCROLL_ALWAYS
 
             settings.apply {
                 javaScriptEnabled = true
@@ -232,7 +233,31 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        setContentView(webView)
+        val root = FrameLayout(this)
+        root.addView(webView, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+        chromeOverlay = OdysseyChromeOverlay(
+            this,
+            onRoute = { route ->
+                webView.evaluateJavascript(
+                    "window.dispatchEvent(new CustomEvent('odyssey:navigate', { detail: { route: '$route' } }));",
+                    null
+                )
+            },
+            onProfile = {
+                webView.evaluateJavascript(
+                    "window.dispatchEvent(new CustomEvent('odyssey:open-profile'));",
+                    null
+                )
+            }
+        )
+        root.addView(chromeOverlay, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+        setContentView(root)
 
         // Navigate WebView history on back press
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -247,6 +272,11 @@ class MainActivity : AppCompatActivity() {
         })
 
         webView.loadUrl(targetUrl)
+    }
+
+    /** Called from the JS bridge on its own thread; the overlay hops to UI. */
+    fun updateChrome(json: String) {
+        if (::chromeOverlay.isInitialized) chromeOverlay.update(json)
     }
 
     override fun onNewIntent(intent: Intent) {

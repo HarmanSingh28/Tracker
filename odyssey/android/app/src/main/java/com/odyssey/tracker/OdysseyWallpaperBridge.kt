@@ -178,6 +178,17 @@ class OdysseyWallpaperBridge(
     }
 
     @JavascriptInterface
+    fun updateNativeChrome(json: String): Boolean {
+        return try {
+            activity?.updateChrome(json) ?: return false
+            true
+        } catch (e: Exception) {
+            Log.w("OdysseyBridge", "updateNativeChrome failed: ${e.message}")
+            false
+        }
+    }
+
+    @JavascriptInterface
     fun startFocusSession(endAt: Long, durationMs: Long, mode: String): Boolean {
         return try {
             val safeMode = if (mode == "pomodoro") "pomodoro" else "timer"

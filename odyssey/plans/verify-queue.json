@@ -167,6 +167,12 @@
       "brief": "fixed header and bottom tabs no longer stretch when scrolling past the top or bottom edge",
       "status": "SHIPPED",
       "added": "2026-11-24"
+    },
+    {
+      "id": "PERF-21",
+      "brief": "page keeps its edge bounce while native header and bottom tabs stay still",
+      "status": "SHIPPED",
+      "added": "2026-11-24"
     }
   ]
 }

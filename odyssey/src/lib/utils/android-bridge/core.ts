@@ -55,6 +55,8 @@ export interface OdysseyBridge {
   startFocusSession?: (endAt: number, durationMs: number, mode: string) => boolean;
   stopFocusSession?: () => boolean;
   readFocusSession?: () => string;
+  /** PERF-21: native header and tabs over the WebView. */
+  updateNativeChrome?: (json: string) => boolean;
   downloadAndInstallApk?: (apkUrl: string) => boolean;
   isSupported?: () => boolean;
   [key: string]: unknown;

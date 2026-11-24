@@ -353,7 +353,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 93 lines, 25 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
-| [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 23 lines, 10 open |
+| [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 24 lines, 10 open |
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
@@ -652,6 +652,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **PERF-17** -- Storage layer modernisation. `NOT BUILT` · spec: `plans/phase-performance.md L155`
 - [ ] **PERF-18** -- Performance regression guardrails. `PARTIAL` · spec: `plans/phase-performance.md L157`
 - [x] **PERF-20** -- Fixed shell chrome must not stretch at scroll edges. `SHIPPED` · spec: `plans/phase-performance.md L159`
+- [x] **PERF-21** -- Native chrome above the WebView so only the page stretches. `SHIPPED` · spec: `plans/phase-performance.md L161`
 
 ### phase-5
 
