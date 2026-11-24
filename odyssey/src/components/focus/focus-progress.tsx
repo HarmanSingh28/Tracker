@@ -15,9 +15,8 @@ import {
 import { formatGoalOption } from "@/lib/utils/focus-timer";
 import { FocusProgressChart } from "./focus-progress-chart";
 
-type ProgressView = "day" | "week" | "month";
+type ProgressView = "week" | "month";
 const VIEWS: Array<{ id: ProgressView; label: string }> = [
-  { id: "day", label: "Day" },
   { id: "week", label: "Week" },
   { id: "month", label: "Month" },
 ];
@@ -35,7 +34,7 @@ export function FocusProgress({
   const [view, setView] = useState<ProgressView>("week");
 
   const dates = useMemo(
-    () => view === "day" ? [todayStr] : view === "week" ? weekDates(todayStr) : monthDates(todayStr),
+    () => view === "week" ? weekDates(todayStr) : monthDates(todayStr),
     [view, todayStr]
   );
   const totalHours = useMemo(() => {
@@ -88,16 +87,7 @@ export function FocusProgress({
         ))}
       </div>
 
-      {view === "day" ? (
-        <div className="rounded-xl bg-surface-container-low px-4 py-5 text-center">
-          <span className="text-3xl font-extrabold tabular-nums text-on-surface">
-            {formatFocusHours(totalHours)}
-          </span>
-          <p className="mt-1 text-[11px] text-on-surface-variant">focused today</p>
-        </div>
-      ) : (
-        <FocusProgressChart points={points} targetHours={targetMin / 60} />
-      )}
+      <FocusProgressChart points={points} targetHours={targetMin / 60} />
     </section>
   );
 }

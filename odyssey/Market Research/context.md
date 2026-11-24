@@ -743,6 +743,21 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-24 — Clamped target line, Week/Month only, goal pill removed
+
+Owner screenshot showed the target line sitting on the date labels when one
+bar was far above the goal. The line is now clamped to stay inside the plot
+(12% to 92% of its height), so it cannot fall out; the left axis and legend
+still show the real values. Owner also asked to drop the Day tab, leaving only
+Week and Month, and to remove the "Daily focus goal ... tap to edit" pill under
+the ring. Goal editing remains in the progress card's Edit goal button.
+
+**Gates:** `npm run verify` EXIT 0 — 56 suites / 716 tests, lint 0 errors /
+69 warnings. Browser with a 32h daily total and a 1h goal: axis `32h..0h`,
+line at `top: 88%` and measured inside the plot, legend `target 1h · achieved
+32h`; tabs were only Week and Month; no goal pill; Edit goal still opened the
+goal dialog; 0 console errors. No device check.
+
 ### 2026-11-24 — Chart axis and target line refined
 
 Owner: move y values to the left, use the greatest integer below each calculated
@@ -1064,8 +1079,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-24 (P8F-3 chart refined, still SHIPPED):** Left-side integer hour labels, axis scaled so the target line starts at 80% and drops when bars exceed it, dashed themed line with bordered target label. Web-only.
-- **HEAD:** `612239bf` before this commit (daily focus totals and chart).
+- **2026-11-24 (P8F-3 refined, still SHIPPED):** Target line clamped inside the chart; only Week and Month views; daily goal pill removed from under the ring, Edit goal stays in the progress card. Web-only.
+- **HEAD:** `ab488495` before this commit (chart axis around target line).
 - **Docs 2026-11-24:** `context.md` §0.4 caps the file at 30K tokens and compresses §9 by age; Hindsight retain is unavailable (revoked LLM key), so older full text is in git history only.
 - **Servers:** no dev server of mine running; 3100/3001 free after the visual pass; port 3000 LISTENING when last checked (owner-controlled, never touched).
 - **Next feature:** `P8F-6` (daily reel limit) and `P8F-7` (counting-health banner) both wait on counting; `P8F-4`/`P8F-5`/`BP-1`/`P8F-8` are still gated on the Accessibility-policy ADR. The next buildable Phase 8 work is the reels half of `P8F-3` once that ADR lands. **Owner priority 2026-11-23: Phase 8 completes before the other phases resume.** `/verify` queue is 1/5 — P8F-3 is queued; four more before the owner runs `/verify`.

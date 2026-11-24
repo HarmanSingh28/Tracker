@@ -111,7 +111,10 @@ export function focusChartAxis(targetHours: number, maxBarHours: number) {
   const ticks: number[] = [];
   for (let value = top; value >= 0; value -= step) ticks.push(value);
   if (ticks[ticks.length - 1] !== 0) ticks.push(0);
-  return { max, ticks, linePercent: max > 0 ? (targetHours / max) * 100 : 0 };
+  // Keep the line inside the plot when one bar dwarfs the goal, otherwise it
+  // lands on the date labels and looks like it fell out of the chart.
+  const rawPercent = max > 0 ? (targetHours / max) * 100 : 0;
+  return { max, ticks, linePercent: Math.min(92, Math.max(12, rawPercent)) };
 }
 
 /** Every local date in the month containing `dateStr`. */

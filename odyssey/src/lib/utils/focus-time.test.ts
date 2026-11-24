@@ -82,6 +82,10 @@ describe("E7  -  measured focus time", () => {
     expect(large.max).toBe(3);
     expect(large.ticks).toEqual([3, 2, 1, 0]);
     expect(large.linePercent).toBe(50);
+
+    const huge = focusChartAxis(1, 32);
+    expect(huge.ticks[0]).toBe(32);
+    expect(huge.linePercent).toBe(12);
   });
 
   it("lists every date in the month, including a non-leap February", () => {

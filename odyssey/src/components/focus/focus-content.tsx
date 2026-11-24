@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link2, ChevronRight, Pencil, Timer as TimerIcon } from "lucide-react";
+import { Link2, ChevronRight, Timer as TimerIcon } from "lucide-react";
 import { useHabitStore } from "@/lib/stores/habit-store";
 import type { FocusLog } from "@/lib/db";
 import { useUserStore } from "@/lib/stores/user-store";
@@ -249,14 +249,6 @@ export function FocusContent() {
           unit={running ? undefined : "m"}
           caption={running ? `${config.mode} session` : targetMin > 0 ? `of ${formatGoalOption(targetMin)} goal` : "no focus goal set"}
         />
-        <button
-          type="button"
-          onClick={() => setTargetOpen(true)}
-          className="mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-primary hover:bg-surface-container transition-colors cursor-pointer"
-        >
-          <span className="text-xs font-medium">{targetMin > 0 ? `Daily focus goal ${formatGoalOption(targetMin)} · tap to edit` : "Set a focus goal"}</span>
-          <Pencil className="w-3.5 h-3.5" />
-        </button>
       </section>
 
       {!running ? (
