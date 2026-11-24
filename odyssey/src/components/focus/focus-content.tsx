@@ -28,7 +28,8 @@ const LINK_KEY = "odyssey_focus_linked_habit";
 export function FocusContent() {
   const [config, setConfig] = useState<FocusConfig>(DEFAULT_FOCUS_CONFIG);
   const [setupOpen, setSetupOpen] = useState(false);
-  const [targetOpen, setTargetOpen] = useState(false);
+  // First visit with no focus goal opens the goal dialog immediately.
+  const [targetOpen, setTargetOpen] = useState(() => readNumber(TARGET_KEY, 0) <= 0);
   const [targetMin, setTargetMin] = useState(() => readNumber(TARGET_KEY, 0) || DEFAULT_DAILY_TARGET_MIN);
   const [todayMinutes, setTodayMinutes] = useState(0);
   const [startAt, setStartAt] = useState<number | null>(null);
@@ -36,6 +37,7 @@ export function FocusContent() {
   const [running, setRunning] = useState(false);
   const [complete, setComplete] = useState<{ from: number; to: number; minutes: number } | null>(null);
   const [connectOpen, setConnectOpen] = useState(false);
+  const [sessionControlsOpen, setSessionControlsOpen] = useState(false);
   const [linkedHabitId, setLinkedHabitId] = useState(() => readString(LINK_KEY, "") || null);
 
   const userId = useUserStore((state) => state.user?.id ?? "");
@@ -98,6 +100,7 @@ export function FocusContent() {
     setBankedMs(0);
     setStartAt(Date.now());
     setRunning(true);
+    setSessionControlsOpen(false);
   };
 
   const stop = () => {
@@ -128,17 +131,21 @@ export function FocusContent() {
 
       <section className="flex flex-col items-center my-4">
         <FocusRing
-          progress={targetMin > 0 ? Math.min(1, todayMinutes / targetMin) : 0}
+          progress={
+            running && config.mode !== "stopwatch"
+              ? 1 - countdown.remaining / Math.max(1, config.focusMin * 60_000)
+              : targetMin > 0 ? Math.min(1, todayMinutes / targetMin) : 0
+          }
           label={running ? (config.mode === "stopwatch" ? countdown.elapsedText : countdown.text) : String(todayMinutes)}
           unit={running ? undefined : "m"}
-          caption={running ? `${config.mode} session` : targetMin > 0 ? `of ${targetMin}m target` : "no target set"}
+          caption={running ? `${config.mode} session` : targetMin > 0 ? `of ${targetMin}m goal` : "no focus goal set"}
         />
         <button
           type="button"
           onClick={() => setTargetOpen(true)}
           className="mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-primary hover:bg-surface-container transition-colors cursor-pointer"
         >
-          <span className="text-xs font-medium">{targetMin > 0 ? `Daily target ${targetMin}m · tap to edit` : "Set a daily target"}</span>
+          <span className="text-xs font-medium">{targetMin > 0 ? `Daily focus goal ${targetMin}m · tap to edit` : "Set a focus goal"}</span>
           <Pencil className="w-3.5 h-3.5" />
         </button>
       </section>
@@ -151,13 +158,25 @@ export function FocusContent() {
         >
           <TimerIcon className="w-5 h-5" /> Start focus
         </button>
+      ) : !sessionControlsOpen ? (
+        <button
+          type="button"
+          onClick={() => { pause(); setSessionControlsOpen(true); }}
+          className="w-full h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+        >
+          Pause focus
+        </button>
       ) : (
         <div className="flex gap-2">
-          <button type="button" onClick={startAt === null ? () => setStartAt(Date.now()) : pause} className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
-            {startAt === null ? "Resume" : "Pause"}
+          <button
+            type="button"
+            onClick={startAt === null ? () => setStartAt(Date.now()) : pause}
+            className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+          >
+            {startAt === null ? "Resume focus" : "Pause focus"}
           </button>
           <button type="button" onClick={stop} className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
-            Stop
+            Stop session
           </button>
         </div>
       )}
@@ -166,16 +185,13 @@ export function FocusContent() {
         <button
           type="button"
           onClick={() => setConnectOpen(true)}
-          className="w-full bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center justify-between gap-3 text-left cursor-pointer"
+          className="w-full bg-surface-container-lowest rounded-xl px-4 py-2.5 shadow-sm flex items-center justify-between gap-3 text-left cursor-pointer"
         >
-          <div className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-            <Link2 className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+            <Link2 className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-1.5">
-              <h2 className="text-sm font-semibold text-on-surface truncate">Connect a time-based habit</h2>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-surface-container text-secondary">Auto</span>
-            </div>
+            <h2 className="text-sm font-semibold text-on-surface truncate">Connect a time-based habit</h2>
           </div>
           <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
         </button>

@@ -115,7 +115,7 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
             const distance = Math.abs(i - index);
             const selected = distance === 0;
             // The centre row is brightest; each step away is visibly dimmer.
-            const opacity = selected ? 1 : distance === 1 ? 0.5 : 0.22;
+            const opacity = selected ? 1 : distance === 1 ? 0.42 : 0.2;
             const fontSize = selected ? (compact ? 26 : 28) : distance === 1 ? 18 : 15;
             const scale = selected ? 1 : distance === 1 ? 0.92 : 0.82;
             return (
@@ -135,7 +135,7 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
                   fontSize,
                 }}
                 className={`absolute left-0 right-0 h-9 leading-9 text-center tabular-nums transition-all duration-200 ease-out select-none ${
-                  selected ? "font-extrabold text-primary" : "font-semibold text-on-surface"
+                  selected ? "font-extrabold text-on-surface" : "font-semibold text-on-surface-variant"
                 }`}
               >
                 {formatValue ? formatValue(option) : String(option).padStart(2, "0")}

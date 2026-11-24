@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { FocusConfig, FocusMode } from "@/lib/utils/focus-timer";
 import { BREAK_LENGTHS, isValidFocusConfig, POMODORO_BREAK_MINUTES, POMODORO_FOCUS_MINUTES, splitDuration } from "@/lib/utils/focus-timer";
@@ -34,10 +34,33 @@ export function FocusSetupSheet({
   onClose: () => void;
 }) {
   const [draft, setDraft] = useState<FocusConfig>(config);
+  const [phase, setPhase] = useState<"idle" | "closing" | "opening">("idle");
+  const switchTimer = useRef<number | null>(null);
   useEscapeDismiss(open, onClose);
+  useEffect(() => () => {
+    if (switchTimer.current !== null) window.clearTimeout(switchTimer.current);
+  }, []);
+
+  /** Switching a mode closes the window downward, then reopens it with that type selected. */
+  const switchMode = (mode: FocusMode) => {
+    if (mode === draft.mode) return;
+    setPhase("closing");
+    if (switchTimer.current !== null) window.clearTimeout(switchTimer.current);
+    switchTimer.current = window.setTimeout(() => {
+      setDraft(mode === "pomodoro"
+        ? { ...draft, mode, focusMin: 25, breakMin: 5 }
+        : { ...draft, mode });
+      setPhase("opening");
+      switchTimer.current = window.setTimeout(() => setPhase("idle"), 220);
+    }, 180);
+  };
   if (!open) return null;
 
   const parts = splitDuration(draft.focusMin);
+  // A zero-hour session still needs a positive duration, so the minute wheel
+  // starts at 5 instead of offering 00 when no hours are selected.
+  const minuteValues = parts.hours === 0 ? MINUTES.filter((minute) => minute > 0) : MINUTES;
+  const minuteValue = parts.hours === 0 && parts.minutes === 0 ? 5 : parts.minutes;
   // Pomodoro defaults: 25 minutes focus, 5 minutes break.
   const pomodoroFocus = focusMinForMode(draft);
   const pomodoroBreak = breakMinForMode(draft);
@@ -49,7 +72,13 @@ export function FocusSetupSheet({
         role="dialog"
         aria-modal="true"
         aria-label="Start focus"
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 animate-in slide-in-from-bottom-6 duration-300"
+        className={`w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 ${
+          phase === "closing"
+            ? "animate-out slide-out-to-bottom duration-200"
+            : phase === "opening"
+              ? "animate-in slide-in-from-bottom-6 duration-200"
+              : ""
+        }`}
       >
         <div className="w-10 h-1.5 bg-outline-variant/60 rounded-full mx-auto mb-4" />
         <div className="flex items-start justify-between mb-4">
@@ -74,11 +103,7 @@ export function FocusSetupSheet({
               type="button"
               role="tab"
               aria-selected={draft.mode === mode.id}
-              onClick={() => setDraft(
-                mode.id === "pomodoro"
-                  ? { ...draft, mode: mode.id, focusMin: 25, breakMin: 5 }
-                  : { ...draft, mode: mode.id }
-              )}
+              onClick={() => switchMode(mode.id)}
               className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 draft.mode === mode.id
                   ? "bg-surface-container-lowest text-primary shadow-sm"
@@ -132,8 +157,8 @@ export function FocusSetupSheet({
                 />
                 <DrumWheel
                   label="Minutes"
-                  values={MINUTES}
-                  value={parts.minutes}
+                  values={minuteValues}
+                  value={minuteValue}
                   showLabel={false}
                   onChange={(m) => setDraft({ ...draft, focusMin: parts.hours * 60 + m })}
                 />

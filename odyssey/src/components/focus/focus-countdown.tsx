@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { formatCountdown, remainingMs } from "@/lib/utils/focus-timer";
 
 /**
@@ -21,6 +21,9 @@ export function useFocusCountdown({
   onComplete: () => void;
 }) {
   const completeRef = useRef(false);
+  // One tick state per second forces the displayed value to refresh. Time is
+  // still read from Date.now(); this only re-paints the derived number.
+  const [, setTick] = useState(0);
   const read = useCallback(() => {
     if (startedAt === null) return accumulatedMs;
     return accumulatedMs + Math.max(0, Date.now() - startedAt);
@@ -37,9 +40,12 @@ export function useFocusCountdown({
         onComplete();
       }
     };
+    const frame = () => { tick(); setTick((value) => value + 1); };
+    // The first read is already reflected by this render; tick() only handles
+    // completion. Starting setState here would cascade synchronously.
     tick();
-    const id = window.setInterval(tick, 500);
-    const onVisible = () => { if (document.visibilityState === "visible") tick(); };
+    const id = window.setInterval(frame, 1000);
+    const onVisible = () => { if (document.visibilityState === "visible") frame(); };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       window.clearInterval(id);

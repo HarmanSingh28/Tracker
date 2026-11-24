@@ -721,6 +721,29 @@ ID-format and timeout rules, added the skip to the failure ledger, and linked
 unread; the fix is to search `Market Research/` for an existing guide before
 using any MCP server.
 
+### 2026-11-24 — Focus goal, controls and per-second tick
+
+Owner batch: the "target" wording is now "focus goal" in the dialog and page;
+a fresh install opens the goal dialog on first visit; the dialog now holds a
+local draft and only saves when **Select** is pressed after a value is chosen
+(wheel or chip). The centred wheel value is the brightest (`text-on-surface`,
+opacity 1; neighbours 0.42/0.2) because `text-primary` rendered dim in a dark
+sheet. Session controls now reveal in two steps: only **Pause focus** while
+running, then **Resume focus** + **Stop session** side by side after it is
+paused; Stop ends any mode. The connect-habit row lost its "Auto" chip and is
+shorter. `useFocusCountdown` now owns one tick state and re-renders every
+second, and the ring's dash offset is driven by `countdown.remaining` for
+timer/pomodoro, so both number and ring move continuously. Switching the
+"focus window" type animates the sheet down and reopens with the new type
+selected. Timer's minute wheel omits 00 when hours is zero.
+
+**Gates:** `npm run verify` EXIT 0 - 55 suites / 706 tests, lint 0 errors / 70
+warnings, build with `/focus`. Browser: first-open goal dialog with Select
+disabled until a value is picked, then goal saved; running showed only
+"Pause focus", pause revealed "Resume focus"/"Stop session"; countdown moved
+24:34 -> 24:31 over ~2 s while the ring dash offset moved
+531.28 -> 529.83; 0 console errors. Server stopped, 3000 untouched.
+
 ### 2026-11-24 — Focus dial and mode fixes from owner feedback
 
 A long batch of owner corrections to the Stitch-based Focus page, all applied
