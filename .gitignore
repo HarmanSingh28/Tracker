@@ -41,3 +41,4 @@ UI_GUIDE.md
 *.png
 verify/
 fleet/
+node_modules/
