@@ -32,6 +32,7 @@ import { FocusSetupSheet } from "./focus-setup-sheet";
 import { DailyTargetModal } from "./daily-target-modal";
 import { FocusCompleteModal } from "./focus-complete-modal";
 import { FocusProgress } from "./focus-progress";
+import { ReelsCountSection } from "./reels-count-section";
 import { HabitSessionConnectSheet } from "@/components/habits/habit-session-connect";
 
 const TARGET_KEY = "odyssey_focus_daily_target_minutes";
@@ -395,6 +396,8 @@ export function FocusContent() {
         targetMin={targetMin}
         onEditGoal={() => setTargetOpen(true)}
       />
+
+      {!running && <ReelsCountSection />}
 
       <FocusSetupSheet
         open={setupOpen}

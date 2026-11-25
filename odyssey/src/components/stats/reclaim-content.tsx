@@ -12,15 +12,23 @@ import {
 } from "lucide-react";
 import { LimitModal, formatLimit } from "./limit-modal";
 import { UsageSummary, type UsageViewData } from "./usage-summary";
+import { ReclaimNudgeToggles, ReclaimBorrowSection } from "./reclaim-nudge-section";
 import { readString, writeString } from "@/lib/utils/logger";
 import {
   readInstalledApps, readUsageReport, formatUsageDuration, usageForApp,
   opensByCategory, todayTotal, dailyTotals,
   type InstalledApp, type UsageReport,
 } from "@/lib/utils/android-bridge";
+import { maxBorrowMinutes, borrowStorageKey } from "@/lib/utils/reclaim-nudge-logic";
 
 type Category = "Distracting" | "Need Friction" | "Useful";
-type Setting = { category: Category; limit: number };
+type Setting = {
+  category: Category;
+  limit: number;
+  productiveCheck: boolean;   // P8F-14: 10-min productive check toggle
+  milestoneNudges: boolean;   // P8F-14: usage milestone nudges toggle
+  allowFocusSession: boolean; // P8F-16 placeholder - UI added by P8F-16 worker
+};
 const CATEGORIES: Category[] = ["Distracting", "Need Friction", "Useful"];
 const SETTINGS_KEY = "odyssey_reclaim_app_settings";
 const INITIAL: Record<string, Category> = { whatsapp: "Need Friction", youtube: "Distracting", chrome: "Need Friction" };
@@ -32,7 +40,15 @@ const ICONS: Record<string, LucideIcon> = {
 
 function loadSettings(apps: InstalledApp[]): Record<string, Setting> {
   const defaults: Record<string, Setting> = {};
-  for (const app of apps) defaults[app.id] = { category: INITIAL[app.id] ?? "Useful", limit: 30 };
+  for (const app of apps) {
+    defaults[app.id] = {
+      category: INITIAL[app.id] ?? "Useful",
+      limit: 30,
+      productiveCheck: false,
+      milestoneNudges: false,
+      allowFocusSession: false,
+    };
+  }
   try {
     const stored: unknown = JSON.parse(readString(SETTINGS_KEY, "{}"));
     if (!stored || typeof stored !== "object") return defaults;
@@ -41,6 +57,9 @@ function loadSettings(apps: InstalledApp[]): Record<string, Setting> {
       const entry = value as Partial<Setting>;
       if (CATEGORIES.includes(entry.category as Category)) defaults[id].category = entry.category as Category;
       if (typeof entry.limit === "number" && entry.limit >= 5 && entry.limit <= 300) defaults[id].limit = entry.limit;
+      if (typeof entry.productiveCheck === "boolean") defaults[id].productiveCheck = entry.productiveCheck;
+      if (typeof entry.milestoneNudges === "boolean") defaults[id].milestoneNudges = entry.milestoneNudges;
+      if (typeof entry.allowFocusSession === "boolean") defaults[id].allowFocusSession = entry.allowFocusSession;
     }
   } catch { /* stored settings are optional */ }
   return defaults;
@@ -117,16 +136,37 @@ function UsageList({
 }
 
 function UsageDetail({
-  app, setting, usage, onCategory, onLimit,
+  app, setting, usage, report, onCategory, onLimit, onSetting,
 }: {
   app: InstalledApp;
   setting: Setting;
   usage: UsageViewData;
+  report: UsageReport | null;
   onCategory: (category: Category) => void;
   onLimit: (minutes: number) => void;
+  onSetting: (patch: Partial<Setting>) => void;
 }) {
   const [showCategories, setShowCategories] = useState(false);
   const [limitOpen, setLimitOpen] = useState(false);
+  const isNeedFriction = setting.category === "Need Friction";
+  const isDistracting = setting.category === "Distracting";
+  const showNudgeToggles = isNeedFriction || isDistracting;
+
+  // Today's borrow state - keyed by app + date so midnight rollover is
+  // handled by D10 reading the dated key and writing zero for the new day.
+  const today = new Date().toISOString().slice(0, 10);
+  const borrowKey = borrowStorageKey(app.id, today);
+  const [borrowedMinutes, setBorrowedMinutes] = useState(() => {
+    try { return JSON.parse(readString(borrowKey, "{}")).borrowed ?? 0; } catch { return 0; }
+  });
+
+  const handleBorrow = (amount: number) => {
+    const max = maxBorrowMinutes(setting.limit);
+    const next = Math.min(borrowedMinutes + amount, max);
+    setBorrowedMinutes(next);
+    writeString(borrowKey, JSON.stringify({ borrowed: next }));
+  };
+
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-5">
       <UsageSummary usage={usage} variant="detail" />
@@ -155,7 +195,7 @@ function UsageDetail({
             </div>
           )}
         </div>
-        {setting.category === "Distracting" && (
+        {isDistracting && (
           <div className="mt-2 flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3">
             <div>
               <p className="text-[11px] text-on-surface-variant">Daily limit</p>
@@ -166,7 +206,15 @@ function UsageDetail({
             </button>
           </div>
         )}
-        {setting.category === "Need Friction" && <p className="text-xs text-on-surface-variant">30 second wait before launch</p>}
+        {isNeedFriction && (
+          /* P8F-14: calm copy card replacing the plain text label */
+          <div className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 space-y-1">
+            <p className="text-xs text-on-surface-variant">30 second wait before launch</p>
+            <p className="text-xs italic text-on-surface-variant/70">
+              Close this app as soon as you finish your work
+            </p>
+          </div>
+        )}
         <LimitModal
           open={limitOpen}
           value={setting.limit}
@@ -174,6 +222,22 @@ function UsageDetail({
           onClose={() => setLimitOpen(false)}
         />
       </section>
+      {isDistracting && (
+        <ReclaimBorrowSection
+          appId={app.id}
+          limitMinutes={setting.limit}
+          borrowedMinutes={borrowedMinutes}
+          report={report}
+          onBorrow={handleBorrow}
+        />
+      )}
+      {showNudgeToggles && (
+        <ReclaimNudgeToggles
+          nudge={{ productiveCheck: setting.productiveCheck, milestoneNudges: setting.milestoneNudges }}
+          onProductiveCheck={(value) => onSetting({ productiveCheck: value })}
+          onMilestoneNudges={(value) => onSetting({ milestoneNudges: value })}
+        />
+      )}
       <section className="space-y-2">
         <h3 className="text-sm font-bold text-on-surface">Manage Blocks</h3>
         <div className="flex items-center justify-between rounded-2xl bg-surface-container-low p-4">
@@ -204,7 +268,6 @@ export function ReclaimContent({
     writeString(SETTINGS_KEY, JSON.stringify(next));
   };
 
-  // A refused grant is not a measured zero: keep every figure as a placeholder.
   const data = report?.granted === true ? report : null;
   const ids = apps.map((item) => item.id);
   const categories: Record<string, string> = Object.fromEntries(
@@ -239,8 +302,10 @@ export function ReclaimContent({
           totalMs: data && row ? row.todayMs : null,
           values: row?.dailyMs ?? [],
         }}
+        report={data}
         onCategory={setCategory}
-        onLimit={(limit) => save({ ...settings, [app.id]: { ...setting, limit } })} />
+        onLimit={(limit) => save({ ...settings, [app.id]: { ...setting, limit } })}
+        onSetting={(patch) => save({ ...settings, [app.id]: { ...setting, ...patch } })} />
     );
     if (phase !== "idle") {
       return (

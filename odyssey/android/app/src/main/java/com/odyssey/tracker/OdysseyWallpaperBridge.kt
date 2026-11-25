@@ -438,4 +438,84 @@ class OdysseyWallpaperBridge(
 
     @JavascriptInterface
     fun isSupported(): Boolean = true
+
+    // -------------------------------------------------------------------------
+    // BP-1: opt-in reel / Shorts scroll counter bridge methods
+    // -------------------------------------------------------------------------
+
+    /** BP-1: enable the opt-in reel counter. Also resets today's count if the date changed. */
+    @JavascriptInterface
+    fun enableReelCounting(): Boolean {
+        return try {
+            val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(java.util.Date())
+            val editor = prefs.edit()
+            // Reset count if the stored date is stale before enabling.
+            if (prefs.getString("reels_today_date", "") != today) {
+                editor.putInt("reels_today_count", 0).putString("reels_today_date", today)
+            }
+            editor.putBoolean("reels_counting_enabled", true).apply()
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "enableReelCounting failed: ${e.message}")
+            false
+        }
+    }
+
+    /** BP-1: disable the opt-in reel counter. Count is preserved so the user can see the final figure. */
+    @JavascriptInterface
+    fun disableReelCounting(): Boolean {
+        return try {
+            prefs.edit().putBoolean("reels_counting_enabled", false).apply()
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "disableReelCounting failed: ${e.message}")
+            false
+        }
+    }
+
+    /**
+     * BP-1: read today's reel count, counting enabled flag, and accessibility-service health.
+     * The Accessibility service health is checked by asking the system whether our service
+     * is among the enabled accessibility services. This does not require a runtime loop.
+     */
+    @JavascriptInterface
+    fun getReelStatus(): String {
+        return try {
+            val enabled = prefs.getBoolean("reels_counting_enabled", false)
+            val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(java.util.Date())
+            val storedDate = prefs.getString("reels_today_date", "")
+            val count = if (storedDate == today) prefs.getInt("reels_today_count", 0) else 0
+            val serviceEnabled = isAccessibilityServiceEnabled()
+            val pendingLimit = prefs.getInt("reels_pending_limit", -1)
+            val activeLimit = prefs.getInt("reels_active_limit", 25)
+            "{\"enabled\":$enabled,\"serviceHealthy\":$serviceEnabled,\"count\":$count,\"today\":\"$today\",\"activeLimit\":$activeLimit,\"pendingLimit\":$pendingLimit}"
+        } catch (e: Exception) {
+            Log.w("OdysseyBridge", "getReelStatus failed: ${e.message}")
+            "{\"enabled\":false,\"serviceHealthy\":false,\"count\":0,\"today\":\"\",\"activeLimit\":25,\"pendingLimit\":-1}"
+        }
+    }
+
+    /** BP-1: store a pending daily limit (effective next midnight). Range 10-50. */
+    @JavascriptInterface
+    fun setReelLimit(limit: Int): Boolean {
+        return try {
+            val clamped = limit.coerceIn(10, 50)
+            prefs.edit().putInt("reels_pending_limit", clamped).apply()
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "setReelLimit failed: ${e.message}")
+            false
+        }
+    }
+
+    private fun isAccessibilityServiceEnabled(): Boolean {
+        return try {
+            val enabledServices = android.provider.Settings.Secure.getString(
+                context.contentResolver,
+                android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+            ) ?: ""
+            val componentName = "${context.packageName}/.OdysseyReelCounterService"
+            enabledServices.split(":").any { it.equals(componentName, ignoreCase = true) }
+        } catch (_: Exception) { false }
+    }
 }

@@ -63,6 +63,8 @@ export interface OdysseyBridge {
   getUsageReport?: () => string;
   downloadAndInstallApk?: (apkUrl: string) => boolean;
   isSupported?: () => boolean;
+  /** P8F-7: opens Android Accessibility Settings so the user can re-enable the service. */
+  openAccessibilitySettings?: () => void;
   [key: string]: unknown;
 }
 

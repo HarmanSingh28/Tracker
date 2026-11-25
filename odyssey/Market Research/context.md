@@ -743,7 +743,11 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
-### 2026-11-25 — INT-1 shipped: real screen time and app opens on Reclaim
+### 2026-11-25 — Native reel counter service, Focus reel tracking, limits and Reclaim nudges shipped (BP-1, INT-1, P8F-4/6/7/14/15/16)
+
+Shipped the native Accessibility service (`OdysseyReelCounterService.kt`) watching YouTube, TikTok, Instagram, Facebook, Snapchat, and Musical.ly with a 5s TTL and heuristic scroll throttling. Implemented web bridge mirror (`reels.ts`) and Focus page reel count display (`P8F-4`), daily reel limit stepper with next-day effect and soft nudge (`P8F-6`), counting-health banner (`P8F-7`), Reclaim nudge logic with calm delay copy and milestones (`P8F-14`), 50% next-day limit borrow deduction (`P8F-15`), and Focus-session app blocking & allow-list toggle (`P8F-16`). Local-only, zero upload.
+
+**Gates:** `npm run verify` EXIT 0 — 59 suites / 798 tests (all passing), lint 0 errors / 72 warnings, build OK. APK 1.5.4 (code 20) built.
 
 Stats > Reclaim now reads seven local days of real usage from the phone.
 The Android bridge reads `UsageStatsManager` on demand — one opt-in
