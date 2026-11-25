@@ -584,7 +584,7 @@ already contains the current native code, so nothing needs rebuilding.
 and a DOM environment would only slow and fragilise them. Co-locate tests next
 to their source.
 
-Current: **55 suites, 708 tests, all green**.
+Current: **57 suites, 741 tests, all green**.
 
 | Suite | Covers |
 |---|---|
@@ -742,6 +742,31 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Full older text lives in git history (the pre-compression version of this file);
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
+
+### 2026-11-25 — INT-1 shipped: real screen time and app opens on Reclaim
+
+Stats > Reclaim now reads seven local days of real usage from the phone.
+The Android bridge reads `UsageStatsManager` on demand — one opt-in
+`PACKAGE_USAGE_STATS` permission, AppOps-checked at read time — and hands back
+per-app foreground time plus today's app-open count. An open is a foreground
+**transition** with consecutive same-package events deduped, so navigating
+inside an app is not a new open and a launch the user backed out of never
+counts (ADR 0014). The web layer mirrors it read-only in `usage.ts`; every
+figure degrades to the same honest placeholder when the bridge is absent,
+usage access is off, or the payload is malformed — a refused grant is never
+shown as a measured zero. The summary card and per-app rows render real chart
+bars, totals and `25 Nov`-style dates from the payload; no background service,
+alarm, receiver or polling loop, local only, zero upload.
+
+**Gates:** `npm run verify` EXIT 0 — 57 suites / 741 tests (24 new pure-function
+tests in `usage.test.ts` pin the contract), lint 0 errors / 70 warnings, build
+OK. Gradle 8.4 offline JBR-17 `compileDebugKotlin` + `assembleDebug` BUILD
+SUCCESSFUL; version 1.5.4 / code 20, APK copied to
+`public/downloads/odyssey-latest.apk`. **No device check yet** — real usage
+data on a physical phone is still unverified. Fleet/swarm note: both
+`fleet_dispatch` agents and one subagent died with "Free usage limit reached"
+(`spawn opencode ENOENT` in the fleet shim), so the cruise loop's Android half
+was implemented by the coordinator instead; the fleet run was cleaned up.
 
 ### 2026-11-25 — Phase 8 plan extended: P8F-14/15/16, INT-1, ADR 0014 (PLAN ONLY)
 
@@ -1294,20 +1319,17 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-25 (plan-only session):** P8F-14, P8F-15, P8F-16, INT-1 added to phase-8; ADR 0014
-  created; P8F-12 skip-delay toggle shipped in `reclaim-content.tsx`.
-- **HEAD:** `dd3d68c8` — the upcoming commit covers P8F-12 skip-delay toggle + plan updates
-  (P8F-14/15/16, INT-1 moved, ADR 0014). Uncommitted: `plans/phase-2.md`,
-  `plans/phase-6.md`, `plans/phase-8.md`, `main_plan.md`, `verify-queue.json`,
-  `docs/adr/0014-reclaim-app-interception-and-usage-access.md`,
-  `src/components/stats/reclaim-content.tsx`, `src/app/globals.css`.
-- **Docs 2026-11-25:** `context.md` §0.4 caps the file at 30K tokens; Hindsight LLM key
-  still revoked — older full text is in git history only.
+- **2026-11-25 (INT-1 session):** INT-1 SHIPPED (see §9). `/verify` queue 1/5
+  (INT-1). **Owner priority: Phase 8 completes before other phases resume.**
+- **HEAD:** `6c9f45c7` — the upcoming commit covers INT-1: `usage.ts` +
+  `usage.test.ts` (bridge mirror + 24 tests), `usage-summary.tsx` (real chart),
+  `reclaim-content.tsx` wiring, `index.ts`/`core.ts` bridge surface,
+  `OdysseyWallpaperBridge.kt` (`getUsageReport()`), `AndroidManifest.xml`
+  (`PACKAGE_USAGE_STATS`), `version.json` 1.5.4 / code 20, APK copy,
+  `plans/*` + `main_plan.md` reindex, `context.md` §9/§10.
 - **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
-  never touched).
-- **Next feature:** `INT-1` (UsageStatsManager bridge — open counts + foreground duration)
-  needs its own brief before code; it unblocks the `-- h -- m` placeholder in Reclaim.
-  After INT-1: `BP-1` (native accessibility counter), then `P8F-4`/`P8F-6`/`P8F-7`.
-  D10 enforcement (30s delay, hard limit, focus blocking) can be paralleled with INT-1 once
-  ADR 0014 is committed. **Owner priority: Phase 8 completes before other phases resume.**
-  `/verify` queue cleared last session; next queue entries after the upcoming commit.
+  never touched). No Gradle daemon left (`--no-daemon`).
+- **Next feature:** `P8F-14` (calm 30s copy, 10-min productive check, milestone nudges —
+  owner decisions 2026-11-25), then `P8F-15`/`P8F-16`; `D10` enforcement is now
+  unblocked by ADR 0014 + INT-1's usage read. XL16/BP-1 still dependency-blocked.
+  Each needs its own brief before code.

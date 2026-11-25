@@ -59,6 +59,8 @@ export interface OdysseyBridge {
   updateNativeChrome?: (json: string) => boolean;
   /** P8F-13: launcher apps installed on the phone, as JSON. */
   getInstalledApps?: () => string;
+  /** INT-1: per-app foreground time and app-open counts, as JSON. */
+  getUsageReport?: () => string;
   downloadAndInstallApk?: (apkUrl: string) => boolean;
   isSupported?: () => boolean;
   [key: string]: unknown;

@@ -1,6 +1,9 @@
 package com.odyssey.tracker
 
+import android.app.AppOpsManager
 import android.app.DownloadManager
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -8,13 +11,16 @@ import android.content.IntentFilter
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.Process
 import android.util.Log
 import android.webkit.JavascriptInterface
 import android.widget.Toast
 import androidx.core.content.FileProvider
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 
 /**
@@ -177,27 +183,131 @@ class OdysseyWallpaperBridge(
         }
     }
 
+    /** Launcher apps, shared by the app list and the usage report so their ids match. */
+    private fun launcherApps(): List<Pair<String, String>> {
+        val pm = context.packageManager
+        val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        return pm.queryIntentActivities(launcher, 0)
+            .mapNotNull { it.activityInfo?.applicationInfo }
+            .filter { it.enabled }
+            .distinctBy { it.packageName }
+            .map { info -> Pair(info.packageName, pm.getApplicationLabel(info).toString()) }
+            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.second })
+            .take(100)
+    }
+
     @JavascriptInterface
     fun getInstalledApps(): String {
         return try {
-            val pm = context.packageManager
-            val launcher = android.content.Intent(android.content.Intent.ACTION_MAIN)
-                .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
-            val array = org.json.JSONArray()
-            pm.queryIntentActivities(launcher, 0)
-                .mapNotNull { it.activityInfo?.applicationInfo }
-                .filter { it.enabled }
-                .distinctBy { it.packageName }
-                .map { info -> Pair(info.packageName, pm.getApplicationLabel(info).toString()) }
-                .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.second })
-                .take(100)
-                .forEach { (pkg, label) ->
-                    array.put(org.json.JSONObject().put("id", pkg).put("label", label))
-                }
+            val array = JSONArray()
+            launcherApps().forEach { (pkg, label) ->
+                array.put(JSONObject().put("id", pkg).put("label", label))
+            }
             array.toString()
         } catch (e: Exception) {
             Log.w("OdysseyBridge", "getInstalledApps failed: ${e.message}")
             "[]"
+        }
+    }
+
+    /**
+     * INT-1: per-app foreground time and today's launch count for the last seven
+     * local days. Called on demand by Reclaim; no service, alarm or poll loop.
+     * Usage access is special access, so the AppOps check decides at read time.
+     */
+    @JavascriptInterface
+    fun getUsageReport(): String {
+        return try {
+            val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager
+            val allowed = if (appOps == null) false else {
+                val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    appOps.unsafeCheckOpNoThrow(
+                        AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName
+                    )
+                } else {
+                    @Suppress("DEPRECATION")
+                    appOps.checkOpNoThrow(
+                        AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName
+                    )
+                }
+                mode == AppOpsManager.MODE_ALLOWED
+            }
+            if (!allowed) return "{\"granted\":false}"
+
+            val usage = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
+                ?: return "{\"granted\":false}"
+            val apps = launcherApps()
+            val packages = apps.map { it.first }.toHashSet()
+            val midnight = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+            val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            val starts = LongArray(7)
+            val ends = LongArray(7)
+            val days = ArrayList<String>(7)
+            for (day in 6 downTo 0) {
+                val calendar = Calendar.getInstance().apply {
+                    timeInMillis = midnight
+                    add(Calendar.DAY_OF_YEAR, -day)
+                }
+                val index = 6 - day
+                starts[index] = calendar.timeInMillis
+                days.add(formatter.format(calendar.time))
+                calendar.add(Calendar.DAY_OF_YEAR, 1)
+                ends[index] = calendar.timeInMillis
+            }
+
+            val millis = packages.associateWith { LongArray(7) }
+            val opens = packages.associateWith { IntArray(7) }
+            for (index in 0..6) {
+                val stats = usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, starts[index], ends[index])
+                for (entry in stats.orEmpty()) {
+                    val row = millis[entry.packageName] ?: continue
+                    row[index] += maxOf(0L, entry.totalTimeInForeground)
+                }
+                val events = usage.queryEvents(starts[index], ends[index])
+                var previous: String? = null
+                while (events?.hasNextEvent() == true) {
+                    val event = UsageEvents.Event()
+                    events.getNextEvent(event)
+                    if (event.eventType != UsageEvents.Event.ACTIVITY_RESUMED) continue
+                    val who = event.packageName ?: continue
+                    // One open = a foreground transition: navigating inside the same app
+                    // emits another RESUMED but is not a new open, and a launch the user
+                    // backed out of never reaches the foreground.
+                    if (who != previous) {
+                        val row = opens[who] ?: continue
+                        row[index] += 1
+                    }
+                    previous = who
+                }
+            }
+
+            val report = JSONObject()
+            for (pair in apps) {
+                val pkg = pair.first
+                val row = millis[pkg] ?: continue
+                val todayOpens = opens[pkg]?.get(6) ?: 0
+                if (row.all { it == 0L } && todayOpens == 0) continue
+                val daily = JSONArray()
+                row.forEach { daily.put(it) }
+                report.put(pkg, JSONObject()
+                    .put("todayMs", row[6])
+                    .put("opens", todayOpens)
+                    .put("dailyMs", daily))
+            }
+            JSONObject()
+                .put("granted", true)
+                .put("today", days[6])
+                .put("days", JSONArray(days))
+                .put("apps", report)
+                .toString()
+        } catch (e: Exception) {
+            Log.w("OdysseyBridge", "getUsageReport failed: ${e.message}")
+            "{\"granted\":false}"
         }
     }
 

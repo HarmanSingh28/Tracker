@@ -1,3 +1,10 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "INT-1",
+      "brief": "Reclaim shows real per-app screen time and app-open counts with usage access",
+      "status": "SHIPPED",
+      "added": "2026-11-25"
+    }
+  ]
 }

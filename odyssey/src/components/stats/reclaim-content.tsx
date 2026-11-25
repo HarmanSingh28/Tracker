@@ -6,19 +6,23 @@
 
 import { useMemo, useState } from "react";
 import {
-  ChevronDown, ChevronLeft, ChevronRight, Search, Grid2x2,
+  ChevronDown, ChevronRight, Search, Grid2x2,
   Camera, Globe, MessageCircle, BookOpen, PlaySquare, CalendarDays, ShoppingBag, Phone, RotateCcw,
   type LucideIcon,
 } from "lucide-react";
 import { LimitModal, formatLimit } from "./limit-modal";
+import { UsageSummary, type UsageViewData } from "./usage-summary";
 import { readString, writeString } from "@/lib/utils/logger";
-import { readInstalledApps, type InstalledApp } from "@/lib/utils/android-bridge";
+import {
+  readInstalledApps, readUsageReport, formatUsageDuration, usageForApp,
+  opensByCategory, todayTotal, dailyTotals,
+  type InstalledApp, type UsageReport,
+} from "@/lib/utils/android-bridge";
 
 type Category = "Distracting" | "Need Friction" | "Useful";
 type Setting = { category: Category; limit: number };
 const CATEGORIES: Category[] = ["Distracting", "Need Friction", "Useful"];
 const SETTINGS_KEY = "odyssey_reclaim_app_settings";
-const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const INITIAL: Record<string, Category> = { whatsapp: "Need Friction", youtube: "Distracting", chrome: "Need Friction" };
 const ICONS: Record<string, LucideIcon> = {
   odyssey: CalendarDays, google: Search, whatsapp: MessageCircle, drive: Globe, regain: RotateCcw,
@@ -57,31 +61,8 @@ const categoryColor = (category: Category) =>
 const chipLabel = (category: Category) =>
   category === "Need Friction" ? "Others" : category === "Useful" ? "Productive" : category;
 
-function Chart({ tall }: { tall: boolean }) {
-  return (
-    <div className={`relative ${tall ? "h-36" : "h-28"}`} aria-hidden="true">
-      <div className="absolute inset-0 flex flex-col justify-between pb-6">
-        {(tall ? ["2h", "1h", "0h"] : ["6h", "3h", "0h"]).map((label) => (
-          <div key={label} className="flex items-center gap-2">
-            <span className="w-6 text-right text-[10px] font-mono text-on-surface-variant/70">{label}</span>
-            <span className="flex-1 h-px bg-outline/20" />
-          </div>
-        ))}
-      </div>
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between pl-8 pr-1">
-        {DAYS.map((day, index) => (
-          <div key={`${day}-${index}`} className="flex flex-col items-center gap-1.5">
-            <span className={`w-2.5 rounded-full bg-surface-container-highest ${index === 1 ? "h-10 bg-secondary" : "h-3"}`} />
-            <span className="text-[10px] font-mono text-on-surface-variant">{day}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function UsageList({
-  apps, settings, filter, onFilter, query, onQuery, onSelect,
+  apps, settings, filter, onFilter, query, onQuery, onSelect, usage, report,
 }: {
   apps: InstalledApp[];
   settings: Record<string, Setting>;
@@ -90,6 +71,8 @@ function UsageList({
   query: string;
   onQuery: (value: string) => void;
   onSelect: (id: string) => void;
+  usage: UsageViewData;
+  report: UsageReport | null;
 }) {
   const visible = useMemo(() => apps.filter((app) => {
     const value = settings[app.id];
@@ -107,18 +90,7 @@ function UsageList({
           </button>
         ))}
       </div>
-      <section className="rounded-2xl bg-surface-container-low p-4 space-y-2">
-        <div className="flex items-center justify-between">
-          <ChevronLeft className="w-4 h-4 text-on-surface-variant" /><p className="text-3xl font-extrabold tabular-nums text-on-surface">-- h -- m</p><ChevronRight className="w-4 h-4 text-on-surface-variant" />
-        </div>
-        <p className="text-center text-xs text-on-surface-variant">Today, 24 Nov</p>
-        <Chart tall={false} />
-        <div className="flex items-center justify-center gap-4 pt-1">
-          {[["Distracting", "bg-[var(--category-distracting)]"], ["Productive", "bg-[var(--category-useful)]"], ["Others", "bg-[var(--category-friction)]"]].map(([label, color]) => (
-            <span key={label} className="flex items-center gap-1.5 text-[10px] text-on-surface-variant"><span className={`w-2 h-2 rounded-full ${color}`} />{label}</span>
-          ))}
-        </div>
-      </section>
+      <UsageSummary usage={usage} variant="list" />
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant" />
         <input value={query} onChange={(event) => onQuery(event.target.value)} placeholder="Search apps" aria-label="Search apps"
@@ -134,7 +106,7 @@ function UsageList({
                 <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
                 <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
               </span>
-              <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">-- h -- m</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
+              <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">{formatUsageDuration(report ? usageForApp(report, app.id).todayMs : null)}</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
             </button>
           );
         })}
@@ -145,10 +117,11 @@ function UsageList({
 }
 
 function UsageDetail({
-  app, setting, onCategory, onLimit,
+  app, setting, usage, onCategory, onLimit,
 }: {
   app: InstalledApp;
   setting: Setting;
+  usage: UsageViewData;
   onCategory: (category: Category) => void;
   onLimit: (minutes: number) => void;
 }) {
@@ -156,13 +129,7 @@ function UsageDetail({
   const [limitOpen, setLimitOpen] = useState(false);
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-5">
-      <div className="text-center space-y-1">
-        <p className="text-4xl font-extrabold tabular-nums text-on-surface">-- h -- m</p>
-        <div className="flex items-center justify-center gap-4 text-xs text-on-surface-variant">
-          <ChevronLeft className="w-4 h-4" /><span>Today, 24 Nov</span><ChevronRight className="w-4 h-4" />
-        </div>
-      </div>
-      <section className="rounded-2xl bg-surface-container-low p-4"><Chart tall /></section>
+      <UsageSummary usage={usage} variant="detail" />
       <section className="space-y-2">
         <h3 className="text-sm font-bold text-on-surface">Usage category</h3>
         <div className="relative">
@@ -230,23 +197,51 @@ export function ReclaimContent({
   const [settings, setSettings] = useState(() => loadSettings(apps));
   const [filter, setFilter] = useState("All apps");
   const [query, setQuery] = useState("");
+  const [report] = useState(() => readUsageReport());
 
   const save = (next: Record<string, Setting>) => {
     setSettings(next);
     writeString(SETTINGS_KEY, JSON.stringify(next));
   };
+
+  // A refused grant is not a measured zero: keep every figure as a placeholder.
+  const data = report?.granted === true ? report : null;
+  const ids = apps.map((item) => item.id);
+  const categories: Record<string, string> = Object.fromEntries(
+    ids.map((id) => [id, settings[id]?.category ?? "Useful"])
+  );
+  const byCategory = data ? opensByCategory(data, categories) : null;
+  const shared = {
+    opens: byCategory
+      ? byCategory.Distracting + byCategory["Need Friction"] + byCategory.Useful
+      : null,
+    today: report?.today ?? "",
+    days: report?.days ?? [],
+    accessNeeded: report?.granted === false,
+  };
   const app = apps.find((item) => item.id === selected);
   const setting = selected ? settings[selected] : null;
   const list = (
     <UsageList apps={apps} settings={settings} filter={filter} onFilter={setFilter}
-      query={query} onQuery={setQuery} onSelect={onSelect} />
+      query={query} onQuery={setQuery} onSelect={onSelect} report={data}
+      usage={{ ...shared, totalMs: data ? todayTotal(data, ids) : null, values: dailyTotals(data, ids) }} />
   );
 
   if (app && setting) {
     const setCategory = (category: Category) => {
       save({ ...settings, [app.id]: { ...setting, category } });
     };
-    const detail = <UsageDetail app={app} setting={setting} onCategory={setCategory} onLimit={(limit) => save({ ...settings, [app.id]: { ...setting, limit } })} />;
+    const row = data ? usageForApp(data, app.id) : null;
+    const detail = (
+      <UsageDetail app={app} setting={setting}
+        usage={{
+          ...shared,
+          totalMs: data && row ? row.todayMs : null,
+          values: row?.dailyMs ?? [],
+        }}
+        onCategory={setCategory}
+        onLimit={(limit) => save({ ...settings, [app.id]: { ...setting, limit } })} />
+    );
     if (phase !== "idle") {
       return (
         <div className="relative flex flex-col overflow-hidden">

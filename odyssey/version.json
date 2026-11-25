@@ -1,9 +1,9 @@
 {
-  "versionCode": 19,
-  "versionName": "1.5.3",
-  "releaseDate": "2026-11-24",
+  "versionCode": 20,
+  "versionName": "1.5.4",
+  "releaseDate": "2026-11-25",
   "mandatory": false,
   "changelog": [
-    "Reclaim app list now follows the apps installed on your phone"
+    "Reclaim shows real per-app screen time and app opens with usage access"
   ]
 }

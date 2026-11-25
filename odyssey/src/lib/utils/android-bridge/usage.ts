@@ -1,0 +1,148 @@
+import { callNative } from "./core";
+
+/**
+ * INT-1: real screen time and app-open counts from the phone.
+ *
+ * The Kotlin bridge reads `UsageStatsManager` on demand and hands back one JSON
+ * blob; this module is a read-only mirror of it. There is no second writable
+ * copy and no background read: `readUsageReport` runs when the Reclaim screen
+ * mounts, and nothing polls while it is off-screen (ADR 0014).
+ *
+ * A missing bridge, a refused usage-access grant and a malformed payload all
+ * degrade to the same honest answer: no numbers. The screen keeps its
+ * placeholder rather than inventing a value (the `BUG-5` class).
+ */
+
+export const USAGE_HISTORY_DAYS = 7;
+
+/** One app's foreground time and launch count, per day of the history window. */
+export interface UsageAppRow {
+  todayMs: number;
+  opens: number;
+  /** Oldest first, length always {@link USAGE_HISTORY_DAYS}; last entry is today. */
+  dailyMs: number[];
+}
+
+export interface UsageReport {
+  granted: boolean;
+  /** Local date of the last bucket, `YYYY-MM-DD`; empty when not granted. */
+  today: string;
+  /** Local dates, oldest first, `YYYY-MM-DD`; empty when not granted. */
+  days: string[];
+  apps: Record<string, UsageAppRow>;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Milliseconds, or 0 for anything the phone could not have measured. */
+const nonNegative = (value: unknown): number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
+
+const emptyRow = (): UsageAppRow => ({
+  todayMs: 0,
+  opens: 0,
+  dailyMs: Array<number>(USAGE_HISTORY_DAYS).fill(0),
+});
+
+export function parseUsageReport(raw: string | null | undefined): UsageReport | null {
+  if (!raw) return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  const payload = parsed as Record<string, unknown>;
+  if (payload.granted !== true) return { granted: false, today: "", days: [], apps: {} };
+
+  const apps: Record<string, UsageAppRow> = {};
+  if (payload.apps && typeof payload.apps === "object" && !Array.isArray(payload.apps)) {
+    for (const [id, value] of Object.entries(payload.apps as Record<string, unknown>)) {
+      if (!value || typeof value !== "object") continue;
+      const row = value as Partial<UsageAppRow>;
+      const daily = Array.isArray(row.dailyMs) ? row.dailyMs : [];
+      apps[id] = {
+        todayMs: nonNegative(row.todayMs),
+        opens: Math.floor(nonNegative(row.opens)),
+        dailyMs: Array.from({ length: USAGE_HISTORY_DAYS }, (_, index) => nonNegative(daily[index])),
+      };
+    }
+  }
+
+  return {
+    granted: true,
+    today: typeof payload.today === "string" ? payload.today : "",
+    days: Array.isArray(payload.days)
+      ? payload.days.filter((day): day is string => typeof day === "string")
+      : [],
+    apps,
+  };
+}
+
+/** One bridge read for the whole history window. Null in a browser, or on a bad payload. */
+export function readUsageReport(): UsageReport | null {
+  return parseUsageReport(callNative<string>("getUsageReport"));
+}
+
+/**
+ * `-- h -- m` while there is nothing measured, so an unavailable figure never
+ * looks like a small real one.
+ */
+export function formatUsageDuration(ms: number | null | undefined): string {
+  if (typeof ms !== "number" || !Number.isFinite(ms) || ms < 0) return "-- h -- m";
+  const totalMinutes = Math.round(ms / 60_000);
+  if (totalMinutes < 60) return `${totalMinutes}m`;
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return minutes === 0 ? `${hours}h` : `${hours}h ${minutes}m`;
+}
+
+/** `2026-11-25` -> `25 Nov`. Anything unparseable reads as `Today`. */
+export function formatTodayLabel(date: string | null | undefined): string {
+  const match = typeof date === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(date) : null;
+  if (!match) return "Today";
+  const month = MONTHS[Number(match[2]) - 1];
+  const day = Number(match[3]);
+  if (!month || day < 1 || day > 31) return "Today";
+  return `${day} ${month}`;
+}
+
+export function usageForApp(report: UsageReport | null, id: string): UsageAppRow {
+  return report?.apps[id] ?? emptyRow();
+}
+
+export function todayTotal(report: UsageReport | null, ids: string[]): number {
+  return ids.reduce((sum, id) => sum + usageForApp(report, id).todayMs, 0);
+}
+
+export function todayOpens(report: UsageReport | null, ids: string[]): number {
+  return ids.reduce((sum, id) => sum + usageForApp(report, id).opens, 0);
+}
+
+/** Per-day totals for the chart, oldest first. */
+export function dailyTotals(report: UsageReport | null, ids: string[]): number[] {
+  const totals = Array<number>(USAGE_HISTORY_DAYS).fill(0);
+  for (const id of ids) {
+    const row = usageForApp(report, id);
+    for (let index = 0; index < USAGE_HISTORY_DAYS; index += 1) {
+      totals[index] += row.dailyMs[index] ?? 0;
+    }
+  }
+  return totals;
+}
+
+/**
+ * App opens per behavioural category. The category map comes from the screen's
+ * stored settings, so an app the user never classified contributes nothing.
+ */
+export function opensByCategory(
+  report: UsageReport | null,
+  categories: Record<string, string>
+): Record<"Distracting" | "Need Friction" | "Useful", number> {
+  const counts = { Distracting: 0, "Need Friction": 0, Useful: 0 };
+  for (const [id, category] of Object.entries(categories)) {
+    if (category in counts) counts[category as keyof typeof counts] += usageForApp(report, id).opens;
+  }
+  return counts;
+}
