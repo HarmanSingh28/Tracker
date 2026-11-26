@@ -1368,6 +1368,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-26 - Removed "App opens today: X" line from UsageSummary (detail + list variants); app list cards now show opens count (e.g. "47 opens") in 10px text between screen time and chevron.
 - 2026-11-26 - Category legend replaced with vertical CategoryChip cards: color circle on top, bold time below, category label underneath — stacked vertically, centered, gap-6 between chips.
 - 2026-11-26 - Squashed all card/block border-radius from `rounded-3xl` (24px semicircle) to `rounded-2xl` (16px slight round) across focus-hours-card, focus-hours-sheet, limit-modal, stats-content.
+- 2026-11-26 - Reclaim list chart now filters by category: clicking Distracting/Productive/Others chips changes breakdown to only visible apps' time, so chart bars show only the filtered category's usage.
 
 ---
 

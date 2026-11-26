@@ -299,7 +299,18 @@ export function ReclaimContent({
     ids.map((id) => [id, settings[id]?.category ?? "Useful"])
   );
   const byCategory = data ? opensByCategory(data, categories) : null;
-  const breakdown = data ? dailyTotalsByCategory(data, ids, categories) : null;
+  const allBreakdown = data ? dailyTotalsByCategory(data, ids, categories) : null;
+
+  /** Filter the ids to only those matching the given category label, or all if "All apps". */
+  const filterIds = (categoryLabel: string): string[] => {
+    if (categoryLabel === "All apps") return ids;
+    const target = categoryLabel === "Productive" ? "Useful" :
+                   categoryLabel === "Others" ? "Need Friction" : "Distracting";
+    return ids.filter((id) => categories[id] === target);
+  };
+
+  const visibleIds = filterIds(filter);
+  const breakdown = data ? dailyTotalsByCategory(data, visibleIds, categories) : null;
   const shared = {
     opens: byCategory
       ? byCategory.Distracting + byCategory["Need Friction"] + byCategory.Useful
@@ -315,7 +326,7 @@ export function ReclaimContent({
   const list = (
     <UsageList apps={apps} settings={settings} filter={filter} onFilter={setFilter}
       query={query} onQuery={setQuery} onSelect={onSelect} onWeekChange={refreshReport} report={data}
-      usage={{ ...shared, totalMs: data ? todayTotal(data, ids) : null, values: dailyTotals(data, ids) }} />
+      usage={{ ...shared, totalMs: data ? todayTotal(data, visibleIds) : null, values: dailyTotals(data, visibleIds) }} />
   );
 
   if (app && setting) {
