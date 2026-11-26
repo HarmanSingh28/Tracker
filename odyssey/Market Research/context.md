@@ -744,6 +744,12 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-26 — Release 1.5.5 / code 21: APK rebuilt and update message written
+
+Rebuilt the debug APK from a clean Gradle 8.4 / JBR-17 `clean assembleDebug` and copied it to `public/downloads/odyssey-latest.apk` (9,062,121 bytes). The in-app update message is `version.json` -> `/api/app-version` -> `AppUpdateModal`; its three bullets now describe the app-list fix, the honest permission prompts and the reel-count fixes in owner-readable words. Corrected the modal's stale "~11.8 MB" label to "~9 MB" to match the artifact. Merged manifest confirms versionCode 21 / versionName 1.5.5 and the `<queries>` block; the live API returns the new changelog.
+
+**Gates:** `npm run verify` EXIT 0 - 60 suites / 803 tests, lint 0 errors / 70 warnings, build OK. Clean `assembleDebug` BUILD SUCCESSFUL. Browser and source checks from the same day's BUG-28 session still stand; no new device test. Servers: no dev server of mine running, 3100/3001 free, 3000 untouched.
+
 ### 2026-11-26 — Permission bridge and installed apps fixed (BUG-28, BUG-29)
 
 Owner asked whether the audit findings were genuine, then approved the fix. Three verified causes, all fixed: (1) `AndroidManifest.xml` had no `<queries>`, so Android 11+ filtered `queryIntentActivities` down to Odyssey itself and Reclaim fell back to 14 invented apps; a launcher-intent `<queries>` block restores the real list, both caps are now 300, and an empty answer from a real bridge yields an empty list instead of fake apps. (2) Both permission reads passed `[]`/`false` to zero-argument bridge methods, and the native service check compared the enabled-services string with `pkg/.Class` while Android stores `ComponentName.flattenToString()` (`pkg/pkg.Class`); reads are now zero-argument, Kotlin uses `ComponentName.unflattenFromString`, and the Focus card trusts `serviceHealthy` from `getReelStatus`. (3) A pre-permission explanation card now precedes Android's Accessibility warning, and the off switch stays visible while counting is paused. Profile's Reclaim card moved to a `dynamic({ssr:false})` child so the prerendered page no longer disagrees with localStorage/bridge state. BUG-29: `reels_pending_limit` is stamped with the local date and promoted to `reels_active_limit` on the first status read of a later day; the dead web helper was removed.
@@ -1337,7 +1343,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
 - **2026-11-26 (Permission bridge fix session):** BUG-28/BUG-29 SHIPPED (see §9). `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
-- **HEAD:** `????????` — the upcoming commit covers the Android permission/app-list fix: `<queries>` in the manifest, `ComponentName.unflattenFromString` health check, pending-limit rollover, zero-argument permission reads, the Focus explanation card, the client-only Profile Reclaim card, version 1.5.5 / code 21 and a rebuilt APK. Working tree clean when committed.
+- **HEAD:** `????????` — the upcoming commit is the 1.5.5 / code 21 release: rebuilt APK in `public/downloads/odyssey-latest.apk`, refined in-app update message in `version.json`, corrected APK-size label in the update modal, and this write-back. Working tree clean when committed.
 - **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
   never touched). No Gradle daemon left (`--no-daemon`).
 - **Next feature:** `node scripts/plan.js next` -> `C5` (capacity/buffer warnings, PARTIAL). `P8F-8` (floating live-count bubble) stays `GATED` on the overlay policy; `XL16` waits on it. Each needs its own brief before code.

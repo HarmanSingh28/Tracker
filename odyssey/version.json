@@ -4,8 +4,8 @@
   "releaseDate": "2026-11-26",
   "mandatory": false,
   "changelog": [
-    "Reclaim lists the apps actually installed on your phone",
-    "Accessibility and Usage Access status now read correctly, with an explanation before Android's warning",
-    "Reel counting can be turned off while it is paused, and tomorrow's limit now applies"
+    "Reclaim now shows the apps actually installed on your phone, with real screen time beside them",
+    "Accessibility and Usage Access now read correctly, with a short explanation before Android's permission warning",
+    "Reel counting shows a live count, stays switchable off while paused, and your new daily limit starts the next day"
   ]
 }

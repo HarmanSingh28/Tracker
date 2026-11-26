@@ -159,7 +159,7 @@ export function AppUpdateModal() {
         ) : (
           <div className="p-2.5 rounded-xl bg-surface-container-lowest border border-outline/5 text-[11px] text-on-surface-variant font-mono flex items-center justify-between">
             <span>Direct APK installation</span>
-            <span className="text-primary font-semibold">~11.8 MB</span>
+            <span className="text-primary font-semibold">~9 MB</span>
           </div>
         )}
 
