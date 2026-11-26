@@ -64,7 +64,7 @@ function StackedBar({
 }) {
   const total = STACK_ORDER.reduce((sum, cat) => sum + (breakdown[cat] ?? 0), 0);
   if (total <= 0) {
-    return <span className="w-3 rounded-t-sm bg-surface-container-highest" style={{ height: 4 }} />;
+    return <span className="w-4 rounded-t-sm bg-surface-container-highest" style={{ height: 4 }} />;
   }
   /** Pre-compute segment geometry without mutation. */
   interface Segment { cat: UsageCategory; bottomPct: number; segmentH: number; }
@@ -78,7 +78,7 @@ function StackedBar({
   }, []).map(({ cat, bottomPct, segmentH }) => (
     <div
       key={cat}
-      className={`${CATEGORY_COLORS[cat]} w-3 rounded-t-sm`}
+      className={`${CATEGORY_COLORS[cat]} w-4 rounded-t-sm`}
       style={{
         height: `${segmentH}%`,
         position: "absolute",
@@ -90,7 +90,7 @@ function StackedBar({
   ));
   return (
     <div
-      className={`relative w-3 rounded-t-sm overflow-hidden ${isSelected ? "ring-1 ring-primary" : ""}`}
+      className={`relative w-4 rounded-t-sm overflow-hidden ${isSelected ? "ring-1 ring-primary" : ""}`}
       style={{ height }}
       aria-label={`${formatUsageDuration(total)} total`}
     >
