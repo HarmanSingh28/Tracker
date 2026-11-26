@@ -168,9 +168,11 @@ interface UsageChartProps {
   breakdown: Record<UsageCategory, number[]>;
   days: string[];
   tall: boolean;
+  onWeekChange?: (offset: number) => void;
+  weekOffset: number;
 }
 
-function UsageChart({ breakdown, days, tall }: UsageChartProps) {
+function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset }: UsageChartProps) {
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [hoveredDay, setHoveredDay] = useState<number | null>(null);
 
@@ -191,7 +193,29 @@ function UsageChart({ breakdown, days, tall }: UsageChartProps) {
     : ["0h", "0h", "0h"];
 
   return (
-    <div className={`relative ${tall ? "h-36" : "h-28"}`} aria-hidden="true">
+    <div className={`relative ${tall ? "h-36" : "h-28"}`} aria-label="Usage chart for the past 7 days">
+      {onWeekChange && (
+        <>
+          <button
+            type="button"
+            onClick={() => onWeekChange(weekOffset - 1)}
+            disabled={weekOffset <= 0}
+            aria-label="Previous week"
+            className="absolute left-2 top-2 p-1.5 rounded-full bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onWeekChange(weekOffset + 1)}
+            disabled={weekOffset >= 3}
+            aria-label="Next week"
+            className="absolute right-2 top-2 p-1.5 rounded-full bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </>
+      )}
       <div className="absolute inset-0 flex flex-col justify-between pb-6">
         {labels.map((label, index) => (
           <div key={index} className="flex items-center gap-2">
@@ -345,6 +369,8 @@ export function UsageSummary({
             breakdown={breakdown}
             days={days}
             tall
+            onWeekChange={onWeekChange}
+            weekOffset={weekOffset}
           />
         </section>
         <div className="flex items-center justify-center gap-6 pt-2">
@@ -367,6 +393,8 @@ export function UsageSummary({
         breakdown={breakdown}
         days={days}
         tall={false}
+        onWeekChange={onWeekChange}
+        weekOffset={weekOffset}
       />
       <div className="flex items-center justify-center gap-6 pt-2">
         {LEGEND.map(({ label: _label, category }) => (
