@@ -1360,6 +1360,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-26 - Reclaim app list now hides apps with zero screen time today: added a filter in UsageList's visible computation that drops apps whose usageForApp todayMs <= 0 when a report is available, so only apps actually used today appear.
 - 2026-11-26 - Reclaim chart arrows fixed: removed the two week-switch buttons overlaid on the chart; converted the decorative left/right arrows next to the date and total into clickable week-navigation buttons (disabled at boundaries). Only one set of navigation arrows remains now.
 - 2026-11-26 - Reclaim chart day labels fixed to Monday-first order (was Sunday-first via getDay()). Future days render empty (no weekday initial shown). dayLabels now returns "" for unparseable or future dates instead of "?" or a weekday.
+- 2026-11-26 - Reclaim chart axis labels now always show hours-only (no minutes): replaced formatUsageDuration with new hoursLabel() that does Math.round(ms / 3_600_000) + "h". Exactly 3 labels: max, max/2, 0 — all suffixed with "h". When max is 0 all three show "0h".
 
 ---
 

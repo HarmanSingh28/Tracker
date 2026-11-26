@@ -96,6 +96,11 @@ function StackedBar({
   );
 }
 
+/** Hours-only label for the chart's y-axis — never shows minutes. */
+function hoursLabel(ms: number): string {
+  return `${Math.round(ms / 3_600_000)}h`;
+}
+
 function UsageChart({
   breakdown,
   days,
@@ -112,9 +117,10 @@ function UsageChart({
     )
   );
   const height = tall ? 84 : 56;
+  // Exactly 3 labels: max, half, zero — all in hours only.
   const labels = max > 0
-    ? [formatUsageDuration(max), formatUsageDuration(max / 2), "0"]
-    : ["--", "--", "0"];
+    ? [hoursLabel(max), hoursLabel(max / 2), "0h"]
+    : ["0h", "0h", "0h"];
   return (
     <div className={`relative ${tall ? "h-36" : "h-28"}`} aria-hidden="true">
       <div className="absolute inset-0 flex flex-col justify-between pb-6">
