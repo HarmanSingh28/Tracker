@@ -357,7 +357,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 38 lines, 36 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 19 lines, 1 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 20 lines, 2 open |
 
 ### phase-1
 
@@ -784,20 +784,21 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `SHIPPED` · spec: `plans/phase-8.md L65`
 - [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `NOT BUILT` · spec: `plans/phase-8.md L67`
 - [x] **INT-1** -- Screen-time dashboard & app-open counter (`UsageStatsManager`). `SHIPPED` · spec: `plans/phase-8.md L69`
+- [ ] **INT-2** -- Multi-category app tracking (`UsageStatsManager` session-level breakdown). `NOT BUILT` · spec: `plans/phase-8.md L71`
 **10.4 Behaviour features on the focus page (BrainPal-derived, in scope)**
-- [x] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `SHIPPED` · spec: `plans/phase-8.md L110`
-- [x] **P8F-7** -- Counting-health banner with a one-tap fix path. `SHIPPED` · spec: `plans/phase-8.md L112`
-- [ ] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `GATED` · spec: `plans/phase-8.md L114`
+- [x] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `SHIPPED` · spec: `plans/phase-8.md L112`
+- [x] **P8F-7** -- Counting-health banner with a one-tap fix path. `SHIPPED` · spec: `plans/phase-8.md L114`
+- [ ] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `GATED` · spec: `plans/phase-8.md L116`
 **10.4b Background running (second commit of the timer, owner decision 2026-11-23)**
-- [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L118`
-- [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L120`
-- [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L122`
-- [x] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `SHIPPED` · spec: `plans/phase-8.md L124`
-- [x] **P8F-13** -- Installed-app list for Reclaim. `SHIPPED` · spec: `plans/phase-8.md L126`
+- [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L120`
+- [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L122`
+- [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L124`
+- [x] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `SHIPPED` · spec: `plans/phase-8.md L126`
+- [x] **P8F-13** -- Installed-app list for Reclaim. `SHIPPED` · spec: `plans/phase-8.md L128`
 **10.4c Reclaim friction copy, usage nudges & focus-session blocking (owner decisions 2026-11-25)**
-- [x] **P8F-14** -- Calm 30s delay copy, 10-min productive break, and usage-milestone messages. `SHIPPED` · spec: `plans/phase-8.md L130`
-- [x] **P8F-15** -- Next-day limit deduction for over-limit usage on `Distracting` apps (50% cap). `SHIPPED` · spec: `plans/phase-8.md L132`
-- [x] **P8F-16** -- Focus-session app blocking & Manage App allow-list toggle. `SHIPPED` · spec: `plans/phase-8.md L134`
+- [x] **P8F-14** -- Calm 30s delay copy, 10-min productive break, and usage-milestone messages. `SHIPPED` · spec: `plans/phase-8.md L132`
+- [x] **P8F-15** -- Next-day limit deduction for over-limit usage on `Distracting` apps (50% cap). `SHIPPED` · spec: `plans/phase-8.md L134`
+- [x] **P8F-16** -- Focus-session app blocking & Manage App allow-list toggle. `SHIPPED` · spec: `plans/phase-8.md L136`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->
