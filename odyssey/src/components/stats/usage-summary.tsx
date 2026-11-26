@@ -84,14 +84,10 @@ function StackedBar({
 function UsageChart({
   breakdown,
   days,
-  weekOffset,
-  onWeekChange,
   tall,
 }: {
   breakdown: Record<UsageCategory, number[]>;
   days: string[];
-  weekOffset: number;
-  onWeekChange: (offset: number) => void;
   tall: boolean;
 }) {
   const max = Math.max(
@@ -127,26 +123,6 @@ function UsageChart({
           </div>
         ))}
       </div>
-      {weekOffset > 0 && (
-        <button
-          type="button"
-          onClick={() => onWeekChange(weekOffset - 1)}
-          aria-label="Previous week"
-          className="absolute left-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-      )}
-      {weekOffset < 3 && (
-        <button
-          type="button"
-          onClick={() => onWeekChange(weekOffset + 1)}
-          aria-label="Next week"
-          className="absolute right-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      )}
     </div>
   );
 }
@@ -211,6 +187,7 @@ export function UsageSummary({
   const { totalMs, opens, today, days, breakdown, weekOffset, accessNeeded } = usage;
   const total = formatUsageDuration(totalMs);
   const date = today ? `Today, ${formatTodayLabel(today)}` : "Today";
+  const nav = onWeekChange;
   const opensLine = (
     <p className="text-center text-[11px] text-on-surface-variant">
       App opens today: {opens === null ? "--" : opens}
@@ -232,8 +209,24 @@ export function UsageSummary({
       <>
         <div className="text-center space-y-1">
           <p className="text-4xl font-extrabold tabular-nums text-on-surface">{total}</p>
-          <div className="flex items-center justify-center gap-4 text-xs text-on-surface-variant">
-            <ChevronLeft className="w-4 h-4" /><span>{date}</span><ChevronRight className="w-4 h-4" />
+          <div className="flex items-center justify-center gap-2 text-xs text-on-surface-variant">
+            {nav && weekOffset > 0 ? (
+              <button type="button" onClick={() => nav(weekOffset - 1)} aria-label="Previous week"
+                className="p-1 rounded-full hover:bg-surface-container cursor-pointer">
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+            ) : (
+              <span className="w-4 h-4" />
+            )}
+            <span>{date}</span>
+            {nav && weekOffset < 3 ? (
+              <button type="button" onClick={() => nav(weekOffset + 1)} aria-label="Next week"
+                className="p-1 rounded-full hover:bg-surface-container cursor-pointer">
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            ) : (
+              <span className="w-4 h-4" />
+            )}
           </div>
           {accessLine}
           {opensLine}
@@ -242,8 +235,6 @@ export function UsageSummary({
           <UsageChart
             breakdown={breakdown}
             days={days}
-            weekOffset={weekOffset}
-            onWeekChange={onWeekChange ?? (() => {})}
             tall
           />
         </section>
@@ -262,17 +253,29 @@ export function UsageSummary({
   return (
     <section className="rounded-2xl bg-surface-container-low p-4 space-y-2">
       <div className="flex items-center justify-between">
-        <ChevronLeft className="w-4 h-4 text-on-surface-variant" />
+        {nav && weekOffset > 0 ? (
+          <button type="button" onClick={() => nav(weekOffset - 1)} aria-label="Previous week"
+            className="p-1 rounded-full text-on-surface-variant hover:bg-surface-container cursor-pointer">
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+        ) : (
+          <span className="w-6" />
+        )}
         <p className="text-3xl font-extrabold tabular-nums text-on-surface">{total}</p>
-        <ChevronRight className="w-4 h-4 text-on-surface-variant" />
+        {nav && weekOffset < 3 ? (
+          <button type="button" onClick={() => nav(weekOffset + 1)} aria-label="Next week"
+            className="p-1 rounded-full text-on-surface-variant hover:bg-surface-container cursor-pointer">
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        ) : (
+          <span className="w-6" />
+        )}
       </div>
       <p className="text-center text-xs text-on-surface-variant">{date}</p>
       {accessLine}
       <UsageChart
         breakdown={breakdown}
         days={days}
-        weekOffset={weekOffset}
-        onWeekChange={onWeekChange ?? (() => {})}
         tall={false}
       />
       {opensLine}
