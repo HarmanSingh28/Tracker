@@ -138,7 +138,7 @@ function UsageList({
                 <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
                 <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
               </span>
-              <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">{formatUsageDuration(report ? usageForApp(report, app.id).todayMs : null)}</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
+              <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">{formatUsageDuration(report ? usageForApp(report, app.id).todayMs : null)}</span><span className="text-[10px] text-on-surface-variant">{report ? usageForApp(report, app.id).opens : 0} opens</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
             </button>
           );
         })}

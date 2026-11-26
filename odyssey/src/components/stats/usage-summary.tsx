@@ -297,14 +297,9 @@ export function UsageSummary({
   variant: "list" | "detail";
   onWeekChange?: (offset: number) => void;
 }) {
-  const { totalMs, opens, today, days, breakdown, weekOffset, accessNeeded } = usage;
+  const { totalMs, today, days, breakdown, weekOffset, accessNeeded } = usage;
   const total = formatUsageDuration(totalMs);
   const date = today ? `Today, ${formatTodayLabel(today)}` : "Today";
-  const opensLine = (
-    <p className="text-center text-[11px] text-on-surface-variant">
-      App opens today: {opens === null ? "--" : opens}
-    </p>
-  );
   const accessLine = accessNeeded ? (
     <>
       <p className="text-center text-[11px] text-on-surface-variant">
@@ -323,7 +318,6 @@ export function UsageSummary({
           <p className="text-4xl font-extrabold tabular-nums text-on-surface">{total}</p>
           <p className="text-xs text-on-surface-variant">{date}</p>
           {accessLine}
-          {opensLine}
         </div>
         <section className="rounded-2xl bg-surface-container-low p-4">
           <UsageChart
@@ -356,7 +350,6 @@ export function UsageSummary({
         days={days}
         tall={false}
       />
-      {opensLine}
       <div className="flex items-center justify-center gap-4 pt-1">
         {LEGEND.map(({ label, category }) => (
           <span key={label} className="flex items-center gap-1.5 text-[10px] text-on-surface-variant">

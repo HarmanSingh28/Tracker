@@ -1365,6 +1365,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-26 - Reclaim chart bars widened from w-3 (12px) to w-4 (16px) in all three locations: empty bar fallback, segment divs, and outer bar container.
 - 2026-11-26 - Reclaim chart bars now clickable to select days: StackedBar changed from <div> to <button type="button"> with onClick handler; accepts new hasData, index, and onClick props; days with no data are non-interactive (opacity-30, cursor-default); clicking a bar toggles that day's selection just like clicking the day label below.
 - 2026-11-26 - Reclaim chart unselected bars render muted desaturated greys per category (distracting=#D1B4A8 dark=#7F3040, friction=#E5D0A0 dark=#856018, useful=#A0CDB5 dark=#1B5E3B) so users can distinguish distraction vs productive even on unselected days; selected/hovered bars switch to vibrant category colours. CSS variables --category-*-muted added in globals.css light/dark, registered in tailwind.config.ts.
+- 2026-11-26 - Removed "App opens today: X" line from UsageSummary (detail + list variants); app list cards now show opens count (e.g. "47 opens") in 10px text between screen time and chevron.
 
 ---
 
