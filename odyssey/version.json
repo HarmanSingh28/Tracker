@@ -1,6 +1,6 @@
 {
-  "versionCode": 22,
-  "versionName": "1.5.6",
+  "versionCode": 23,
+  "versionName": "1.5.7",
   "releaseDate": "2026-11-26",
   "mandatory": false,
   "changelog": [
@@ -8,6 +8,8 @@
     "Accessibility and Usage Access now read correctly, with a short explanation before Android's permission warning",
     "Reel counting shows a live count, stays switchable off while paused, and your new daily limit starts the next day",
     "Reclaim screen redesigned: stacked category bars show your time split across Distracting, Need Friction and Useful apps",
-    "Jump back up to 4 weeks on Reclaim to compare your screen-time trends week over week"
+    "Jump back up to 4 weeks on Reclaim to compare your screen-time trends week over week",
+    "App list on Reclaim now sorts by today's usage so the most-used apps appear first",
+    "Week navigation arrows on the Reclaim chart now work in both list and detail views"
   ]
 }

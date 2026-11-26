@@ -1356,6 +1356,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-20 - E7 shipped: measured focus hours on Stats
 - 2026-11-20 - BUG-27: four Stats KPI cards removed
 - 2026-11-24 - Owner changed XL16 from DECLINED to NOT BUILT via plan.js (no code; still waits on BP-1 and XL12). P8F-3 blockers checked: focus-minutes half reuses E7 and the goal editor, reels half waits on P8F-4 -> BP-1 -> P8F-5 ADR.
+- 2026-11-26 - APK rebuilt to 1.5.7 / code 23: version.json bumped (22→23), changelog adds reclaim fixes (installed-app list with real screen time, accessibility/usage-access read correctly, live reel count + daily limit resets next day, stacked category bars, 4-week jump nav, sort by today's usage, working week-nav arrows). APK loads web from odyssey-dun-rho.vercel.app (no bundled assets) so web fixes already live on Vercel; APK rebuild only needed for version bump/changelog. Built via Gradle 8.4 offline assembleDebug (BUILD SUCCESSFUL 35s), copied to public/downloads/odyssey-latest.apk (8.64 MB).
 
 ---
 
@@ -1366,8 +1367,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-26 (Reclaim redesign + APK session):** INT-1 redesign SHIPPED (see §9). APK rebuilt to 1.5.6 / code 22 with stacked category bars + week nav. `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
-- **HEAD:** upcoming commit — Release 1.5.6 / code 22: version.json bump (21→22, 1.5.5→1.5.6), changelog adds stacked bars + 4-week nav bullets, APK rebuilt via Gradle 8.4 offline assembleDebug (BUILD SUCCESSFUL 32s), copied to public/downloads/odyssey-latest.apk (9,062,281 bytes), context.md write-back. Working tree clean when committed. Device check pending.
+- **2026-11-26 (Reclaim redesign + APK v1.5.7 session):** INT-1 redesign SHIPPED (see §9). APK rebuilt to 1.5.7 / code 23 with reclaim fixes (installed-app list, live reel count, stacked bars, working week nav). `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
+- **HEAD:** upcoming commit — Release 1.5.7 / code 23: version.json bump (22→23, 1.5.6→1.5.7), changelog adds reclaim fixes bullets, APK rebuilt via Gradle 8.4 offline assembleDebug (BUILD SUCCESSFUL 35s), copied to public/downloads/odyssey-latest.apk (8.64 MB), context.md write-back. Working tree clean when committed. Device check pending.
 - **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
   never touched). No Gradle daemon left (`--no-daemon`).
 - **Next feature:** `node scripts/plan.js next` -> `C5` (capacity/buffer warnings, PARTIAL). `P8F-8` (floating live-count bubble) stays `GATED` on the overlay policy; `XL16` waits on it. Each needs its own brief before code.
