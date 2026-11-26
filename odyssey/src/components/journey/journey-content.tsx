@@ -388,7 +388,7 @@ export function JourneyContent() {
               <button
                 type="button"
                 onClick={handleLoadEarlierDays}
-                className="px-4 py-2 rounded-full bg-surface-container-high border border-outline/20 hover:border-primary/50 text-xs font-mono font-semibold text-on-surface hover:text-primary shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline/20 hover:border-primary/50 text-xs font-mono font-semibold text-on-surface hover:text-primary shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
               >
                 <ChevronUp className="w-4 h-4" />
                 <span>Earlier Days (+7)</span>
@@ -396,7 +396,7 @@ export function JourneyContent() {
               <button
                 type="button"
                 onClick={handleLoadAllEarlierDays}
-                className="px-4 py-2 rounded-full bg-surface-container-low border border-outline/15 hover:border-primary/40 text-xs font-mono text-on-surface-variant hover:text-primary transition-all active:scale-95 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-surface-container-low border border-outline/15 hover:border-primary/40 text-xs font-mono text-on-surface-variant hover:text-primary transition-all active:scale-95 cursor-pointer"
               >
                 <span>Back to Day 1</span>
               </button>
@@ -443,7 +443,7 @@ export function JourneyContent() {
                   <button
                     type="button"
                     onClick={() => handleOpenDaySchedule(node.day)}
-                    className="mt-2 px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary hover:bg-primary/25 text-xs font-mono font-bold transition-colors cursor-pointer shadow-sm"
+                    className="mt-2 px-3 py-1 rounded-md bg-primary/15 border border-primary/30 text-primary hover:bg-primary/25 text-xs font-mono font-bold transition-colors cursor-pointer shadow-sm"
                   >
                     {customDayName ? `${customDayName} (Day ${node.day})` : `Day ${node.day} • Today`}
                   </button>
@@ -488,7 +488,7 @@ export function JourneyContent() {
                   <button
                     type="button"
                     onClick={() => handleOpenDaySchedule(node.day)}
-                    className={`mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono transition-colors cursor-pointer border ${
+                    className={`mt-1 px-2.5 py-0.5 rounded-md text-[11px] font-mono transition-colors cursor-pointer border ${
                       dayStat.status === "fully_completed"
                         ? "bg-surface-container hover:bg-surface-container-high border-outline/20 font-bold"
                         : dayStat.status === "planned_unreviewed"
@@ -541,7 +541,7 @@ export function JourneyContent() {
                 <button
                   type="button"
                   onClick={() => handleOpenDaySchedule(node.day)}
-                  className="mt-1 px-2.5 py-0.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-[11px] font-mono transition-colors cursor-pointer border border-outline/10"
+                  className="mt-1 px-2.5 py-0.5 rounded-md bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-[11px] font-mono transition-colors cursor-pointer border border-outline/10"
                 >
                   {customDayName
                     ? customDayName
@@ -559,7 +559,7 @@ export function JourneyContent() {
           <button
             type="button"
             onClick={handleExtendJourney}
-            className="px-5 py-2.5 rounded-full bg-surface-container-high border border-outline/25 hover:border-primary/50 text-xs sm:text-sm font-mono font-semibold text-on-surface hover:text-primary shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
+            className="px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline/25 hover:border-primary/50 text-xs sm:text-sm font-mono font-semibold text-on-surface hover:text-primary shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-primary" />
             <span>Extend</span>
@@ -576,7 +576,7 @@ export function JourneyContent() {
         <button
           type="button"
           onClick={() => scrollToToday(true)}
-          className="fixed bottom-[var(--app-stack-offset)] right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-surface-container-highest/95 border border-primary/40 shadow-2xl text-primary font-mono text-xs font-bold hover:scale-105 active:scale-95 transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 group cursor-pointer"
+          className="fixed bottom-[var(--app-stack-offset)] right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-surface-container-highest/95 border border-primary/40 shadow-2xl text-primary font-mono text-xs font-bold hover:scale-105 active:scale-95 transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 group cursor-pointer"
           title="Scroll to Today"
         >
           <div className="relative flex items-center justify-center">

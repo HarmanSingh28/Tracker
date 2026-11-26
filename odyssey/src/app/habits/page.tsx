@@ -1057,11 +1057,11 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
         {/* View Switcher (List / Heatmap). B4, owner instruction 2026-10-20:
             the Grid card was merged into the list view, so the switcher is two
             modes. A stored "grid" preference falls back to List on restore. */}
-        <div className="flex items-center bg-surface-container-low p-1 rounded-xl border border-outline/15 shadow-xs shrink-0">
+        <div className="flex items-center bg-surface-container-low p-1 rounded-lg border border-outline/15 shadow-xs shrink-0">
           <button
             type="button"
             onClick={() => setViewMode("list")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono font-semibold transition-all cursor-pointer ${
               viewMode === "list"
                 ? "bg-primary text-on-primary font-bold shadow-xs"
                 : "text-on-surface-variant hover:text-on-surface"
@@ -1075,7 +1075,7 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
           <button
             type="button"
             onClick={() => setViewMode("heatmap")}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono font-semibold transition-all cursor-pointer ${
               viewMode === "heatmap"
                 ? "bg-primary text-on-primary font-bold shadow-xs"
                 : "text-on-surface-variant hover:text-on-surface"
@@ -1129,7 +1129,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                 <HabitGestureCard
                   key={`${selectedDate}-${h.id}`}
                   habit={h}
-                  className={`item-enter group flex flex-col p-3.5 rounded-2xl cursor-pointer transition-colors duration-200 select-none border active:scale-[0.99] shadow-xs ${
+                  className={`item-enter group flex flex-col p-3.5 rounded-lg cursor-pointer transition-colors duration-200 select-none border active:scale-[0.99] shadow-xs ${
                     isCompleted
                       ? "bg-surface-container-low/90 shadow-sm"
                       : isFutureSelectedDate
@@ -1217,7 +1217,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                 <HabitGestureCard
                   key={h.id}
                   habit={h}
-                  className={`item-enter p-3 sm:p-3.5 rounded-2xl bg-surface-container-low border shadow-xs transition-colors duration-200 select-none flex flex-col justify-between hover:bg-surface-container-high/40 active:scale-[0.98] border-l-4 ${
+                  className={`item-enter p-3 sm:p-3.5 rounded-lg bg-surface-container-low border shadow-xs transition-colors duration-200 select-none flex flex-col justify-between hover:bg-surface-container-high/40 active:scale-[0.98] border-l-4 ${
                     !isScheduled ? "border-dashed border-outline/20 opacity-90" : "border-outline/15"
                   } ${
                     h.priority === "critical" ? "border-l-red-500" :

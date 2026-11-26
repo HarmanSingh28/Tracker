@@ -132,7 +132,7 @@ function DatePill({
       onTouchEnd={endLongPress}
       onTouchCancel={endLongPress}
       onContextMenu={(e) => { e.preventDefault(); onDateLongPress?.(item.dateStr); }}
-      className={`min-w-[48px] sm:min-w-[52px] py-2 px-1 rounded-xl flex flex-col items-center justify-between transition-all shrink-0 cursor-pointer select-none ${
+      className={`min-w-[48px] sm:min-w-[52px] py-2 px-1 rounded-lg flex flex-col items-center justify-between transition-all shrink-0 cursor-pointer select-none ${
         isSelected
           ? `date-ring date-ring-fade-in date-ring-glow date-ring-pulse text-primary font-bold bg-transparent ${
               isToday ? "date-ring-today-wash-strong" : ""
@@ -203,7 +203,7 @@ function DatePill({
           })
         ) : (
           <div
-            className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[8.5px] font-mono font-bold ${
+            className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[8.5px] font-mono font-bold ${
               isSelected
                 ? "bg-primary/15 text-primary border border-primary/30"
                 : isAllCompleted
@@ -677,7 +677,7 @@ export function HabitDateStrip({
                 onSelectDate(todayStr);
                 centerDate(todayStr, true);
               }}
-              className={`min-w-[48px] py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
+              className={`min-w-[48px] py-1.5 px-2 rounded-lg flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
                 ${selectedDate === todayStr ? "date-ring-glow date-ring-pulse date-ring-today-wash-strong" : ""}`}
               title="Today (click to return)"
             >
@@ -701,7 +701,7 @@ export function HabitDateStrip({
                 onSelectDate(todayStr);
                 centerDate(todayStr, true);
               }}
-              className={`min-w-[48px] py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
+              className={`min-w-[48px] py-1.5 px-2 rounded-lg flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
                 ${selectedDate === todayStr ? "date-ring-glow date-ring-pulse date-ring-today-wash-strong" : ""}`}
               title="Today (click to return)"
             >

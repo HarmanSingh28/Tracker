@@ -329,7 +329,7 @@ export function FocusContent() {
         <button
           type="button"
           onClick={() => setSetupOpen(true)}
-          className="w-full h-12 rounded-full bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full h-12 rounded-lg bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
         >
           <TimerIcon className="w-5 h-5" /> Start focus
         </button>
@@ -345,7 +345,7 @@ export function FocusContent() {
               translate: sessionControlsOpen ? "0 -4px" : "0 0",
               transition: "opacity 300ms ease-out, translate 300ms ease-out",
             }}
-            className={`absolute inset-0 w-full h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer ${
+            className={`absolute inset-0 w-full h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer ${
               sessionControlsOpen ? "opacity-0 pointer-events-none" : "opacity-100"
             }`}
           >
@@ -379,7 +379,7 @@ export function FocusContent() {
         <button
           type="button"
           onClick={() => setConnectOpen(true)}
-          className="w-full bg-surface-container-lowest rounded-xl px-4 py-2.5 shadow-sm flex items-center justify-between gap-3 text-left cursor-pointer"
+          className="w-full bg-surface-container-lowest rounded-lg px-4 py-2.5 shadow-sm flex items-center justify-between gap-3 text-left cursor-pointer"
         >
           <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
             <Link2 className="w-4 h-4" />

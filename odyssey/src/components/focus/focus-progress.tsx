@@ -63,20 +63,20 @@ export function FocusProgress({
         <button
           type="button"
           onClick={onEditGoal}
-          className="px-3 py-1.5 rounded-lg bg-surface-container text-primary text-[11px] font-semibold cursor-pointer"
+          className="px-3 py-1.5 rounded-md bg-surface-container text-primary text-[11px] font-semibold cursor-pointer"
         >
           Edit goal
         </button>
       </div>
 
-      <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-container-low">
+      <div className="flex items-center gap-1 p-1 rounded-lg bg-surface-container-low">
         {VIEWS.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setView(item.id)}
             aria-pressed={view === item.id}
-            className={`flex-1 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+            className={`flex-1 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
               view === item.id
                 ? "bg-surface-container-lowest text-primary shadow-sm"
                 : "text-on-surface-variant hover:text-on-surface"

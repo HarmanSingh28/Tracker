@@ -325,7 +325,7 @@ function GrantAccessButton() {
           window.alert("Open Android Settings → Usage Access → Odyssey");
         }
       }}
-      className="mx-auto mt-2 px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold cursor-pointer"
+      className="mx-auto mt-2 px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold cursor-pointer"
     >
       Grant Usage Access
     </button>

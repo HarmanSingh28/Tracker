@@ -468,7 +468,7 @@ export function InfiniteDateStrip({
                 centerDate(item.dateStr, true);
                 if (wasAlreadyOpen) onDateSelected?.(item.dateStr);
               }}
-              className={`min-w-[48px] sm:min-w-[52px] py-2 px-1 rounded-xl flex flex-col items-center gap-0.5 transition-all shrink-0 cursor-pointer ${
+              className={`min-w-[48px] sm:min-w-[52px] py-2 px-1 rounded-lg flex flex-col items-center gap-0.5 transition-all shrink-0 cursor-pointer ${
                 // Identical to the habits date strip. The ring carries the state;
                 // an opened day has no body background of its own, because a
                 // surface colour reads as a hard rectangle inside the glow.
@@ -545,7 +545,7 @@ export function InfiniteDateStrip({
                 ) : (
                   // Compact progress pill when > 5 habits
                   <div
-                    className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[8px] font-mono font-bold ${
+                    className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[8px] font-mono font-bold ${
                       isSelected
                         ? "bg-primary/15 text-primary border border-primary/30"
                         : isAllCompleted
@@ -576,7 +576,7 @@ export function InfiniteDateStrip({
               centerDate(todayStr, true);
               if (wasAlreadyOpen) onDateSelected?.(todayStr);
             }}
-            className={`min-w-[48px] py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
+            className={`min-w-[48px] py-1.5 px-2 rounded-lg flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
               ${selectedDate === todayStr ? "date-ring-glow date-ring-pulse date-ring-today-wash-strong" : ""}`}
             title="Today (click to return)"
           >
@@ -605,7 +605,7 @@ export function InfiniteDateStrip({
               centerDate(todayStr, true);
               if (wasAlreadyOpen) onDateSelected?.(todayStr);
             }}
-            className={`min-w-[48px] py-1.5 px-2 rounded-xl flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
+            className={`min-w-[48px] py-1.5 px-2 rounded-lg flex flex-col items-center gap-0.5 transition-all active:scale-95 cursor-pointer date-ring date-ring-fade-in text-primary font-bold date-ring-today-wash
               ${selectedDate === todayStr ? "date-ring-glow date-ring-pulse date-ring-today-wash-strong" : ""}`}
             title="Today (click to return)"
           >

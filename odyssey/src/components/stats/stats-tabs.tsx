@@ -111,7 +111,7 @@ export function StatsTabs() {
                 role="tab"
                 aria-selected={tab === id}
                 onClick={() => switchTab(id)}
-                className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer transition-colors ${
+                className={`shrink-0 rounded-md px-3 py-1.5 text-sm font-semibold cursor-pointer transition-colors ${
                   tab === id ? "bg-surface-container-high text-primary" : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >

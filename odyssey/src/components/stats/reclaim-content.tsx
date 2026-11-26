@@ -119,7 +119,7 @@ function UsageList({
       <div className="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
         {["All apps", "Distracting", "Productive", "Others"].map((item) => (
           <button key={item} type="button" onClick={() => onFilter(item)} aria-pressed={filter === item}
-            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer ${filter === item ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface-variant"}`}>
+            className={`shrink-0 px-3 py-1.5 rounded-md text-xs cursor-pointer ${filter === item ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface-variant"}`}>
             {item}
           </button>
         ))}
@@ -135,7 +135,7 @@ function UsageList({
           const Icon = ICONS[app.id] ?? Grid2x2;
           const value = settings[app.id];
           return (
-            <button key={app.id} type="button" onClick={() => onSelect(app.id)} className="w-full flex items-center justify-between gap-3 rounded-2xl bg-surface-container-low p-3 cursor-pointer text-left">
+            <button key={app.id} type="button" onClick={() => onSelect(app.id)} className="w-full flex items-center justify-between gap-3 rounded-lg bg-surface-container-low p-3 cursor-pointer text-left">
               <span className="flex items-center gap-3 min-w-0">
                 <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
                 <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
