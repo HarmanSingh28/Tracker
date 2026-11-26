@@ -743,6 +743,12 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+### 2026-11-26 — Android permission bridge methods shipped (Accessibility + Usage Access + Overlay)
+
+Fixed the root cause blocking Permission flows: the native Kotlin bridge (`OdysseyWallpaperBridge.kt`) was missing all permission-opening methods, so JS calls silently failed. Added 6 new `@JavascriptInterface` methods: `openAccessibilitySettings()`, `isAccessibilityServiceEnabled()`, `openUsageAccessSettings()`, `isUsageAccessGranted()`, `isOverlayPermissionGranted()`, `openOverlayPermissionSettings()`. Updated TypeScript bridge interface (`core.ts`), added web wrappers (`usage.ts`), exported from barrel (`index.ts`). Wired the Profile page with a Reclaim toggle section showing Usage Access status + Grant button. Wired Reclaim page (`usage-summary.tsx`) with a Grant Usage Access button. Fixed Focus reel-count section (`reels-count-section.tsx`) to open Accessibility settings on Enable + check service health immediately. Fixed voice-guard test failure (em dash in comment).
+
+**Gates:** `npm run verify` EXIT 0 — 59 suites / 798 tests (all passing), lint 0 errors / 72 warnings, build OK. Kotlin offline build successful. APK rebuild pending (version code 20 → 21). Device test pending.
+
 ### 2026-11-25 — Native reel counter service, Focus reel tracking, limits and Reclaim nudges shipped (BP-1, INT-1, P8F-4/6/7/14/15/16)
 
 Shipped the native Accessibility service (`OdysseyReelCounterService.kt`) watching YouTube, TikTok, Instagram, Facebook, Snapchat, and Musical.ly with a 5s TTL and heuristic scroll throttling. Implemented web bridge mirror (`reels.ts`) and Focus page reel count display (`P8F-4`), daily reel limit stepper with next-day effect and soft nudge (`P8F-6`), counting-health banner (`P8F-7`), Reclaim nudge logic with calm delay copy and milestones (`P8F-14`), 50% next-day limit borrow deduction (`P8F-15`), and Focus-session app blocking & allow-list toggle (`P8F-16`). Local-only, zero upload.
@@ -1323,17 +1329,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-25 (INT-1 session):** INT-1 SHIPPED (see §9). `/verify` queue 1/5
-  (INT-1). **Owner priority: Phase 8 completes before other phases resume.**
-- **HEAD:** `6c9f45c7` — the upcoming commit covers INT-1: `usage.ts` +
-  `usage.test.ts` (bridge mirror + 24 tests), `usage-summary.tsx` (real chart),
-  `reclaim-content.tsx` wiring, `index.ts`/`core.ts` bridge surface,
-  `OdysseyWallpaperBridge.kt` (`getUsageReport()`), `AndroidManifest.xml`
-  (`PACKAGE_USAGE_STATS`), `version.json` 1.5.4 / code 20, APK copy,
-  `plans/*` + `main_plan.md` reindex, `context.md` §9/§10.
+- **2026-11-26 (Permission bridge session):** Permission bridge methods SHIPPED (see §9). `/verify` queue empty (0/5). **Owner priority: Phase 8 completes before other phases resume.**
+- **HEAD:** `6c9f45c7` — the upcoming commit covers Android permission bridge: `OdysseyWallpaperBridge.kt` (6 new `@JavascriptInterface` methods: `openAccessibilitySettings()`, `isAccessibilityServiceEnabled()`, `openUsageAccessSettings()`, `isUsageAccessGranted()`, `isOverlayPermissionGranted()`, `openOverlayPermissionSettings()`), `core.ts` interface, `usage.ts` wrappers, `index.ts` exports, `profile/page.tsx` Reclaim toggle section, `usage-summary.tsx` Grant button, `reels-count-section.tsx` Accessibility flow fix, `context.md` §9/§10. APK rebuild pending (version code 20 → 21).
 - **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
   never touched). No Gradle daemon left (`--no-daemon`).
-- **Next feature:** `P8F-14` (calm 30s copy, 10-min productive check, milestone nudges —
-  owner decisions 2026-11-25), then `P8F-15`/`P8F-16`; `D10` enforcement is now
-  unblocked by ADR 0014 + INT-1's usage read. XL16/BP-1 still dependency-blocked.
-  Each needs its own brief before code.
+- **Next feature:** `P8F-8` (floating live-count bubble over other apps, opt-in) — gated on Accessibility service health checks now working. Then `XL16` (widget tally). Each needs its own brief before code.

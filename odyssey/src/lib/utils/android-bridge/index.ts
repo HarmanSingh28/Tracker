@@ -76,6 +76,8 @@ export {
   todayOpens,
   dailyTotals,
   opensByCategory,
+  isUsageAccessGranted,
+  openUsageAccessSettings,
 } from "./usage";
 
 export * from "./reels";

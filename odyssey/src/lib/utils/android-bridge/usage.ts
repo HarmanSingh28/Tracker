@@ -86,6 +86,19 @@ export function readUsageReport(): UsageReport | null {
 }
 
 /**
+ * Check whether Usage Access (PACKAGE_USAGE_STATS) is granted.
+ * Returns false in a browser (no bridge) or when the native check says not granted.
+ */
+export function isUsageAccessGranted(): boolean {
+  return callNative<boolean>("isUsageAccessGranted", [], false) ?? false;
+}
+
+/** Open Android Usage Access settings so the user can grant the permission. */
+export function openUsageAccessSettings(): void {
+  callNative<void>("openUsageAccessSettings");
+}
+
+/**
  * `-- h -- m` while there is nothing measured, so an unavailable figure never
  * looks like a small real one.
  */

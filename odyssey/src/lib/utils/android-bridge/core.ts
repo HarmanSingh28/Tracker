@@ -65,6 +65,16 @@ export interface OdysseyBridge {
   isSupported?: () => boolean;
   /** P8F-7: opens Android Accessibility Settings so the user can re-enable the service. */
   openAccessibilitySettings?: () => void;
+  /** BP-1: returns true if the Odyssey Accessibility service is currently enabled. */
+  isAccessibilityServiceEnabled?: () => boolean;
+  /** INT-1: opens Android Usage Access settings so the user can grant PACKAGE_USAGE_STATS. */
+  openUsageAccessSettings?: () => void;
+  /** INT-1: returns true if Usage Access is granted for this app. */
+  isUsageAccessGranted?: () => boolean;
+  /** P8F-8: returns true if overlay permission (SYSTEM_ALERT_WINDOW) is granted. */
+  isOverlayPermissionGranted?: () => boolean;
+  /** P8F-8: opens the overlay permission settings screen. */
+  openOverlayPermissionSettings?: () => void;
   [key: string]: unknown;
 }
 

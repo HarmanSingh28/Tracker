@@ -13,6 +13,11 @@ import {
   type ReelStatus,
 } from "@/lib/utils/android-bridge";
 
+/** Check whether the Accessibility service is actually enabled on the device. */
+function isAccessibilityServiceEnabled(): boolean {
+  return callNative<boolean>("isAccessibilityServiceEnabled", [], false) ?? false;
+}
+
 const NUDGE_KEY = "odyssey_reel_nudge_dismissed";
 
 function HealthBanner({ onFix }: { onFix: () => void }) {
@@ -119,6 +124,14 @@ export function ReelsCountSection() {
     }
   };
 
+  const handleEnable = () => {
+    // Set the opt-in flag first
+    enableReelCounting();
+    setStatus(readReelStatus());
+    // Then open Accessibility settings so the user can actually grant the service
+    openAccessibility();
+  };
+
   if (status === null) return null;
 
   if (!status.enabled) {
@@ -127,10 +140,7 @@ export function ReelsCountSection() {
         <span className="text-sm text-on-surface-variant">Reel counting off</span>
         <button
           type="button"
-          onClick={() => {
-            enableReelCounting();
-            setStatus(readReelStatus());
-          }}
+          onClick={handleEnable}
           className="text-xs font-semibold text-primary cursor-pointer"
         >
           Enable
@@ -139,7 +149,9 @@ export function ReelsCountSection() {
     );
   }
 
-  const unhealthy = isCountingUnhealthy(status);
+  // Even if opted-in, the service might not be enabled yet - show the health banner immediately
+  const serviceEnabled = isAccessibilityServiceEnabled();
+  const unhealthy = !serviceEnabled || isCountingUnhealthy(status);
   const limitHit = status.count !== null && status.count >= status.activeLimit;
 
   return (

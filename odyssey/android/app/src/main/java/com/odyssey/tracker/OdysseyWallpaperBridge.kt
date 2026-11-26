@@ -440,6 +440,79 @@ class OdysseyWallpaperBridge(
     fun isSupported(): Boolean = true
 
     // -------------------------------------------------------------------------
+    // Permission grant helpers — open system settings screens for special access
+    // -------------------------------------------------------------------------
+
+    /** Open Android Accessibility settings so the user can enable the reel counter service. */
+    @JavascriptInterface
+    fun openAccessibilitySettings() {
+        try {
+            val intent = Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "openAccessibilitySettings failed: ${e.message}")
+        }
+    }
+
+
+
+    /** Open Android Usage Access settings so the user can grant PACKAGE_USAGE_STATS. */
+    @JavascriptInterface
+    fun openUsageAccessSettings() {
+        try {
+            val intent = Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "openUsageAccessSettings failed: ${e.message}")
+        }
+    }
+
+    /** Check whether Usage Access (PACKAGE_USAGE_STATS) is granted for this app. */
+    @JavascriptInterface
+    fun isUsageAccessGranted(): Boolean {
+        val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager
+            ?: return false
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            appOps.unsafeCheckOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            appOps.checkOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName
+            )
+        }
+        return mode == AppOpsManager.MODE_ALLOWED
+    }
+
+    /** Check whether the app has the overlay permission (SYSTEM_ALERT_WINDOW) for the floating bubble. */
+    @JavascriptInterface
+    fun isOverlayPermissionGranted(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            android.provider.Settings.canDrawOverlays(context)
+        } else {
+            true // Pre-M: overlay permission always granted
+        }
+    }
+
+    /** Open the overlay permission settings screen. */
+    @JavascriptInterface
+    fun openOverlayPermissionSettings() {
+        try {
+            val intent = Intent(
+                android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:${context.packageName}")
+            )
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "openOverlayPermissionSettings failed: ${e.message}")
+        }
+    }
+
+    // -------------------------------------------------------------------------
     // BP-1: opt-in reel / Shorts scroll counter bridge methods
     // -------------------------------------------------------------------------
 
@@ -508,7 +581,9 @@ class OdysseyWallpaperBridge(
         }
     }
 
-    private fun isAccessibilityServiceEnabled(): Boolean {
+    /** Check whether the Odyssey Accessibility service is currently enabled on the device. */
+    @JavascriptInterface
+    fun isAccessibilityServiceEnabled(): Boolean {
         return try {
             val enabledServices = android.provider.Settings.Secure.getString(
                 context.contentResolver,

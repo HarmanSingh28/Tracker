@@ -3,7 +3,7 @@
 /** INT-1: the Reclaim summary card and its real seven-day chart. */
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { formatTodayLabel, formatUsageDuration } from "@/lib/utils/android-bridge";
+import { formatTodayLabel, formatUsageDuration, openUsageAccessSettings } from "@/lib/utils/android-bridge";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 const FALLBACK_DAYS = ["M", "T", "W", "T", "F", "S", "S"];
@@ -65,6 +65,25 @@ export interface UsageViewData {
   accessNeeded: boolean;
 }
 
+/** A button that opens Android Usage Access settings when usage data is not yet available. */
+function GrantAccessButton() {
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        try {
+          openUsageAccessSettings();
+        } catch {
+          window.alert("Open Android Settings → Usage Access → Odyssey");
+        }
+      }}
+      className="mx-auto mt-2 px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold cursor-pointer"
+    >
+      Grant Usage Access
+    </button>
+  );
+}
+
 export function UsageSummary({ usage, variant }: { usage: UsageViewData; variant: "list" | "detail" }) {
   const { totalMs, opens, today, days, values, accessNeeded } = usage;
   const total = formatUsageDuration(totalMs);
@@ -75,9 +94,12 @@ export function UsageSummary({ usage, variant }: { usage: UsageViewData; variant
     </p>
   );
   const accessLine = accessNeeded ? (
-    <p className="text-center text-[11px] text-on-surface-variant">
-      Allow usage access in Android settings to see screen time.
-    </p>
+    <>
+      <p className="text-center text-[11px] text-on-surface-variant">
+        Allow usage access in Android settings to see screen time.
+      </p>
+      <GrantAccessButton />
+    </>
   ) : null;
 
   if (variant === "detail") {
