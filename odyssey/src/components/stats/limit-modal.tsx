@@ -41,7 +41,7 @@ function LimitDialog({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-surface-container-lowest/80 p-4 animate-in fade-in duration-200">
-      <div role="dialog" aria-modal="true" aria-label="Edit daily limit" className="relative w-full max-w-sm rounded-3xl bg-surface-container-lowest border border-outline/10 p-6 shadow-2xl flex flex-col items-center">
+      <div role="dialog" aria-modal="true" aria-label="Edit daily limit" className="relative w-full max-w-sm rounded-2xl bg-surface-container-lowest border border-outline/10 p-6 shadow-2xl flex flex-col items-center">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant cursor-pointer">
           <X className="w-4 h-4" />
         </button>

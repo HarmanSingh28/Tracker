@@ -1367,6 +1367,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-26 - Reclaim chart unselected bars render muted desaturated greys per category (distracting=#D1B4A8 dark=#7F3040, friction=#E5D0A0 dark=#856018, useful=#A0CDB5 dark=#1B5E3B) so users can distinguish distraction vs productive even on unselected days; selected/hovered bars switch to vibrant category colours. CSS variables --category-*-muted added in globals.css light/dark, registered in tailwind.config.ts.
 - 2026-11-26 - Removed "App opens today: X" line from UsageSummary (detail + list variants); app list cards now show opens count (e.g. "47 opens") in 10px text between screen time and chevron.
 - 2026-11-26 - Category legend replaced with vertical CategoryChip cards: color circle on top, bold time below, category label underneath — stacked vertically, centered, gap-6 between chips.
+- 2026-11-26 - Squashed all card/block border-radius from `rounded-3xl` (24px semicircle) to `rounded-2xl` (16px slight round) across focus-hours-card, focus-hours-sheet, limit-modal, stats-content.
 
 ---
 

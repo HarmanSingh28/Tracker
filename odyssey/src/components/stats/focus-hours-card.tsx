@@ -21,7 +21,7 @@ export function FocusHoursCard({ todayHours, weekHours, onOpen }: FocusHoursCard
       type="button"
       onClick={onOpen}
       aria-label="Focus time, open daily chart"
-      className="item-enter w-full text-left rounded-3xl bg-surface-container-low/95 border border-outline/[0.08] shadow-sm p-4 sm:p-5 space-y-2 hover:border-primary/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
+      className="item-enter w-full text-left rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] shadow-sm p-4 sm:p-5 space-y-2 hover:border-primary/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
       style={{ animationDelay: "20ms" }}
     >
       <div className="flex items-center justify-between gap-2">

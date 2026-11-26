@@ -447,7 +447,7 @@ export function StatsContent() {
       </div>
 
       {/* Hero Rank Card - Akiflow Obsidian Glassmorphism */}
-      <div className="item-enter relative overflow-hidden rounded-3xl bg-surface-container-low/95 p-4 sm:p-5 border border-outline/[0.08] shadow-lg space-y-3.5">
+      <div className="item-enter relative overflow-hidden rounded-2xl bg-surface-container-low/95 p-4 sm:p-5 border border-outline/[0.08] shadow-lg space-y-3.5">
         <div className="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
         <div className="flex items-start justify-between gap-3 relative z-10">
           <div className="flex items-center gap-3 min-w-0">
@@ -499,7 +499,7 @@ export function StatsContent() {
       )}
 
       {/* MONTHLY HEATMAP CALENDAR (Akiflow Dark Glassmorphism) */}
-      <div className="item-enter p-4 sm:p-5 rounded-3xl bg-surface-container-low/95 border border-outline/[0.08] space-y-4 shadow-sm" style={{ animationDelay: "40ms" }}>
+      <div className="item-enter p-4 sm:p-5 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-4 shadow-sm" style={{ animationDelay: "40ms" }}>
         {/* Month Navigation Header */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -637,7 +637,7 @@ export function StatsContent() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm rounded-3xl bg-surface-container-low border border-outline/15 p-5 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-sm rounded-2xl bg-surface-container-low border border-outline/15 p-5 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-3">
