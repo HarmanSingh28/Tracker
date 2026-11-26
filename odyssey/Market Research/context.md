@@ -1371,8 +1371,9 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-26 - Reclaim list chart now filters by category: clicking Distracting/Productive/Others chips changes breakdown to only visible apps' time, so chart bars show only the filtered category's usage.
 - 2026-11-26 - Reclaim chart visual improvements: removed today's dot indicator and selection outline; all bars now display vibrant category colors at all times; added subtle vertical scale animation (5% raise) on click/hover for interactive feedback
 - 2026-11-26 - Fixed y-axis max label to show the lowest "nice" round number greater than the actual max screen time (e.g., if max is 7.2h, shows 8h; if max is 21h, shows 24h)
-- 2026-11-26 - Updated category distribution chips below Reclaim chart: now displays data for selected day only (not weekly total), reorganized layout to show colored circle - time duration - category name in a horizontal row instead of vertical stack
+- 2026-11-26 - Updated category distribution chips below Reclaim chart: now displays data for selected day only (not weekly total), reorganized layout to show time + circle on top row, category name on bottom row (2-row vertical stack)
 - 2026-11-26 - Added day selection to Reclaim chart: clicking any bar (or day label) now updates the screen time total and filters the app list to show only apps for that selected day. Unselected bars render in muted category colors (grey shades) while selected day bars show vibrant colors for clear visual distinction.
+- 2026-11-26 - Reclaim manage app page now shows per-app usage graph: when viewing a specific app, the chart displays only that app's usage data instead of all apps combined, with category chips reflecting only this app's time breakdown
 
 ---
 

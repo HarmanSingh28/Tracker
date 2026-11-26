@@ -81,7 +81,7 @@ const chipLabel = (category: Category) =>
   category === "Need Friction" ? "Others" : category === "Useful" ? "Productive" : category;
 
 function UsageList({
-  apps, settings, filter, onFilter, query, onQuery, onSelect, onWeekChange, usage, report,
+  apps, settings, filter, onFilter, query, onQuery, onSelect, onWeekChange, onDayChange, selectedDayIndex, usage, report,
 }: {
   apps: InstalledApp[];
   settings: Record<string, Setting>;
@@ -91,6 +91,8 @@ function UsageList({
   onQuery: (value: string) => void;
   onSelect: (id: string) => void;
   onWeekChange: (offset: number) => void;
+  onDayChange?: (dayIndex: number | null) => void;
+  selectedDayIndex?: number | null;
   usage: UsageViewData;
   report: UsageReport | null;
 }) {
@@ -122,7 +124,7 @@ function UsageList({
           </button>
         ))}
       </div>
-      <UsageSummary usage={usage} variant="list" onWeekChange={onWeekChange} />
+      <UsageSummary usage={usage} variant="list" onWeekChange={onWeekChange} onDayChange={onDayChange} selectedDayIndex={selectedDayIndex} dailyTotals={usage.dailyTotals ?? []} />
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant" />
         <input value={query} onChange={(event) => onQuery(event.target.value)} placeholder="Search apps" aria-label="Search apps"
@@ -153,7 +155,7 @@ function UsageList({
 }
 
 function UsageDetail({
-  app, setting, usage, report, onWeekChange, onCategory, onLimit, onSetting,
+  app, setting, usage, report, onWeekChange, onCategory, onLimit, onSetting, onDayChange, selectedDayIndex,
 }: {
   app: InstalledApp;
   setting: Setting;
@@ -163,6 +165,8 @@ function UsageDetail({
   onCategory: (category: Category) => void;
   onLimit: (minutes: number) => void;
   onSetting: (patch: Partial<Setting>) => void;
+  onDayChange?: (dayIndex: number | null) => void;
+  selectedDayIndex?: number | null;
 }) {
   const [showCategories, setShowCategories] = useState(false);
   const [limitOpen, setLimitOpen] = useState(false);
@@ -187,7 +191,7 @@ function UsageDetail({
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-5">
-      <UsageSummary usage={usage} variant="detail" onWeekChange={onWeekChange} />
+      <UsageSummary usage={usage} variant="detail" onWeekChange={onWeekChange} onDayChange={onDayChange} selectedDayIndex={selectedDayIndex} dailyTotals={usage.dailyTotals ?? []} />
       <section className="space-y-2">
         <h3 className="text-sm font-bold text-on-surface">Usage category</h3>
         <div className="relative">
@@ -280,6 +284,7 @@ export function ReclaimContent({
   const [filter, setFilter] = useState("All apps");
   const [query, setQuery] = useState("");
   const [weekOffset, setWeekOffset] = useState(0);
+  const [selectedDayIndex, setSelectedDayIndex] = useState<number | null>(null);
   const [report, setReport] = useState<UsageReport | null>(() => readUsageReport(0));
 
   const save = (next: Record<string, Setting>) => {
@@ -291,6 +296,12 @@ export function ReclaimContent({
   const refreshReport = (offset: number) => {
     setReport(readUsageReport(offset));
     setWeekOffset(offset);
+    setSelectedDayIndex(null);
+  };
+
+  /** Handle day selection from chart */
+  const handleDayChange = (dayIndex: number | null) => {
+    setSelectedDayIndex(dayIndex);
   };
 
   const data = report?.granted === true ? report : null;
@@ -311,6 +322,7 @@ export function ReclaimContent({
 
   const visibleIds = filterIds(filter);
   const breakdown = data ? dailyTotalsByCategory(data, visibleIds, categories) : null;
+  const allDailyTotals = data ? dailyTotals(data, visibleIds) : [];
   const shared = {
     opens: byCategory
       ? byCategory.Distracting + byCategory["Need Friction"] + byCategory.Useful
@@ -320,12 +332,13 @@ export function ReclaimContent({
     breakdown: (breakdown ?? { Distracting: [], "Need Friction": [], Useful: [] }) as Record<UsageCategory, number[]>,
     weekOffset,
     accessNeeded: report?.granted === false,
+    dailyTotals: allDailyTotals,
   };
   const app = apps.find((item) => item.id === selected);
   const setting = selected ? settings[selected] : null;
   const list = (
     <UsageList apps={apps} settings={settings} filter={filter} onFilter={setFilter}
-      query={query} onQuery={setQuery} onSelect={onSelect} onWeekChange={refreshReport} report={data}
+      query={query} onQuery={setQuery} onSelect={onSelect} onWeekChange={refreshReport} onDayChange={handleDayChange} report={data}
       usage={{ ...shared, totalMs: data ? todayTotal(data, visibleIds) : null, values: dailyTotals(data, visibleIds) }} />
   );
 
@@ -334,15 +347,31 @@ export function ReclaimContent({
       save({ ...settings, [app.id]: { ...setting, category } });
     };
     const row = data ? usageForApp(data, app.id) : null;
+    // Build per-app breakdown: only this app's usage in its category, zeros elsewhere
+    const appBreakdown = data && row
+      ? {
+          Distracting: row.dailyMs.map((ms, i) => setting.category === "Distracting" && ids.includes(app.id) ? ms : 0),
+          "Need Friction": row.dailyMs.map((ms, i) => setting.category === "Need Friction" && ids.includes(app.id) ? ms : 0),
+          Useful: row.dailyMs.map((ms, i) => setting.category === "Useful" && ids.includes(app.id) ? ms : 0),
+        }
+      : { Distracting: [], "Need Friction": [], Useful: [] };
     const detail = (
       <UsageDetail app={app} setting={setting}
         usage={{
-          ...shared,
           totalMs: data && row ? row.todayMs : null,
+          opens: data && row ? row.opens : null,
+          today: report?.today ?? "",
+          days: report?.days ?? [],
           values: row?.dailyMs ?? [],
+          breakdown: appBreakdown as Record<UsageCategory, number[]>,
+          weekOffset,
+          accessNeeded: report?.granted === false,
+          dailyTotals: row?.dailyMs ?? [],
         }}
         report={data}
         onWeekChange={refreshReport}
+        onDayChange={handleDayChange}
+        selectedDayIndex={selectedDayIndex}
         onCategory={setCategory}
         onLimit={(limit) => save({ ...settings, [app.id]: { ...setting, limit } })}
         onSetting={(patch) => save({ ...settings, [app.id]: { ...setting, ...patch } })} />
