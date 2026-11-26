@@ -81,7 +81,7 @@ const chipLabel = (category: Category) =>
   category === "Need Friction" ? "Others" : category === "Useful" ? "Productive" : category;
 
 function UsageList({
-  apps, settings, filter, onFilter, query, onQuery, onSelect, usage, report,
+  apps, settings, filter, onFilter, query, onQuery, onSelect, onWeekChange, usage, report,
 }: {
   apps: InstalledApp[];
   settings: Record<string, Setting>;
@@ -90,14 +90,23 @@ function UsageList({
   query: string;
   onQuery: (value: string) => void;
   onSelect: (id: string) => void;
+  onWeekChange: (offset: number) => void;
   usage: UsageViewData;
   report: UsageReport | null;
 }) {
-  const visible = useMemo(() => apps.filter((app) => {
-    const value = settings[app.id];
-    return value && (filter === "All apps" || filter === chipLabel(value.category)) &&
-      app.label.toLowerCase().includes(query.toLowerCase());
-  }), [apps, settings, filter, query]);
+  const visible = useMemo(() => {
+    const filtered = apps.filter((app) => {
+      const value = settings[app.id];
+      return value && (filter === "All apps" || filter === chipLabel(value.category)) &&
+        app.label.toLowerCase().includes(query.toLowerCase());
+    });
+    // Sort by today's usage time descending so the most-used apps appear first.
+    return filtered.sort((a, b) => {
+      const aMs = report ? usageForApp(report, a.id).todayMs : 0;
+      const bMs = report ? usageForApp(report, b.id).todayMs : 0;
+      return bMs - aMs;
+    });
+  }, [apps, settings, filter, query, report]);
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-4">
@@ -109,7 +118,7 @@ function UsageList({
           </button>
         ))}
       </div>
-      <UsageSummary usage={usage} variant="list" />
+      <UsageSummary usage={usage} variant="list" onWeekChange={onWeekChange} />
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant" />
         <input value={query} onChange={(event) => onQuery(event.target.value)} placeholder="Search apps" aria-label="Search apps"
@@ -301,7 +310,7 @@ export function ReclaimContent({
   const setting = selected ? settings[selected] : null;
   const list = (
     <UsageList apps={apps} settings={settings} filter={filter} onFilter={setFilter}
-      query={query} onQuery={setQuery} onSelect={onSelect} report={data}
+      query={query} onQuery={setQuery} onSelect={onSelect} onWeekChange={refreshReport} report={data}
       usage={{ ...shared, totalMs: data ? todayTotal(data, ids) : null, values: dailyTotals(data, ids) }} />
   );
 

@@ -762,6 +762,12 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > **Gates:** `npx next build` compiled successfully. Production API already live at 1.5.6; new headers take effect on next Vercel deployment.
 
+> ### 2026-11-26 — Reclaim fixes: app list sorting + week navigation buttons
+>
+> Owner reported two remaining issues from the Reclaim redesign: (1) the app list was not sorted, showing apps in arbitrary order; (2) the left/right week navigation buttons next to the screen time chart did not navigate. Fixed both in `reclaim-content.tsx`. For sorting: the `UsageList` `visible` memo now sorts filtered apps by today's usage time descending (`usageForApp(report, id).todayMs`), so the most-used apps appear first. For navigation: the list view's `UsageSummary` was missing the `onWeekChange` prop — added `onWeekChange` to `UsageList`'s props, wired it through to `UsageSummary`, and passed `refreshReport` from `ReclaimContent`. The detail view already had this wired correctly. TypeScript clean.
+>
+> **Gates:** `npx tsc --noEmit` 0 errors. Build pending. Device check needed to confirm sorting and week navigation work on the phone.
+
 ### 2026-11-26 — Release 1.5.5 / code 21: APK rebuilt and update message written
 
 Rebuilt the debug APK from a clean Gradle 8.4 / JBR-17 `clean assembleDebug` and copied it to `public/downloads/odyssey-latest.apk` (9,062,121 bytes). The in-app update message is `version.json` -> `/api/app-version` -> `AppUpdateModal`; its three bullets now describe the app-list fix, the honest permission prompts and the reel-count fixes in owner-readable words. Corrected the modal's stale "~11.8 MB" label to "~9 MB" to match the artifact. Merged manifest confirms versionCode 21 / versionName 1.5.5 and the `<queries>` block; the live API returns the new changelog.
