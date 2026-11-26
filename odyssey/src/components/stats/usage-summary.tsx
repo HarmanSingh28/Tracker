@@ -10,16 +10,31 @@ import {
   type UsageCategory,
 } from "@/lib/utils/android-bridge";
 
-const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
+/** Weekday initials in Monday-first order to match the chart's left-to-right layout. */
+const WEEKDAYS_MON = ["M", "T", "W", "T", "F", "S", "S"];
 const FALLBACK_DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 
-/** `YYYY-MM-DD` from the bridge -> local weekday initial, not a device-time read. */
+/** Today's date as `YYYY-MM-DD` in local time, for future-day detection. */
+function todayIso(): string {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+/** `YYYY-MM-DD` from the bridge -> local weekday initial (Mon-first), or empty for future days. */
 function dayLabels(days: string[]): string[] {
   if (days.length !== 7) return FALLBACK_DAYS;
+  const today = todayIso();
   return days.map((date) => {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
-    if (!match) return "?";
-    return WEEKDAYS[new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).getDay()];
+    if (!match) return "";
+    // Future days render empty — no data, no navigation target.
+    if (date > today) return "";
+    // getDay() is 0=Sunday; shift so Monday=0 to index WEEKDAYS_MON.
+    const dow = (new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).getDay() + 6) % 7;
+    return WEEKDAYS_MON[dow];
   });
 }
 
