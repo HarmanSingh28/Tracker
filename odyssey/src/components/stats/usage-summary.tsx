@@ -67,7 +67,7 @@ function StackedBar({
   onClick,
   hasData,
   index,
-  isVibrant,
+  isHovered,
 }: {
   breakdown: Record<UsageCategory, number>;
   height: number;
@@ -75,7 +75,7 @@ function StackedBar({
   onClick?: (index: number) => void;
   hasData?: boolean;
   index?: number;
-  isVibrant?: boolean;
+  isHovered?: boolean;
 }) {
   const total = STACK_ORDER.reduce((sum, cat) => sum + (breakdown[cat] ?? 0), 0);
   const effectiveHasData = hasData ?? (total > 0);
@@ -84,8 +84,8 @@ function StackedBar({
   }
   /** Pre-compute segment geometry without mutation. */
   interface Segment { cat: UsageCategory; bottomPct: number; segmentH: number; }
-  /** Choose vibrant or muted palette based on selection state. */
-  const palette = isVibrant ? CATEGORY_COLORS : CATEGORY_COLORS_MUTED;
+  /** Always use vibrant category colors for better visual clarity. */
+  const palette = CATEGORY_COLORS;
   const segments = STACK_ORDER.reduce<Segment[]>((acc, cat) => {
     const value = breakdown[cat] ?? 0;
     if (value <= 0) return acc;
@@ -110,8 +110,8 @@ function StackedBar({
     <button
       type="button"
       onClick={() => onClick?.(index ?? 0)}
-      className={`relative w-4 rounded-t-sm overflow-hidden cursor-pointer ${
-        isSelected ? "ring-1 ring-primary" : ""
+      className={`relative w-4 rounded-t-sm overflow-hidden cursor-pointer transition-transform duration-200 ${
+        isSelected || isHovered ? "scale-y-105" : "scale-y-100"
       } ${!effectiveHasData ? "opacity-30 cursor-default" : ""}`}
       style={{ height }}
       aria-label={`${formatUsageDuration(total)} total`}
@@ -157,9 +157,6 @@ function DayLabelButton({
       } ${!hasData ? "opacity-30 cursor-default" : ""}`}
     >
       <span className="text-[10px] font-mono">{label}</span>
-      {isToday && !isSelected && (
-        <span className="w-1 h-1 rounded-full bg-primary" />
-      )}
     </button>
   );
 }
@@ -170,11 +167,16 @@ interface UsageChartProps {
   tall: boolean;
   onWeekChange?: (offset: number) => void;
   weekOffset: number;
+  onDayChange?: (dayIndex: number | null) => void;
+  selectedDayIndex?: number | null;
+  dailyTotals: number[];
 }
 
-function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset }: UsageChartProps) {
+function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset, onDayChange, selectedDayIndex, dailyTotals }: UsageChartProps) {
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [hoveredDay, setHoveredDay] = useState<number | null>(null);
+  // Use provided selectedDayIndex if available, otherwise use local state
+  const effectiveSelectedDay = selectedDayIndex !== undefined && selectedDayIndex !== null ? selectedDayIndex : selectedDay;
 
   const max = Math.max(
     0,
@@ -187,9 +189,24 @@ function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset }: UsageCh
   const today = todayIso();
   const todayIndex = days.findIndex((d) => d === today);
 
-  // Exactly 3 labels: max, half, zero -- all in hours only.
+  // Helper: find the lowest "nice" number (round number) greater than the given value.
+  // Returns a round hour value like 1h, 2h, 3h, 4h, 6h, 8h, 12h, 24h, etc.
+  const niceMaxLabel = (maxMs: number): string => {
+    if (maxMs <= 0) return "0h";
+    // Convert to hours
+    const maxHours = maxMs / (1000 * 60 * 60);
+    // Find a round number greater than maxHours
+    const step = Math.pow(10, Math.floor(Math.log10(maxHours)));
+    const normalized = maxHours / step;
+    let nice = step * (normalized <= 1.5 ? 2 : normalized <= 2.5 ? 3 : normalized <= 5 ? 6 : 10);
+    // Ensure it's strictly greater
+    if (nice <= maxHours) nice *= 2;
+    return `${Math.round(nice)}h`;
+  };
+
+  // Exactly 3 labels: max (nice), half, zero -- all in hours only.
   const labels = max > 0
-    ? [hoursLabel(max), hoursLabel(max / 2), "0h"]
+    ? [niceMaxLabel(max), hoursLabel(max / 2), "0h"]
     : ["0h", "0h", "0h"];
 
   return (
@@ -228,34 +245,47 @@ function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset }: UsageCh
         {dayLabelsList.map((day, index) => {
           const hasData = breakdown.Distracting[index] + breakdown["Need Friction"][index] + breakdown.Useful[index] > 0;
           const isToday = days[index] === today;
-          const isSelected = selectedDay === index;
+          const isSelected = effectiveSelectedDay === index;
           const isHovered = hoveredDay === index;
 
           return (
             <div key={index} className="flex flex-col items-center gap-1.5">
-              <StackedBar
-                breakdown={Object.fromEntries(
-                  STACK_ORDER.map((cat) => [cat, breakdown[cat][index] ?? 0])
-                ) as Record<UsageCategory, number>}
-                height={
-                  max > 0
-                    ? Math.max(4, Math.round(((STACK_ORDER.reduce((s, c) => s + (breakdown[c][index] ?? 0), 0) / max) * height)))
-                    : 4
-                }
-                isSelected={isSelected || isHovered}
-                isVibrant={isSelected || isHovered}
-                hasData={hasData}
-                index={index}
-                onClick={(idx) => setSelectedDay(selectedDay === idx ? null : idx)}
-              />
-              <DayLabelButton
-                label={day}
-                index={index}
-                isSelected={isSelected}
-                isToday={isToday}
-                hasData={hasData}
-                onClick={(idx) => setSelectedDay(selectedDay === idx ? null : idx)}
-              />
+              <div
+                className="flex flex-col items-center gap-1.5"
+                onMouseEnter={() => setHoveredDay(index)}
+                onMouseLeave={() => setHoveredDay(null)}
+              >
+                <StackedBar
+                  breakdown={Object.fromEntries(
+                    STACK_ORDER.map((cat) => [cat, breakdown[cat][index] ?? 0])
+                  ) as Record<UsageCategory, number>}
+                  height={
+                    max > 0
+                      ? Math.max(4, Math.round(((STACK_ORDER.reduce((s, c) => s + (breakdown[c][index] ?? 0), 0) / max) * height)))
+                      : 4
+                  }
+                  isSelected={isSelected}
+                  hasData={hasData}
+                  index={index}
+                  onClick={(idx) => {
+                    const newSelected = selectedDay === idx ? null : idx;
+                    setSelectedDay(newSelected);
+                    onDayChange?.(newSelected);
+                  }}
+                />
+                <DayLabelButton
+                  label={day}
+                  index={index}
+                  isSelected={isSelected}
+                  isToday={isToday}
+                  hasData={hasData}
+                  onClick={(idx) => {
+                    const newSelected = selectedDay === idx ? null : idx;
+                    setSelectedDay(newSelected);
+                    onDayChange?.(newSelected);
+                  }}
+                />
+              </div>
             </div>
           );
         })}
@@ -280,6 +310,7 @@ export interface UsageViewData {
   breakdown: Record<UsageCategory, number[]>;
   weekOffset: number;
   accessNeeded: boolean;
+  dailyTotals?: number[];
 }
 
 /** A button that opens Android Usage Access settings when usage data is not yet available. */
@@ -312,7 +343,7 @@ function categoryTotals(
   return totals;
 }
 
-/** A category breakdown chip: color circle, bold time, category label. */
+/** A category breakdown chip: time (top), category (bottom), circle centered right. */
 function CategoryChip({
   category,
   total,
@@ -320,14 +351,17 @@ function CategoryChip({
   category: UsageCategory;
   total: number;
 }) {
+  const displayName = LEGEND.find((l) => l.category === category)?.label ?? category;
   return (
-    <div className="flex flex-col items-center gap-1.5">
-      <span className={`w-3 h-3 rounded-full ${CATEGORY_COLORS[category]}`} />
-      <span className="text-xs font-bold tabular-nums text-on-surface">
-        {formatUsageDuration(total)}
-      </span>
+    <div className="flex flex-col items-center gap-1">
+      <div className="flex items-center gap-1">
+        <span className="text-xs font-bold tabular-nums text-on-surface">
+          {formatUsageDuration(total)}
+        </span>
+        <span className={`w-3 h-3 rounded-full ${CATEGORY_COLORS[category]}`} />
+      </div>
       <span className="text-[10px] text-on-surface-variant">
-        {LEGEND.find((l) => l.category === category)?.label ?? category}
+        {displayName}
       </span>
     </div>
   );
@@ -337,13 +371,23 @@ export function UsageSummary({
   usage,
   variant,
   onWeekChange,
+  onDayChange,
+  selectedDayIndex,
+  dailyTotals,
 }: {
   usage: UsageViewData;
   variant: "list" | "detail";
   onWeekChange?: (offset: number) => void;
+  onDayChange?: (dayIndex: number | null) => void;
+  selectedDayIndex?: number | null;
+  dailyTotals?: number[];
 }) {
   const { totalMs, today, days, breakdown, weekOffset, accessNeeded } = usage;
-  const total = formatUsageDuration(totalMs);
+  // If selected day is set and dailyTotals provided, use that day's total
+  const totalMsForDisplay = (selectedDayIndex !== null && selectedDayIndex !== undefined && dailyTotals && dailyTotals.length > 0 && dailyTotals[selectedDayIndex] !== undefined)
+    ? (dailyTotals[selectedDayIndex] ?? totalMs)
+    : totalMs;
+  const total = formatUsageDuration(totalMsForDisplay);
   const date = today ? `Today, ${formatTodayLabel(today)}` : "Today";
   const accessLine = accessNeeded ? (
     <>
@@ -354,7 +398,14 @@ export function UsageSummary({
     </>
   ) : null;
 
-  const categorySums = categoryTotals(breakdown);
+  // Calculate category totals for the selected day or all weeks
+  const categorySums = selectedDayIndex !== null && selectedDayIndex !== undefined && dailyTotals && dailyTotals.length > 0
+    ? {
+        Distracting: breakdown.Distracting[selectedDayIndex] ?? 0,
+        "Need Friction": breakdown["Need Friction"][selectedDayIndex] ?? 0,
+        Useful: breakdown.Useful[selectedDayIndex] ?? 0,
+      }
+    : categoryTotals(breakdown);
 
   if (variant === "detail") {
     return (
@@ -371,6 +422,9 @@ export function UsageSummary({
             tall
             onWeekChange={onWeekChange}
             weekOffset={weekOffset}
+            onDayChange={onDayChange}
+            selectedDayIndex={selectedDayIndex}
+            dailyTotals={dailyTotals ?? []}
           />
         </section>
         <div className="flex items-center justify-center gap-6 pt-2">
@@ -395,6 +449,9 @@ export function UsageSummary({
         tall={false}
         onWeekChange={onWeekChange}
         weekOffset={weekOffset}
+        onDayChange={onDayChange}
+        selectedDayIndex={selectedDayIndex}
+        dailyTotals={dailyTotals ?? []}
       />
       <div className="flex items-center justify-center gap-6 pt-2">
         {LEGEND.map(({ label: _label, category }) => (
