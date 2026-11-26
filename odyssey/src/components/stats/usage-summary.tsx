@@ -84,8 +84,8 @@ function StackedBar({
   }
   /** Pre-compute segment geometry without mutation. */
   interface Segment { cat: UsageCategory; bottomPct: number; segmentH: number; }
-  /** Always use vibrant category colors for better visual clarity. */
-  const palette = CATEGORY_COLORS;
+  /** Use vibrant colors when selected/hovered, muted (gray) colors otherwise. */
+  const palette = (isSelected || isHovered) ? CATEGORY_COLORS : CATEGORY_COLORS_MUTED;
   const segments = STACK_ORDER.reduce<Segment[]>((acc, cat) => {
     const value = breakdown[cat] ?? 0;
     if (value <= 0) return acc;
@@ -211,28 +211,6 @@ function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset, onDayChan
 
   return (
     <div className={`relative ${tall ? "h-36" : "h-28"}`} aria-label="Usage chart for the past 7 days">
-      {onWeekChange && (
-        <>
-          <button
-            type="button"
-            onClick={() => onWeekChange(weekOffset - 1)}
-            disabled={weekOffset <= 0}
-            aria-label="Previous week"
-            className="absolute left-2 top-2 p-1.5 rounded-full bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onWeekChange(weekOffset + 1)}
-            disabled={weekOffset >= 3}
-            aria-label="Next week"
-            className="absolute right-2 top-2 p-1.5 rounded-full bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </>
-      )}
       <div className="absolute inset-0 flex flex-col justify-between pb-6">
         {labels.map((label, index) => (
           <div key={index} className="flex items-center gap-2">
@@ -241,6 +219,28 @@ function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset, onDayChan
           </div>
         ))}
       </div>
+      {onWeekChange && (
+        <>
+          <button
+            type="button"
+            onClick={() => onWeekChange(weekOffset - 1)}
+            disabled={weekOffset <= 0}
+            aria-label="Previous week"
+            className="absolute left-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onWeekChange(weekOffset + 1)}
+            disabled={weekOffset >= 3}
+            aria-label="Next week"
+            className="absolute right-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </>
+      )}
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between pl-8 pr-1">
         {dayLabelsList.map((day, index) => {
           const hasData = breakdown.Distracting[index] + breakdown["Need Friction"][index] + breakdown.Useful[index] > 0;
