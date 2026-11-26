@@ -294,10 +294,10 @@ export function JourneyContent() {
 
         <div className="relative z-10 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono font-bold text-primary px-3 py-1 rounded-full bg-primary/15 border border-primary/30">
+            <span className="text-xs font-mono font-bold text-primary px-3 py-1 rounded-md bg-primary/15 border border-primary/30">
               Day {activeDay} Active
             </span>
-            <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold ${isDaysDoneActive(daysComplied) ? "bg-surface-container-high text-amber-400" : "bg-surface-container text-on-surface-variant/70"}`}>
+            <div className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono font-bold ${isDaysDoneActive(daysComplied) ? "bg-surface-container-high text-amber-400" : "bg-surface-container text-on-surface-variant/70"}`}>
               <Flame className="w-3.5 h-3.5" />
               <span>{getDaysDoneLabel(daysComplied, "long") || "No days done yet"}</span>
             </div>
@@ -404,7 +404,7 @@ export function JourneyContent() {
           </div>
         ) : (
           <div className="pb-4 flex flex-col items-center z-10 animate-in fade-in duration-200">
-            <span className="px-3.5 py-1 rounded-full bg-surface-container-low border border-outline/15 text-[11px] font-mono text-on-surface-variant flex items-center gap-1.5 shadow-sm">
+            <span className="px-3.5 py-1 rounded-md bg-surface-container-low border border-outline/15 text-[11px] font-mono text-on-surface-variant flex items-center gap-1.5 shadow-sm">
               <span>🚀</span>
               <span>Journey Origin • Day 1</span>
             </span>
@@ -584,7 +584,7 @@ export function JourneyContent() {
             <Zap className="w-4 h-4 fill-primary shrink-0" />
           </div>
           <span className="tracking-wide">Go to Today</span>
-          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-primary/20 text-primary font-bold">
+          <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-primary/20 text-primary font-bold">
             Day {activeDay}
           </span>
         </button>

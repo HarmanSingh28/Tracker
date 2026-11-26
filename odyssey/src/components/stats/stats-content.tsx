@@ -441,7 +441,7 @@ export function StatsContent() {
       {/* Title */}
       <div className="pt-1 flex items-center justify-between">
         <h2 className="text-xl font-bold tracking-tight text-on-surface">Analytics &amp; Stats</h2>
-        <span className="text-xs font-mono font-semibold text-primary px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20">
+        <span className="text-xs font-mono font-semibold text-primary px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20">
           Rank {rankInfo.division}
         </span>
       </div>
@@ -662,7 +662,7 @@ export function StatsContent() {
             {/* Status Pill */}
             <div>
               <span
-                className={`inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold border ${
+                className={`inline-block px-2.5 py-1 rounded-md text-xs font-mono font-bold border ${
                   popupDayStats.status === "fully_completed"
                     ? "bg-journey-completed/20 text-journey-completed border-journey-completed/40 shadow-[0_0_10px_var(--journey-completed)]/30"
                     : popupDayStats.status === "planned_unreviewed"

@@ -543,7 +543,7 @@ export function HabitTemplateLibrary({
                 setArmAddAll(false);
               }}
               placeholder="Search templates (e.g. hydration, deep work, sleep)..."
-              className="w-full pl-10 pr-12 py-2.5 rounded-2xl bg-surface-container-high/80 text-xs font-medium text-on-surface placeholder:text-on-surface-variant/40 border border-outline/15 focus:outline-none focus:border-primary transition-all shadow-xs"
+              className="w-full pl-10 pr-12 py-2.5 rounded-lg bg-surface-container-high/80 text-xs font-medium text-on-surface placeholder:text-on-surface-variant/40 border border-outline/15 focus:outline-none focus:border-primary transition-all shadow-xs"
             />
             {searchQuery && (
               <button
@@ -572,7 +572,7 @@ export function HabitTemplateLibrary({
                 transform: `scale(${0.75 + 0.25 * plusIconOpacity})`,
                 pointerEvents: plusIconOpacity > 0.3 ? "auto" : "none",
               }}
-              className="w-10 h-10 rounded-2xl bg-primary text-on-primary hover:bg-primary/90 flex items-center justify-center shadow-md shadow-primary/25 cursor-pointer shrink-0 transition-transform duration-150 active:scale-95"
+              className="w-10 h-10 rounded-lg bg-primary text-on-primary hover:bg-primary/90 flex items-center justify-center shadow-md shadow-primary/25 cursor-pointer shrink-0 transition-transform duration-150 active:scale-95"
               title="Create Custom Habit"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
@@ -594,7 +594,7 @@ export function HabitTemplateLibrary({
                 key={p.id}
                 type="button"
                 onClick={() => handlePackChange(p.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                   selectedPack === p.id
                     ? "bg-primary text-on-primary font-bold shadow-xs"
                     : "bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline/10"

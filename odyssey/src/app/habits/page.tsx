@@ -951,7 +951,7 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
 
         <button
           onClick={() => setIsCreateModalOpen(true)}
-          className="flex items-center gap-1.5 bg-primary hover:bg-primary-container text-on-primary px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shadow-md shadow-primary/20 active:scale-95 cursor-pointer"
+          className="flex items-center gap-1.5 bg-primary hover:bg-primary-container text-on-primary px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-md shadow-primary/20 active:scale-95 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>New Habit</span>
@@ -1047,7 +1047,7 @@ const handleDragMove = useCallback((e: MouseEvent | TouchEvent) => {
             <button
               type="button"
               onClick={() => setSelectedDate(todayStr)}
-              className="text-[10px] font-mono font-bold text-primary bg-primary/10 hover:bg-primary/20 px-2 py-0.5 rounded-full transition-colors cursor-pointer"
+              className="text-[10px] font-mono font-bold text-primary bg-primary/10 hover:bg-primary/20 px-2 py-0.5 rounded-md transition-colors cursor-pointer"
             >
               Today
             </button>
@@ -1496,7 +1496,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-primary text-on-primary px-4 py-2 rounded-full font-mono text-xs font-bold shadow-lg shadow-primary/25 animate-in fade-in zoom-in duration-200">
+        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-primary text-on-primary px-4 py-2 rounded-lg font-mono text-xs font-bold shadow-lg shadow-primary/25 animate-in fade-in zoom-in duration-200">
           {toastMsg}
         </div>
       )}

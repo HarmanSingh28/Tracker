@@ -80,7 +80,7 @@ export function Header() {
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Days done */}
             <div
-              className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high border border-outline/10 text-amber-400"
+              className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-container-high border border-outline/10 text-amber-400"
               title={`Days done: ${daysComplied}`}
             >
               <Flame className="w-3 h-3 text-amber-400 shrink-0" />

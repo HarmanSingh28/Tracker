@@ -1267,14 +1267,14 @@ export function PlannerContent() {
               <button
                 type="button"
                 onClick={declineFocusGuard}
-                className="px-4 py-2 rounded-full bg-surface-container-high text-on-surface text-xs font-bold cursor-pointer active:scale-95 transition-transform"
+                className="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface text-xs font-bold cursor-pointer active:scale-95 transition-transform"
               >
                 No thanks
               </button>
               <button
                 type="button"
                 onClick={enableFocusGuard}
-                className="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
+                className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
               >
                 Turn on
               </button>
@@ -1301,7 +1301,7 @@ export function PlannerContent() {
               <button
                 type="button"
                 onClick={startFocusGuard}
-                className="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
+                className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
               >
                 Start focus
               </button>

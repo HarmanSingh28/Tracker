@@ -183,7 +183,7 @@ export function FocusSetupSheet({
                 <p className="text-sm font-semibold text-on-surface">Breaks</p>
                 <p className="text-xs text-on-surface-variant">Rest periods between focus blocks</p>
               </div>
-              <div className="flex items-center gap-1 bg-surface-container-lowest rounded-full p-1">
+              <div className="flex items-center gap-1 bg-surface-container-lowest rounded-lg p-1">
                 <button
                   type="button"
                   aria-label="Decrease intervals"
@@ -211,7 +211,7 @@ export function FocusSetupSheet({
                   key={length}
                   type="button"
                   onClick={() => setDraft({ ...draft, breakMin: length })}
-                  className={`px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap cursor-pointer transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs whitespace-nowrap cursor-pointer transition-colors ${
                     draft.breakMin === length
                       ? "bg-primary text-on-primary font-semibold"
                       : "bg-surface-container-lowest text-on-surface-variant hover:text-on-surface"

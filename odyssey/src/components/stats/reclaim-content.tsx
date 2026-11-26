@@ -119,7 +119,7 @@ function UsageList({
       <div className="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
         {["All apps", "Distracting", "Productive", "Others"].map((item) => (
           <button key={item} type="button" onClick={() => onFilter(item)} aria-pressed={filter === item}
-            className={`shrink-0 px-3 py-1.5 rounded-full text-xs cursor-pointer ${filter === item ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface-variant"}`}>
+            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer ${filter === item ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface-variant"}`}>
             {item}
           </button>
         ))}
@@ -128,7 +128,7 @@ function UsageList({
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant" />
         <input value={query} onChange={(event) => onQuery(event.target.value)} placeholder="Search apps" aria-label="Search apps"
-          className="w-full rounded-xl bg-surface-container-lowest border border-outline/10 py-3 pl-10 pr-4 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none" />
+          className="w-full rounded-lg bg-surface-container-lowest border border-outline/10 py-3 pl-10 pr-4 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none" />
       </div>
       <div className="space-y-2">
         {visible.map((app) => {
@@ -223,7 +223,7 @@ function UsageDetail({
               <p className="text-[11px] text-on-surface-variant">Daily limit</p>
               <p className="text-sm font-bold tabular-nums text-on-surface">{formatLimit(setting.limit)}</p>
             </div>
-            <button type="button" onClick={() => setLimitOpen(true)} aria-label={`Edit daily limit for ${app.label}`} className="px-3 py-1.5 rounded-full bg-surface-container text-primary text-xs font-semibold cursor-pointer">
+            <button type="button" onClick={() => setLimitOpen(true)} aria-label={`Edit daily limit for ${app.label}`} className="px-3 py-1.5 rounded-lg bg-surface-container text-primary text-xs font-semibold cursor-pointer">
               Edit
             </button>
           </div>

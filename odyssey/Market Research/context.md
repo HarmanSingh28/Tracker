@@ -1376,6 +1376,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-26 - Reclaim manage app page now shows per-app usage graph: when viewing a specific app, the chart displays only that app's usage data instead of all apps combined, with category chips reflecting only this app's time breakdown
 - 2026-11-26 - Squashed all remaining rounded-3xl (24px semicircle) to rounded-2xl (16px slight round) across profile page sections, app-update-modal, local-data-trust-badge, permission-education, feedback-modal, daily-target-modal, archived-habits-card, journey-content, evening-reminder-modal, reclaim-settings-card
 - 2026-11-26 - Reclaim chart navigation arrows repositioned to left/right borders (centered vertically with chart) inspired by reference design; non-selected bars now render in muted gray colors while selected/hovered bars show vibrant category colors for clear visual distinction
+- 2026-11-26 - Final rounded-3xl to rounded-2xl squashed updates across focus, habits, planner, schedule, and stats components for consistent 16px border-radius throughout the app
 
 ---
 

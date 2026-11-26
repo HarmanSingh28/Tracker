@@ -145,7 +145,7 @@ export default function ProfilePage() {
                 <h2 className="text-lg sm:text-xl font-bold text-on-surface truncate">
                   {user?.displayName || "Traveler"}
                 </h2>
-                <span className="text-[10.5px] font-mono px-2 py-0.5 rounded-full bg-secondary/15 text-secondary border border-secondary/25 font-bold">
+                <span className="text-[10.5px] font-mono px-2 py-0.5 rounded-md bg-secondary/15 text-secondary border border-secondary/25 font-bold">
                   {rankInfo.division} Tier
                 </span>
               </div>
@@ -345,7 +345,7 @@ export default function ProfilePage() {
             {(user?.unlockedBadges || ["Newbie Scribe"]).map((badge) => (
               <div
                 key={badge}
-                className="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface text-xs font-semibold border border-outline/20 flex items-center gap-1.5 shadow-xs"
+                className="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold border border-outline/20 flex items-center gap-1.5 shadow-xs"
               >
                 <span>🎖️</span>
                 <span>{badge}</span>

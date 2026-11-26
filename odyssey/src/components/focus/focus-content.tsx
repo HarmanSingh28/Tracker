@@ -364,11 +364,11 @@ export function FocusContent() {
             <button
               type="button"
               onClick={startAt === null ? resume : pause}
-              className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+              className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
             >
               {startAt === null ? "Resume focus" : "Pause focus"}
             </button>
-            <button type="button" onClick={stop} className="flex-1 h-12 rounded-full bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
+            <button type="button" onClick={stop} className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
               Stop session
             </button>
           </div>

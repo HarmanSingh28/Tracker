@@ -145,7 +145,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
                   className="w-full h-full object-cover rounded-full bg-surface-container-lowest"
                 />
               </div>
-              <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-surface-container-lowest text-primary border border-primary/30 shadow">
+              <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-surface-container-lowest text-primary border border-primary/30 shadow">
                 {rankInfo.badge}
               </span>
             </div>
@@ -296,7 +296,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 font-semibold">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 font-semibold">
               Live OTA Ready
             </span>
           </div>

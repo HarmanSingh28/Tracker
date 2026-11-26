@@ -65,7 +65,7 @@ export function FocusCompleteModal({
         <div className="w-full rounded-2xl bg-surface-container-low p-4 text-sm text-on-surface-variant text-center">
           <span className="font-bold text-on-surface">{minutes}m</span> of focused time added to your day.
         </div>
-        <button type="button" onClick={onClose} className="mt-5 w-full h-11 rounded-full bg-primary text-on-primary font-bold text-sm cursor-pointer">
+        <button type="button" onClick={onClose} className="mt-5 w-full h-11 rounded-lg bg-primary text-on-primary font-bold text-sm cursor-pointer">
           Done
         </button>
       </div>

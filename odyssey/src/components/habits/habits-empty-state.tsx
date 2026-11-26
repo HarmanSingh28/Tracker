@@ -64,7 +64,7 @@ export function HabitsEmptyState({ onAddFirst }: HabitsEmptyStateProps) {
       <button
         type="button"
         onClick={onAddFirst}
-        className="py-2.5 px-5 rounded-full bg-primary text-on-primary text-xs font-bold cursor-pointer transition-opacity hover:opacity-90 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="py-2.5 px-5 rounded-lg bg-primary text-on-primary text-xs font-bold cursor-pointer transition-opacity hover:opacity-90 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Add your first habit
       </button>

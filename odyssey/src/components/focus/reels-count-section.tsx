@@ -83,7 +83,7 @@ function NudgeCard({ today, onDismiss }: { today: string; onDismiss: () => void 
       <p className="text-xs font-semibold text-on-surface leading-snug text-center">
         You&apos;ve hit your reel limit for today. That&apos;s okay - you saw what you needed.
       </p>
-      <button type="button" onClick={dismiss} className="mx-auto text-xs font-bold text-primary cursor-pointer px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container">
+      <button type="button" onClick={dismiss} className="mx-auto text-xs font-bold text-primary cursor-pointer px-3 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container">
         Done for today
       </button>
     </div>

@@ -1683,7 +1683,7 @@ export function DayScheduleContent() {
               <button
                 type="button"
                 onClick={handleAutoFillSleep}
-                className="px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-semibold flex items-center gap-1 hover:bg-indigo-500/25 active:scale-95 transition-all cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-semibold flex items-center gap-1 hover:bg-indigo-500/25 active:scale-95 transition-all cursor-pointer"
               >
                 <Moon size={12} className="text-indigo-400" />
                 <span>Auto-fill Sleep</span>
@@ -1795,7 +1795,7 @@ export function DayScheduleContent() {
                   onClick={() => {
                     void handleUndoResize();
                   }}
-                  className="shrink-0 px-3 py-1 rounded-full bg-error/15 border border-error/30 text-error text-xs font-bold cursor-pointer active:scale-95 transition-all"
+                  className="shrink-0 px-3 py-1 rounded-lg bg-error/15 border border-error/30 text-error text-xs font-bold cursor-pointer active:scale-95 transition-all"
                 >
                   Undo
                 </button>

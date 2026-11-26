@@ -63,7 +63,7 @@ export function FocusProgress({
         <button
           type="button"
           onClick={onEditGoal}
-          className="px-3 py-1.5 rounded-full bg-surface-container text-primary text-[11px] font-semibold cursor-pointer"
+          className="px-3 py-1.5 rounded-lg bg-surface-container text-primary text-[11px] font-semibold cursor-pointer"
         >
           Edit goal
         </button>

@@ -61,7 +61,7 @@ export function ColorPicker({
         <button
           type="button"
           onClick={() => onChange("")}
-          className={`px-3 py-1 rounded-full text-xs border ${value === "" ? "bg-primary/15 border-primary/40 text-primary" : "bg-surface-container border-outline/10 text-on-surface-variant"}`}
+          className={`px-3 py-1 rounded-lg text-xs border ${value === "" ? "bg-primary/15 border-primary/40 text-primary" : "bg-surface-container border-outline/10 text-on-surface-variant"}`}
         >
           Auto
         </button>

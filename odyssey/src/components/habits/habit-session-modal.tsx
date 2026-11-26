@@ -484,7 +484,7 @@ export function HabitSessionModal({
                 <button
                   type="button"
                   onClick={onRequestEdit}
-                  className="h-9 px-3 rounded-full bg-surface-container-high flex items-center gap-1.5 text-xs font-bold text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+                  className="h-9 px-3 rounded-lg bg-surface-container-high flex items-center gap-1.5 text-xs font-bold text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
                   title="Edit this habit"
                 >
                   <Pencil className="w-3.5 h-3.5" />
@@ -634,7 +634,7 @@ export function HabitSessionModal({
               <button
                 type="button"
                 onClick={onRequestEdit}
-                className="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-bold cursor-pointer active:scale-95 transition-transform"
+                className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold cursor-pointer active:scale-95 transition-transform"
               >
                 Set a target
               </button>

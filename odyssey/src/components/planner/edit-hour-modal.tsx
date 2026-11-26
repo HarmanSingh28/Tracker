@@ -194,7 +194,7 @@ export function EditHourModal({
           <div className="w-full flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-bold tracking-tight text-on-surface">Plan Time Slot</h2>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-secondary text-xs font-mono font-semibold border border-outline/10">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-surface-container-lowest text-secondary text-xs font-mono font-semibold border border-outline/10">
                 <Clock className="w-3 h-3" />
                 <span>{startTimeStr} → {endTimeStr}</span>
               </div>
@@ -235,7 +235,7 @@ export function EditHourModal({
                     key={cat.id}
                     type="button"
                     onClick={() => setCategory(cat.id)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
                       isSelected
                         ? `${cat.activeBg} shadow-sm`
                         : "bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline/10"

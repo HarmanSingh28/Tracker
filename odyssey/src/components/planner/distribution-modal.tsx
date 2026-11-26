@@ -244,7 +244,7 @@ export function DistributionModal({
                       <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${item.badge}`}>
                         <IconComp className="w-4 h-4" />
                       </div>
-                      <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${item.badge}`}>
+                      <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border ${item.badge}`}>
                         {item.hours}h
                       </span>
                     </div>

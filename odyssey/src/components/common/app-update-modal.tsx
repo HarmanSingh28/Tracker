@@ -111,7 +111,7 @@ export function AppUpdateModal() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30 font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary/20 text-primary border border-primary/30 font-semibold">
                   Update Ready
                 </span>
                 <span className="text-[10px] font-mono text-on-surface-variant">
