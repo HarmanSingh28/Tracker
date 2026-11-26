@@ -62,6 +62,11 @@ const config: Config = {
         "journey-node-completed-border": "var(--journey-node-completed-border)",
         tertiary: "var(--tertiary)",
 
+        // Category muted tones — desaturated greys per category for unselected bars
+        "category-distracting-muted": "var(--category-distracting-muted)",
+        "category-friction-muted": "var(--category-friction-muted)",
+        "category-useful-muted": "var(--category-useful-muted)",
+
         // M11 -- time-period accents. Tokens only: the hex lives in globals.css
         // and nothing here or in a component may contain a raw colour value.
         // `--period-night` is deliberately absent -- see the note in globals.css.

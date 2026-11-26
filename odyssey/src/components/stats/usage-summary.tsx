@@ -48,6 +48,13 @@ const CATEGORY_COLORS: Record<UsageCategory, string> = {
   "Useful": "bg-[var(--category-useful)]",
 };
 
+/** Muted/desaturated greys per category — used for bars that are not selected. */
+const CATEGORY_COLORS_MUTED: Record<UsageCategory, string> = {
+  "Distracting": "bg-[var(--category-distracting-muted)]",
+  "Need Friction": "bg-[var(--category-friction-muted)]",
+  "Useful": "bg-[var(--category-useful-muted)]",
+};
+
 /**
  * A single stacked bar for one day. Segments are drawn bottom-to-top in
  * {@link STACK_ORDER}. Empty categories are skipped so the bar never shows
@@ -60,6 +67,7 @@ function StackedBar({
   onClick,
   hasData,
   index,
+  isVibrant,
 }: {
   breakdown: Record<UsageCategory, number>;
   height: number;
@@ -67,6 +75,7 @@ function StackedBar({
   onClick?: (index: number) => void;
   hasData?: boolean;
   index?: number;
+  isVibrant?: boolean;
 }) {
   const total = STACK_ORDER.reduce((sum, cat) => sum + (breakdown[cat] ?? 0), 0);
   const effectiveHasData = hasData ?? (total > 0);
@@ -75,6 +84,8 @@ function StackedBar({
   }
   /** Pre-compute segment geometry without mutation. */
   interface Segment { cat: UsageCategory; bottomPct: number; segmentH: number; }
+  /** Choose vibrant or muted palette based on selection state. */
+  const palette = isVibrant ? CATEGORY_COLORS : CATEGORY_COLORS_MUTED;
   const segments = STACK_ORDER.reduce<Segment[]>((acc, cat) => {
     const value = breakdown[cat] ?? 0;
     if (value <= 0) return acc;
@@ -85,7 +96,7 @@ function StackedBar({
   }, []).map(({ cat, bottomPct, segmentH }) => (
     <div
       key={cat}
-      className={`${CATEGORY_COLORS[cat]} w-4 rounded-t-sm`}
+      className={`${palette[cat]} w-4 rounded-t-sm`}
       style={{
         height: `${segmentH}%`,
         position: "absolute",
@@ -208,6 +219,7 @@ function UsageChart({ breakdown, days, tall }: UsageChartProps) {
                     : 4
                 }
                 isSelected={isSelected || isHovered}
+                isVibrant={isSelected || isHovered}
                 hasData={hasData}
                 index={index}
                 onClick={(idx) => setSelectedDay(selectedDay === idx ? null : idx)}

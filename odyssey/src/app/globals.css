@@ -46,6 +46,9 @@
   --category-distracting: #C2410C;
   --category-friction: #D97706;
   --category-useful: #15803D;
+  --category-distracting-muted: #D1B4A8;
+  --category-friction-muted: #E5D0A0;
+  --category-useful-muted: #A0CDB5;
   --secondary: #7751A2;
   --on-secondary: #FFFFFF;
   --secondary-container: #E9DDF7;
@@ -171,6 +174,9 @@
   --category-distracting: #FB7185;
   --category-friction: #FBBF24;
   --category-useful: #4ADE80;
+  --category-distracting-muted: #7F3040;
+  --category-friction-muted: #856018;
+  --category-useful-muted: #1B5E3B;
   --secondary: #bdc2ff;
   --on-secondary: #131e8c;
   --secondary-container: #2f3aa3;
