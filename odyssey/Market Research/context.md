@@ -750,6 +750,12 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > **Gates:** typecheck EXIT 0, lint 0 errors on affected files, vitest usage.test.ts 28/28 pass, `npx next build` compiled successfully. Kotlin offline compile not re-run (no gradle wrapper in android/ dir). APK rebuild pending device check. Servers: none of mine running.
 
+> ### 2026-11-26 — Release 1.5.6 / code 22: APK rebuilt with Reclaim redesign
+>
+> Rebuilt the debug APK from Gradle 8.4 offline (`:app:assembleDebug --offline --no-daemon`) after the Reclaim redesign commit. Version bumped in `version.json` → `/api/app-version` → `AppUpdateModal`: versionCode 21→22, versionName 1.5.5→1.5.6, changelog adds two bullets describing the stacked category bars and 4-week history navigation. APK copied to `public/downloads/odyssey-latest.apk` (9,062,281 bytes). Merged manifest confirms versionCode 22 / versionName 1.5.6. Gradle wrapper jar was missing from the repo so the build used the cached Gradle 8.4 distribution from `~/.gradle/wrapper/dists`. Kotlin compile picked up the new `getUsageReport(weekOffset)` bridge method; 33 actionable tasks (6 executed, 27 up-to-date). **Device check pending** — phone needs to install 1.5.6 and confirm week navigation + stacked bars render correctly.
+>
+> **Gates:** Gradle 8.4 offline JBR-17 `:app:assembleDebug` BUILD SUCCESSFUL in 32s. Web gates already green from the feature commit (typecheck/lint/tests/build). Servers: no dev server of mine running, 3100/3001 free, 3000 untouched.
+
 ### 2026-11-26 — Release 1.5.5 / code 21: APK rebuilt and update message written
 
 Rebuilt the debug APK from a clean Gradle 8.4 / JBR-17 `clean assembleDebug` and copied it to `public/downloads/odyssey-latest.apk` (9,062,121 bytes). The in-app update message is `version.json` -> `/api/app-version` -> `AppUpdateModal`; its three bullets now describe the app-list fix, the honest permission prompts and the reel-count fixes in owner-readable words. Corrected the modal's stale "~11.8 MB" label to "~9 MB" to match the artifact. Merged manifest confirms versionCode 21 / versionName 1.5.5 and the `<queries>` block; the live API returns the new changelog.
@@ -1348,8 +1354,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-26 (Reclaim redesign session):** INT-1 redesign SHIPPED (see §9). Reclaim screen now has stacked category bars, week navigation (4 weeks back), category totals in legend, apps sorted by today's usage. `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
-- **HEAD:** upcoming commit — Reclaim screen redesign: Kotlin `getUsageReport(weekOffset)`, TS `dailyTotalsByCategory()`/`dayTotalFromCategories()`, stacked bars + week nav in usage-summary.tsx, 4 new tests, phase-8.md INT-1 status updated, context.md write-back. Working tree clean when committed. APK rebuild pending device check.
+- **2026-11-26 (Reclaim redesign + APK session):** INT-1 redesign SHIPPED (see §9). APK rebuilt to 1.5.6 / code 22 with stacked category bars + week nav. `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
+- **HEAD:** upcoming commit — Release 1.5.6 / code 22: version.json bump (21→22, 1.5.5→1.5.6), changelog adds stacked bars + 4-week nav bullets, APK rebuilt via Gradle 8.4 offline assembleDebug (BUILD SUCCESSFUL 32s), copied to public/downloads/odyssey-latest.apk (9,062,281 bytes), context.md write-back. Working tree clean when committed. Device check pending.
 - **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
   never touched). No Gradle daemon left (`--no-daemon`).
 - **Next feature:** `node scripts/plan.js next` -> `C5` (capacity/buffer warnings, PARTIAL). `P8F-8` (floating live-count bubble) stays `GATED` on the overlay policy; `XL16` waits on it. Each needs its own brief before code.
