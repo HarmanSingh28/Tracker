@@ -58,7 +58,7 @@ export function PermissionEducation({ onProceed, onDismiss }: PermissionEducatio
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="permission-panel-in w-full max-w-md rounded-3xl border border-outline/15 bg-surface-container p-5 space-y-4 shadow-2xl"
+        className="permission-panel-in w-full max-w-md rounded-2xl border border-outline/15 bg-surface-container p-5 space-y-4 shadow-2xl"
       >
         <div className="flex items-start gap-3">
           <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/35 text-primary flex items-center justify-center shrink-0">

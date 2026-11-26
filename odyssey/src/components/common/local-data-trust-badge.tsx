@@ -46,7 +46,7 @@ export function LocalDataTrustBadge({
       className={cn(
         "flex items-start gap-2.5 text-xs",
         variant === "card"
-          ? "rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm"
+          ? "rounded-2xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm"
           : "rounded-xl bg-surface-container p-2.5",
         className
       )}
