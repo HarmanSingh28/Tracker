@@ -1357,6 +1357,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-20 - BUG-27: four Stats KPI cards removed
 - 2026-11-24 - Owner changed XL16 from DECLINED to NOT BUILT via plan.js (no code; still waits on BP-1 and XL12). P8F-3 blockers checked: focus-minutes half reuses E7 and the goal editor, reels half waits on P8F-4 -> BP-1 -> P8F-5 ADR.
 - 2026-11-26 - APK rebuilt to 1.5.7 / code 23: version.json bumped (22→23), changelog adds reclaim fixes (installed-app list with real screen time, accessibility/usage-access read correctly, live reel count + daily limit resets next day, stacked category bars, 4-week jump nav, sort by today's usage, working week-nav arrows). APK loads web from odyssey-dun-rho.vercel.app (no bundled assets) so web fixes already live on Vercel; APK rebuild only needed for version bump/changelog. Built via Gradle 8.4 offline assembleDebug (BUILD SUCCESSFUL 35s), copied to public/downloads/odyssey-latest.apk (8.64 MB).
+- 2026-11-26 - Reclaim app list now hides apps with zero screen time today: added a filter in UsageList's visible computation that drops apps whose usageForApp todayMs <= 0 when a report is available, so only apps actually used today appear.
 
 ---
 

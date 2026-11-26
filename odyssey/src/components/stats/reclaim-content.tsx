@@ -97,8 +97,12 @@ function UsageList({
   const visible = useMemo(() => {
     const filtered = apps.filter((app) => {
       const value = settings[app.id];
-      return value && (filter === "All apps" || filter === chipLabel(value.category)) &&
-        app.label.toLowerCase().includes(query.toLowerCase());
+      if (!value) return false;
+      if (filter !== "All apps" && filter !== chipLabel(value.category)) return false;
+      if (app.label.toLowerCase().includes(query.toLowerCase()) === false) return false;
+      // Hide apps with zero screen time today (when a report is available).
+      if (report && usageForApp(report, app.id).todayMs <= 0) return false;
+      return true;
     });
     // Sort by today's usage time descending so the most-used apps appear first.
     return filtered.sort((a, b) => {
