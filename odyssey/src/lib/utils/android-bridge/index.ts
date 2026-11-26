@@ -66,6 +66,7 @@ export {
 export {
   type UsageAppRow,
   type UsageReport,
+  type UsageCategory,
   USAGE_HISTORY_DAYS,
   parseUsageReport,
   readUsageReport,
@@ -75,6 +76,8 @@ export {
   todayTotal,
   todayOpens,
   dailyTotals,
+  dailyTotalsByCategory,
+  dayTotalFromCategories,
   opensByCategory,
   isUsageAccessGranted,
   openUsageAccessSettings,

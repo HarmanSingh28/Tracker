@@ -16,8 +16,8 @@ import { ReclaimNudgeToggles, ReclaimBorrowSection } from "./reclaim-nudge-secti
 import { readString, writeString } from "@/lib/utils/logger";
 import {
   readInstalledApps, readUsageReport, formatUsageDuration, usageForApp,
-  opensByCategory, todayTotal, dailyTotals,
-  type InstalledApp, type UsageReport,
+  opensByCategory, todayTotal, dailyTotals, dailyTotalsByCategory,
+  type InstalledApp, type UsageReport, type UsageCategory,
 } from "@/lib/utils/android-bridge";
 import { maxBorrowMinutes, borrowStorageKey } from "@/lib/utils/reclaim-nudge-logic";
 
@@ -140,12 +140,13 @@ function UsageList({
 }
 
 function UsageDetail({
-  app, setting, usage, report, onCategory, onLimit, onSetting,
+  app, setting, usage, report, onWeekChange, onCategory, onLimit, onSetting,
 }: {
   app: InstalledApp;
   setting: Setting;
   usage: UsageViewData;
   report: UsageReport | null;
+  onWeekChange?: (offset: number) => void;
   onCategory: (category: Category) => void;
   onLimit: (minutes: number) => void;
   onSetting: (patch: Partial<Setting>) => void;
@@ -173,7 +174,7 @@ function UsageDetail({
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-5">
-      <UsageSummary usage={usage} variant="detail" />
+      <UsageSummary usage={usage} variant="detail" onWeekChange={onWeekChange} />
       <section className="space-y-2">
         <h3 className="text-sm font-bold text-on-surface">Usage category</h3>
         <div className="relative">
@@ -265,11 +266,18 @@ export function ReclaimContent({
   const [settings, setSettings] = useState(() => loadSettings(apps));
   const [filter, setFilter] = useState("All apps");
   const [query, setQuery] = useState("");
-  const [report] = useState(() => readUsageReport());
+  const [weekOffset, setWeekOffset] = useState(0);
+  const [report, setReport] = useState<UsageReport | null>(() => readUsageReport(0));
 
   const save = (next: Record<string, Setting>) => {
     setSettings(next);
     writeString(SETTINGS_KEY, JSON.stringify(next));
+  };
+
+  /** Refresh the report when week navigation changes. */
+  const refreshReport = (offset: number) => {
+    setReport(readUsageReport(offset));
+    setWeekOffset(offset);
   };
 
   const data = report?.granted === true ? report : null;
@@ -278,12 +286,15 @@ export function ReclaimContent({
     ids.map((id) => [id, settings[id]?.category ?? "Useful"])
   );
   const byCategory = data ? opensByCategory(data, categories) : null;
+  const breakdown = data ? dailyTotalsByCategory(data, ids, categories) : null;
   const shared = {
     opens: byCategory
       ? byCategory.Distracting + byCategory["Need Friction"] + byCategory.Useful
       : null,
     today: report?.today ?? "",
     days: report?.days ?? [],
+    breakdown: (breakdown ?? { Distracting: [], "Need Friction": [], Useful: [] }) as Record<UsageCategory, number[]>,
+    weekOffset,
     accessNeeded: report?.granted === false,
   };
   const app = apps.find((item) => item.id === selected);
@@ -307,6 +318,7 @@ export function ReclaimContent({
           values: row?.dailyMs ?? [],
         }}
         report={data}
+        onWeekChange={refreshReport}
         onCategory={setCategory}
         onLimit={(limit) => save({ ...settings, [app.id]: { ...setting, limit } })}
         onSetting={(patch) => save({ ...settings, [app.id]: { ...setting, ...patch } })} />

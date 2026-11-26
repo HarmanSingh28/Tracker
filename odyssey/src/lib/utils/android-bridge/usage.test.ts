@@ -6,9 +6,12 @@ import {
   formatTodayLabel,
   usageForApp,
   dailyTotals,
+  dailyTotalsByCategory,
+  dayTotalFromCategories,
   todayTotal,
   todayOpens,
   opensByCategory,
+  type UsageCategory,
   type UsageReport,
 } from "./usage";
 
@@ -187,5 +190,58 @@ describe("aggregates", () => {
       "Need Friction": 0,
       Useful: 0,
     });
+  });
+});
+
+describe("dailyTotalsByCategory", () => {
+  const categories = { youtube: "Distracting", whatsapp: "Need Friction" };
+
+  it("returns three zero-filled arrays when there is no report", () => {
+    const result = dailyTotalsByCategory(null, ["youtube", "whatsapp"], categories);
+    expect(result.Distracting).toEqual(Array<number>(USAGE_HISTORY_DAYS).fill(0));
+    expect(result["Need Friction"]).toEqual(Array<number>(USAGE_HISTORY_DAYS).fill(0));
+    expect(result.Useful).toEqual(Array<number>(USAGE_HISTORY_DAYS).fill(0));
+  });
+
+  it("places each app's daily time into its category array", () => {
+    const parsed = parseUsageReport(
+      payload({
+        apps: {
+          youtube: { todayMs: 3_600_000, opens: 4, dailyMs: [0, 0, 0, 0, 0, 0, 3_600_000] },
+          whatsapp: { todayMs: 1_800_000, opens: 2, dailyMs: [0, 0, 0, 0, 0, 0, 1_800_000] },
+        },
+      })
+    ) as UsageReport;
+    const result = dailyTotalsByCategory(parsed, ["youtube", "whatsapp"], categories);
+    expect(result.Distracting[6]).toBe(3_600_000);
+    expect(result["Need Friction"][6]).toBe(1_800_000);
+    expect(result.Useful).toEqual(Array<number>(USAGE_HISTORY_DAYS).fill(0));
+  });
+
+  it("ignores apps not present in the category map", () => {
+    const parsed = parseUsageReport(
+      payload({
+        apps: {
+          youtube: { todayMs: 3_600_000, opens: 4, dailyMs: [0, 0, 0, 0, 0, 0, 3_600_000] },
+          whatsapp: { todayMs: 1_800_000, opens: 2, dailyMs: [0, 0, 0, 0, 0, 0, 1_800_000] },
+        },
+      })
+    ) as UsageReport;
+    const result = dailyTotalsByCategory(parsed, ["youtube"], categories);
+    expect(result.Distracting[6]).toBe(3_600_000);
+    expect(result["Need Friction"]).toEqual(Array<number>(USAGE_HISTORY_DAYS).fill(0));
+  });
+});
+
+describe("dayTotalFromCategories", () => {
+  it("sums all category arrays for a single day index", () => {
+    const breakdown: Record<UsageCategory, number[]> = {
+      Distracting: [100, 200, 0, 0, 0, 0, 0],
+      "Need Friction": [50, 0, 0, 0, 0, 0, 0],
+      Useful: [0, 0, 300, 0, 0, 0, 0],
+    };
+    expect(dayTotalFromCategories(breakdown, 0)).toBe(150);
+    expect(dayTotalFromCategories(breakdown, 1)).toBe(200);
+    expect(dayTotalFromCategories(breakdown, 2)).toBe(300);
   });
 });

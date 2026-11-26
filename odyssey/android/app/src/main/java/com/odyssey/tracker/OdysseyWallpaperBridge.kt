@@ -216,8 +216,16 @@ class OdysseyWallpaperBridge(
      * local days. Called on demand by Reclaim; no service, alarm or poll loop.
      * Usage access is special access, so the AppOps check decides at read time.
      */
+    /**
+     * INT-1: per-app foreground time and app-open counts for a 7-day window.
+     *
+     * weekOffset 0 = the last 7 days ending today. weekOffset 1 = the week
+     * before that, up to weekOffset 3 (4 weeks back max). Anything outside
+     * [0, 3] clamps to the nearest bound so a bad caller cannot request a
+     * negative or huge window.
+     */
     @JavascriptInterface
-    fun getUsageReport(): String {
+    fun getUsageReport(weekOffset: Int = 0): String {
         return try {
             val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager
             val allowed = if (appOps == null) false else {
@@ -239,11 +247,13 @@ class OdysseyWallpaperBridge(
                 ?: return "{\"granted\":false}"
             val apps = launcherApps()
             val packages = apps.map { it.first }.toHashSet()
+            val clampedOffset = weekOffset.coerceIn(0, 3)
             val midnight = Calendar.getInstance().apply {
                 set(Calendar.HOUR_OF_DAY, 0)
                 set(Calendar.MINUTE, 0)
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
+                add(Calendar.DAY_OF_YEAR, -7 * clampedOffset)
             }.timeInMillis
             val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
             val starts = LongArray(7)

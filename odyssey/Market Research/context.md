@@ -744,6 +744,12 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-11-26 — Reclaim screen redesign: stacked category bars + week navigation
+>
+> INT-1 redesigned per owner decisions. Kotlin bridge `getUsageReport(weekOffset)` now accepts a week offset parameter, clamped to [0,3], shifting the 7-day window backward (`-7 * clampedOffset` days). TypeScript bridge gained `dailyTotalsByCategory()` (returns three 7-day arrays: Distracting/Need Friction/Useful) and `dayTotalFromCategories()` helpers, plus exported `UsageCategory` type. `usage-summary.tsx` rewritten: stacked bars use CSS absolute positioning with percentage heights (stack order Useful → Need Friction → Distracting), week nav buttons functional (prev when offset>0, next when offset<3), category totals shown in legend. Apps remain sorted descending by today's usage. **Owner chose max 4 weeks back displayed as 7-day windows** (not weekly aggregation). **Multi-category app tracking deferred** — kept one category per app; INT-2 added to phase-8.md as future work. `usage.test.ts` grows to 28 tests (+4 category-breakdown tests). Lint fix: `react-hooks/immutability` rule forbids variable reassignment after render — stacked-bar geometry now computed via `reduce` without mutation.
+>
+> **Gates:** typecheck EXIT 0, lint 0 errors on affected files, vitest usage.test.ts 28/28 pass, `npx next build` compiled successfully. Kotlin offline compile not re-run (no gradle wrapper in android/ dir). APK rebuild pending device check. Servers: none of mine running.
+
 ### 2026-11-26 — Release 1.5.5 / code 21: APK rebuilt and update message written
 
 Rebuilt the debug APK from a clean Gradle 8.4 / JBR-17 `clean assembleDebug` and copied it to `public/downloads/odyssey-latest.apk` (9,062,121 bytes). The in-app update message is `version.json` -> `/api/app-version` -> `AppUpdateModal`; its three bullets now describe the app-list fix, the honest permission prompts and the reel-count fixes in owner-readable words. Corrected the modal's stale "~11.8 MB" label to "~9 MB" to match the artifact. Merged manifest confirms versionCode 21 / versionName 1.5.5 and the `<queries>` block; the live API returns the new changelog.
@@ -1342,8 +1348,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-26 (Permission bridge fix session):** BUG-28/BUG-29 SHIPPED (see §9). `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
-- **HEAD:** `????????` — the upcoming commit is the 1.5.5 / code 21 release: rebuilt APK in `public/downloads/odyssey-latest.apk`, refined in-app update message in `version.json`, corrected APK-size label in the update modal, and this write-back. Working tree clean when committed.
+- **2026-11-26 (Reclaim redesign session):** INT-1 redesign SHIPPED (see §9). Reclaim screen now has stacked category bars, week navigation (4 weeks back), category totals in legend, apps sorted by today's usage. `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
+- **HEAD:** upcoming commit — Reclaim screen redesign: Kotlin `getUsageReport(weekOffset)`, TS `dailyTotalsByCategory()`/`dayTotalFromCategories()`, stacked bars + week nav in usage-summary.tsx, 4 new tests, phase-8.md INT-1 status updated, context.md write-back. Working tree clean when committed. APK rebuild pending device check.
 - **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
   never touched). No Gradle daemon left (`--no-daemon`).
 - **Next feature:** `node scripts/plan.js next` -> `C5` (capacity/buffer warnings, PARTIAL). `P8F-8` (floating live-count bubble) stays `GATED` on the overlay policy; `XL16` waits on it. Each needs its own brief before code.

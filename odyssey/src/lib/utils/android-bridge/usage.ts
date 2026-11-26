@@ -81,8 +81,8 @@ export function parseUsageReport(raw: string | null | undefined): UsageReport | 
 }
 
 /** One bridge read for the whole history window. Null in a browser, or on a bad payload. */
-export function readUsageReport(): UsageReport | null {
-  return parseUsageReport(callNative<string>("getUsageReport"));
+export function readUsageReport(weekOffset = 0): UsageReport | null {
+  return parseUsageReport(callNative<string>("getUsageReport", weekOffset));
 }
 
 /**
@@ -161,4 +161,42 @@ export function opensByCategory(
     if (category in counts) counts[category as keyof typeof counts] += usageForApp(report, id).opens;
   }
   return counts;
+}
+
+/** Category names used in the Reclaim screen. */
+export type UsageCategory = "Distracting" | "Need Friction" | "Useful";
+
+/**
+ * Per-day screen time broken down by category. Returns three arrays of length
+ * {@link USAGE_HISTORY_DAYS}, oldest first. Each day's total across the three
+ * categories equals that day's total foreground time for the requested apps.
+ */
+export function dailyTotalsByCategory(
+  report: UsageReport | null,
+  ids: string[],
+  categories: Record<string, string>
+): Record<UsageCategory, number[]> {
+  const result: Record<UsageCategory, number[]> = {
+    Distracting: Array<number>(USAGE_HISTORY_DAYS).fill(0),
+    "Need Friction": Array<number>(USAGE_HISTORY_DAYS).fill(0),
+    Useful: Array<number>(USAGE_HISTORY_DAYS).fill(0),
+  };
+  if (!report) return result;
+  for (const id of ids) {
+    const category = categories[id] as UsageCategory | undefined;
+    if (!category || !(category in result)) continue;
+    const row = usageForApp(report, id);
+    for (let index = 0; index < USAGE_HISTORY_DAYS; index += 1) {
+      result[category][index] += row.dailyMs[index] ?? 0;
+    }
+  }
+  return result;
+}
+
+/** Sum of all category totals for a single day index. */
+export function dayTotalFromCategories(
+  breakdown: Record<UsageCategory, number[]>,
+  index: number
+): number {
+  return (Object.values(breakdown) as number[][]).reduce((sum, arr) => sum + (arr[index] ?? 0), 0);
 }

@@ -3,7 +3,12 @@
 /** INT-1: the Reclaim summary card and its real seven-day chart. */
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { formatTodayLabel, formatUsageDuration, openUsageAccessSettings } from "@/lib/utils/android-bridge";
+import {
+  formatTodayLabel,
+  formatUsageDuration,
+  openUsageAccessSettings,
+  type UsageCategory,
+} from "@/lib/utils/android-bridge";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 const FALLBACK_DAYS = ["M", "T", "W", "T", "F", "S", "S"];
@@ -18,8 +23,83 @@ function dayLabels(days: string[]): string[] {
   });
 }
 
-function UsageChart({ values, days, tall }: { values: number[]; days: string[]; tall: boolean }) {
-  const max = Math.max(0, ...values);
+/** Category order for stacking: bottom to top. */
+const STACK_ORDER: UsageCategory[] = ["Useful", "Need Friction", "Distracting"];
+
+const CATEGORY_COLORS: Record<UsageCategory, string> = {
+  "Distracting": "bg-[var(--category-distracting)]",
+  "Need Friction": "bg-[var(--category-friction)]",
+  "Useful": "bg-[var(--category-useful)]",
+};
+
+/**
+ * A single stacked bar for one day. Segments are drawn bottom-to-top in
+ * {@link STACK_ORDER}. Empty categories are skipped so the bar never shows
+ * invisible zero-height layers.
+ */
+function StackedBar({
+  breakdown,
+  height,
+}: {
+  breakdown: Record<UsageCategory, number>;
+  height: number;
+}) {
+  const total = STACK_ORDER.reduce((sum, cat) => sum + (breakdown[cat] ?? 0), 0);
+  if (total <= 0) {
+    return <span className="w-3 rounded-t-sm bg-surface-container-highest" style={{ height: 4 }} />;
+  }
+  /** Pre-compute segment geometry without mutation. */
+  interface Segment { cat: UsageCategory; bottomPct: number; segmentH: number; }
+  const segments = STACK_ORDER.reduce<Segment[]>((acc, cat) => {
+    const value = breakdown[cat] ?? 0;
+    if (value <= 0) return acc;
+    const bottomPct = (acc.reduce((s, seg) => s + seg.segmentH, 0) / total) * 100;
+    const segmentH = (value / total) * 100;
+    acc.push({ cat, bottomPct, segmentH });
+    return acc;
+  }, []).map(({ cat, bottomPct, segmentH }) => (
+    <div
+      key={cat}
+      className={`${CATEGORY_COLORS[cat]} w-3 rounded-t-sm`}
+      style={{
+        height: `${segmentH}%`,
+        position: "absolute",
+        bottom: `${bottomPct}%`,
+        left: 0,
+        right: 0,
+      }}
+    />
+  ));
+  return (
+    <div
+      className="relative w-3 rounded-t-sm overflow-hidden"
+      style={{ height }}
+      aria-label={`${formatUsageDuration(total)} total`}
+    >
+      {segments}
+    </div>
+  );
+}
+
+function UsageChart({
+  breakdown,
+  days,
+  weekOffset,
+  onWeekChange,
+  tall,
+}: {
+  breakdown: Record<UsageCategory, number[]>;
+  days: string[];
+  weekOffset: number;
+  onWeekChange: (offset: number) => void;
+  tall: boolean;
+}) {
+  const max = Math.max(
+    0,
+    ...Array.from({ length: 7 }, (_, i) =>
+      STACK_ORDER.reduce((sum, cat) => sum + (breakdown[cat][i] ?? 0), 0)
+    )
+  );
   const height = tall ? 84 : 56;
   const labels = max > 0
     ? [formatUsageDuration(max), formatUsageDuration(max / 2), "0"]
@@ -37,22 +117,44 @@ function UsageChart({ values, days, tall }: { values: number[]; days: string[]; 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between pl-8 pr-1">
         {dayLabels(days).map((day, index) => (
           <div key={index} className="flex flex-col items-center gap-1.5">
-            <span
-              className={`w-2.5 rounded-full ${max > 0 ? "bg-secondary" : "bg-surface-container-highest"}`}
-              style={{ height: `${max > 0 ? Math.max(4, Math.round(((values[index] ?? 0) / max) * height)) : 4}px` }}
+            <StackedBar
+              breakdown={Object.fromEntries(
+                STACK_ORDER.map((cat) => [cat, breakdown[cat][index] ?? 0])
+              ) as Record<UsageCategory, number>}
+              height={max > 0 ? Math.max(4, Math.round(((STACK_ORDER.reduce((s, c) => s + (breakdown[c][index] ?? 0), 0) / max) * height))) : 4}
             />
             <span className="text-[10px] font-mono text-on-surface-variant">{day}</span>
           </div>
         ))}
       </div>
+      {weekOffset > 0 && (
+        <button
+          type="button"
+          onClick={() => onWeekChange(weekOffset - 1)}
+          aria-label="Previous week"
+          className="absolute left-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+      )}
+      {weekOffset < 3 && (
+        <button
+          type="button"
+          onClick={() => onWeekChange(weekOffset + 1)}
+          aria-label="Next week"
+          className="absolute right-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      )}
     </div>
   );
 }
 
-const LEGEND = [
-  ["Distracting", "bg-[var(--category-distracting)]"],
-  ["Productive", "bg-[var(--category-useful)]"],
-  ["Others", "bg-[var(--category-friction)]"],
+const LEGEND: { label: string; category: UsageCategory }[] = [
+  { label: "Distracting", category: "Distracting" },
+  { label: "Productive", category: "Useful" },
+  { label: "Others", category: "Need Friction" },
 ];
 
 /** `null` figures stay placeholders: a refused grant is never shown as zero. */
@@ -62,6 +164,8 @@ export interface UsageViewData {
   today: string;
   days: string[];
   values: number[];
+  breakdown: Record<UsageCategory, number[]>;
+  weekOffset: number;
   accessNeeded: boolean;
 }
 
@@ -84,8 +188,27 @@ function GrantAccessButton() {
   );
 }
 
-export function UsageSummary({ usage, variant }: { usage: UsageViewData; variant: "list" | "detail" }) {
-  const { totalMs, opens, today, days, values, accessNeeded } = usage;
+/** Category totals for the legend, summed across the visible 7-day window. */
+function categoryTotals(
+  breakdown: Record<UsageCategory, number[]>
+): Record<UsageCategory, number> {
+  const totals: Record<UsageCategory, number> = { Distracting: 0, "Need Friction": 0, Useful: 0 };
+  for (const cat of Object.keys(totals) as UsageCategory[]) {
+    for (const value of breakdown[cat]) totals[cat] += value;
+  }
+  return totals;
+}
+
+export function UsageSummary({
+  usage,
+  variant,
+  onWeekChange,
+}: {
+  usage: UsageViewData;
+  variant: "list" | "detail";
+  onWeekChange?: (offset: number) => void;
+}) {
+  const { totalMs, opens, today, days, breakdown, weekOffset, accessNeeded } = usage;
   const total = formatUsageDuration(totalMs);
   const date = today ? `Today, ${formatTodayLabel(today)}` : "Today";
   const opensLine = (
@@ -102,6 +225,8 @@ export function UsageSummary({ usage, variant }: { usage: UsageViewData; variant
     </>
   ) : null;
 
+  const categorySums = categoryTotals(breakdown);
+
   if (variant === "detail") {
     return (
       <>
@@ -114,8 +239,22 @@ export function UsageSummary({ usage, variant }: { usage: UsageViewData; variant
           {opensLine}
         </div>
         <section className="rounded-2xl bg-surface-container-low p-4">
-          <UsageChart values={values} days={days} tall />
+          <UsageChart
+            breakdown={breakdown}
+            days={days}
+            weekOffset={weekOffset}
+            onWeekChange={onWeekChange ?? (() => {})}
+            tall
+          />
         </section>
+        <div className="flex items-center justify-center gap-4 pt-1">
+          {LEGEND.map(({ label, category }) => (
+            <span key={label} className="flex items-center gap-1.5 text-[10px] text-on-surface-variant">
+              <span className={`w-2 h-2 rounded-full ${CATEGORY_COLORS[category]}`} />
+              {label}: {formatUsageDuration(categorySums[category])}
+            </span>
+          ))}
+        </div>
       </>
     );
   }
@@ -129,12 +268,19 @@ export function UsageSummary({ usage, variant }: { usage: UsageViewData; variant
       </div>
       <p className="text-center text-xs text-on-surface-variant">{date}</p>
       {accessLine}
-      <UsageChart values={values} days={days} tall={false} />
+      <UsageChart
+        breakdown={breakdown}
+        days={days}
+        weekOffset={weekOffset}
+        onWeekChange={onWeekChange ?? (() => {})}
+        tall={false}
+      />
       {opensLine}
       <div className="flex items-center justify-center gap-4 pt-1">
-        {LEGEND.map(([label, color]) => (
+        {LEGEND.map(({ label, category }) => (
           <span key={label} className="flex items-center gap-1.5 text-[10px] text-on-surface-variant">
-            <span className={`w-2 h-2 rounded-full ${color}`} />{label}
+            <span className={`w-2 h-2 rounded-full ${CATEGORY_COLORS[category]}`} />
+            {label}: {formatUsageDuration(categorySums[category])}
           </span>
         ))}
       </div>
