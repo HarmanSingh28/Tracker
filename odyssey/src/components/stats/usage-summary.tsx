@@ -31,7 +31,7 @@ function dayLabels(days: string[]): string[] {
   return days.map((date) => {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
     if (!match) return "";
-    // Future days render empty — no data, no navigation target.
+    // Future days render empty -- no data, no navigation target.
     if (date > today) return "";
     // getDay() is 0=Sunday; shift so Monday=0 to index WEEKDAYS_MON.
     const dow = (new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).getDay() + 6) % 7;
@@ -48,7 +48,7 @@ const CATEGORY_COLORS: Record<UsageCategory, string> = {
   "Useful": "bg-[var(--category-useful)]",
 };
 
-/** Muted/desaturated greys per category — used for bars that are not selected. */
+/** Muted/desaturated greys per category -- used for bars that are not selected. */
 const CATEGORY_COLORS_MUTED: Record<UsageCategory, string> = {
   "Distracting": "bg-[var(--category-distracting-muted)]",
   "Need Friction": "bg-[var(--category-friction-muted)]",
@@ -122,7 +122,7 @@ function StackedBar({
   );
 }
 
-/** Hours-only label for the chart's y-axis — never shows minutes. */
+/** Hours-only label for the chart's y-axis -- never shows minutes. */
 function hoursLabel(ms: number): string {
   return `${Math.round(ms / 3_600_000)}h`;
 }
@@ -185,7 +185,7 @@ function UsageChart({ breakdown, days, tall }: UsageChartProps) {
   const today = todayIso();
   const todayIndex = days.findIndex((d) => d === today);
 
-  // Exactly 3 labels: max, half, zero — all in hours only.
+  // Exactly 3 labels: max, half, zero -- all in hours only.
   const labels = max > 0
     ? [hoursLabel(max), hoursLabel(max / 2), "0h"]
     : ["0h", "0h", "0h"];
