@@ -288,6 +288,27 @@ function categoryTotals(
   return totals;
 }
 
+/** A category breakdown chip: color circle, bold time, category label. */
+function CategoryChip({
+  category,
+  total,
+}: {
+  category: UsageCategory;
+  total: number;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <span className={`w-3 h-3 rounded-full ${CATEGORY_COLORS[category]}`} />
+      <span className="text-xs font-bold tabular-nums text-on-surface">
+        {formatUsageDuration(total)}
+      </span>
+      <span className="text-[10px] text-on-surface-variant">
+        {LEGEND.find((l) => l.category === category)?.label ?? category}
+      </span>
+    </div>
+  );
+}
+
 export function UsageSummary({
   usage,
   variant,
@@ -326,12 +347,9 @@ export function UsageSummary({
             tall
           />
         </section>
-        <div className="flex items-center justify-center gap-4 pt-1">
-          {LEGEND.map(({ label, category }) => (
-            <span key={label} className="flex items-center gap-1.5 text-[10px] text-on-surface-variant">
-              <span className={`w-2 h-2 rounded-full ${CATEGORY_COLORS[category]}`} />
-              {label}: {formatUsageDuration(categorySums[category])}
-            </span>
+        <div className="flex items-center justify-center gap-6 pt-2">
+          {LEGEND.map(({ label: _label, category }) => (
+            <CategoryChip key={category} category={category} total={categorySums[category]} />
           ))}
         </div>
       </>
@@ -350,12 +368,9 @@ export function UsageSummary({
         days={days}
         tall={false}
       />
-      <div className="flex items-center justify-center gap-4 pt-1">
-        {LEGEND.map(({ label, category }) => (
-          <span key={label} className="flex items-center gap-1.5 text-[10px] text-on-surface-variant">
-            <span className={`w-2 h-2 rounded-full ${CATEGORY_COLORS[category]}`} />
-            {label}: {formatUsageDuration(categorySums[category])}
-          </span>
+      <div className="flex items-center justify-center gap-6 pt-2">
+        {LEGEND.map(({ label: _label, category }) => (
+          <CategoryChip key={category} category={category} total={categorySums[category]} />
         ))}
       </div>
     </section>
