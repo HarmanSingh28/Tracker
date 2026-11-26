@@ -2,6 +2,7 @@
 
 /** INT-1: the Reclaim summary card and its real seven-day chart. */
 
+import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   formatTodayLabel,
@@ -55,9 +56,11 @@ const CATEGORY_COLORS: Record<UsageCategory, string> = {
 function StackedBar({
   breakdown,
   height,
+  isSelected,
 }: {
   breakdown: Record<UsageCategory, number>;
   height: number;
+  isSelected?: boolean;
 }) {
   const total = STACK_ORDER.reduce((sum, cat) => sum + (breakdown[cat] ?? 0), 0);
   if (total <= 0) {
@@ -87,7 +90,7 @@ function StackedBar({
   ));
   return (
     <div
-      className="relative w-3 rounded-t-sm overflow-hidden"
+      className={`relative w-3 rounded-t-sm overflow-hidden ${isSelected ? "ring-1 ring-primary" : ""}`}
       style={{ height }}
       aria-label={`${formatUsageDuration(total)} total`}
     >
@@ -101,15 +104,53 @@ function hoursLabel(ms: number): string {
   return `${Math.round(ms / 3_600_000)}h`;
 }
 
-function UsageChart({
-  breakdown,
-  days,
-  tall,
+/** A single day label button that selects/highlights that day in the chart. */
+function DayLabelButton({
+  label,
+  index,
+  isSelected,
+  isToday,
+  hasData,
+  onClick,
 }: {
+  label: string;
+  index: number;
+  isSelected: boolean;
+  isToday: boolean;
+  hasData: boolean;
+  onClick: (index: number) => void;
+}) {
+  if (!label) {
+    return <div className="flex flex-col items-center gap-1.5" />;
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => onClick(index)}
+      aria-label={`Select day ${label}`}
+      aria-pressed={isSelected}
+      className={`flex flex-col items-center gap-1.5 cursor-pointer ${
+        isSelected ? "text-primary font-bold" : "text-on-surface-variant"
+      } ${!hasData ? "opacity-30 cursor-default" : ""}`}
+    >
+      <span className="text-[10px] font-mono">{label}</span>
+      {isToday && !isSelected && (
+        <span className="w-1 h-1 rounded-full bg-primary" />
+      )}
+    </button>
+  );
+}
+
+interface UsageChartProps {
   breakdown: Record<UsageCategory, number[]>;
   days: string[];
   tall: boolean;
-}) {
+}
+
+function UsageChart({ breakdown, days, tall }: UsageChartProps) {
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [hoveredDay, setHoveredDay] = useState<number | null>(null);
+
   const max = Math.max(
     0,
     ...Array.from({ length: 7 }, (_, i) =>
@@ -117,10 +158,15 @@ function UsageChart({
     )
   );
   const height = tall ? 84 : 56;
+  const dayLabelsList = dayLabels(days);
+  const today = todayIso();
+  const todayIndex = days.findIndex((d) => d === today);
+
   // Exactly 3 labels: max, half, zero — all in hours only.
   const labels = max > 0
     ? [hoursLabel(max), hoursLabel(max / 2), "0h"]
     : ["0h", "0h", "0h"];
+
   return (
     <div className={`relative ${tall ? "h-36" : "h-28"}`} aria-hidden="true">
       <div className="absolute inset-0 flex flex-col justify-between pb-6">
@@ -132,17 +178,36 @@ function UsageChart({
         ))}
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between pl-8 pr-1">
-        {dayLabels(days).map((day, index) => (
-          <div key={index} className="flex flex-col items-center gap-1.5">
-            <StackedBar
-              breakdown={Object.fromEntries(
-                STACK_ORDER.map((cat) => [cat, breakdown[cat][index] ?? 0])
-              ) as Record<UsageCategory, number>}
-              height={max > 0 ? Math.max(4, Math.round(((STACK_ORDER.reduce((s, c) => s + (breakdown[c][index] ?? 0), 0) / max) * height))) : 4}
-            />
-            <span className="text-[10px] font-mono text-on-surface-variant">{day}</span>
-          </div>
-        ))}
+        {dayLabelsList.map((day, index) => {
+          const hasData = breakdown.Distracting[index] + breakdown["Need Friction"][index] + breakdown.Useful[index] > 0;
+          const isToday = days[index] === today;
+          const isSelected = selectedDay === index;
+          const isHovered = hoveredDay === index;
+
+          return (
+            <div key={index} className="flex flex-col items-center gap-1.5">
+              <StackedBar
+                breakdown={Object.fromEntries(
+                  STACK_ORDER.map((cat) => [cat, breakdown[cat][index] ?? 0])
+                ) as Record<UsageCategory, number>}
+                height={
+                  max > 0
+                    ? Math.max(4, Math.round(((STACK_ORDER.reduce((s, c) => s + (breakdown[c][index] ?? 0), 0) / max) * height)))
+                    : 4
+                }
+                isSelected={isSelected || isHovered}
+              />
+              <DayLabelButton
+                label={day}
+                index={index}
+                isSelected={isSelected}
+                isToday={isToday}
+                hasData={hasData}
+                onClick={(idx) => setSelectedDay(selectedDay === idx ? null : idx)}
+              />
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -208,7 +273,6 @@ export function UsageSummary({
   const { totalMs, opens, today, days, breakdown, weekOffset, accessNeeded } = usage;
   const total = formatUsageDuration(totalMs);
   const date = today ? `Today, ${formatTodayLabel(today)}` : "Today";
-  const nav = onWeekChange;
   const opensLine = (
     <p className="text-center text-[11px] text-on-surface-variant">
       App opens today: {opens === null ? "--" : opens}
@@ -230,25 +294,7 @@ export function UsageSummary({
       <>
         <div className="text-center space-y-1">
           <p className="text-4xl font-extrabold tabular-nums text-on-surface">{total}</p>
-          <div className="flex items-center justify-center gap-2 text-xs text-on-surface-variant">
-            {nav && weekOffset > 0 ? (
-              <button type="button" onClick={() => nav(weekOffset - 1)} aria-label="Previous week"
-                className="p-1 rounded-full hover:bg-surface-container cursor-pointer">
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-            ) : (
-              <span className="w-4 h-4" />
-            )}
-            <span>{date}</span>
-            {nav && weekOffset < 3 ? (
-              <button type="button" onClick={() => nav(weekOffset + 1)} aria-label="Next week"
-                className="p-1 rounded-full hover:bg-surface-container cursor-pointer">
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            ) : (
-              <span className="w-4 h-4" />
-            )}
-          </div>
+          <p className="text-xs text-on-surface-variant">{date}</p>
           {accessLine}
           {opensLine}
         </div>
@@ -273,24 +319,8 @@ export function UsageSummary({
 
   return (
     <section className="rounded-2xl bg-surface-container-low p-4 space-y-2">
-      <div className="flex items-center justify-between">
-        {nav && weekOffset > 0 ? (
-          <button type="button" onClick={() => nav(weekOffset - 1)} aria-label="Previous week"
-            className="p-1 rounded-full text-on-surface-variant hover:bg-surface-container cursor-pointer">
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-        ) : (
-          <span className="w-6" />
-        )}
+      <div className="flex items-center justify-center">
         <p className="text-3xl font-extrabold tabular-nums text-on-surface">{total}</p>
-        {nav && weekOffset < 3 ? (
-          <button type="button" onClick={() => nav(weekOffset + 1)} aria-label="Next week"
-            className="p-1 rounded-full text-on-surface-variant hover:bg-surface-container cursor-pointer">
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        ) : (
-          <span className="w-6" />
-        )}
       </div>
       <p className="text-center text-xs text-on-surface-variant">{date}</p>
       {accessLine}

@@ -1361,6 +1361,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-26 - Reclaim chart arrows fixed: removed the two week-switch buttons overlaid on the chart; converted the decorative left/right arrows next to the date and total into clickable week-navigation buttons (disabled at boundaries). Only one set of navigation arrows remains now.
 - 2026-11-26 - Reclaim chart day labels fixed to Monday-first order (was Sunday-first via getDay()). Future days render empty (no weekday initial shown). dayLabels now returns "" for unparseable or future dates instead of "?" or a weekday.
 - 2026-11-26 - Reclaim chart axis labels now always show hours-only (no minutes): replaced formatUsageDuration with new hoursLabel() that does Math.round(ms / 3_600_000) + "h". Exactly 3 labels: max, max/2, 0 — all suffixed with "h". When max is 0 all three show "0h".
+- 2026-11-26 - Reclaim chart week arrows removed, day labels made clickable: deleted ChevronLeft/Right buttons that changed weeks from both detail and list variants of UsageSummary; added DayLabelButton component that renders each weekday (M/T/W/T/F/S/S) as a clickable button to select/highlight that day; added isSelected state and hover state to UsageChart; StackedBar now accepts optional isSelected prop that adds ring-1 ring-primary highlight.
 
 ---
 
