@@ -96,7 +96,7 @@ export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
               <Phone className="w-3.5 h-3.5 text-emerald-400" />
               <span>WhatsApp Mobile Number</span>
             </span>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Available
             </span>

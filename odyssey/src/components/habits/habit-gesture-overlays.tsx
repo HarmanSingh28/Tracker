@@ -106,7 +106,7 @@ interface GestureHintBadgesProps {
 /** Subtle one-word direction hints while a drag is in progress. */
 export function GestureHintBadges({ habitColor, editVisible, doneVisible }: GestureHintBadgesProps) {
   if (!editVisible && !doneVisible) return null;
-  const badge = "absolute z-10 top-1/2 -translate-y-1/2 flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-mono font-bold pointer-events-none";
+  const badge = "absolute z-10 top-1/2 -translate-y-1/2 flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-mono font-bold pointer-events-none";
   if (editVisible) {
     return (
       <div
