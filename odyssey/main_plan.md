@@ -349,7 +349,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 
 | Phase file | Features |
 |---|---|
-| [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 92 lines, 0 open |
+| [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 94 lines, 0 open |
 | [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 26 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
@@ -399,65 +399,67 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **BUG-25** -- Opening Quick Schedule **snapped back to the Planner ~70 ms after it appeared — every single time, phone on.... `SHIPPED` · spec: `plans/phase-1.md L64`
 - [x] **BUG-26** -- The hourly reminder's **"Update Task" button (and tapping the notification card) did nothing**. `SHIPPED` · spec: `plans/phase-1.md L65`
 - [x] **BUG-27** -- The Stats screen's four KPI cards (Days Done, Active Streak, Longest Streak, Adherence) were removed by own.... `SHIPPED` · spec: `plans/phase-1.md L66`
-- [x] **BUG-19** -- The XX:57 reminder announced the upcoming hour **and the hour after it**: a 2-hour task (e.g. `SHIPPED` · spec: `plans/phase-1.md L67`
-- [x] **BUG-6** -- `getOrCreateUser()` returned `users[0]` from an unordered `toArray()`. `SHIPPED` · spec: `plans/phase-1.md L68`
-- [x] **BUG-11 (3/4 sites)** -- Three UTC-date keys converted to local date: `app/api/app-version/route.ts` (releaseDate fallback), `app/wa.... `SHIPPED` · spec: `plans/phase-1.md L69`
+- [x] **BUG-28** -- The Android permission bridge reported the opposite of reality, and Reclaim's installed-app list was nearly.... `SHIPPED` · spec: `plans/phase-1.md L67`
+- [x] **BUG-29** -- The reel limit's "Changes start tomorrow" promise never happened. `SHIPPED` · spec: `plans/phase-1.md L68`
+- [x] **BUG-19** -- The XX:57 reminder announced the upcoming hour **and the hour after it**: a 2-hour task (e.g. `SHIPPED` · spec: `plans/phase-1.md L69`
+- [x] **BUG-6** -- `getOrCreateUser()` returned `users[0]` from an unordered `toArray()`. `SHIPPED` · spec: `plans/phase-1.md L70`
+- [x] **BUG-11 (3/4 sites)** -- Three UTC-date keys converted to local date: `app/api/app-version/route.ts` (releaseDate fallback), `app/wa.... `SHIPPED` · spec: `plans/phase-1.md L71`
 **3.3 Micro polish — Tier 1 (30 min – 2 hrs each)**
-- [x] **M1** -- Local-data trust badge. `BUILT` · spec: `plans/phase-1.md L76`
-- [x] **M2** -- Habits page empty state. `BUILT` · spec: `plans/phase-1.md L77`
-- [x] **M3** -- Planner empty state "clean slate". `BUILT` · spec: `plans/phase-1.md L78`
-- [x] **M4** -- All-habits-done celebration card (+50 XP). `BUILT` · spec: `plans/phase-1.md L79`
-- [x] **M5** -- Creation confirmation toast naming first milestone. `BUILT` · spec: `plans/phase-1.md L80`
-- [x] **M6** -- First-open welcome banner (3 pillars). `BUILT` · spec: `plans/phase-1.md L81`
-- [x] **M7** -- "Last done: Today at 8:15 AM" subtitle. `BUILT` · spec: `plans/phase-1.md L82`
-- [x] **M8** -- Daily capacity indicator. `BUILT` · spec: `plans/phase-1.md L83`
-- [x] **M9** -- Completion fraction header. `BUILT` · spec: `plans/phase-1.md L84`
-- [x] **M11** -- Time-period colour accents. `BUILT` · spec: `plans/phase-1.md L86`
-- [x] **M12** -- "Up next in 35 min" ticker. `RETRACTED` · spec: `plans/phase-1.md L87`
-- [x] **M13** -- Warm microcopy across toasts/counters. `BUILT` · spec: `plans/phase-1.md L88`
-- [x] **M14** -- Unique rank level-up dialogs (9 ranks). `BUILT` · spec: `plans/phase-1.md L89`
-- [x] **M15** -- Achievement unlock micro-narratives. `BUILT` · spec: `plans/phase-1.md L90`
-- [x] **M16** -- Onboarding goal category tags. `BUILT` · spec: `plans/phase-1.md L91`
-- [ ] **M17** -- AI processing orbital loader. `DEFERRED` · spec: `plans/phase-1.md L92`
-- [x] **M19** -- Daily Allocation bar reads as a timeline, not five buckets. `SHIPPED` · spec: `plans/phase-1.md L93`
-- [x] **M20** -- Remove the redundant per-row status chips. `SHIPPED` · spec: `plans/phase-1.md L94`
-- [x] **M21** -- The XP bar read backwards: the empty part was the loudest thing on it. `SHIPPED` · spec: `plans/phase-1.md L95`
-- [x] **M22** -- Planner: the Daily Schedule Rail bar card is removed; tapping the date that is **already open** in the date.... `SHIPPED` · spec: `plans/phase-1.md L97`
-- [x] **M23** -- Distribution pop-up: dead text removed, one heading per category card. `SHIPPED` · spec: `plans/phase-1.md L98`
-- [x] **M24** -- Heatmap: one empty column of room to the right of the last week. `SHIPPED` · spec: `plans/phase-1.md L99`
-- [x] **M25** -- Heatmap shows a 16-week window with arrows; vertical page swipes work from the matrix; the habits screen op.... `SHIPPED` · spec: `plans/phase-1.md L100`
-- [x] **M26** -- Heatmap cards: the week pager moves into the month-label band, flanking it left and right. `SHIPPED` · spec: `plans/phase-1.md L101`
-- [x] **M27** -- Wide screens: the heatmap unit centers in the card, arrows stay at the edges. `SHIPPED` · spec: `plans/phase-1.md L102`
-- [x] **M28** -- Challenge heatmap: horizontal heatmap strip of exactly the challenge days. `SHIPPED` · spec: `plans/phase-1.md L103`
+- [x] **M1** -- Local-data trust badge. `BUILT` · spec: `plans/phase-1.md L78`
+- [x] **M2** -- Habits page empty state. `BUILT` · spec: `plans/phase-1.md L79`
+- [x] **M3** -- Planner empty state "clean slate". `BUILT` · spec: `plans/phase-1.md L80`
+- [x] **M4** -- All-habits-done celebration card (+50 XP). `BUILT` · spec: `plans/phase-1.md L81`
+- [x] **M5** -- Creation confirmation toast naming first milestone. `BUILT` · spec: `plans/phase-1.md L82`
+- [x] **M6** -- First-open welcome banner (3 pillars). `BUILT` · spec: `plans/phase-1.md L83`
+- [x] **M7** -- "Last done: Today at 8:15 AM" subtitle. `BUILT` · spec: `plans/phase-1.md L84`
+- [x] **M8** -- Daily capacity indicator. `BUILT` · spec: `plans/phase-1.md L85`
+- [x] **M9** -- Completion fraction header. `BUILT` · spec: `plans/phase-1.md L86`
+- [x] **M11** -- Time-period colour accents. `BUILT` · spec: `plans/phase-1.md L88`
+- [x] **M12** -- "Up next in 35 min" ticker. `RETRACTED` · spec: `plans/phase-1.md L89`
+- [x] **M13** -- Warm microcopy across toasts/counters. `BUILT` · spec: `plans/phase-1.md L90`
+- [x] **M14** -- Unique rank level-up dialogs (9 ranks). `BUILT` · spec: `plans/phase-1.md L91`
+- [x] **M15** -- Achievement unlock micro-narratives. `BUILT` · spec: `plans/phase-1.md L92`
+- [x] **M16** -- Onboarding goal category tags. `BUILT` · spec: `plans/phase-1.md L93`
+- [ ] **M17** -- AI processing orbital loader. `DEFERRED` · spec: `plans/phase-1.md L94`
+- [x] **M19** -- Daily Allocation bar reads as a timeline, not five buckets. `SHIPPED` · spec: `plans/phase-1.md L95`
+- [x] **M20** -- Remove the redundant per-row status chips. `SHIPPED` · spec: `plans/phase-1.md L96`
+- [x] **M21** -- The XP bar read backwards: the empty part was the loudest thing on it. `SHIPPED` · spec: `plans/phase-1.md L97`
+- [x] **M22** -- Planner: the Daily Schedule Rail bar card is removed; tapping the date that is **already open** in the date.... `SHIPPED` · spec: `plans/phase-1.md L99`
+- [x] **M23** -- Distribution pop-up: dead text removed, one heading per category card. `SHIPPED` · spec: `plans/phase-1.md L100`
+- [x] **M24** -- Heatmap: one empty column of room to the right of the last week. `SHIPPED` · spec: `plans/phase-1.md L101`
+- [x] **M25** -- Heatmap shows a 16-week window with arrows; vertical page swipes work from the matrix; the habits screen op.... `SHIPPED` · spec: `plans/phase-1.md L102`
+- [x] **M26** -- Heatmap cards: the week pager moves into the month-label band, flanking it left and right. `SHIPPED` · spec: `plans/phase-1.md L103`
+- [x] **M27** -- Wide screens: the heatmap unit centers in the card, arrows stay at the edges. `SHIPPED` · spec: `plans/phase-1.md L104`
+- [x] **M28** -- Challenge heatmap: horizontal heatmap strip of exactly the challenge days. `SHIPPED` · spec: `plans/phase-1.md L105`
 **3.4 Small enhancements — Tier 2 (2–4 hrs each)**
-- [x] **S1** -- Per-habit streak flames. `SHIPPED` · spec: `plans/phase-1.md L110`
-- [x] **S2** -- Habit priority tags. `BUILT` · spec: `plans/phase-1.md L111`
-- [x] **S3** -- Energy level indicators AND pre-habit 5-min nudge. `DECLINED - BY OWNER DECISION 2026-10-20, both variants, do not re-open without a product reason.` · spec: `plans/phase-1.md L112`
-- [x] **S4** -- Habit cue/trigger field. `SHIPPED` · spec: `plans/phase-1.md L114`
-- [x] **S5** -- Habit reward field. `SHIPPED` · spec: `plans/phase-1.md L115`
-- [x] **S8** -- 2-minute emergency version. `SHIPPED` · spec: `plans/phase-1.md L118`
-- [x] **S9** -- Break bad habits / Quit mode. `SHIPPED` · spec: `plans/phase-1.md L119`
-- [x] **S10** -- Multi-colour date completion rings. `SHIPPED` · spec: `plans/phase-1.md L120`
-- [x] **S11** -- Swipe-right to complete gesture. `SHIPPED` · spec: `plans/phase-1.md L121`
-- [x] **S12** -- Swipe-left action. `SHIPPED` · spec: `plans/phase-1.md L122`
-- [x] **S13** -- Inline numeric stepper for measurable habits. `SHIPPED` · spec: `plans/phase-1.md L123`
-- [x] **S14** -- Tap-and-hold commitment ritual. `SHIPPED` · spec: `plans/phase-1.md L124`
-- [x] **S15** -- Horizontal day-swipe navigation. `SHIPPED` · spec: `plans/phase-1.md L125`
-- [x] **S16** -- Current-time indicator line. `SHIPPED` · spec: `plans/phase-1.md L126`
-- [x] **S17** -- Buffer gap visualiser. `DECLINED - BY OWNER DECISION 2026-10-20` · spec: `plans/phase-1.md L127`
-- [x] **S18** -- Planned duration auto-calculator. `SHIPPED` · spec: `plans/phase-1.md L128`
-- [x] **S19** -- Keystone habit pinning. `SHIPPED` · spec: `plans/phase-1.md L129`
-- [x] **S20** -- Today's Highlight pinning. `DECLINED — BY OWNER DECISION 2026-10-23` · spec: `plans/phase-1.md L130`
-- [x] **S21** -- "Eat That Frog" morning bonus. `SHIPPED` · spec: `plans/phase-1.md L131`
-- [x] **S22** -- Hero unlogged-habit position. `SHIPPED` · spec: `plans/phase-1.md L132`
-- [x] **S23** -- Week-over-week delta card. `SHIPPED` · spec: `plans/phase-1.md L133`
-- [x] **S24** -- Streak milestone popups. `SHIPPED` · spec: `plans/phase-1.md L134`
-- [ ] **S25** -- Daily morning energy check-in. `DECLINED — BY OWNER DECISION 2026-10-25` · spec: `plans/phase-1.md L135`
-- [x] **S26** -- Horizontal day strip opens centred on Today on Planner and Habits. `SHIPPED` · spec: `plans/phase-1.md L137`
+- [x] **S1** -- Per-habit streak flames. `SHIPPED` · spec: `plans/phase-1.md L112`
+- [x] **S2** -- Habit priority tags. `BUILT` · spec: `plans/phase-1.md L113`
+- [x] **S3** -- Energy level indicators AND pre-habit 5-min nudge. `DECLINED - BY OWNER DECISION 2026-10-20, both variants, do not re-open without a product reason.` · spec: `plans/phase-1.md L114`
+- [x] **S4** -- Habit cue/trigger field. `SHIPPED` · spec: `plans/phase-1.md L116`
+- [x] **S5** -- Habit reward field. `SHIPPED` · spec: `plans/phase-1.md L117`
+- [x] **S8** -- 2-minute emergency version. `SHIPPED` · spec: `plans/phase-1.md L120`
+- [x] **S9** -- Break bad habits / Quit mode. `SHIPPED` · spec: `plans/phase-1.md L121`
+- [x] **S10** -- Multi-colour date completion rings. `SHIPPED` · spec: `plans/phase-1.md L122`
+- [x] **S11** -- Swipe-right to complete gesture. `SHIPPED` · spec: `plans/phase-1.md L123`
+- [x] **S12** -- Swipe-left action. `SHIPPED` · spec: `plans/phase-1.md L124`
+- [x] **S13** -- Inline numeric stepper for measurable habits. `SHIPPED` · spec: `plans/phase-1.md L125`
+- [x] **S14** -- Tap-and-hold commitment ritual. `SHIPPED` · spec: `plans/phase-1.md L126`
+- [x] **S15** -- Horizontal day-swipe navigation. `SHIPPED` · spec: `plans/phase-1.md L127`
+- [x] **S16** -- Current-time indicator line. `SHIPPED` · spec: `plans/phase-1.md L128`
+- [x] **S17** -- Buffer gap visualiser. `DECLINED - BY OWNER DECISION 2026-10-20` · spec: `plans/phase-1.md L129`
+- [x] **S18** -- Planned duration auto-calculator. `SHIPPED` · spec: `plans/phase-1.md L130`
+- [x] **S19** -- Keystone habit pinning. `SHIPPED` · spec: `plans/phase-1.md L131`
+- [x] **S20** -- Today's Highlight pinning. `DECLINED — BY OWNER DECISION 2026-10-23` · spec: `plans/phase-1.md L132`
+- [x] **S21** -- "Eat That Frog" morning bonus. `SHIPPED` · spec: `plans/phase-1.md L133`
+- [x] **S22** -- Hero unlogged-habit position. `SHIPPED` · spec: `plans/phase-1.md L134`
+- [x] **S23** -- Week-over-week delta card. `SHIPPED` · spec: `plans/phase-1.md L135`
+- [x] **S24** -- Streak milestone popups. `SHIPPED` · spec: `plans/phase-1.md L136`
+- [ ] **S25** -- Daily morning energy check-in. `DECLINED — BY OWNER DECISION 2026-10-25` · spec: `plans/phase-1.md L137`
+- [x] **S26** -- Horizontal day strip opens centred on Today on Planner and Habits. `SHIPPED` · spec: `plans/phase-1.md L139`
 **3.5 Cross-surface consistency (Phase 0 carry-over)**
-- [x] **CONS-1** -- Habit colour + period must match across card, date strip, planner and wallpaper. `SHIPPED` · spec: `plans/phase-1.md L141`
-- [x] **CONS-2** -- Narrow-screen sweep across all 5 main surfaces. `SHIPPED` · spec: `plans/phase-1.md L142`
-- [x] **CONS-3** -- Navigation reachability. `SHIPPED` · spec: `plans/phase-1.md L143`
+- [x] **CONS-1** -- Habit colour + period must match across card, date strip, planner and wallpaper. `SHIPPED` · spec: `plans/phase-1.md L143`
+- [x] **CONS-2** -- Narrow-screen sweep across all 5 main surfaces. `SHIPPED` · spec: `plans/phase-1.md L144`
+- [x] **CONS-3** -- Navigation reachability. `SHIPPED` · spec: `plans/phase-1.md L145`
 
 ### phase-2
 

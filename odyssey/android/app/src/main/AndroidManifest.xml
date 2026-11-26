@@ -19,6 +19,16 @@
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
 
+    <!-- P8F-13/BUG-28: Android 11+ package visibility. Without this, queryIntentActivities
+         for ACTION_MAIN/CATEGORY_LAUNCHER returns only Odyssey itself, so Reclaim showed
+         no installed apps (and screen time measured only those few packages). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:label="@string/app_name"

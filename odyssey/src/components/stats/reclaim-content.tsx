@@ -129,7 +129,11 @@ function UsageList({
             </button>
           );
         })}
-        {visible.length === 0 && <p className="py-8 text-center text-xs text-on-surface-variant">No matching apps found.</p>}
+        {visible.length === 0 && (
+          <p className="py-8 text-center text-xs text-on-surface-variant">
+            {apps.length === 0 ? "Could not read the apps on this phone." : "No matching apps found."}
+          </p>
+        )}
       </div>
     </div>
   );

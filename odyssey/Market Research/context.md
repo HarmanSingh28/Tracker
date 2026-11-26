@@ -127,7 +127,7 @@ explain local-first privacy clearly.
 **Positioning note** (`video_analysis_shuomi`): the owner explicitly does not
 want Notion/Obsidian complexity — a focused, non-overwhelming tool.
 
-**Release state:** v1.3.6, `versionCode` 11 (`odyssey/version.json` — the
+**Release state:** v1.5.5, `versionCode` 21 (`odyssey/version.json` — the
 single source; `android/app/build.gradle` parses it, do not hardcode a version
 there). Live on Vercel, APK at `/downloads/odyssey-latest.apk`.
 
@@ -144,7 +144,7 @@ there). Live on Vercel, APK at `/downloads/odyssey-latest.apk`.
 | Dates | `date-fns` 4; `react-day-picker` 10. Habit dates are `YYYY-MM-DD` **local** strings |
 | Charts | recharts 3 |
 | IDs | `uuid` 14 |
-| Native | Kotlin (6 `.kt` files), hourly + boot workers for cadence reminders (Live Wallpaper Service removed 2026-11-18), in-place APK updater via FileProvider, bridge methods |
+| Native | Kotlin (9 `.kt` files), Accessibility reel counter, hourly + boot workers for cadence reminders (Live Wallpaper Service removed 2026-11-18), in-place APK updater via FileProvider, bridge methods |
 | Tests | Vitest 3 (`environment: "node"`, no jsdom — §7), coverage-v8 |
 | Lint | ESLint 9 + eslint-config-next 16.3.5, plus 6 custom odyssey guard rails (§7) |
 | TS | TypeScript 5, `tsc --noEmit` |
@@ -211,8 +211,9 @@ SHIPPED).
 
 **Focus tab (P8F-1/P8F-2, SHIPPED 2026-11-23/24):** `/focus` is in the bottom nav and
 the shell's keep-alive route table, with the full Stitch-based timer UI. The
-reels/Shorts count is native-only and `BLOCKED`/`GATED`; there is no manual counter
-and no placeholder number.
+reels/Shorts count is native-only (`BP-1`/`P8F-4`, shipped 2026-11-25): it reads a
+real count from the phone and shows a dash while counting is paused. There is no
+manual counter.
 
 ---
 
@@ -584,7 +585,7 @@ already contains the current native code, so nothing needs rebuilding.
 and a DOM environment would only slow and fragilise them. Co-locate tests next
 to their source.
 
-Current: **57 suites, 741 tests, all green**.
+Current: **60 suites, 803 tests, all green**.
 
 | Suite | Covers |
 |---|---|
@@ -742,6 +743,12 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Full older text lives in git history (the pre-compression version of this file);
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
+
+### 2026-11-26 — Permission bridge and installed apps fixed (BUG-28, BUG-29)
+
+Owner asked whether the audit findings were genuine, then approved the fix. Three verified causes, all fixed: (1) `AndroidManifest.xml` had no `<queries>`, so Android 11+ filtered `queryIntentActivities` down to Odyssey itself and Reclaim fell back to 14 invented apps; a launcher-intent `<queries>` block restores the real list, both caps are now 300, and an empty answer from a real bridge yields an empty list instead of fake apps. (2) Both permission reads passed `[]`/`false` to zero-argument bridge methods, and the native service check compared the enabled-services string with `pkg/.Class` while Android stores `ComponentName.flattenToString()` (`pkg/pkg.Class`); reads are now zero-argument, Kotlin uses `ComponentName.unflattenFromString`, and the Focus card trusts `serviceHealthy` from `getReelStatus`. (3) A pre-permission explanation card now precedes Android's Accessibility warning, and the off switch stays visible while counting is paused. Profile's Reclaim card moved to a `dynamic({ssr:false})` child so the prerendered page no longer disagrees with localStorage/bridge state. BUG-29: `reels_pending_limit` is stamped with the local date and promoted to `reels_active_limit` on the first status read of a later day; the dead web helper was removed.
+
+**Gates:** `npm run verify` EXIT 0 - 60 suites / 803 tests, lint 0 errors / 70 warnings, build OK. Kotlin offline Gradle 8.4 / JBR-17 `assembleDebug` BUILD SUCCESSFUL. Merged manifest confirms versionCode 21 / 1.5.5 and the `<queries>` intent. APK copied to `public/downloads/odyssey-latest.apk`. Browser at 390px in light and dark: explanation card uses theme tokens, Profile card shows switch and badge, 0 console errors. **No device check yet** - the phone's real app list and permission grants still need on-device confirmation.
 
 ### 2026-11-26 — Android permission bridge methods shipped (Accessibility + Usage Access + Overlay)
 
@@ -1329,8 +1336,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-26 (Permission bridge session):** Permission bridge methods SHIPPED (see §9). `/verify` queue empty (0/5). **Owner priority: Phase 8 completes before other phases resume.**
-- **HEAD:** `6c9f45c7` — the upcoming commit covers Android permission bridge: `OdysseyWallpaperBridge.kt` (6 new `@JavascriptInterface` methods: `openAccessibilitySettings()`, `isAccessibilityServiceEnabled()`, `openUsageAccessSettings()`, `isUsageAccessGranted()`, `isOverlayPermissionGranted()`, `openOverlayPermissionSettings()`), `core.ts` interface, `usage.ts` wrappers, `index.ts` exports, `profile/page.tsx` Reclaim toggle section, `usage-summary.tsx` Grant button, `reels-count-section.tsx` Accessibility flow fix, `context.md` §9/§10. APK rebuild pending (version code 20 → 21).
+- **2026-11-26 (Permission bridge fix session):** BUG-28/BUG-29 SHIPPED (see §9). `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
+- **HEAD:** `????????` — the upcoming commit covers the Android permission/app-list fix: `<queries>` in the manifest, `ComponentName.unflattenFromString` health check, pending-limit rollover, zero-argument permission reads, the Focus explanation card, the client-only Profile Reclaim card, version 1.5.5 / code 21 and a rebuilt APK. Working tree clean when committed.
 - **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
   never touched). No Gradle daemon left (`--no-daemon`).
-- **Next feature:** `P8F-8` (floating live-count bubble over other apps, opt-in) — gated on Accessibility service health checks now working. Then `XL16` (widget tally). Each needs its own brief before code.
+- **Next feature:** `node scripts/plan.js next` -> `C5` (capacity/buffer warnings, PARTIAL). `P8F-8` (floating live-count bubble) stays `GATED` on the overlay policy; `XL16` waits on it. Each needs its own brief before code.

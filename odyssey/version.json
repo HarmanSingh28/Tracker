@@ -1,9 +1,11 @@
 {
-  "versionCode": 20,
-  "versionName": "1.5.4",
-  "releaseDate": "2026-11-25",
+  "versionCode": 21,
+  "versionName": "1.5.5",
+  "releaseDate": "2026-11-26",
   "mandatory": false,
   "changelog": [
-    "Reclaim shows real per-app screen time and app opens with usage access"
+    "Reclaim lists the apps actually installed on your phone",
+    "Accessibility and Usage Access status now read correctly, with an explanation before Android's warning",
+    "Reel counting can be turned off while it is paused, and tomorrow's limit now applies"
   ]
 }

@@ -1,3 +1,16 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "BUG-28",
+      "brief": "installed apps list and Accessibility/Usage Access prompts",
+      "status": "SHIPPED",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "BUG-29",
+      "brief": "reel daily limit takes effect tomorrow",
+      "status": "SHIPPED",
+      "added": "2026-11-26"
+    }
+  ]
 }

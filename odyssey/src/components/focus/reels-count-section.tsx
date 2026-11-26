@@ -3,20 +3,16 @@
 import { useEffect, useState, useTransition } from "react";
 import { Switch } from "@/components/ui/switch";
 import { readString, writeString } from "@/lib/utils/logger";
-import { callNative } from "@/lib/utils/android-bridge/core";
 import {
   readReelStatus,
   enableReelCounting,
   disableReelCounting,
   setReelLimit,
   isCountingUnhealthy,
+  openAccessibilitySettings,
   type ReelStatus,
 } from "@/lib/utils/android-bridge";
-
-/** Check whether the Accessibility service is actually enabled on the device. */
-function isAccessibilityServiceEnabled(): boolean {
-  return callNative<boolean>("isAccessibilityServiceEnabled", [], false) ?? false;
-}
+import { ReelsPermissionGuide } from "./reels-permission-guide";
 
 const NUDGE_KEY = "odyssey_reel_nudge_dismissed";
 
@@ -95,52 +91,56 @@ function NudgeCard({ today, onDismiss }: { today: string; onDismiss: () => void 
 }
 
 export function ReelsCountSection() {
-  const [status, setStatus] = useState<ReelStatus | null>(() => readReelStatus());
-  const [nudgeDismissed, setNudgeDismissed] = useState(() => {
-    const s = readReelStatus();
-    return s?.today ? readString(NUDGE_KEY, "") === s.today : false;
-  });
+  // null until the phone answers. Reading the bridge in a state initializer made
+  // the prerendered "counting off" HTML disagree with a phone that has it on.
+  const [status, setStatus] = useState<ReelStatus | null>(null);
+  const [showGuide, setShowGuide] = useState(false);
+  const [nudgeDismissed, setNudgeDismissed] = useState(false);
 
   useEffect(() => {
+    const refresh = () => {
+      const fresh = readReelStatus();
+      setStatus(fresh);
+      setNudgeDismissed(fresh.today !== "" && readString(NUDGE_KEY, "") === fresh.today);
+    };
+
+    refresh();
     const onVisibility = () => {
-      if (document.visibilityState === "visible") {
-        const fresh = readReelStatus();
-        setStatus(fresh);
-        if (fresh?.today) {
-          setNudgeDismissed(readString(NUDGE_KEY, "") === fresh.today);
-        }
-      }
+      if (document.visibilityState === "visible") refresh();
     };
 
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  const openAccessibility = () => {
-    try {
-      callNative("openAccessibilitySettings");
-    } catch {
-      window.alert("Open Settings - Accessibility - Odyssey");
-    }
+  const openSettings = () => {
+    openAccessibilitySettings();
   };
 
-  const handleEnable = () => {
-    // Set the opt-in flag first
+  const confirmEnable = () => {
     enableReelCounting();
+    setShowGuide(false);
     setStatus(readReelStatus());
-    // Then open Accessibility settings so the user can actually grant the service
-    openAccessibility();
+    openSettings();
   };
 
   if (status === null) return null;
 
   if (!status.enabled) {
+    if (showGuide) {
+      return (
+        <ReelsPermissionGuide
+          onOpenSettings={confirmEnable}
+          onDismiss={() => setShowGuide(false)}
+        />
+      );
+    }
     return (
       <section className="flex items-center justify-between gap-3 px-1 py-2">
         <span className="text-sm text-on-surface-variant">Reel counting off</span>
         <button
           type="button"
-          onClick={handleEnable}
+          onClick={() => setShowGuide(true)}
           className="text-xs font-semibold text-primary cursor-pointer"
         >
           Enable
@@ -149,33 +149,33 @@ export function ReelsCountSection() {
     );
   }
 
-  // Even if opted-in, the service might not be enabled yet - show the health banner immediately
-  const serviceEnabled = isAccessibilityServiceEnabled();
-  const unhealthy = !serviceEnabled || isCountingUnhealthy(status);
-  const limitHit = status.count !== null && status.count >= status.activeLimit;
+  const unhealthy = isCountingUnhealthy(status);
+  const limitHit = !unhealthy && status.count !== null && status.count >= status.activeLimit;
 
   return (
     <section className="flex flex-col gap-3">
-      {unhealthy && HealthBanner({ onFix: openAccessibility })}
+      {unhealthy && <HealthBanner onFix={openSettings} />}
 
-      {!unhealthy && (
-        <div className="rounded-xl bg-surface-container-lowest shadow-sm px-4 py-3 flex items-center justify-between gap-4">
-          <div>
-            <p className="text-3xl font-bold text-on-surface tabular-nums leading-none">
-              {status.count ?? "-"}
-            </p>
-            <p className="text-xs text-on-surface-variant mt-0.5">est. reels watched today</p>
-          </div>
-          <Switch
-            checked
-            onCheckedChange={() => {
-              disableReelCounting();
-              setStatus(readReelStatus());
-            }}
-            aria-label="Turn off reel counting"
-          />
+      {/* The off switch stays reachable while paused: the old layout hid this
+          card behind !unhealthy, so counting could be turned on but never off. */}
+      <div className="rounded-xl bg-surface-container-lowest shadow-sm px-4 py-3 flex items-center justify-between gap-4">
+        <div>
+          <p className="text-3xl font-bold text-on-surface tabular-nums leading-none">
+            {unhealthy ? "-" : status.count ?? "-"}
+          </p>
+          <p className="text-xs text-on-surface-variant mt-0.5">
+            {unhealthy ? "paused until Accessibility is allowed" : "est. reels watched today"}
+          </p>
         </div>
-      )}
+        <Switch
+          checked
+          onCheckedChange={() => {
+            disableReelCounting();
+            setStatus(readReelStatus());
+          }}
+          aria-label="Turn off reel counting"
+        />
+      </div>
 
       <LimitStepper activeLimit={status.activeLimit} pendingLimit={status.pendingLimit} />
 

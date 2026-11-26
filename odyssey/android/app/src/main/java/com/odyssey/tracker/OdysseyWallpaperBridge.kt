@@ -5,6 +5,7 @@ import android.app.DownloadManager
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -193,7 +194,7 @@ class OdysseyWallpaperBridge(
             .distinctBy { it.packageName }
             .map { info -> Pair(info.packageName, pm.getApplicationLabel(info).toString()) }
             .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.second })
-            .take(100)
+            .take(300)
     }
 
     @JavascriptInterface
@@ -554,8 +555,9 @@ class OdysseyWallpaperBridge(
     @JavascriptInterface
     fun getReelStatus(): String {
         return try {
-            val enabled = prefs.getBoolean("reels_counting_enabled", false)
             val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(java.util.Date())
+            applyPendingLimit(today)
+            val enabled = prefs.getBoolean("reels_counting_enabled", false)
             val storedDate = prefs.getString("reels_today_date", "")
             val count = if (storedDate == today) prefs.getInt("reels_today_count", 0) else 0
             val serviceEnabled = isAccessibilityServiceEnabled()
@@ -568,12 +570,33 @@ class OdysseyWallpaperBridge(
         }
     }
 
+    /**
+     * BUG-29: honour "changes start tomorrow". A pending limit written on an earlier
+     * local date becomes the active limit on the first status read of a new day.
+     * Runs on read, so no alarm, worker or timer is needed.
+     */
+    private fun applyPendingLimit(today: String) {
+        val pending = prefs.getInt("reels_pending_limit", -1)
+        if (pending < 10) return
+        val setOn = prefs.getString("reels_pending_date", "")
+        if (setOn == today) return
+        prefs.edit()
+            .putInt("reels_active_limit", pending.coerceIn(10, 50))
+            .putInt("reels_pending_limit", -1)
+            .remove("reels_pending_date")
+            .apply()
+    }
+
     /** BP-1: store a pending daily limit (effective next midnight). Range 10-50. */
     @JavascriptInterface
     fun setReelLimit(limit: Int): Boolean {
         return try {
             val clamped = limit.coerceIn(10, 50)
-            prefs.edit().putInt("reels_pending_limit", clamped).apply()
+            val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(java.util.Date())
+            prefs.edit()
+                .putInt("reels_pending_limit", clamped)
+                .putString("reels_pending_date", today)
+                .apply()
             true
         } catch (e: Exception) {
             Log.e("OdysseyBridge", "setReelLimit failed: ${e.message}")
@@ -581,7 +604,13 @@ class OdysseyWallpaperBridge(
         }
     }
 
-    /** Check whether the Odyssey Accessibility service is currently enabled on the device. */
+    /**
+     * Check whether the Odyssey Accessibility service is currently enabled.
+     *
+     * BUG-28: the setting stores `ComponentName.flattenToString()` ("pkg/pkg.Class"),
+     * so comparing the raw string against "pkg/.Class" was always false. Unflattening
+     * accepts both the short and the fully qualified form.
+     */
     @JavascriptInterface
     fun isAccessibilityServiceEnabled(): Boolean {
         return try {
@@ -589,8 +618,11 @@ class OdysseyWallpaperBridge(
                 context.contentResolver,
                 android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
             ) ?: ""
-            val componentName = "${context.packageName}/.OdysseyReelCounterService"
-            enabledServices.split(":").any { it.equals(componentName, ignoreCase = true) }
+            val expected = ComponentName(
+                context.packageName,
+                OdysseyReelCounterService::class.java.name
+            )
+            enabledServices.split(":").any { ComponentName.unflattenFromString(it) == expected }
         } catch (_: Exception) { false }
     }
 }

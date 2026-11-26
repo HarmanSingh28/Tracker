@@ -1,5 +1,5 @@
 import { readString, writeString } from "@/lib/utils/logger";
-import { nativeBridge, callNative } from "./core";
+import { callNative } from "./core";
 
 /**
  * BP-1: reel/Shorts count mirror - read-only web view of the native counter.
@@ -75,6 +75,11 @@ export function disableReelCounting(): void {
   callNative<boolean>("disableReelCounting");
 }
 
+/** Open Android Accessibility settings so the user can enable the service. */
+export function openAccessibilitySettings(): void {
+  callNative<void>("openAccessibilitySettings");
+}
+
 /** Set pending limit (10–50). Takes effect next midnight. */
 export function setReelLimit(limit: number): void {
   const clamped = Math.max(10, Math.min(50, Math.round(limit)));
@@ -82,22 +87,8 @@ export function setReelLimit(limit: number): void {
 }
 
 /**
- * Apply a pending limit at midnight: copy pendingLimit → activeLimit, clear pending.
- * Called by the web layer's midnight rollover logic. No-op if no pending limit.
+ * True when counting is on but the service is unbound (health failure).
  */
-export function applyPendingLimitAtMidnight(status: ReelStatus): boolean {
-  if (status.pendingLimit < 10) return false;
-  // The native side does not have a separate "apply" call; we call setReelLimit with
-  // the pending value but the limit key used by the service is reels_active_limit.
-  // shortcut: the midnight rollover on the web side calls this, which writes the
-  // new active limit; the service reads reels_active_limit on next event.
-  callNative<boolean>("setReelLimit", status.pendingLimit); // stores as pending
-  // We cannot directly write reels_active_limit without a bridge method; instead
-  // the service itself applies the pending limit on date change.
-  return true;
-}
-
-/** True when counting is on but the service is unbound (health failure). */
 export function isCountingUnhealthy(status: ReelStatus): boolean {
   return status.enabled && !status.serviceHealthy;
 }

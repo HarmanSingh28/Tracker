@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -23,11 +24,14 @@ import { useUserStore } from "@/lib/stores/user-store";
 import { getRankInfo, calculateRank, getNextRank, RANKS } from "@/lib/utils/gamification";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { LocalDataTrustBadge } from "@/components/common/local-data-trust-badge";
-import { Switch } from "@/components/ui/switch";
 import { ArchivedHabitsCard } from "@/components/habits/archived-habits-card";
-import { isUsageAccessGranted, openUsageAccessSettings } from "@/lib/utils/android-bridge";
-import { readString, writeString } from "@/lib/utils/logger";
-import { Eye, Shield } from "lucide-react";
+
+// BUG-28: this card reads localStorage and the phone bridge, so it must not be
+// part of the prerendered HTML (AGENTS rule 15, the BUG-21/23 cure).
+const ReclaimSettingsCard = dynamic(
+  () => import("@/components/profile/reclaim-settings-card").then((m) => m.ReclaimSettingsCard),
+  { ssr: false }
+);
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -42,48 +46,10 @@ export default function ProfilePage() {
   const [isSaved, setIsSaved] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-  // Reclaim feature toggle state
-  const RECLAIM_ENABLED_KEY = "odyssey_reclaim_enabled";
-  const [reclaimEnabled, setReclaimEnabled] = useState(() => {
-    return readString(RECLAIM_ENABLED_KEY, "1") !== "0"; // default ON
-  });
-  const [usageAccessGranted, setUsageAccessGranted] = useState(() => {
-    try {
-      return isUsageAccessGranted();
-    } catch {
-      return false;
-    }
-  });
-
+  // Reclaim's own state lives in ReclaimSettingsCard (client-only).
   useEffect(() => {
     fetchUser();
-    // Refresh usage access status when the page becomes visible again
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") {
-        try {
-          setUsageAccessGranted(isUsageAccessGranted());
-        } catch {
-          setUsageAccessGranted(false);
-        }
-      }
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [fetchUser, reclaimEnabled]);
-
-  const handleReclaimToggle = (checked: boolean) => {
-    setReclaimEnabled(checked);
-    writeString(RECLAIM_ENABLED_KEY, checked ? "1" : "0");
-    // If enabling, prompt for usage access permission
-    if (checked && !usageAccessGranted) {
-      try {
-        openUsageAccessSettings();
-      } catch {
-        window.alert("Open Android Settings → Usage Access → Odyssey");
-      }
-    }
-  };
-
+  }, [fetchUser]);
 
 
   const [prevUser, setPrevUser] = useState(user);
@@ -235,47 +201,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 2.5 Reclaim Feature Toggle */}
-        <section className="item-enter rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "60ms" }}>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-primary font-bold text-sm">
-              <Eye className="w-4 h-4" />
-              <span>Reclaim (Screen Time &amp; App Limits)</span>
-            </div>
-            <Switch
-              checked={reclaimEnabled}
-              onCheckedChange={handleReclaimToggle}
-              aria-label="Toggle Reclaim feature"
-            />
-          </div>
-          <p className="text-[11px] text-on-surface-variant leading-relaxed">
-            Track screen time, categorize apps, and set daily limits. Requires Usage Access permission to read app usage data.
-          </p>
-          {reclaimEnabled && (
-            <div className="flex items-center justify-between rounded-xl bg-surface-container-high/60 px-3 py-2">
-              <div className="flex items-center gap-2">
-                <Shield className={`w-3.5 h-3.5 ${usageAccessGranted ? "text-emerald-500" : "text-amber-500"}`} />
-                <span className="text-[11px] font-mono text-on-surface-variant">
-                  {usageAccessGranted ? "Usage Access: Granted" : "Usage Access: Not Granted"}
-                </span>
-              </div>
-              {!usageAccessGranted && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    try {
-                      openUsageAccessSettings();
-                    } catch {
-                      window.alert("Open Android Settings → Usage Access → Odyssey");
-                    }
-                  }}
-                  className="text-[11px] font-semibold text-primary cursor-pointer"
-                >
-                  Grant
-                </button>
-              )}
-            </div>
-          )}
-        </section>
+        <ReclaimSettingsCard />
 
         {/* 3. Personal Details (Editable) */}
         <section className="item-enter rounded-3xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3.5" style={{ animationDelay: "80ms" }}>

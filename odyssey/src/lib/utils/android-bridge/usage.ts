@@ -88,9 +88,12 @@ export function readUsageReport(): UsageReport | null {
 /**
  * Check whether Usage Access (PACKAGE_USAGE_STATS) is granted.
  * Returns false in a browser (no bridge) or when the native check says not granted.
+ *
+ * BUG-28: this used to pass `[]` and `false` as arguments to a zero-argument
+ * bridge method, which the WebView cannot bind, so the answer was always false.
  */
 export function isUsageAccessGranted(): boolean {
-  return callNative<boolean>("isUsageAccessGranted", [], false) ?? false;
+  return callNative<boolean>("isUsageAccessGranted") === true;
 }
 
 /** Open Android Usage Access settings so the user can grant the permission. */

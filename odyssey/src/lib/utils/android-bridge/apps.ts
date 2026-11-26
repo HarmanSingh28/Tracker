@@ -1,4 +1,4 @@
-import { callNative } from "./core";
+import { callNative, hasNative } from "./core";
 
 /** P8F-13: launcher apps from the phone, with an honest browser fallback. */
 export interface InstalledApp {
@@ -23,21 +23,36 @@ export const DEFAULT_INSTALLED_APPS: InstalledApp[] = [
   { id: "play", label: "Play Store" },
 ];
 
-export function parseInstalledApps(raw: string | undefined | null): InstalledApp[] {
-  if (!raw) return DEFAULT_INSTALLED_APPS;
+/**
+ * Parse the phone's launcher-app JSON. `fallback` is returned when the payload is
+ * missing, malformed or empty, so a caller can choose an honest answer.
+ * BUG-28: the empty-on-a-real-phone case used to fall back to the invented list
+ * below, which read as "these are your apps" when the read had actually failed.
+ */
+export function parseInstalledApps(
+  raw: string | undefined | null,
+  fallback: InstalledApp[] = DEFAULT_INSTALLED_APPS
+): InstalledApp[] {
+  if (!raw) return fallback;
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_INSTALLED_APPS;
+    if (!Array.isArray(parsed) || parsed.length === 0) return fallback;
     const apps = parsed
       .filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object")
       .map((entry) => ({ id: String(entry.id ?? ""), label: String(entry.label ?? "") }))
       .filter((entry) => entry.id.length > 0 && entry.label.length > 0);
-    return apps.length > 0 ? apps.slice(0, 100) : DEFAULT_INSTALLED_APPS;
+    return apps.length > 0 ? apps.slice(0, 300) : fallback;
   } catch {
-    return DEFAULT_INSTALLED_APPS;
+    return fallback;
   }
 }
 
+/**
+ * Launcher apps from the phone. The fixed list is a browser preview only: when a
+ * bridge exists, an empty answer means the phone could not read the list, and
+ * showing invented apps would be a lie.
+ */
 export function readInstalledApps(): InstalledApp[] {
-  return parseInstalledApps(callNative<string>("getInstalledApps"));
+  if (!hasNative("getInstalledApps")) return DEFAULT_INSTALLED_APPS;
+  return parseInstalledApps(callNative<string>("getInstalledApps"), []);
 }
