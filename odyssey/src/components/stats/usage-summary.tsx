@@ -57,12 +57,19 @@ function StackedBar({
   breakdown,
   height,
   isSelected,
+  onClick,
+  hasData,
+  index,
 }: {
   breakdown: Record<UsageCategory, number>;
   height: number;
   isSelected?: boolean;
+  onClick?: (index: number) => void;
+  hasData?: boolean;
+  index?: number;
 }) {
   const total = STACK_ORDER.reduce((sum, cat) => sum + (breakdown[cat] ?? 0), 0);
+  const effectiveHasData = hasData ?? (total > 0);
   if (total <= 0) {
     return <span className="w-4 rounded-t-sm bg-surface-container-highest" style={{ height: 4 }} />;
   }
@@ -89,13 +96,18 @@ function StackedBar({
     />
   ));
   return (
-    <div
-      className={`relative w-4 rounded-t-sm overflow-hidden ${isSelected ? "ring-1 ring-primary" : ""}`}
+    <button
+      type="button"
+      onClick={() => onClick?.(index ?? 0)}
+      className={`relative w-4 rounded-t-sm overflow-hidden cursor-pointer ${
+        isSelected ? "ring-1 ring-primary" : ""
+      } ${!effectiveHasData ? "opacity-30 cursor-default" : ""}`}
       style={{ height }}
       aria-label={`${formatUsageDuration(total)} total`}
+      aria-pressed={isSelected}
     >
       {segments}
-    </div>
+    </button>
   );
 }
 
@@ -196,6 +208,9 @@ function UsageChart({ breakdown, days, tall }: UsageChartProps) {
                     : 4
                 }
                 isSelected={isSelected || isHovered}
+                hasData={hasData}
+                index={index}
+                onClick={(idx) => setSelectedDay(selectedDay === idx ? null : idx)}
               />
               <DayLabelButton
                 label={day}
