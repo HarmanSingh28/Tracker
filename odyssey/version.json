@@ -1,15 +1,11 @@
 {
-  "versionCode": 23,
-  "versionName": "1.5.7",
-  "releaseDate": "2026-11-26",
+  "versionCode": 24,
+  "versionName": "1.5.8",
+  "releaseDate": "2026-12-01",
   "mandatory": false,
   "changelog": [
-    "Reclaim now shows the apps actually installed on your phone, with real screen time beside them",
-    "Accessibility and Usage Access now read correctly, with a short explanation before Android's permission warning",
-    "Reel counting shows a live count, stays switchable off while paused, and your new daily limit starts the next day",
-    "Reclaim screen redesigned: stacked category bars show your time split across Distracting, Need Friction and Useful apps",
-    "Jump back up to 4 weeks on Reclaim to compare your screen-time trends week over week",
-    "App list on Reclaim now sorts by today's usage so the most-used apps appear first",
-    "Week navigation arrows on the Reclaim chart now work in both list and detail views"
+    "Optional live reel-count bubble shows today's count over other apps while you scroll, and you can turn it off in one tap",
+    "Live count bubble only appears when counting and overlay permission are both on, and disappears immediately when counting is off",
+    "Reel counting keeps working in-app even if you decline the overlay permission"
   ]
 }

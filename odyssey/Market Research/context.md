@@ -404,13 +404,11 @@ a `/shop` route; `D9`, `ECON-1` and `ECON-2` are retired. Full migration detail 
   `download_file` full `projects/...`), 1–3 minute generation with no retry on
   timeout, and `download_file` instead of HTTP on `download_url`. **Read this
   before any Stitch call.** It was already in the repo and I skipped it.
-- **`docs/FIGMA_AND_STITCH_WORKFLOW.md`**: how to use the design MCP servers for
-  UI work. Mandatory reading before any task that creates or changes a UI
-  surface (owner instruction 2026-11-23 after the Focus sheet was rejected
-  twice). It points at `stitch.md` first, and records that this Stitch MCP has
-  **no image-upload tool**, so reference images go into Figma via
-  `upload_assets`, and that Figma nodes must be appended to their frame
-  (`parent.appendChild`) or they float at (0,0).
+- **`docs/FIGMA_AND_STITCH_WORKFLOW.md`**: **partly superseded (2026-12-01)** -
+  the Figma MCP server was removed, so only its Stitch guidance applies. Read
+  `Market Research/stitch.md` first; it is the authoritative Stitch reference
+  (ID formats, timeout recovery, `download_file`). This Stitch MCP has **no
+  image-upload tool**.
 
 ### The phases (`main_plan.md` order — overrides all other phase numbering, C1)
 
@@ -705,10 +703,8 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
   graph before a broad filesystem scan. `graphify update .` refreshes it; the
   CLI is on PATH via the Python 3.11 Scripts folder (it warns that the installed
   skill is newer than the package — harmless).
-- **AI Toolkit:** `docs/AI-TOOLKIT.md` is the working reference for:
-  - `prompts-chat` MCP server — 10,000+ curated prompts as native tools
-    (`prompts-chat_search_prompts`, `prompts-chat_get_prompt`, etc.); rate-limited
-    ~28s; search before writing any Phase 7 AI prompt from scratch.
+- **AI Toolkit:** `docs/AI-TOOLKIT.md` is historical; the `prompts-chat` MCP
+  server was removed on purpose. Do not call it. It also documents:
   - `stop-slop` skill — removes AI writing patterns (active voice, no filler,
     varied rhythm); loaded automatically; applies to all prose drafted here.
   - Elephant Goldfish / UI UX Pro Max — Claude Code plugins; not in this env
@@ -1357,6 +1353,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - 2026-11-20 - BUG-27: four Stats KPI cards removed
 - 2026-11-24 - Owner changed XL16 from DECLINED to NOT BUILT via plan.js (no code; still waits on BP-1 and XL12). P8F-3 blockers checked: focus-minutes half reuses E7 and the goal editor, reels half waits on P8F-4 -> BP-1 -> P8F-5 ADR.
 - 2026-11-26 - APK rebuilt to 1.5.7 / code 23: version.json bumped (22→23), changelog adds reclaim fixes (installed-app list with real screen time, accessibility/usage-access read correctly, live reel count + daily limit resets next day, stacked category bars, 4-week jump nav, sort by today's usage, working week-nav arrows). APK loads web from odyssey-dun-rho.vercel.app (no bundled assets) so web fixes already live on Vercel; APK rebuild only needed for version bump/changelog. Built via Gradle 8.4 offline assembleDebug (BUILD SUCCESSFUL 35s), copied to public/downloads/odyssey-latest.apk (8.64 MB).
+- 2026-12-01 - APK rebuilt to 1.5.8 / code 24: version.json bumped (23→24, 1.5.7→1.5.8), changelog covers P8F-8 live count bubble opt-in (default-off overlay showing today's count over other apps while scrolling; requires counting + overlay permission; disappears immediately when counting is off; counting still works in-app without overlay permission). Built via Gradle 8.4 assembleDebug (BUILD SUCCESSFUL), copied to public/downloads/odyssey-latest.apk and C:\\Users\\harma\\Downloads\\odyssey-latest.apk.
 - 2026-11-26 - Reclaim app list now hides apps with zero screen time today: added a filter in UsageList's visible computation that drops apps whose usageForApp todayMs <= 0 when a report is available, so only apps actually used today appear.
 - 2026-11-26 - Reclaim chart arrows fixed: removed the two week-switch buttons overlaid on the chart; converted the decorative left/right arrows next to the date and total into clickable week-navigation buttons (disabled at boundaries). Only one set of navigation arrows remains now.
 - 2026-11-26 - Reclaim chart day labels fixed to Monday-first order (was Sunday-first via getDay()). Future days render empty (no weekday initial shown). dayLabels now returns "" for unparseable or future dates instead of "?" or a weekday.
@@ -1387,8 +1384,8 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-11-26 (Reclaim redesign + APK v1.5.7 session):** INT-1 redesign SHIPPED (see §9). APK rebuilt to 1.5.7 / code 23 with reclaim fixes (installed-app list, live reel count, stacked bars, working week nav). `/verify` queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
-- **HEAD:** upcoming commit — Release 1.5.7 / code 23: version.json bump (22→23, 1.5.6→1.5.7), changelog adds reclaim fixes bullets, APK rebuilt via Gradle 8.4 offline assembleDebug (BUILD SUCCESSFUL 35s), copied to public/downloads/odyssey-latest.apk (8.64 MB), context.md write-back. Working tree clean when committed. Device check pending.
+- **2026-12-01 (APK v1.5.8 release):** Built and published debug APK 1.5.8 / code 24 with P8F-8 live count bubble opt-in (overlay bubble, default-off, counting+overlay gated). Copied to public/downloads/odyssey-latest.apk and C:\\Users\\harma\\Downloads\\odyssey-latest.apk. /verify queue 2/5 (BUG-28, BUG-29). **Owner priority: Phase 8 completes before other phases resume.**
+- **HEAD:** upcoming commit — Release 1.5.8 / code 24: version.json bump (23→24, 1.5.7→1.5.8), changelog adds P8F-8 live count bubble opt-in, APK rebuilt via Gradle 8.4 assembleDebug (BUILD SUCCESSFUL), copied to public/downloads/odyssey-latest.apk and C:\\Users\\harma\\Downloads\\odyssey-latest.apk, context.md write-back. Device check pending.
 - **Servers:** no dev server of mine running; 3100/3001 free; port 3000 LISTENING (owner,
   never touched). No Gradle daemon left (`--no-daemon`).
 - **Next feature:** `node scripts/plan.js next` -> `C5` (capacity/buffer warnings, PARTIAL). `P8F-8` (floating live-count bubble) stays `GATED` on the overlay policy; `XL16` waits on it. Each needs its own brief before code.
