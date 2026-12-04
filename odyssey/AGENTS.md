@@ -370,3 +370,39 @@ This project keeps persistent cross-session memory via Hindsight. See `docs/HIND
 - On Windows the `uvx hindsight-embed memory ...` subcommand **does not work** (needs bash/WSL).
   Use the REST API examples in `docs/HINDSIGHT.md`.
 - **Never** store secrets, API keys, or user PII in memory.
+
+---
+
+# UI & MCP playbook — Odyssey is Mode B
+
+Read `C:\PROJECTS\UI_PLAYBOOK.md` before any UI task and apply it. The repo
+rules above win where they are more specific (playbook §0).
+
+**Mode B — Reference.** `src/app/globals.css` carries MD3 tokens
+(`--surface-container`, `--on-surface`, `--outline`), so coss is a *file
+generator*, not a dependency. Fetch a particle JSON, keep its structure, rebuild
+it with Odyssey tokens. Never `shadcn init`, never `add @coss/ui`, never copy a
+coss class or token name into source, and never copy a raw palette class
+(`bg-emerald-500`) — add a local token instead.
+
+- The existing `src/components/ui/{button,dialog,switch}.tsx` are coss-derived
+  and already re-tokenized to MD3. They are the primitives; extend them. Adding a
+  twin violates rule 27.
+- The UI source ladder (rules 27–28) is unchanged: existing Odyssey component →
+  Astryx subpath (gated by `DS-2`) → hand-written. A particle is a layout
+  specification: carry spacing rhythm, hierarchy, control order and state
+  coverage; discard its classes and token names.
+- Step-by-step how-to for keeping one look across the app: read
+  `C:\PROJECTS\COSS_UI_CONSISTENCY.md` before any UI change (token mapping,
+  component anatomy, state coverage, migration path).
+- **Stitch** is layout exploration only: ≤ 3 screens, nothing it produces enters
+  the codebase, and a timeout means polling `get_screen` ≤ 10× then abandoning —
+  never re-issuing the generation.
+- **Removed MCP servers — never call:** `rea`, `figma`, `magicuidesign`,
+  `prompts-chat`, `playwright`. `docs/AI-TOOLKIT.md`,
+  `docs/FIGMA_AND_STITCH_WORKFLOW.md` and
+  `docs/skills/prompts-chat-habit-coach.md` are superseded on that point; the
+  Stitch guidance in the second file still applies.
+- **Verification** is `npm run verify` plus a light/dark visual check. If no
+  browser renderer is attached (none is in this environment as of 2026-12-01),
+  say **"not visually verified"** rather than claiming the UI works.

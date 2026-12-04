@@ -18,44 +18,34 @@ export function ReelsPermissionGuide({ onOpenSettings, onDismiss }: ReelsPermiss
   return (
     <section
       aria-labelledby="reels-guide-title"
-      className="rounded-2xl bg-surface-container-low p-4 space-y-3"
+      className="rounded-2xl bg-surface-container-low p-3 space-y-2"
     >
-      <h3 id="reels-guide-title" className="text-sm font-bold text-on-surface">
+      <h3 id="reels-guide-title" className="text-xs font-bold text-on-surface">
         Allow reel counting
       </h3>
-      <p className="text-xs text-on-surface-variant leading-relaxed">
-        Android needs Accessibility access before Odyssey can notice that you moved to the
-        next reel. Odyssey reads two things only: which short-video app is on screen, and
-        when the screen scrolls.
+      <p className="text-[11px] text-on-surface-variant leading-snug">
+        Turn on <strong>Odyssey</strong> in the list, then come back. It only reads which
+        short-video app is on screen and when you scroll.
       </p>
-      <ul className="text-xs text-on-surface-variant leading-relaxed space-y-1 list-disc pl-4">
-        <li>It never reads what you type and never takes a screenshot.</li>
-        <li>Nothing leaves your phone. There is no account and no upload.</li>
-      </ul>
-      <p className="text-[11px] text-on-surface-variant/80 leading-relaxed">
-        Android&apos;s own warning says the service can view screen content. That is the
-        standard wording for every Accessibility service; Odyssey&apos;s service is built
-        to count app switches and scrolls only.
+      <p className="text-[10px] text-on-surface-variant/80 leading-snug">
+        No typing, screenshots or content is read. Nothing leaves your phone.
       </p>
       <div className="flex items-center gap-2 pt-1">
         <button
           type="button"
           onClick={onOpenSettings}
-          className="flex-1 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-on-primary cursor-pointer"
+          className="flex-1 rounded-xl bg-primary px-4 py-2 text-[11px] font-semibold text-on-primary cursor-pointer"
         >
           Open Accessibility settings
         </button>
         <button
           type="button"
           onClick={onDismiss}
-          className="rounded-xl bg-surface-container px-4 py-2.5 text-xs font-semibold text-on-surface-variant cursor-pointer"
+          className="rounded-xl bg-surface-container px-4 py-2 text-[11px] font-semibold text-on-surface-variant cursor-pointer"
         >
           Not now
         </button>
       </div>
-      <p className="text-[11px] text-on-surface-variant/70">
-        You can turn counting off at any time on this screen.
-      </p>
     </section>
   );
 }

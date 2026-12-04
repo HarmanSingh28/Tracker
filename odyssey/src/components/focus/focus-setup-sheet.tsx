@@ -6,6 +6,7 @@ import type { FocusConfig, FocusMode } from "@/lib/utils/focus-timer";
 import { BREAK_LENGTHS, isValidFocusConfig, POMODORO_BREAK_MINUTES, POMODORO_FOCUS_MINUTES, splitDuration } from "@/lib/utils/focus-timer";
 import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import { DrumWheel } from "./drum-wheel";
+import { FocusAllowedAppsPicker } from "./focus-allowed-apps";
 
 const MODES: Array<{ id: FocusMode; label: string }> = [
   { id: "timer", label: "Timer" },
@@ -224,6 +225,8 @@ export function FocusSetupSheet({
           </div>
         </section>
         ) : null}
+
+        <FocusAllowedAppsPicker />
 
         <button
           type="button"

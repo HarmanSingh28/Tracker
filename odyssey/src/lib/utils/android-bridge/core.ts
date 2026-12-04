@@ -75,6 +75,12 @@ export interface OdysseyBridge {
   isOverlayPermissionGranted?: () => boolean;
   /** P8F-8: opens the overlay permission settings screen. */
   openOverlayPermissionSettings?: () => void;
+  /** P8F-8: enable the live-count bubble opt-in. */
+  enableReelBubble?: () => boolean;
+  /** P8F-8: disable the live-count bubble opt-in. */
+  disableReelBubble?: () => boolean;
+  /** P8F-8: read bubble opt-in state. */
+  isReelBubbleEnabled?: () => boolean;
   [key: string]: unknown;
 }
 

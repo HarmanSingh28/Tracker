@@ -13,7 +13,17 @@ import {
 import { LimitModal, formatLimit } from "./limit-modal";
 import { UsageSummary, type UsageViewData } from "./usage-summary";
 import { ReclaimNudgeToggles, ReclaimBorrowSection } from "./reclaim-nudge-section";
+import { Switch } from "@/components/ui/switch";
 import { readString, writeString } from "@/lib/utils/logger";
+import { getLocalTodayStr } from "@/lib/utils/habit-colors";
+import {
+  isReclaimEnabled,
+  loadReclaimSettings,
+  RECLAIM_CATEGORIES,
+  saveReclaimSettings,
+  type ReclaimAppSetting as Setting,
+  type ReclaimCategory as Category,
+} from "@/lib/utils/reclaim-settings";
 import {
   readInstalledApps, readUsageReport, formatUsageDuration, usageForApp,
   opensByCategory, todayTotal, dailyTotals, dailyTotalsByCategory,
@@ -21,49 +31,12 @@ import {
 } from "@/lib/utils/android-bridge";
 import { maxBorrowMinutes, borrowStorageKey } from "@/lib/utils/reclaim-nudge-logic";
 
-type Category = "Distracting" | "Need Friction" | "Useful";
-type Setting = {
-  category: Category;
-  limit: number;
-  productiveCheck: boolean;   // P8F-14: 10-min productive check toggle
-  milestoneNudges: boolean;   // P8F-14: usage milestone nudges toggle
-  allowFocusSession: boolean; // P8F-16 placeholder - UI added by P8F-16 worker
-};
-const CATEGORIES: Category[] = ["Distracting", "Need Friction", "Useful"];
-const SETTINGS_KEY = "odyssey_reclaim_app_settings";
-const INITIAL: Record<string, Category> = { whatsapp: "Need Friction", youtube: "Distracting", chrome: "Need Friction" };
+const CATEGORIES = RECLAIM_CATEGORIES;
 const ICONS: Record<string, LucideIcon> = {
   odyssey: CalendarDays, google: Search, whatsapp: MessageCircle, drive: Globe, regain: RotateCcw,
   youtube: PlaySquare, clock: CalendarDays, eatsure: Camera, brainpal: BookOpen, calculator: BookOpen,
   chrome: Globe, phone: Phone, market: ShoppingBag, play: ShoppingBag,
 };
-
-function loadSettings(apps: InstalledApp[]): Record<string, Setting> {
-  const defaults: Record<string, Setting> = {};
-  for (const app of apps) {
-    defaults[app.id] = {
-      category: INITIAL[app.id] ?? "Useful",
-      limit: 30,
-      productiveCheck: false,
-      milestoneNudges: false,
-      allowFocusSession: false,
-    };
-  }
-  try {
-    const stored: unknown = JSON.parse(readString(SETTINGS_KEY, "{}"));
-    if (!stored || typeof stored !== "object") return defaults;
-    for (const [id, value] of Object.entries(stored as Record<string, unknown>)) {
-      if (!defaults[id] || !value || typeof value !== "object") continue;
-      const entry = value as Partial<Setting>;
-      if (CATEGORIES.includes(entry.category as Category)) defaults[id].category = entry.category as Category;
-      if (typeof entry.limit === "number" && entry.limit >= 5 && entry.limit <= 300) defaults[id].limit = entry.limit;
-      if (typeof entry.productiveCheck === "boolean") defaults[id].productiveCheck = entry.productiveCheck;
-      if (typeof entry.milestoneNudges === "boolean") defaults[id].milestoneNudges = entry.milestoneNudges;
-      if (typeof entry.allowFocusSession === "boolean") defaults[id].allowFocusSession = entry.allowFocusSession;
-    }
-  } catch { /* stored settings are optional */ }
-  return defaults;
-}
 
 const dotColor = (category: Category) =>
   category === "Distracting"
@@ -96,23 +69,39 @@ function UsageList({
   usage: UsageViewData;
   report: UsageReport | null;
 }) {
+  const appMsForDisplay = (appId: string): number => {
+    if (!report) return 0;
+    const row = usageForApp(report, appId);
+    if (selectedDayIndex !== null && selectedDayIndex !== undefined) {
+      return row.dailyMs[selectedDayIndex] ?? 0;
+    }
+    return row.todayMs;
+  };
+
   const visible = useMemo(() => {
     const filtered = apps.filter((app) => {
       const value = settings[app.id];
       if (!value) return false;
       if (filter !== "All apps" && filter !== chipLabel(value.category)) return false;
       if (app.label.toLowerCase().includes(query.toLowerCase()) === false) return false;
-      // Hide apps with zero screen time today (when a report is available).
-      if (report && usageForApp(report, app.id).todayMs <= 0) return false;
+      if (report) {
+        const row = usageForApp(report, app.id);
+        const ms = selectedDayIndex !== null && selectedDayIndex !== undefined
+          ? (row.dailyMs[selectedDayIndex] ?? 0)
+          : row.todayMs;
+        if (ms <= 0) return false;
+      }
       return true;
     });
-    // Sort by today's usage time descending so the most-used apps appear first.
     return filtered.sort((a, b) => {
-      const aMs = report ? usageForApp(report, a.id).todayMs : 0;
-      const bMs = report ? usageForApp(report, b.id).todayMs : 0;
+      if (!report) return 0;
+      const aRow = usageForApp(report, a.id);
+      const bRow = usageForApp(report, b.id);
+      const aMs = selectedDayIndex !== null && selectedDayIndex !== undefined ? (aRow.dailyMs[selectedDayIndex] ?? 0) : aRow.todayMs;
+      const bMs = selectedDayIndex !== null && selectedDayIndex !== undefined ? (bRow.dailyMs[selectedDayIndex] ?? 0) : bRow.todayMs;
       return bMs - aMs;
     });
-  }, [apps, settings, filter, query, report]);
+  }, [apps, settings, filter, query, report, selectedDayIndex]);
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-4">
@@ -140,7 +129,7 @@ function UsageList({
                 <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
                 <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
               </span>
-              <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">{formatUsageDuration(report ? usageForApp(report, app.id).todayMs : null)}</span><span className="text-[10px] text-on-surface-variant">{report ? usageForApp(report, app.id).opens : 0} opens</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
+              <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">{formatUsageDuration(report ? appMsForDisplay(app.id) : null)}</span><span className="text-[10px] text-on-surface-variant">{report ? usageForApp(report, app.id).opens : 0} opens</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
             </button>
           );
         })}
@@ -174,9 +163,9 @@ function UsageDetail({
   const isDistracting = setting.category === "Distracting";
   const showNudgeToggles = isNeedFriction || isDistracting;
 
-  // Today's borrow state - keyed by app + date so midnight rollover is
-  // handled by D10 reading the dated key and writing zero for the new day.
-  const today = new Date().toISOString().slice(0, 10);
+  // Today's borrow state - keyed by app + local date so midnight rollover
+  // matches the local-midnight contract.
+  const today = getLocalTodayStr();
   const borrowKey = borrowStorageKey(app.id, today);
   const [borrowedMinutes, setBorrowedMinutes] = useState(() => {
     try { return JSON.parse(readString(borrowKey, "{}")).borrowed ?? 0; } catch { return 0; }
@@ -229,12 +218,21 @@ function UsageDetail({
           </div>
         )}
         {isNeedFriction && (
-          /* P8F-14: calm copy card replacing the plain text label */
-          <div className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 space-y-1">
-            <p className="text-xs text-on-surface-variant">30 second wait before launch</p>
-            <p className="text-xs italic text-on-surface-variant/70">
-              Close this app as soon as you finish your work
-            </p>
+          <div className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 space-y-3">
+            <div className="space-y-1">
+              <p className="text-xs text-on-surface-variant">30 second wait before launch</p>
+              <p className="text-xs italic text-on-surface-variant/70">
+                Close this app as soon as you finish your work
+              </p>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-outline/10">
+              <span className="text-xs text-on-surface">Allow skip button after delay starts</span>
+              <Switch
+                checked={setting.allowSkipDelay}
+                onCheckedChange={(value) => onSetting({ allowSkipDelay: value })}
+                aria-label={`Allow skip button for ${app.label}`}
+              />
+            </div>
           </div>
         )}
         <LimitModal
@@ -255,17 +253,16 @@ function UsageDetail({
       )}
       {showNudgeToggles && (
         <ReclaimNudgeToggles
-          nudge={{ productiveCheck: setting.productiveCheck, milestoneNudges: setting.milestoneNudges }}
+          nudge={{
+            productiveCheck: setting.productiveCheck,
+            milestoneNudges: setting.milestoneNudges,
+            allowFocusSession: setting.allowFocusSession,
+          }}
           onProductiveCheck={(value) => onSetting({ productiveCheck: value })}
           onMilestoneNudges={(value) => onSetting({ milestoneNudges: value })}
+          onAllowFocusSession={(value) => onSetting({ allowFocusSession: value })}
         />
       )}
-      <section className="space-y-2">
-        <h3 className="text-sm font-bold text-on-surface">Manage Blocks</h3>
-        <div className="flex items-center justify-between rounded-2xl bg-surface-container-low p-4">
-          <div className="flex items-center gap-3"><span className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xs">O</span><div><p className="text-sm text-on-surface">Odyssey limit</p><p className="text-xs text-secondary">Add block</p></div></div>
-        </div>
-      </section>
     </div>
   );
 }
@@ -279,8 +276,9 @@ export function ReclaimContent({
   phase: "idle" | "open" | "close";
   onSelect: (app: string) => void;
 }) {
+  const [reclaimOn] = useState(() => isReclaimEnabled());
   const [apps] = useState(() => readInstalledApps());
-  const [settings, setSettings] = useState(() => loadSettings(apps));
+  const [settings, setSettings] = useState(() => loadReclaimSettings(apps));
   const [filter, setFilter] = useState("All apps");
   const [query, setQuery] = useState("");
   const [weekOffset, setWeekOffset] = useState(0);
@@ -289,8 +287,19 @@ export function ReclaimContent({
 
   const save = (next: Record<string, Setting>) => {
     setSettings(next);
-    writeString(SETTINGS_KEY, JSON.stringify(next));
+    saveReclaimSettings(next);
   };
+
+  if (!reclaimOn) {
+    return (
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-xl mx-auto px-6 py-16 text-center space-y-2">
+        <p className="text-sm font-semibold text-on-surface">Reclaim is turned off</p>
+        <p className="text-xs text-on-surface-variant">
+          Enable Reclaim in Profile settings to view screen time and app limits.
+        </p>
+      </div>
+    );
+  }
 
   /** Refresh the report when week navigation changes. */
   const refreshReport = (offset: number) => {
@@ -338,7 +347,7 @@ export function ReclaimContent({
   const setting = selected ? settings[selected] : null;
   const list = (
     <UsageList apps={apps} settings={settings} filter={filter} onFilter={setFilter}
-      query={query} onQuery={setQuery} onSelect={onSelect} onWeekChange={refreshReport} onDayChange={handleDayChange} report={data}
+      query={query} onQuery={setQuery} onSelect={onSelect} onWeekChange={refreshReport} onDayChange={handleDayChange} selectedDayIndex={selectedDayIndex} report={data}
       usage={{ ...shared, totalMs: data ? todayTotal(data, visibleIds) : null, values: dailyTotals(data, visibleIds) }} />
   );
 

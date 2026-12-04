@@ -10,9 +10,15 @@ import {
   setReelLimit,
   isCountingUnhealthy,
   openAccessibilitySettings,
+  isOverlayPermissionGranted,
+  openOverlayPermissionSettings,
+  enableReelBubble,
+  disableReelBubble,
+  isReelBubbleEnabled,
   type ReelStatus,
 } from "@/lib/utils/android-bridge";
 import { ReelsPermissionGuide } from "./reels-permission-guide";
+import { ReelsProgress } from "./reels-progress";
 
 const NUDGE_KEY = "odyssey_reel_nudge_dismissed";
 
@@ -140,7 +146,16 @@ export function ReelsCountSection() {
         <span className="text-sm text-on-surface-variant">Reel counting off</span>
         <button
           type="button"
-          onClick={() => setShowGuide(true)}
+          onClick={() => {
+            // If the Accessibility service is already on, just turn counting on.
+            // Only show the permission guide when the service still needs enabling.
+            if (status.serviceHealthy) {
+              enableReelCounting();
+              setStatus(readReelStatus());
+            } else {
+              setShowGuide(true);
+            }
+          }}
           className="text-xs font-semibold text-primary cursor-pointer"
         >
           Enable
@@ -178,6 +193,34 @@ export function ReelsCountSection() {
       </div>
 
       <LimitStepper activeLimit={status.activeLimit} pendingLimit={status.pendingLimit} />
+
+      {/* P8F-8: live-count bubble opt-in. Requires overlay permission. */}
+      <div className="rounded-xl bg-surface-container-lowest shadow-sm px-4 py-3 flex items-center justify-between gap-4">
+        <div className="flex-1">
+          <p className="text-sm font-medium text-on-surface">Live count bubble</p>
+          <p className="text-xs text-on-surface-variant mt-0.5">
+            Show today&apos;s count over other apps while scrolling
+          </p>
+        </div>
+        <Switch
+          checked={isReelBubbleEnabled()}
+          onCheckedChange={(checked) => {
+            if (checked) {
+              if (!isOverlayPermissionGranted()) {
+                openOverlayPermissionSettings();
+                return;
+              }
+              enableReelBubble();
+            } else {
+              disableReelBubble();
+            }
+            setStatus(readReelStatus());
+          }}
+          aria-label="Toggle live count bubble"
+        />
+      </div>
+
+      {!unhealthy && <ReelsProgress byApp={status.byApp} byHour={status.byHour} />}
 
       {limitHit && !nudgeDismissed && (
         <NudgeCard today={status.today} onDismiss={() => setNudgeDismissed(true)} />

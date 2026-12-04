@@ -6,9 +6,11 @@ metadata:
   author: odyssey team
 ---
 
-# prompts.chat — Habit Coaching Prompts Guide
+# prompts.chat - Habit Coaching Prompts Guide
 
-Use the `prompts-chat` MCP server (connected as `prompts-chat`) to find proven prompts for Odyssey's Phase 7 AI features.
+> **Superseded (2026-12-01).** The `prompts-chat` MCP server was removed on
+> purpose. Do not call it. This skill is kept only as history; binding tool
+> policy is `C:\Users\harma\.config\opencode\prompts\mcp-ui-playbook.md` §0.
 
 ## Always Do This First
 

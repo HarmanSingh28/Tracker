@@ -16,8 +16,11 @@ import {
   formatCountdown,
   formatGoalOption,
   isValidFocusConfig,
+  nextPhaseAfterComplete,
+  plannedPhaseMs,
   type FocusConfig,
   type FocusMode,
+  type FocusPhase,
 } from "@/lib/utils/focus-timer";
 import {
   hasNativeFocusSession,
@@ -98,6 +101,10 @@ export function FocusContent() {
   );
   const [bankedMs, setBankedMs] = useState(0);
   const [running, setRunning] = useState(restored);
+  const [phase, setPhase] = useState<FocusPhase>("focus");
+  const [segmentIndex, setSegmentIndex] = useState(0);
+  const [sessionBankedMin, setSessionBankedMin] = useState(0);
+  const sessionBaseTotalRef = useRef<number | null>(null);
   const [complete, setComplete] = useState<{ from: number; to: number; minutes: number } | null>(null);
   const [connectOpen, setConnectOpen] = useState(false);
   const [sessionControlsOpen, setSessionControlsOpen] = useState(false);
@@ -112,9 +119,21 @@ export function FocusContent() {
   const rolloverBusy = useRef(false);
 
   const userId = useUserStore((state) => state.user?.id ?? "");
+  const fetchUser = useUserStore((state) => state.fetchUser);
   const habits = useHabitStore((state) => state.habits);
   const todayLogs = useHabitStore((state) => state.todayLogs);
+  const fetchHabits = useHabitStore((state) => state.fetchHabits);
   const setHabitLogValue = useHabitStore((state) => state.setHabitLogValue);
+
+  // Cold-starting straight onto /focus (e.g. from notification tap) must still
+  // load userId and habits without waiting for /planner or /habits to warm up.
+  useEffect(() => {
+    void fetchUser();
+  }, [fetchUser]);
+
+  useEffect(() => {
+    if (userId) void fetchHabits(userId, getLocalTodayStr());
+  }, [userId, fetchHabits]);
 
   const refresh = useCallback(async (id: string) => {
     if (!id) return;
@@ -144,35 +163,98 @@ export function FocusContent() {
     if (readString(GOAL_PROMPTED_KEY, "") !== "1") writeString(GOAL_PROMPTED_KEY, "1");
   }, []);
 
-  const finish = useCallback(async (elapsed: number, id: string) => {
+  // Reconcile if the user tapped Stop on the Android notification while backgrounded.
+  useEffect(() => {
+    const syncNotificationStop = () => {
+      if (document.visibilityState !== "visible") return;
+      if (!running || config.mode === "stopwatch" || !nativeRunning.current || finishing.current) return;
+      if (!hasNativeFocusSession()) return;
+      if (!readNativeFocusSession().running) {
+        nativeRunning.current = false;
+        setRunning(false);
+        setStartAt(null);
+        setBankedMs(0);
+        setPhase("focus");
+        setSegmentIndex(0);
+        setSessionBankedMin(0);
+        sessionBaseTotalRef.current = null;
+        setSessionControlsOpen(false);
+      }
+    };
+    document.addEventListener("visibilitychange", syncNotificationStop);
+    return () => document.removeEventListener("visibilitychange", syncNotificationStop);
+  }, [running, config.mode]);
+
+  const bankFocusSegment = useCallback(async (minutes: number, dateStr: string, id: string) => {
+    if (minutes <= 0 || !id) return;
+    await addFocusLog({ userId: id, date: dateStr, minutes });
+    const habit = habits.find((h) => h.id === linkedHabitId && h.type === "counted");
+    if (habit && linkedHabitId) {
+      const existing = typeof todayLogs[linkedHabitId]?.value === "number" ? todayLogs[linkedHabitId].value : 0;
+      await setHabitLogValue(id, linkedHabitId, dateStr, clampCountedValue(existing + minutes));
+    }
+    await refresh(id);
+  }, [habits, linkedHabitId, todayLogs, setHabitLogValue, refresh]);
+
+  const finish = useCallback(async (elapsed: number, id: string, forceEnd = false) => {
     if (finishing.current) return;
     finishing.current = true;
+    const currentPhaseMs = plannedPhaseMs(config, phase, segmentIndex);
+    const segmentMinutes = phase === "focus"
+      ? (config.mode === "stopwatch"
+        ? focusMinutesFromElapsed(config, elapsed)
+        : Math.floor(Math.min(elapsed, currentPhaseMs) / 60_000))
+      : 0;
+
+    if (!forceEnd) {
+      const next = nextPhaseAfterComplete(config, phase, segmentIndex);
+      if (next !== null) {
+        if (segmentMinutes > 0 && id) {
+          if (sessionBaseTotalRef.current === null) sessionBaseTotalRef.current = todayMinutes;
+          await bankFocusSegment(segmentMinutes, getLocalTodayStr(), id);
+        }
+        const totalSoFar = sessionBankedMin + segmentMinutes;
+        setSessionBankedMin(totalSoFar);
+        setPhase(next.phase);
+        setSegmentIndex(next.segmentIndex);
+        const now = Date.now();
+        const nextMs = plannedPhaseMs(config, next.phase, next.segmentIndex);
+        setBankedMs(0);
+        setStartAt(now);
+        setSessionControlsOpen(false);
+        if (nativeRunning.current) stopNativeFocusSession();
+        if (next.phase === "focus" && hasNativeFocusSession()) {
+          nativeRunning.current = startNativeFocusSession(now + nextMs, nextMs, config.mode === "pomodoro" ? "pomodoro" : "timer");
+        } else {
+          nativeRunning.current = false;
+        }
+        finishing.current = false;
+        return;
+      }
+    }
+
     // Clear the phone timer notification before the ledger write; a finished
     // session must never keep looking live in the status bar.
     if (nativeRunning.current) {
       stopNativeFocusSession();
       nativeRunning.current = false;
     }
-    // Stop the wall clock before awaiting IndexedDB: a still-running countdown
-    // would otherwise call finish again on its next tick and add the same
-    // session to today's total repeatedly (unbounded modal + lag).
     setRunning(false);
     setStartAt(null);
     setBankedMs(0);
     setSessionControlsOpen(false);
-    const minutes = focusMinutesFromElapsed(config, elapsed);
-    const from = todayMinutes;
-    if (minutes > 0 && id) {
-      await addFocusLog({ userId: id, date: getLocalTodayStr(), minutes });
-      const habit = habits.find((h) => h.id === linkedHabitId && h.type === "counted");
-      if (habit && linkedHabitId) {
-        const existing = typeof todayLogs[linkedHabitId]?.value === "number" ? todayLogs[linkedHabitId].value : 0;
-        await setHabitLogValue(id, linkedHabitId, getLocalTodayStr(), clampCountedValue(existing + minutes));
-      }
-      await refresh(id);
+
+    if (segmentMinutes > 0 && id) {
+      await bankFocusSegment(segmentMinutes, getLocalTodayStr(), id);
     }
-    setComplete({ from, to: from + minutes, minutes });
-  }, [config, todayMinutes, habits, todayLogs, linkedHabitId, setHabitLogValue, refresh]);
+    const totalSessionMinutes = sessionBankedMin + segmentMinutes;
+    const from = sessionBaseTotalRef.current ?? todayMinutes;
+    setPhase("focus");
+    setSegmentIndex(0);
+    setSessionBankedMin(0);
+    sessionBaseTotalRef.current = null;
+    setComplete({ from, to: from + totalSessionMinutes, minutes: totalSessionMinutes });
+  }, [config, phase, segmentIndex, todayMinutes, sessionBankedMin, bankFocusSegment]);
 
   /** Crossing local midnight banks the part of the session already done to
    * the day that just ended, then restarts the same mode for the new day. */
@@ -234,9 +316,10 @@ export function FocusContent() {
     return () => window.clearTimeout(timer);
   }, [running, startAt, handleRollover]);
 
+  const currentPhaseMs = plannedPhaseMs(config, phase, segmentIndex);
   const countdown = useFocusCountdown({
     // Stopwatch has no planned end: only the user's Stop button ends it.
-    plannedMs: config.mode === "stopwatch" ? Number.MAX_SAFE_INTEGER : config.focusMin * 60_000,
+    plannedMs: currentPhaseMs,
     startedAt: startAt,
     accumulatedMs: bankedMs,
     onElapsed: () => {},
@@ -249,6 +332,10 @@ export function FocusContent() {
     writeLastFocusConfig(next);
     setSetupOpen(false);
     setBankedMs(0);
+    setPhase("focus");
+    setSegmentIndex(0);
+    setSessionBankedMin(0);
+    sessionBaseTotalRef.current = todayMinutes;
     setStartAt(now);
     setRunning(true);
     setSessionControlsOpen(false);
@@ -256,13 +343,13 @@ export function FocusContent() {
     nativeRunning.current = false;
     // Only countdown modes have an end time. A stopwatch stays web-only.
     if (next.mode !== "stopwatch" && hasNativeFocusSession()) {
-      const durationMs = next.focusMin * 60_000;
+      const durationMs = plannedPhaseMs(next, "focus", 0);
       nativeRunning.current = startNativeFocusSession(now + durationMs, durationMs, next.mode);
     }
   };
 
   const stop = () => {
-    void finish(bankedMs + (startAt === null ? 0 : Math.max(0, Date.now() - startAt)), userId);
+    void finish(bankedMs + (startAt === null ? 0 : Math.max(0, Date.now() - startAt)), userId, true);
   };
 
   const pause = () => {
@@ -278,8 +365,8 @@ export function FocusContent() {
 
   const resume = () => {
     const now = Date.now();
-    const remaining = Math.max(0, config.focusMin * 60_000 - bankedMs);
-    if (config.mode !== "stopwatch" && remaining > 0 && hasNativeFocusSession()) {
+    const remaining = Math.max(0, currentPhaseMs - bankedMs);
+    if (config.mode !== "stopwatch" && phase === "focus" && remaining > 0 && hasNativeFocusSession()) {
       nativeRunning.current = startNativeFocusSession(now + remaining, remaining, config.mode);
     }
     setStartAt(now);
@@ -316,12 +403,16 @@ export function FocusContent() {
         <FocusRing
           progress={
             running && config.mode !== "stopwatch"
-              ? 1 - countdown.remaining / Math.max(1, config.focusMin * 60_000)
+              ? 1 - countdown.remaining / Math.max(1, currentPhaseMs)
               : targetMin > 0 ? Math.min(1, todayMinutes / targetMin) : 0
           }
           label={running ? (config.mode === "stopwatch" ? countdown.elapsedText : countdown.text) : String(todayMinutes)}
           unit={running ? undefined : "m"}
-          caption={running ? `${config.mode} session` : targetMin > 0 ? `of ${formatGoalOption(targetMin)} goal` : "no focus goal set"}
+          caption={
+            running
+              ? (phase === "break" ? `${config.mode} break` : `${config.mode} session`)
+              : targetMin > 0 ? `of ${formatGoalOption(targetMin)} goal` : "no focus goal set"
+          }
         />
       </section>
 

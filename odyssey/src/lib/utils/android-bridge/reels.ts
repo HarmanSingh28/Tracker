@@ -25,6 +25,10 @@ export interface ReelStatus {
   activeLimit: number;
   /** Pending limit to apply at next midnight (-1 = none pending). */
   pendingLimit: number;
+  /** Per-package reel estimates for today. */
+  byApp: Record<string, number>;
+  /** Per-hour (0..23) reel estimates for today. */
+  byHour: Record<string, number>;
 }
 
 const DEFAULT_STATUS: ReelStatus = {
@@ -34,7 +38,20 @@ const DEFAULT_STATUS: ReelStatus = {
   today: "",
   activeLimit: 25,
   pendingLimit: -1,
+  byApp: {},
+  byHour: {},
 };
+
+function parseCountMap(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const result: Record<string, number> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof v === "number" && Number.isFinite(v) && v > 0) {
+      result[k] = Math.floor(v);
+    }
+  }
+  return result;
+}
 
 export function parseReelStatus(raw: string | null | undefined): ReelStatus {
   if (!raw) return DEFAULT_STATUS;
@@ -59,7 +76,39 @@ export function parseReelStatus(raw: string | null | undefined): ReelStatus {
         ? p.activeLimit
         : 25,
     pendingLimit: typeof p.pendingLimit === "number" ? p.pendingLimit : -1,
+    byApp: parseCountMap(p.byApp),
+    byHour: parseCountMap(p.byHour),
   };
+}
+
+const REEL_APP_LABELS: Record<string, string> = {
+  "com.zhiliaoapp.musically": "TikTok",
+  "com.ss.android.ugc.trill": "TikTok",
+  "com.google.android.youtube": "YouTube",
+  "com.instagram.android": "Instagram",
+  "com.snapchat.android": "Snapchat",
+  "com.facebook.katana": "Facebook",
+};
+
+/** Top tracked short-video apps sorted by today's estimated reel count descending. */
+export function topReelApps(byApp: Record<string, number>): Array<{ label: string; count: number }> {
+  const grouped: Record<string, number> = {};
+  for (const [pkg, count] of Object.entries(byApp)) {
+    if (!Number.isFinite(count) || count <= 0) continue;
+    const label = REEL_APP_LABELS[pkg] ?? pkg;
+    grouped[label] = (grouped[label] ?? 0) + Math.floor(count);
+  }
+  return Object.entries(grouped)
+    .map(([label, count]) => ({ label, count }))
+    .sort((a, b) => b.count - a.count);
+}
+
+/** 24-hour histogram buckets (0..23) for today's estimated reels. */
+export function hourlyReelBars(byHour: Record<string, number>): Array<{ hour: number; count: number }> {
+  return Array.from({ length: 24 }, (_, hour) => ({
+    hour,
+    count: Math.max(0, Math.floor(byHour[String(hour)] ?? 0)),
+  }));
 }
 
 /** Read the current reel status from the native bridge. Returns DEFAULT_STATUS in a browser. */
@@ -75,9 +124,34 @@ export function disableReelCounting(): void {
   callNative<boolean>("disableReelCounting");
 }
 
+/** P8F-8: enable the live-count bubble opt-in (requires overlay permission + counting). */
+export function enableReelBubble(): void {
+  callNative<boolean>("enableReelBubble");
+}
+
+/** P8F-8: disable the live-count bubble opt-in. */
+export function disableReelBubble(): void {
+  callNative<boolean>("disableReelBubble");
+}
+
+/** P8F-8: read bubble opt-in state. */
+export function isReelBubbleEnabled(): boolean {
+  return callNative<boolean>("isReelBubbleEnabled") === true;
+}
+
 /** Open Android Accessibility settings so the user can enable the service. */
 export function openAccessibilitySettings(): void {
   callNative<void>("openAccessibilitySettings");
+}
+
+/** P8F-8: open the overlay permission settings screen. */
+export function openOverlayPermissionSettings(): void {
+  callNative<void>("openOverlayPermissionSettings");
+}
+
+/** P8F-8: returns true if overlay permission (SYSTEM_ALERT_WINDOW) is granted. */
+export function isOverlayPermissionGranted(): boolean {
+  return callNative<boolean>("isOverlayPermissionGranted") === true;
 }
 
 /** Set pending limit (10–50). Takes effect next midnight. */

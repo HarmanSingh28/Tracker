@@ -11,6 +11,12 @@
       "brief": "reel daily limit takes effect tomorrow",
       "status": "SHIPPED",
       "added": "2026-11-26"
+    },
+    {
+      "id": "P8F-8",
+      "brief": "live-count bubble over tracked apps, default-off opt-in",
+      "status": "SHIPPED",
+      "added": "2026-12-01"
     }
   ]
 }

@@ -44,6 +44,48 @@ odyssey work. It is the only copy; this file only orients you.
   and approved (see `odyssey/FEATURE_WORKFLOW.md` for the full BEFORE / DURING /
   AFTER stages). One feature at a time; stop after each and let the owner pick.
 
+## UI & MCP workflow — read `UI_PLAYBOOK.md` first
+
+`C:\PROJECTS\UI_PLAYBOOK.md` is the binding procedure for any UI task in this
+workspace. Read it before you touch a component; it is not background reading.
+Repo rules win where they are more specific (playbook §0).
+
+**Mode.** `odyssey/` is **B — Reference**: `src/app/globals.css` carries MD3
+tokens. coss is a file generator, not a dependency — fetch a particle, keep its
+structure, rebuild with Odyssey tokens. Never `shadcn init`, never
+`add @coss/ui`, never copy coss class or token names, and never copy a raw
+palette class. Any other project: run the §4 detection and ask if it does not
+match.
+
+**How-to.** Step-by-step instructions for keeping one look across the app live
+in `C:\PROJECTS\COSS_UI_CONSISTENCY.md` (token mapping, component anatomy,
+state coverage, migration path). Read it before any UI change.
+
+**Removed on purpose — never call:** `rea`, `figma`, `magicuidesign`,
+`prompts-chat`, `playwright`.
+
+**Opening move, every task:**
+
+1. Read the file you will change, plus `package.json`, `components.json` and the
+   top of `globals.css`. No search, docs or memory call before this.
+2. `hindsight.recall` — ≤ 2 queries, non-trivial tasks only.
+3. Batch the independent calls: `shadcn.get_project_registries`,
+   `search_items_in_registries` by intent, `context7.resolve-library-id`.
+4. One coherent change → verify → next.
+
+**Odyssey specifics.** The three existing primitives
+(`src/components/ui/{button,dialog,switch}.tsx`) are coss-derived and already
+re-tokenized to MD3. Extend them; do not add a second implementation. The UI
+source ladder (rules 27–28 in `odyssey/AGENTS.md`) still governs: existing
+Odyssey component → Astryx subpath (gated by `DS-2`) → hand-written.
+
+**Verification.** A passing build is not visual proof. Use the §8 matrix. The
+`browser` group is not connected here (2026-12-01); when it is absent, run
+`npm run verify` and say **"not visually verified"**.
+
+**Report** in this order: Changed / Verified / Unverified or assumed / Next.
+No "should work".
+
 ## Project memory (Hindsight)
 
 This project keeps persistent cross-session memory via Hindsight. See `docs/HINDSIGHT.md` for setup.

@@ -7,14 +7,16 @@ export function ReclaimNudgeToggles({
   nudge,
   onProductiveCheck,
   onMilestoneNudges,
+  onAllowFocusSession,
 }: {
-  nudge: { productiveCheck: boolean; milestoneNudges: boolean };
+  nudge: { productiveCheck: boolean; milestoneNudges: boolean; allowFocusSession: boolean };
   onProductiveCheck: (value: boolean) => void;
   onMilestoneNudges: (value: boolean) => void;
+  onAllowFocusSession: (value: boolean) => void;
 }) {
   return (
     <section className="space-y-4 rounded-2xl bg-surface-container-low p-4">
-      <h3 className="text-sm font-bold text-on-surface">Nudge settings</h3>
+      <h3 className="text-sm font-bold text-on-surface">Nudge &amp; focus settings</h3>
       <div className="flex items-center justify-between">
         <span className="text-sm text-on-surface">10-min productive check</span>
         <Switch checked={nudge.productiveCheck} onCheckedChange={onProductiveCheck} />
@@ -22,6 +24,17 @@ export function ReclaimNudgeToggles({
       <div className="flex items-center justify-between">
         <span className="text-sm text-on-surface">Usage milestone nudges</span>
         <Switch checked={nudge.milestoneNudges} onCheckedChange={onMilestoneNudges} />
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <span className="text-sm text-on-surface block">Allow in Focus session</span>
+          <span className="text-[11px] text-on-surface-variant">Show in Focus allowed-apps list</span>
+        </div>
+        <Switch
+          checked={nudge.allowFocusSession}
+          onCheckedChange={onAllowFocusSession}
+          aria-label="Allow app in Focus session"
+        />
       </div>
     </section>
   );

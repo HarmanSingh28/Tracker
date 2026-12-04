@@ -6,11 +6,14 @@ import {
   formatGoalOption,
   formatMinutes,
   isValidFocusConfig,
+  nextPhaseAfterComplete,
   NOT_SELECTED,
+  plannedPhaseMs,
   remainingMs,
   ringOffset,
   splitDuration,
   TARGET_OPTIONS,
+  timerFocusSegments,
 } from "./focus-timer";
 
 describe("focus timer math (Stitch Focus page)", () => {
@@ -63,5 +66,22 @@ describe("focus timer math (Stitch Focus page)", () => {
     expect(formatGoalOption(120)).toBe("2h");
     expect(formatGoalOption(720)).toBe("12h");
     expect(formatGoalOption(1440)).toBe("24h");
+  });
+
+  it("splits timer focus minutes across break intervals and transitions phases", () => {
+    expect(timerFocusSegments(60, 2)).toEqual([20, 20, 20]);
+    expect(timerFocusSegments(25, 2)).toEqual([8, 8, 9]);
+    expect(timerFocusSegments(2, 5)).toEqual([1, 1]);
+
+    const cfg = { mode: "timer" as const, focusMin: 60, breakMin: 10, breakCount: 2 };
+    expect(plannedPhaseMs(cfg, "focus", 0)).toBe(20 * 60_000);
+    expect(plannedPhaseMs(cfg, "break", 0)).toBe(10 * 60_000);
+    expect(nextPhaseAfterComplete(cfg, "focus", 0)).toEqual({ phase: "break", segmentIndex: 0 });
+    expect(nextPhaseAfterComplete(cfg, "break", 0)).toEqual({ phase: "focus", segmentIndex: 1 });
+    expect(nextPhaseAfterComplete(cfg, "focus", 2)).toBeNull();
+
+    const pomo = { mode: "pomodoro" as const, focusMin: 25, breakMin: 5, breakCount: 0 };
+    expect(nextPhaseAfterComplete(pomo, "focus", 0)).toEqual({ phase: "break", segmentIndex: 0 });
+    expect(nextPhaseAfterComplete(pomo, "break", 0)).toEqual({ phase: "focus", segmentIndex: 1 });
   });
 });

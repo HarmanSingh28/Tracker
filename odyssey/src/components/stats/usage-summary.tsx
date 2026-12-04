@@ -388,7 +388,15 @@ export function UsageSummary({
     ? (dailyTotals[selectedDayIndex] ?? totalMs)
     : totalMs;
   const total = formatUsageDuration(totalMsForDisplay);
-  const date = today ? `Today, ${formatTodayLabel(today)}` : "Today";
+  const localToday = todayIso();
+  const activeDay = selectedDayIndex !== null && selectedDayIndex !== undefined ? days[selectedDayIndex] : undefined;
+  const date = activeDay
+    ? (activeDay === localToday ? `Today, ${formatTodayLabel(activeDay)}` : formatTodayLabel(activeDay))
+    : weekOffset > 0 && days.length === 7
+    ? `${formatTodayLabel(days[0])} – ${formatTodayLabel(days[6])}`
+    : today
+    ? `Today, ${formatTodayLabel(today)}`
+    : "Today";
   const accessLine = accessNeeded ? (
     <>
       <p className="text-center text-[11px] text-on-surface-variant">

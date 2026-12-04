@@ -86,6 +86,7 @@ to implement twice, they are the same feature seen from two documents.
 | **6** | Polish, non-AI Pro features, third-party integrations |
 | **7** | AI |
 | **8** | Focus page & short-form counting — `/focus` fifth tab, honest focus home/progress, native-only Shorts/Reels count modelled on BrainPal's verified loop. Added by owner decision 2026-11-23 and respecified the same day from the BrainPal package (`f1170265`); spec in `plans/phase-8.md`. `BP-1` (from Phase 2) and `XL16` (from Phase 5) moved here. |
+| **9** | **Full UI rebuild from scratch (after Phase 8 complete)** — redesign every screen from the ground up with a new visual language while preserving behavior, data model, routes, and gates; do **not** start until Phase 8 exit gate is met. Spec lives in `plans/phase-9.md`. |
 
 This order is **deliberate and overrides** the phase numbering in `DEVELOPMENT_PLAN.md`
 §4 and `PRODUCTION_PLAN.md`. See contradiction **C1** in §9.
@@ -140,6 +141,12 @@ only, `DS-2` before any adoption, tokens from `globals.css`, no theme packages).
 `AGENTS.md` rules 27–28 and `FEATURE_WORKFLOW.md` Stage 1/2 carry the same rule
 from the workflow side.
 
+**For any UI task, also read `C:\PROJECTS\UI_PLAYBOOK.md`.** It is the binding
+operating procedure for MCP use and component sourcing: mode detection, registry
+policy, Stitch limits, and the verification matrix. Odyssey is Mode B —
+particles are layout specifications rebuilt with MD3 tokens, never pasted coss
+code.
+
 ### Step 3 — Follow every cross-reference
 
 Where a line says `also: HD7`, the same capability is described in another document
@@ -188,8 +195,13 @@ Lint catches hook-order violations `tsc` accepts.
 
 ### Step 8 — Verify visually for anything visual
 
-Use Puppeteer at phone width (390px). Screenshot before/after. For light **and**
-dark. Do not assert a visual change works — measure it or screenshot it.
+Use the `browser` tool group when it is connected: phone width (390px), light
+**and** dark, screenshot before/after, and a clean console. Do not assert a
+visual change works — measure it or screenshot it.
+
+If the `browser` group is not connected (it is not in this environment as of
+2026-12-01), run `npm run verify` and say **"not visually verified"** in the
+report. A passing build is not visual proof.
 
 ### Step 9 — Update the status record in the same commit
 
@@ -788,7 +800,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 **10.4 Behaviour features on the focus page (BrainPal-derived, in scope)**
 - [x] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `SHIPPED` · spec: `plans/phase-8.md L112`
 - [x] **P8F-7** -- Counting-health banner with a one-tap fix path. `SHIPPED` · spec: `plans/phase-8.md L114`
-- [ ] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `GATED` · spec: `plans/phase-8.md L116`
+- [x] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `SHIPPED` · spec: `plans/phase-8.md L116`
 **10.4b Background running (second commit of the timer, owner decision 2026-11-23)**
 - [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L120`
 - [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L122`

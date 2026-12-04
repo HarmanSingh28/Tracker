@@ -1,3 +1,9 @@
+> **Partly superseded (2026-12-01).** The Figma MCP server was removed on
+> purpose — do not call it, and ignore the Figma sections below. The Stitch
+> guidance still applies, but `Market Research/stitch.md` remains the
+> authoritative Stitch reference. Binding tool policy:
+> `C:\Users\harma\.config\opencode\prompts\mcp-ui-playbook.md` §0 and §5.5.
+
 # Using the Figma and Stitch MCP servers for UI work
 
 > Created 2026-11-23 after the Focus setup sheet was rejected twice. The first

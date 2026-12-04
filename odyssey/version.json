@@ -1,11 +1,12 @@
 {
-  "versionCode": 24,
-  "versionName": "1.5.8",
-  "releaseDate": "2026-12-01",
+  "versionCode": 25,
+  "versionName": "1.5.9",
+  "releaseDate": "2026-12-04",
   "mandatory": false,
   "changelog": [
-    "Optional live reel-count bubble shows today's count over other apps while you scroll, and you can turn it off in one tap",
-    "Live count bubble only appears when counting and overlay permission are both on, and disappears immediately when counting is off",
-    "Reel counting keeps working in-app even if you decline the overlay permission"
+    "Live reel-count bubble now requests overlay permission properly, updates live as you scroll, and hides as soon as you leave short-video apps or turn counting off",
+    "Focus page now shows today's hourly reels histogram and top short-video apps alongside your daily count",
+    "Timer and Pomodoro sessions now run automatic break intervals (only focus minutes count toward your goal) and stay in sync if stopped from the notification",
+    "Reclaim adds the skip-delay toggle for Need Friction apps, Focus allowed-apps controls, and accurate day/week filtering"
   ]
 }

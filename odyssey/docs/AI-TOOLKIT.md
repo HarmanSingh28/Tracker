@@ -1,3 +1,7 @@
+> **Superseded (2026-12-01).** The `prompts-chat` MCP server was removed on
+> purpose. Do not call it. This file is kept only as history. The binding tool
+> policy is `C:\Users\harma\.config\opencode\prompts\mcp-ui-playbook.md` §0.
+
 # AI Toolkit Guide
 
 > What this is: a working reference for the AI tools installed in this environment.

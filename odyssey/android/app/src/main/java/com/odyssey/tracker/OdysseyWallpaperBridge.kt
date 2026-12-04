@@ -454,9 +454,32 @@ class OdysseyWallpaperBridge(
     // Permission grant helpers — open system settings screens for special access
     // -------------------------------------------------------------------------
 
-    /** Open Android Accessibility settings so the user can enable the reel counter service. */
+    /**
+     * Open the Accessibility settings, jumping straight to Odyssey's own service page
+     * where possible so the user only has to flip one switch. Falls back to the
+     * general Accessibility list on devices/versions that do not support the
+     * details deep link.
+     */
     @JavascriptInterface
     fun openAccessibilitySettings() {
+        val component = ComponentName(
+            context.packageName,
+            OdysseyReelCounterService::class.java.name
+        )
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val intent = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS").apply {
+                    putExtra(Intent.EXTRA_COMPONENT_NAME, component)
+                    // Some OEM builds resolve the component from the data URI instead.
+                    data = Uri.parse("package:${context.packageName}")
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(intent)
+                return
+            }
+        } catch (e: Exception) {
+            Log.w("OdysseyBridge", "accessibility details deep link failed, falling back: ${e.message}")
+        }
         try {
             val intent = Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -533,9 +556,12 @@ class OdysseyWallpaperBridge(
         return try {
             val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(java.util.Date())
             val editor = prefs.edit()
-            // Reset count if the stored date is stale before enabling.
+            // Reset count and splits if the stored date is stale before enabling.
             if (prefs.getString("reels_today_date", "") != today) {
-                editor.putInt("reels_today_count", 0).putString("reels_today_date", today)
+                editor.putInt("reels_today_count", 0)
+                    .putString("reels_today_date", today)
+                    .putString("reels_today_by_app", "{}")
+                    .putString("reels_today_by_hour", "{}")
             }
             editor.putBoolean("reels_counting_enabled", true).apply()
             true
@@ -543,6 +569,36 @@ class OdysseyWallpaperBridge(
             Log.e("OdysseyBridge", "enableReelCounting failed: ${e.message}")
             false
         }
+    }
+
+    /** P8F-8: enable the live-count bubble opt-in. Requires overlay permission + counting on. */
+    @JavascriptInterface
+    fun enableReelBubble(): Boolean {
+        return try {
+            prefs.edit().putBoolean("reels_bubble_enabled", true).apply()
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "enableReelBubble failed: ${e.message}")
+            false
+        }
+    }
+
+    /** P8F-8: disable the live-count bubble opt-in. */
+    @JavascriptInterface
+    fun disableReelBubble(): Boolean {
+        return try {
+            prefs.edit().putBoolean("reels_bubble_enabled", false).apply()
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "disableReelBubble failed: ${e.message}")
+            false
+        }
+    }
+
+    /** P8F-8: read bubble opt-in state. */
+    @JavascriptInterface
+    fun isReelBubbleEnabled(): Boolean {
+        return prefs.getBoolean("reels_bubble_enabled", false)
     }
 
     /** BP-1: disable the opt-in reel counter. Count is preserved so the user can see the final figure. */
@@ -569,14 +625,28 @@ class OdysseyWallpaperBridge(
             applyPendingLimit(today)
             val enabled = prefs.getBoolean("reels_counting_enabled", false)
             val storedDate = prefs.getString("reels_today_date", "")
-            val count = if (storedDate == today) prefs.getInt("reels_today_count", 0) else 0
+            val isToday = storedDate == today
+            val count = if (isToday) prefs.getInt("reels_today_count", 0) else 0
+            val byAppRaw = if (isToday) (prefs.getString("reels_today_by_app", "{}") ?: "{}") else "{}"
+            val byHourRaw = if (isToday) (prefs.getString("reels_today_by_hour", "{}") ?: "{}") else "{}"
+            val byApp = try { JSONObject(byAppRaw) } catch (_: Exception) { JSONObject() }
+            val byHour = try { JSONObject(byHourRaw) } catch (_: Exception) { JSONObject() }
             val serviceEnabled = isAccessibilityServiceEnabled()
             val pendingLimit = prefs.getInt("reels_pending_limit", -1)
             val activeLimit = prefs.getInt("reels_active_limit", 25)
-            "{\"enabled\":$enabled,\"serviceHealthy\":$serviceEnabled,\"count\":$count,\"today\":\"$today\",\"activeLimit\":$activeLimit,\"pendingLimit\":$pendingLimit}"
+            JSONObject()
+                .put("enabled", enabled)
+                .put("serviceHealthy", serviceEnabled)
+                .put("count", count)
+                .put("today", today)
+                .put("activeLimit", activeLimit)
+                .put("pendingLimit", pendingLimit)
+                .put("byApp", byApp)
+                .put("byHour", byHour)
+                .toString()
         } catch (e: Exception) {
             Log.w("OdysseyBridge", "getReelStatus failed: ${e.message}")
-            "{\"enabled\":false,\"serviceHealthy\":false,\"count\":0,\"today\":\"\",\"activeLimit\":25,\"pendingLimit\":-1}"
+            "{\"enabled\":false,\"serviceHealthy\":false,\"count\":0,\"today\":\"\",\"activeLimit\":25,\"pendingLimit\":-1,\"byApp\":{},\"byHour\":{}}"
         }
     }
 

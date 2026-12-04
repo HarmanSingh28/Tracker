@@ -50,7 +50,7 @@ answer is taken in this order, which is binding:
    primitive (menus, combobox, select, dialogs, sheets, tables).
 3. **A hand-written component**, only when neither above fits.
 
-Two consequences the briefing must respect:
+Three consequences the briefing must respect:
 
 - **`DS-2` gates everything.** Until the token alignment layer exists, an
   Astryx component renders *Meta's* palette (`DS-1` measured Meta blue
@@ -62,6 +62,12 @@ Two consequences the briefing must respect:
   the single token source (rule 5 of `AGENTS.md`). Astryx is a supplier of
   component *behaviour* underneath those tokens, not a competing palette,
   theme package, or visual language.
+- **coss particles are reference only (Mode B).** Odyssey carries MD3 tokens,
+  so the UI & MCP playbook (`C:\PROJECTS\UI_PLAYBOOK.md` §4) classifies it as
+  Mode B. A particle supplies layout structure, not code:
+  carry its spacing rhythm, hierarchy, control order and state coverage, then
+  rebuild with `globals.css` tokens. Never `shadcn init`, never `add @coss/ui`,
+  and never copy coss class or token names into source.
 
 Naming the source in the briefing is not paperwork — it is what stops the same
 control being built three ways (a Base UI `switch` beside a hand-rolled toggle
