@@ -124,6 +124,10 @@ export function disableReelCounting(): void {
   callNative<boolean>("disableReelCounting");
 }
 
+export function resetReelCountToday(): void {
+  callNative<boolean>("resetReelCountToday");
+}
+
 /** P8F-8: enable the live-count bubble opt-in (requires overlay permission + counting). */
 export function enableReelBubble(): void {
   callNative<boolean>("enableReelBubble");

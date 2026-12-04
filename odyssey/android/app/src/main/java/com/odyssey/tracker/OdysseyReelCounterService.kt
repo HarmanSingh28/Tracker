@@ -47,6 +47,12 @@ class OdysseyReelCounterService : AccessibilityService() {
         private const val KEY_BY_HOUR = "reels_today_by_hour"
         private const val KEY_BUBBLE_ENABLED = "reels_bubble_enabled"
         private const val SESSION_TTL_MS = 5000L
+        /**
+         * Minimum time between reel increments. A single vertical swipe emits a
+         * burst of TYPE_VIEW_SCROLLED events over ~300-700 ms; debouncing at
+         * 1500 ms turns one swipe burst into one reel and ignores video ticks.
+         */
+        private const val MIN_REEL_INTERVAL_MS = 1500L
         private val DATE_FORMAT = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
         /** BP-1 spec: exactly these 6 packages, hard-coded (not user-configurable). */
@@ -87,7 +93,7 @@ class OdysseyReelCounterService : AccessibilityService() {
     // --- Session state machine ---
     private var sessionPackage: String? = null
     private var sessionExpiresAt: Long = 0L
-    private var eventCount: Int = 0
+    private var lastCountedAt: Long = 0L
 
     override fun onServiceConnected() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -109,41 +115,33 @@ class OdysseyReelCounterService : AccessibilityService() {
         if (pkg !in TRACKED_PACKAGES) return
 
         maybeResetDateIfStale()
-        handleEvent(pkg)
         updateBubbleForTrackedSession()
+
+        // Only actual scroll gestures count as reel transitions. Window-state /
+        // content-change events must never increment (video playback emits them
+        // dozens of times per second).
+        if (event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
+
+        // Ignore purely horizontal scrolls (e.g. story/tab carousels) on API 28+.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            if (event.scrollDeltaX != 0 && event.scrollDeltaY == 0) return
+        }
+
+        handleScrollEvent(pkg)
     }
 
-    private fun handleEvent(pkg: String) {
+    private fun handleScrollEvent(pkg: String) {
         val now = System.currentTimeMillis()
 
-        when {
-            // Different package from active session: flush old session, start new.
-            sessionPackage != null && sessionPackage != pkg -> {
-                flushSession()
-                startSession(pkg, now)
-            }
-            // Session expired: flush and start fresh regardless of package.
-            sessionPackage != null && now > sessionExpiresAt -> {
-                flushSession()
-                startSession(pkg, now)
-            }
-            // Inside active session for same package: extend TTL and count.
-            sessionPackage == pkg -> {
-                sessionExpiresAt = now + SESSION_TTL_MS
-                maybeIncrementCount(pkg)
-            }
-            // No active session: start one.
-            else -> {
-                startSession(pkg, now)
-            }
+        if (sessionPackage != pkg || now > sessionExpiresAt) {
+            sessionPackage = pkg
         }
-    }
-
-    private fun startSession(pkg: String, now: Long) {
-        sessionPackage = pkg
         sessionExpiresAt = now + SESSION_TTL_MS
-        eventCount = 0
-        maybeIncrementCount(pkg)
+
+        if (now - lastCountedAt < MIN_REEL_INTERVAL_MS) return
+        lastCountedAt = now
+        incrementCount(pkg)
+        updateBubbleForTrackedSession()
     }
 
     /**
@@ -153,19 +151,10 @@ class OdysseyReelCounterService : AccessibilityService() {
     private fun flushSession() {
         sessionPackage = null
         sessionExpiresAt = 0L
-        eventCount = 0
+        lastCountedAt = 0L
     }
 
-    /**
-     * Heuristic throttle: skip every third event (index 2, 5, 8 …).
-     * eventCount % 3 == 2 -> skip; otherwise increment total, per-app, and per-hour splits.
-     */
-    private fun maybeIncrementCount(pkg: String) {
-        if (eventCount % 3 == 2) {
-            eventCount++
-            return
-        }
-        eventCount++
+    private fun incrementCount(pkg: String) {
         val current = prefs.getInt(KEY_TODAY_COUNT, 0) + 1
         val byApp = incrementJsonMap(prefs.getString(KEY_BY_APP, null), pkg)
         val hourKey = Calendar.getInstance().get(Calendar.HOUR_OF_DAY).toString()

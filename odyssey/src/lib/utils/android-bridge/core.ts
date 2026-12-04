@@ -81,6 +81,8 @@ export interface OdysseyBridge {
   disableReelBubble?: () => boolean;
   /** P8F-8: read bubble opt-in state. */
   isReelBubbleEnabled?: () => boolean;
+  /** Reset today's reel count and splits to zero. */
+  resetReelCountToday?: () => boolean;
   [key: string]: unknown;
 }
 
