@@ -271,29 +271,79 @@ class OdysseyWallpaperBridge(
                 ends[index] = calendar.timeInMillis
             }
 
+            val now = System.currentTimeMillis()
             val millis = packages.associateWith { LongArray(7) }
             val opens = packages.associateWith { IntArray(7) }
+
             for (index in 0..6) {
-                val stats = usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, starts[index], ends[index])
-                for (entry in stats.orEmpty()) {
-                    val row = millis[entry.packageName] ?: continue
-                    row[index] += maxOf(0L, entry.totalTimeInForeground)
-                }
-                val events = usage.queryEvents(starts[index], ends[index])
+                val dayStart = starts[index]
+                val dayEnd = minOf(ends[index], now)
+                if (dayEnd <= dayStart) continue
+
+                val activeStart = HashMap<String, Long>()
+                val events = usage.queryEvents(dayStart, dayEnd)
                 var previous: String? = null
+                var eventCount = 0
+
                 while (events?.hasNextEvent() == true) {
                     val event = UsageEvents.Event()
                     events.getNextEvent(event)
-                    if (event.eventType != UsageEvents.Event.ACTIVITY_RESUMED) continue
-                    val who = event.packageName ?: continue
-                    // One open = a foreground transition: navigating inside the same app
-                    // emits another RESUMED but is not a new open, and a launch the user
-                    // backed out of never reaches the foreground.
-                    if (who != previous) {
-                        val row = opens[who] ?: continue
-                        row[index] += 1
+                    eventCount++
+                    val who = event.packageName
+                    when (event.eventType) {
+                        UsageEvents.Event.ACTIVITY_RESUMED -> {
+                            if (who != null && who in packages) {
+                                if (!activeStart.containsKey(who)) {
+                                    activeStart[who] = maxOf(dayStart, event.timeStamp)
+                                }
+                                if (who != previous) {
+                                    opens[who]?.let { it[index] += 1 }
+                                }
+                                previous = who
+                            } else {
+                                previous = who
+                            }
+                        }
+                        UsageEvents.Event.ACTIVITY_PAUSED,
+                        UsageEvents.Event.ACTIVITY_STOPPED -> {
+                            if (who != null) {
+                                val started = activeStart.remove(who)
+                                if (started != null && event.timeStamp > started) {
+                                    millis[who]?.let { it[index] += event.timeStamp - started }
+                                }
+                            }
+                        }
+                        UsageEvents.Event.SCREEN_NON_INTERACTIVE,
+                        UsageEvents.Event.DEVICE_SHUTDOWN -> {
+                            for ((pkg, started) in activeStart) {
+                                if (event.timeStamp > started) {
+                                    millis[pkg]?.let { it[index] += event.timeStamp - started }
+                                }
+                            }
+                            activeStart.clear()
+                            previous = null
+                        }
                     }
-                    previous = who
+                }
+
+                // Close any session still in the foreground at dayEnd (e.g. today's active app).
+                for ((pkg, started) in activeStart) {
+                    if (dayEnd > started) {
+                        millis[pkg]?.let { it[index] += dayEnd - started }
+                    }
+                }
+
+                // Older weeks (>7-10 days) may have rolled out of UsageEvents; fall back
+                // to daily buckets whose midpoint falls inside this local day (never sum overlaps).
+                if (eventCount == 0 && clampedOffset > 0) {
+                    val stats = usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, dayStart, ends[index])
+                    for (entry in stats.orEmpty()) {
+                        val row = millis[entry.packageName] ?: continue
+                        val mid = (entry.firstTimeStamp + entry.lastTimeStamp) / 2L
+                        if (mid in dayStart until ends[index]) {
+                            row[index] = maxOf(row[index], maxOf(0L, entry.totalTimeInForeground))
+                        }
+                    }
                 }
             }
 

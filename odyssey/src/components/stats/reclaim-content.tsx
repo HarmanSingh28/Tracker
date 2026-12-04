@@ -4,7 +4,7 @@
  * the bridge is present, with a browser fallback. Layout follows the owner's
  * reference images; colours come from Odyssey tokens. */
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ChevronDown, ChevronRight, Search, Grid2x2,
   Camera, Globe, MessageCircle, BookOpen, PlaySquare, CalendarDays, ShoppingBag, Phone, RotateCcw,
@@ -16,6 +16,7 @@ import { ReclaimNudgeToggles, ReclaimBorrowSection } from "./reclaim-nudge-secti
 import { Switch } from "@/components/ui/switch";
 import { readString, writeString } from "@/lib/utils/logger";
 import { getLocalTodayStr } from "@/lib/utils/habit-colors";
+import { useOnBecomeActive } from "@/lib/utils/route-active";
 import {
   isReclaimEnabled,
   loadReclaimSettings,
@@ -284,6 +285,20 @@ export function ReclaimContent({
   const [weekOffset, setWeekOffset] = useState(0);
   const [selectedDayIndex, setSelectedDayIndex] = useState<number | null>(null);
   const [report, setReport] = useState<UsageReport | null>(() => readUsageReport(0));
+
+  const reloadReport = useCallback(() => {
+    setReport(readUsageReport(weekOffset));
+  }, [weekOffset]);
+
+  useOnBecomeActive("/stats", reloadReport);
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") reloadReport();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [reloadReport]);
 
   const save = (next: Record<string, Setting>) => {
     setSettings(next);
