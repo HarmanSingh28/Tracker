@@ -169,7 +169,7 @@ class OdysseyReelCounterService : AccessibilityService() {
             if (event.scrollDeltaX != 0 && event.scrollDeltaY == 0) return
         }
 
-        if (isCommentScroll(event) || isLongFormWatchPage(pkg)) return
+        if (isCommentScroll(event)) return
 
         mainHandler.removeCallbacks(pendingHideRunnable)
         inShortForm = true

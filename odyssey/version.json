@@ -1,10 +1,9 @@
 {
-  "versionCode": 32,
-  "versionName": "1.5.16",
+  "versionCode": 33,
+  "versionName": "1.5.17",
   "releaseDate": "2026-12-06",
   "mandatory": false,
   "changelog": [
-    "Restored reliable swipe counting across YouTube, Instagram, TikTok, Facebook, and Snapchat while excluding long-form YouTube watch pages and comments",
-    "Live reel-count bubble stays visible full-time at top-center while in tracked apps and only hides when you switch to another app"
+    "Fixed YouTube Shorts swipes being blocked by next_gen_watch_layout so the top-center bubble updates live on every swipe"
   ]
 }
