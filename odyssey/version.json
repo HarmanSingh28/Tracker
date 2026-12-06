@@ -4,7 +4,10 @@
   "releaseDate": "2026-12-06",
   "mandatory": false,
   "changelog": [
-    "Open Accessibility settings now jumps directly to Odyssey's Accessibility toggle (fixes deep-link intent extra and URI on Android)",
-    "Added clear step-by-step instructions for enabling Odyssey in Accessibility and allowing restricted settings on Android 13+"
+    "Open Accessibility settings now jumps straight to Odyssey's Accessibility toggle, with clear step-by-step setup and Android 13+ restricted-setting instructions",
+    "Reel counter now counts only debounced scroll swipes (no inflated playback counts), with a Reset button, hourly histogram, and top short-video apps on Focus",
+    "Focus timer stays running in the background when exiting the app on Android 14+, runs automatic focus/break intervals, and syncs if stopped from the notification",
+    "Live reel-count bubble requests overlay permission properly, updates live as you scroll, and hides when leaving short-video apps or turning counting off",
+    "Reclaim screen time uses exact local-day session events, refreshes on return, and includes Profile permission buttons, visible switches, skip-delay toggle, and Focus allowed-apps controls"
   ]
 }
