@@ -22,18 +22,12 @@ import java.util.Locale
 /**
  * BP-1: opt-in short-form reel scroll counter.
  *
- * Watches a fixed set of short-video packages and heuristically counts reels
- * watched using a session state machine. No gestures, no screenshots, no
- * content reading, no upload (ADR 0013). Battery contract fulfilled by being
- * purely event-driven with no timer, alarm, or poll loop.
+ * Watches a fixed set of short-video packages and counts reels watched on
+ * vertical scroll gestures with a 1500 ms swipe-burst cooldown. No gestures,
+ * no screenshots, no content reading, no upload (ADR 0013).
  *
- * Session machine: IDLE -> ACTIVE on first scroll/content-change from a tracked
- * package. Events inside a 5000 ms TTL extend it; TTL expiry or a different
- * package flushes and resets to IDLE.
- *
- * Heuristic throttle: increment count only when eventCount % 3 != 2 (skip
- * every third event). This approximates the observed 0.7 swipe-to-reel ratio
- * (23 swipes -> 16 increments) without floating-point arithmetic.
+ * P8F-8: keeps the live-count bubble visible full-time while the user is in a
+ * tracked short-video app, and hides it immediately when they switch away.
  */
 class OdysseyReelCounterService : AccessibilityService() {
 
@@ -64,6 +58,13 @@ class OdysseyReelCounterService : AccessibilityService() {
             "com.snapchat.android",
             "com.facebook.katana",
         )
+
+        private fun isTransientSystemWindow(pkg: String): Boolean {
+            return pkg == "com.android.systemui" ||
+                pkg == "android" ||
+                pkg.contains("inputmethod") ||
+                pkg.contains("keyboard")
+        }
     }
 
     private lateinit var prefs: SharedPreferences
@@ -72,8 +73,8 @@ class OdysseyReelCounterService : AccessibilityService() {
     private var windowManager: WindowManager? = null
     private var bubbleView: TextView? = null
     private var bubbleAdded = false
+    private var inTrackedApp = false
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val hideBubbleRunnable = Runnable { hideBubble() }
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == KEY_ENABLED || key == KEY_BUBBLE_ENABLED || key == KEY_TODAY_COUNT) {
@@ -81,8 +82,9 @@ class OdysseyReelCounterService : AccessibilityService() {
                 val countingOn = prefs.getBoolean(KEY_ENABLED, false)
                 val bubbleOn = prefs.getBoolean(KEY_BUBBLE_ENABLED, false)
                 if (!countingOn || !bubbleOn) {
-                    mainHandler.removeCallbacks(hideBubbleRunnable)
                     hideBubble()
+                } else if (inTrackedApp) {
+                    updateBubbleForTrackedSession()
                 } else if (bubbleAdded) {
                     bubbleView?.text = prefs.getInt(KEY_TODAY_COUNT, 0).toString()
                 }
@@ -107,19 +109,28 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         // Re-check opt-in on every event: mid-session toggle takes effect immediately.
         if (!prefs.getBoolean(KEY_ENABLED, false)) {
+            inTrackedApp = false
             hideBubble()
             return
         }
 
         val pkg = event.packageName?.toString() ?: return
+
+        if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            if (isTransientSystemWindow(pkg)) return
+            if (pkg in TRACKED_PACKAGES) {
+                inTrackedApp = true
+                maybeResetDateIfStale()
+                updateBubbleForTrackedSession()
+            } else {
+                inTrackedApp = false
+                flushSession()
+                hideBubble()
+            }
+            return
+        }
+
         if (pkg !in TRACKED_PACKAGES) return
-
-        maybeResetDateIfStale()
-        updateBubbleForTrackedSession()
-
-        // Only actual scroll gestures count as reel transitions. Window-state /
-        // content-change events must never increment (video playback emits them
-        // dozens of times per second).
         if (event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
 
         // Ignore purely horizontal scrolls (e.g. story/tab carousels) on API 28+.
@@ -127,7 +138,10 @@ class OdysseyReelCounterService : AccessibilityService() {
             if (event.scrollDeltaX != 0 && event.scrollDeltaY == 0) return
         }
 
+        inTrackedApp = true
+        maybeResetDateIfStale()
         handleScrollEvent(pkg)
+        updateBubbleForTrackedSession()
     }
 
     private fun handleScrollEvent(pkg: String) {
@@ -141,13 +155,8 @@ class OdysseyReelCounterService : AccessibilityService() {
         if (now - lastCountedAt < MIN_REEL_INTERVAL_MS) return
         lastCountedAt = now
         incrementCount(pkg)
-        updateBubbleForTrackedSession()
     }
 
-    /**
-     * Flush the session back to IDLE. Does not persist anything —
-     * counts are already written incrementally on each event.
-     */
     private fun flushSession() {
         sessionPackage = null
         sessionExpiresAt = 0L
@@ -177,10 +186,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         return obj.toString()
     }
 
-    /**
-     * Reset today's count and splits when the stored date no longer matches today.
-     * Called on connect and on each event — no alarm or timer needed.
-     */
     private fun maybeResetDateIfStale() {
         val today = DATE_FORMAT.format(java.util.Date())
         val stored = prefs.getString(KEY_TODAY_DATE, "")
@@ -197,14 +202,14 @@ class OdysseyReelCounterService : AccessibilityService() {
     }
 
     override fun onInterrupt() {
+        inTrackedApp = false
         hideBubble()
         Log.d(TAG, "Reel counter service interrupted.")
     }
 
     /**
-     * P8F-8: show or update the live-count bubble during an active tracked-app session
-     * when counting + bubble opt-in + overlay permission are all satisfied.
-     * One-shot hide timeout removes the bubble once the user leaves the tracked app.
+     * P8F-8: show or update the live-count bubble full-time while in a tracked app,
+     * provided counting + bubble opt-in + overlay permission are all satisfied.
      */
     private fun updateBubbleForTrackedSession() {
         val countingEnabled = prefs.getBoolean(KEY_ENABLED, false)
@@ -213,10 +218,8 @@ class OdysseyReelCounterService : AccessibilityService() {
             android.provider.Settings.canDrawOverlays(this)
         } else true
 
-        mainHandler.removeCallbacks(hideBubbleRunnable)
-        if (countingEnabled && bubbleEnabled && overlayGranted) {
+        if (countingEnabled && bubbleEnabled && overlayGranted && inTrackedApp) {
             showBubble()
-            mainHandler.postDelayed(hideBubbleRunnable, SESSION_TTL_MS)
         } else {
             hideBubble()
         }
@@ -261,7 +264,6 @@ class OdysseyReelCounterService : AccessibilityService() {
                 setPadding((14 * density).toInt(), (8 * density).toInt(), (14 * density).toInt(), (8 * density).toInt())
                 background = pill
             }
-            // Tap-through: only consume touches inside the view's own bounds.
             tv.setOnTouchListener { v, event ->
                 val inside = event.x in 0f..v.width.toFloat() && event.y in 0f..v.height.toFloat()
                 inside
@@ -288,10 +290,10 @@ class OdysseyReelCounterService : AccessibilityService() {
     }
 
     override fun onDestroy() {
-        mainHandler.removeCallbacks(hideBubbleRunnable)
         if (::prefs.isInitialized) {
             prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
         }
+        inTrackedApp = false
         hideBubble()
         flushSession()
         super.onDestroy()
