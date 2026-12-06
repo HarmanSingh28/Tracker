@@ -219,8 +219,16 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         val root = rootInActiveWindow
         return when (pkg) {
-            PKG_YOUTUBE -> hasAnyViewId(root, YOUTUBE_SHORTS_IDS)
-            PKG_INSTAGRAM -> hasAnyViewId(root, INSTAGRAM_REELS_IDS)
+            PKG_YOUTUBE -> {
+                if (sourceId.contains("reel", ignoreCase = true) ||
+                    sourceId.contains("short", ignoreCase = true)
+                ) return true
+                hasAnyViewId(root, YOUTUBE_SHORTS_IDS)
+            }
+            PKG_INSTAGRAM -> {
+                if (sourceId.contains("clips", ignoreCase = true)) return true
+                hasAnyViewId(root, INSTAGRAM_REELS_IDS)
+            }
             PKG_TIKTOK_1, PKG_TIKTOK_2 -> true
             PKG_FACEBOOK, PKG_SNAPCHAT -> {
                 if (event == null) return inShortForm

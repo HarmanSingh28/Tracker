@@ -1,11 +1,10 @@
 {
-  "versionCode": 30,
-  "versionName": "1.5.14",
+  "versionCode": 31,
+  "versionName": "1.5.15",
   "releaseDate": "2026-12-06",
   "mandatory": false,
   "changelog": [
-    "Live reel-count bubble moved to top-center and debounced so it no longer flickers during video transitions",
-    "Swipe gestures inside Shorts/Reels now increment reliably without being dropped mid-animation",
-    "Reel counter and bubble remain restricted to Shorts/Reels players (ignoring long-form videos and home feeds)"
+    "Improved Shorts/Reels detection using scroll-source view IDs alongside container IDs so swipes count reliably",
+    "Live reel-count bubble stays visible full-time at top-center while watching Shorts/Reels"
   ]
 }
