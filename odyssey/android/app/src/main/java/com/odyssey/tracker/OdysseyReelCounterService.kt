@@ -142,26 +142,17 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         val eventType = event.eventType
 
-        if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
-            eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
-        ) {
+        if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             val pkg = event.packageName?.toString()
                 ?: rootInActiveWindow?.packageName?.toString()
                 ?: return
             if (isTransientSystemWindow(pkg)) return
 
             if (pkg in TRACKED_PACKAGES) {
-                val root = rootInActiveWindow
-                // If root is temporarily null during a transition, keep current state (no flicker).
-                if (root == null) return
-                if (isShortFormScreen(pkg, event = null)) {
-                    mainHandler.removeCallbacks(pendingHideRunnable)
-                    inShortForm = true
-                    maybeResetDateIfStale()
-                    updateBubbleForTrackedSession()
-                } else if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
-                    scheduleHideBubble()
-                }
+                mainHandler.removeCallbacks(pendingHideRunnable)
+                inShortForm = true
+                maybeResetDateIfStale()
+                updateBubbleForTrackedSession()
             } else {
                 scheduleHideBubble()
             }
@@ -178,20 +169,25 @@ class OdysseyReelCounterService : AccessibilityService() {
             if (event.scrollDeltaX != 0 && event.scrollDeltaY == 0) return
         }
 
-        // If already in Shorts/Reels, trust the active session unless scrolling comments;
-        // rootInActiveWindow can be null mid-swipe and must not drop the swipe.
-        val shortFormNow = if (inShortForm) {
-            !isCommentScroll(event)
-        } else {
-            isShortFormScreen(pkg, event)
-        }
-        if (!shortFormNow) return
+        if (isCommentScroll(event) || isLongFormWatchPage(pkg)) return
 
         mainHandler.removeCallbacks(pendingHideRunnable)
         inShortForm = true
         maybeResetDateIfStale()
         handleScrollEvent(pkg)
         updateBubbleForTrackedSession()
+    }
+
+    private fun isLongFormWatchPage(pkg: String): Boolean {
+        if (pkg != PKG_YOUTUBE) return false
+        val root = rootInActiveWindow ?: return false
+        return hasAnyViewId(
+            root,
+            arrayOf(
+                "com.google.android.youtube:id/watch_player",
+                "com.google.android.youtube:id/next_gen_watch_layout",
+            )
+        )
     }
 
     private fun scheduleHideBubble() {
