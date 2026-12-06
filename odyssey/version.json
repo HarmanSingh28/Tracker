@@ -1,12 +1,12 @@
 {
-  "versionCode": 28,
-  "versionName": "1.5.12",
+  "versionCode": 29,
+  "versionName": "1.5.13",
   "releaseDate": "2026-12-06",
   "mandatory": false,
   "changelog": [
-    "Live reel-count bubble now stays visible full-time while watching Shorts/Reels and hides immediately when you switch to another app",
+    "Reel counter and live bubble now activate ONLY inside Shorts/Reels players (YouTube Shorts, Instagram Reels, TikTok, Facebook Reels, Snapchat Spotlight) and ignore long-form videos and home feeds",
+    "Live reel-count bubble stays visible full-time while watching Shorts/Reels and hides immediately when switching to long-form or another app",
     "Open Accessibility settings jumps straight to Odyssey's Accessibility toggle, with step-by-step setup and Android 13+ restricted-setting instructions",
-    "Reel counter counts only debounced scroll swipes with a Reset button, hourly histogram, and top short-video apps on Focus",
     "Focus timer stays running when exiting the app on Android 14+, runs automatic focus/break intervals, and Reclaim uses exact local-day screen time"
   ]
 }

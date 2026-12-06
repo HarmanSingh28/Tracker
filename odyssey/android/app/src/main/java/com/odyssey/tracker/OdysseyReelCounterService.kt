@@ -13,6 +13,7 @@ import android.util.Log
 import android.view.Gravity
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.TextView
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -22,12 +23,15 @@ import java.util.Locale
 /**
  * BP-1: opt-in short-form reel scroll counter.
  *
- * Watches a fixed set of short-video packages and counts reels watched on
- * vertical scroll gestures with a 1500 ms swipe-burst cooldown. No gestures,
- * no screenshots, no content reading, no upload (ADR 0013).
+ * Watches a fixed set of short-video packages and counts ONLY short-form video
+ * swipes (YouTube Shorts, Instagram Reels, TikTok, Facebook Reels, Snapchat
+ * Spotlight) — never long-form videos or general app feeds.
  *
- * P8F-8: keeps the live-count bubble visible full-time while the user is in a
- * tracked short-video app, and hides it immediately when they switch away.
+ * Uses structural container view IDs / pager class names only; never reads
+ * node text, captions, titles, or screenshots (ADR 0013).
+ *
+ * P8F-8: keeps the live-count bubble visible full-time while in a short-form
+ * player, and hides it immediately when switching to long-form or another app.
  */
 class OdysseyReelCounterService : AccessibilityService() {
 
@@ -41,22 +45,39 @@ class OdysseyReelCounterService : AccessibilityService() {
         private const val KEY_BY_HOUR = "reels_today_by_hour"
         private const val KEY_BUBBLE_ENABLED = "reels_bubble_enabled"
         private const val SESSION_TTL_MS = 5000L
-        /**
-         * Minimum time between reel increments. A single vertical swipe emits a
-         * burst of TYPE_VIEW_SCROLLED events over ~300-700 ms; debouncing at
-         * 1500 ms turns one swipe burst into one reel and ignores video ticks.
-         */
         private const val MIN_REEL_INTERVAL_MS = 1500L
         private val DATE_FORMAT = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
-        /** BP-1 spec: exactly these 6 packages, hard-coded (not user-configurable). */
+        private const val PKG_TIKTOK_1 = "com.zhiliaoapp.musically"
+        private const val PKG_TIKTOK_2 = "com.ss.android.ugc.trill"
+        private const val PKG_YOUTUBE = "com.google.android.youtube"
+        private const val PKG_INSTAGRAM = "com.instagram.android"
+        private const val PKG_SNAPCHAT = "com.snapchat.android"
+        private const val PKG_FACEBOOK = "com.facebook.katana"
+
         private val TRACKED_PACKAGES = setOf(
-            "com.zhiliaoapp.musically",
-            "com.ss.android.ugc.trill",
-            "com.google.android.youtube",
-            "com.instagram.android",
-            "com.snapchat.android",
-            "com.facebook.katana",
+            PKG_TIKTOK_1,
+            PKG_TIKTOK_2,
+            PKG_YOUTUBE,
+            PKG_INSTAGRAM,
+            PKG_SNAPCHAT,
+            PKG_FACEBOOK,
+        )
+
+        /** YouTube Shorts-only container IDs (absent on Home feed & long-form watch player). */
+        private val YOUTUBE_SHORTS_IDS = arrayOf(
+            "com.google.android.youtube:id/reel_recycler",
+            "com.google.android.youtube:id/reel_watch_player",
+            "com.google.android.youtube:id/reel_player_page_container",
+            "com.google.android.youtube:id/shorts_player_view",
+        )
+
+        /** Instagram Reels-only container IDs (absent on Home feed, Explore grid, & DMs). */
+        private val INSTAGRAM_REELS_IDS = arrayOf(
+            "com.instagram.android:id/clips_viewer_view_pager",
+            "com.instagram.android:id/clips_video_container",
+            "com.instagram.android:id/clips_viewer_root",
+            "com.instagram.android:id/clips_media_component",
         )
 
         private fun isTransientSystemWindow(pkg: String): Boolean {
@@ -73,7 +94,7 @@ class OdysseyReelCounterService : AccessibilityService() {
     private var windowManager: WindowManager? = null
     private var bubbleView: TextView? = null
     private var bubbleAdded = false
-    private var inTrackedApp = false
+    private var inShortForm = false
     private val mainHandler = Handler(Looper.getMainLooper())
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -83,7 +104,7 @@ class OdysseyReelCounterService : AccessibilityService() {
                 val bubbleOn = prefs.getBoolean(KEY_BUBBLE_ENABLED, false)
                 if (!countingOn || !bubbleOn) {
                     hideBubble()
-                } else if (inTrackedApp) {
+                } else if (inShortForm) {
                     updateBubbleForTrackedSession()
                 } else if (bubbleAdded) {
                     bubbleView?.text = prefs.getInt(KEY_TODAY_COUNT, 0).toString()
@@ -109,39 +130,96 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         // Re-check opt-in on every event: mid-session toggle takes effect immediately.
         if (!prefs.getBoolean(KEY_ENABLED, false)) {
-            inTrackedApp = false
+            inShortForm = false
             hideBubble()
             return
         }
 
-        val pkg = event.packageName?.toString() ?: return
+        val eventType = event.eventType
 
-        if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+        if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
+            eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED
+        ) {
+            val pkg = event.packageName?.toString()
+                ?: rootInActiveWindow?.packageName?.toString()
+                ?: return
             if (isTransientSystemWindow(pkg)) return
-            if (pkg in TRACKED_PACKAGES) {
-                inTrackedApp = true
+
+            if (pkg in TRACKED_PACKAGES && isShortFormScreen(pkg, event = null)) {
+                inShortForm = true
                 maybeResetDateIfStale()
                 updateBubbleForTrackedSession()
             } else {
-                inTrackedApp = false
+                inShortForm = false
                 flushSession()
                 hideBubble()
             }
             return
         }
 
+        if (eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
+
+        val pkg = event.packageName?.toString() ?: return
         if (pkg !in TRACKED_PACKAGES) return
-        if (event.eventType != AccessibilityEvent.TYPE_VIEW_SCROLLED) return
 
         // Ignore purely horizontal scrolls (e.g. story/tab carousels) on API 28+.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             if (event.scrollDeltaX != 0 && event.scrollDeltaY == 0) return
         }
 
-        inTrackedApp = true
+        if (!isShortFormScreen(pkg, event)) {
+            inShortForm = false
+            hideBubble()
+            return
+        }
+
+        inShortForm = true
         maybeResetDateIfStale()
         handleScrollEvent(pkg)
         updateBubbleForTrackedSession()
+    }
+
+    /**
+     * Returns true ONLY when the active screen is a short-form player (not a
+     * long-form video, home feed, search results, or comment sheet).
+     */
+    private fun isShortFormScreen(pkg: String, event: AccessibilityEvent?): Boolean {
+        val sourceId = event?.source?.viewIdResourceName ?: ""
+        if (sourceId.contains("comment", ignoreCase = true) ||
+            sourceId.contains("engagement_panel", ignoreCase = true)
+        ) {
+            return false
+        }
+
+        val root = rootInActiveWindow
+        return when (pkg) {
+            PKG_YOUTUBE -> hasAnyViewId(root, YOUTUBE_SHORTS_IDS)
+            PKG_INSTAGRAM -> hasAnyViewId(root, INSTAGRAM_REELS_IDS)
+            PKG_TIKTOK_1, PKG_TIKTOK_2 -> true
+            PKG_FACEBOOK, PKG_SNAPCHAT -> {
+                if (event == null) return inShortForm
+                val cls = event.className?.toString() ?: ""
+                cls.contains("ViewPager", ignoreCase = true) ||
+                    sourceId.contains("reel", ignoreCase = true) ||
+                    sourceId.contains("short", ignoreCase = true) ||
+                    sourceId.contains("spotlight", ignoreCase = true)
+            }
+            else -> false
+        }
+    }
+
+    private fun hasAnyViewId(root: AccessibilityNodeInfo?, ids: Array<String>): Boolean {
+        if (root == null) return false
+        for (id in ids) {
+            try {
+                if (root.findAccessibilityNodeInfosByViewId(id).isNotEmpty()) {
+                    return true
+                }
+            } catch (_: Exception) {
+                // Node tree stale during transition; ignore safely.
+            }
+        }
+        return false
     }
 
     private fun handleScrollEvent(pkg: String) {
@@ -202,14 +280,14 @@ class OdysseyReelCounterService : AccessibilityService() {
     }
 
     override fun onInterrupt() {
-        inTrackedApp = false
+        inShortForm = false
         hideBubble()
         Log.d(TAG, "Reel counter service interrupted.")
     }
 
     /**
-     * P8F-8: show or update the live-count bubble full-time while in a tracked app,
-     * provided counting + bubble opt-in + overlay permission are all satisfied.
+     * P8F-8: show or update the live-count bubble full-time while in a short-form
+     * player, provided counting + bubble opt-in + overlay permission are all on.
      */
     private fun updateBubbleForTrackedSession() {
         val countingEnabled = prefs.getBoolean(KEY_ENABLED, false)
@@ -218,7 +296,7 @@ class OdysseyReelCounterService : AccessibilityService() {
             android.provider.Settings.canDrawOverlays(this)
         } else true
 
-        if (countingEnabled && bubbleEnabled && overlayGranted && inTrackedApp) {
+        if (countingEnabled && bubbleEnabled && overlayGranted && inShortForm) {
             showBubble()
         } else {
             hideBubble()
@@ -293,7 +371,7 @@ class OdysseyReelCounterService : AccessibilityService() {
         if (::prefs.isInitialized) {
             prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
         }
-        inTrackedApp = false
+        inShortForm = false
         hideBubble()
         flushSession()
         super.onDestroy()

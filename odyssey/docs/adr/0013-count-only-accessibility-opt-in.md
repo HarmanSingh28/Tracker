@@ -19,7 +19,7 @@ The service will:
 - expose the count read-only to the web layer; the web never owns a second writable copy;
 - show "counting off" when the user chose off, and "counting unavailable" until a real count exists.
 
-It will **not** request `canPerformGestures` (no injected taps or swipes), will not read node text unless a future ADR proves the heuristic needs it, and will not block apps. The earlier XL5 decision declined Accessibility for blocking; this decision is strictly narrower and does not reopen it.
+It will **not** request `canPerformGestures` (no injected taps or swipes), will not read node text, captions, titles, or screenshots, and will not block apps. (`canRetrieveWindowContent` + `flagReportViewIds` may be used strictly to check structural container view IDs such as `reel_recycler` / `clips_viewer_view_pager` so long-form videos and home feeds are excluded.) The earlier XL5 decision declined Accessibility for blocking; this decision is strictly narrower and does not reopen it.
 
 ## 2. Honest fallback
 
