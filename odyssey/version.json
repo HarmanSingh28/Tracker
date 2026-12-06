@@ -1,9 +1,10 @@
 {
-  "versionCode": 33,
-  "versionName": "1.5.17",
+  "versionCode": 34,
+  "versionName": "1.5.18",
   "releaseDate": "2026-12-06",
   "mandatory": false,
   "changelog": [
-    "Fixed YouTube Shorts swipes being blocked by next_gen_watch_layout so the top-center bubble updates live on every swipe"
+    "Multi-card home/search feeds (2+ visible items) no longer increment the reel counter and immediately hide the bubble",
+    "Full-screen 1-item-at-a-time Shorts/Reels swipes continue to count and keep the top-center bubble visible"
   ]
 }

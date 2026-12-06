@@ -171,6 +171,15 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         if (isCommentScroll(event)) return
 
+        // Multi-card feeds (Home, Search, Subscriptions) show 2+ items at once;
+        // Shorts/Reels pagers show 1 full-screen item at a time (toIndex - fromIndex <= 1).
+        if (event.fromIndex >= 0 && event.toIndex >= 0 && (event.toIndex - event.fromIndex) >= 2) {
+            inShortForm = false
+            flushSession()
+            hideBubble()
+            return
+        }
+
         mainHandler.removeCallbacks(pendingHideRunnable)
         inShortForm = true
         maybeResetDateIfStale()
