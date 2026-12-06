@@ -27,18 +27,24 @@ function HealthBanner({ onFix }: { onFix: () => void }) {
   return (
     <div
       role="alert"
-      className="rounded-xl px-4 py-3 bg-[var(--category-friction)]/10 flex items-center gap-3"
+      className="rounded-xl px-4 py-3 bg-[var(--category-friction)]/10 space-y-1.5"
     >
-      <span className="flex-1 text-sm font-medium text-[var(--category-friction)]">
-        Counting paused - tap to fix
-      </span>
-      <button
-        type="button"
-        onClick={onFix}
-        className="shrink-0 text-xs font-semibold text-[var(--category-friction)] underline underline-offset-2 cursor-pointer"
-      >
-        Fix
-      </button>
+      <div className="flex items-center gap-3">
+        <span className="flex-1 text-sm font-medium text-[var(--category-friction)]">
+          Counting paused - enable Odyssey in Accessibility
+        </span>
+        <button
+          type="button"
+          onClick={onFix}
+          className="shrink-0 px-3 py-1 rounded-lg bg-[var(--category-friction)]/20 text-xs font-semibold text-[var(--category-friction)] cursor-pointer"
+        >
+          Open settings
+        </button>
+      </div>
+      <p className="text-[11px] text-on-surface-variant leading-relaxed">
+        Go to <span className="font-semibold">Downloaded apps → Odyssey → Use Odyssey</span>.
+        If greyed out on Android 13+, open <span className="font-semibold">Settings → Apps → Odyssey → ⋮ → Allow restricted settings</span> first.
+      </p>
     </div>
   );
 }

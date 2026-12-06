@@ -518,10 +518,10 @@ class OdysseyWallpaperBridge(
         )
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                // AOSP AccessibilityDetailsSettings reads EXTRA_COMPONENT_NAME as a flattened String
+                // and has no package: data-URI filter (adding data throws ActivityNotFoundException).
                 val intent = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS").apply {
-                    putExtra(Intent.EXTRA_COMPONENT_NAME, component)
-                    // Some OEM builds resolve the component from the data URI instead.
-                    data = Uri.parse("package:${context.packageName}")
+                    putExtra(Intent.EXTRA_COMPONENT_NAME, component.flattenToString())
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 context.startActivity(intent)

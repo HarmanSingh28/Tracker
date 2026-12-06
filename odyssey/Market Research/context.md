@@ -127,7 +127,7 @@ explain local-first privacy clearly.
 **Positioning note** (`video_analysis_shuomi`): the owner explicitly does not
 want Notion/Obsidian complexity — a focused, non-overwhelming tool.
 
-**Release state:** v1.5.10, `versionCode` 26 (`odyssey/version.json` — the
+**Release state:** v1.5.11, `versionCode` 27 (`odyssey/version.json` — the
 single source; `android/app/build.gradle` parses it, do not hardcode a version
 there). Live on Vercel, APK at `/downloads/odyssey-latest.apk`.
 
@@ -1390,7 +1390,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-04 (APK v1.5.10 / code 26 release):** Bumped `version.json` (`1.5.9` → `1.5.10`, code `25` → `26`), rebuilt debug APK via Gradle 8.4 (`BUILD SUCCESSFUL`), copied to `public/downloads/odyssey-latest.apk` and `C:\Users\harma\Downloads\odyssey-latest.apk`. Includes Android 14+ `FOREGROUND_SERVICE_SPECIAL_USE`, `UsageEvents` local-day screen time, `TYPE_VIEW_SCROLLED` 1500ms-debounced reel counter, `switch.tsx` MD3 tokens, Profile permission buttons, `P8F-8` bubble, Focus breaks, reels histogram/top apps, and Reclaim controls.
-- **HEAD:** Release `1.5.10` / code `26` committed locally (awaiting owner push). `tsc`, `eslint`, `vitest` (60/809), and Gradle APK build green; `next build` offline-blocked on Google Fonts; device test pending.
+- **2026-12-06 (APK v1.5.11 / code 27 release):** Fixed `openAccessibilitySettings()` in `OdysseyWallpaperBridge.kt` (`EXTRA_COMPONENT_NAME` as `component.flattenToString()` without `package:` data URI so Android jumps directly to Odyssey's Accessibility toggle instead of falling back to the generic list), added step-by-step Accessibility & Android 13+ restricted-settings instructions in `reels-permission-guide.tsx` and `reels-count-section.tsx`, bumped `version.json` to `1.5.11` (code 27), rebuilt debug APK via Gradle 8.4 (`BUILD SUCCESSFUL`), copied to `public/downloads/odyssey-latest.apk` and `C:\Users\harma\Downloads\odyssey-latest.apk`.
+- **HEAD:** Release `1.5.11` / code `27` committed locally (awaiting owner push). `tsc`, `eslint`, `vitest` (60/809), and Gradle APK build green; `next build` offline-blocked on Google Fonts; device test pending.
 - **Servers:** no dev server running; 3100/3001 free; port 3000 untouched. No Gradle daemon left (`--no-daemon`).
 - **Next feature:** `node scripts/plan.js next` -> `C5` (PARTIAL); test Phase 8 checklist on device and run `next build` online before Phase 9 (`UIR-1`) starts.
