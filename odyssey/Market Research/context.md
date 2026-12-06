@@ -127,7 +127,7 @@ explain local-first privacy clearly.
 **Positioning note** (`video_analysis_shuomi`): the owner explicitly does not
 want Notion/Obsidian complexity — a focused, non-overwhelming tool.
 
-**Release state:** v1.5.13, `versionCode` 29 (`odyssey/version.json` — the
+**Release state:** v1.5.14, `versionCode` 30 (`odyssey/version.json` — the
 single source; `android/app/build.gradle` parses it, do not hardcode a version
 there). Live on Vercel, APK at `/downloads/odyssey-latest.apk`.
 
@@ -1390,7 +1390,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-06 (APK v1.5.13 / code 29 release):** Restricted `OdysseyReelCounterService.kt` + `accessibility_service_config.xml` (`canRetrieveWindowContent="true"`, `flagReportViewIds`, structural IDs only per ADR 0013) so counting and the live bubble activate ONLY inside Shorts/Reels players (`reel_recycler`/`reel_watch_player` on YouTube, `clips_viewer_*` on Instagram, `ViewPager`/shorts IDs on FB/Snap, TikTok) and ignore long-form videos, home feeds, and comment sheets. Bumped `version.json` to `1.5.13` (code 29), rebuilt debug APK via Gradle 8.4 (`BUILD SUCCESSFUL`), copied to `public/downloads/odyssey-latest.apk` and `C:\Users\harma\Downloads\odyssey-latest.apk`.
-- **HEAD:** Release `1.5.13` / code `29` + `next build --webpack` fix committed locally (awaiting owner push). `tsc`, `eslint`, `vitest` (60/809), and Gradle APK build green; `next build` offline-blocked on Google Fonts; device test pending.
+- **2026-12-06 (APK v1.5.14 / code 30 release):** Moved live-count bubble to top-center (`Gravity.TOP or Gravity.CENTER_HORIZONTAL`), debounced `hideBubble()` by 400ms on transient `TYPE_WINDOWS_CHANGED` / null-root transitions to eliminate flicker, and trusted active `inShortForm` session on `TYPE_VIEW_SCROLLED` (unless comment/engagement-panel) so swipes aren't dropped mid-animation. Bumped `version.json` to `1.5.14` (code 30), rebuilt debug APK via Gradle 8.4 (`BUILD SUCCESSFUL`), copied to `public/downloads/odyssey-latest.apk` and `C:\Users\harma\Downloads\odyssey-latest.apk`.
+- **HEAD:** Release `1.5.14` / code `30` committed locally (awaiting owner push). `tsc`, `eslint`, `vitest` (60/809), and Gradle APK build green; `next build` offline-blocked on Google Fonts; device test pending.
 - **Servers:** no dev server running; 3100/3001 free; port 3000 untouched. No Gradle daemon left (`--no-daemon`).
 - **Next feature:** `node scripts/plan.js next` -> `C5` (PARTIAL); test Phase 8 checklist on device and run `next build` online before Phase 9 (`UIR-1`) starts.

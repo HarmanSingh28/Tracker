@@ -96,6 +96,11 @@ class OdysseyReelCounterService : AccessibilityService() {
     private var bubbleAdded = false
     private var inShortForm = false
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val pendingHideRunnable = Runnable {
+        inShortForm = false
+        flushSession()
+        hideBubble()
+    }
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == KEY_ENABLED || key == KEY_BUBBLE_ENABLED || key == KEY_TODAY_COUNT) {
@@ -145,14 +150,20 @@ class OdysseyReelCounterService : AccessibilityService() {
                 ?: return
             if (isTransientSystemWindow(pkg)) return
 
-            if (pkg in TRACKED_PACKAGES && isShortFormScreen(pkg, event = null)) {
-                inShortForm = true
-                maybeResetDateIfStale()
-                updateBubbleForTrackedSession()
+            if (pkg in TRACKED_PACKAGES) {
+                val root = rootInActiveWindow
+                // If root is temporarily null during a transition, keep current state (no flicker).
+                if (root == null) return
+                if (isShortFormScreen(pkg, event = null)) {
+                    mainHandler.removeCallbacks(pendingHideRunnable)
+                    inShortForm = true
+                    maybeResetDateIfStale()
+                    updateBubbleForTrackedSession()
+                } else if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+                    scheduleHideBubble()
+                }
             } else {
-                inShortForm = false
-                flushSession()
-                hideBubble()
+                scheduleHideBubble()
             }
             return
         }
@@ -167,16 +178,31 @@ class OdysseyReelCounterService : AccessibilityService() {
             if (event.scrollDeltaX != 0 && event.scrollDeltaY == 0) return
         }
 
-        if (!isShortFormScreen(pkg, event)) {
-            inShortForm = false
-            hideBubble()
-            return
+        // If already in Shorts/Reels, trust the active session unless scrolling comments;
+        // rootInActiveWindow can be null mid-swipe and must not drop the swipe.
+        val shortFormNow = if (inShortForm) {
+            !isCommentScroll(event)
+        } else {
+            isShortFormScreen(pkg, event)
         }
+        if (!shortFormNow) return
 
+        mainHandler.removeCallbacks(pendingHideRunnable)
         inShortForm = true
         maybeResetDateIfStale()
         handleScrollEvent(pkg)
         updateBubbleForTrackedSession()
+    }
+
+    private fun scheduleHideBubble() {
+        mainHandler.removeCallbacks(pendingHideRunnable)
+        mainHandler.postDelayed(pendingHideRunnable, 400L)
+    }
+
+    private fun isCommentScroll(event: AccessibilityEvent?): Boolean {
+        val sourceId = event?.source?.viewIdResourceName ?: ""
+        return sourceId.contains("comment", ignoreCase = true) ||
+            sourceId.contains("engagement_panel", ignoreCase = true)
     }
 
     /**
@@ -324,9 +350,9 @@ class OdysseyReelCounterService : AccessibilityService() {
                     WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
                 PixelFormat.TRANSLUCENT
             )
-            params.gravity = Gravity.TOP or Gravity.END
-            params.x = 24
-            params.y = 140
+            params.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            params.x = 0
+            params.y = 80
 
             val density = resources.displayMetrics.density
             val pill = GradientDrawable().apply {
