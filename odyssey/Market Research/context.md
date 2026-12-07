@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-07 — Settle quiet halved to 500 ms (BP-1)
+>
+> Owner: fast Shorts swipes were skipped at the 1.1 s settle quiet; BrainPal registers them. `SETTLE_QUIET_MS` 1100→500 in `OdysseyReelCounterService.kt`. Verified in emulator: rapid swipes counted once per landed Short, settle-backs still suppressed. APK 1.5.22 / code 38, update message in `version.json`. Context budget tight (29.8K/30K) — compress older §9 entries next session.
+
 > ### 2026-12-07 — Reel counter settle-fingerprint counting for real phones (BP-1, P8F-8)
 >
 > Owner reported 1.5.20 on a real phone: count froze (4 after 8–10 Shorts) while the same build counted in the emulator. Cause: counting gated on net `scrollDeltaY`, which finger swipes fail — pauses mid-drag split the burst and some devices report little/no delta, so the threshold discarded real page turns. BrainPal's APK was disassembled (dexdump of `ReelsAccessibilityService`; parameters and IDs only, no code copied): it runs a polling detection loop with per-app detectors (`reel_recycler`, `reel_player_page_content`, `app_engagement_panel`, `spotlight_container`, 600/1500 ms constants, `first_scroll`, `block_on_revisited_reel`) and counts by page identity at settle, never by scroll delta.
@@ -1414,7 +1418,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-07 (APK v1.5.21 / code 37 release):** Rebuilt reel counting for real phones after 1.5.20 froze on-device: delta-threshold counting replaced by settle-time page fingerprinting (whole player fragment structure/geometry, revisits suppressed), following the polling/identity method found in BrainPal's detector (parameters/IDs only, no code copied). Bubble/latch/ad logic unchanged. Bumped `version.json` to `1.5.21` (code 37); APK copied to `public/downloads/odyssey-latest.apk` + Downloads (aapt-confirmed 37 / 1.5.21).
-- **HEAD:** `1.5.21` / code `37` committed locally; owner pushes. `npm run verify` green. Emulator stopped after verification.
+- **2026-12-07 (APK v1.5.22 / code 38 release):** Settle quiet halved 1100→500 ms so fast Shorts/Reels swipes register each landed Short (owner-reported skip at 1.1 s). Fingerprint counting, bubble and ad logic unchanged. Bumped `version.json` to `1.5.22` (code 38) with matching update message; APK copied to `public/downloads/odyssey-latest.apk` + Downloads (aapt-confirmed 38 / 1.5.22).
+- **HEAD:** `1.5.22` / code `38` committed locally; owner pushes. `npm run verify` green. Emulator stopped after verification.
 - **Servers:** no dev server running; port 3000 untouched. No emulator running.
-- **Next feature:** none started — owner phone feedback on 1.5.21 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **Next feature:** none started — owner phone feedback on 1.5.22 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.

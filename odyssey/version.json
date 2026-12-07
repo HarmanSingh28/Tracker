@@ -1,11 +1,10 @@
 {
-  "versionCode": 37,
-  "versionName": "1.5.21",
+  "versionCode": 38,
+  "versionName": "1.5.22",
   "releaseDate": "2026-12-07",
   "mandatory": false,
   "changelog": [
-    "Reel counting rebuilt for real phones: swipes are counted by the Short or Reel you land on, so slow or paused swipes count correctly and a swipe that settles back never recounts",
-    "Watching the same Short or Reel again in one session is not counted twice",
-    "Ads still excluded from the count, and the live bubble stays on while you watch"
+    "Faster reel counting: Shorts and Reels now register in about half a second, so fast scrolling counts each one",
+    "Slow or paused swipes still count correctly, settle-backs never recount, and ads remain excluded"
   ]
 }

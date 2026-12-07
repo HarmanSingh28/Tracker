@@ -87,7 +87,7 @@ class OdysseyReelCounterService : AccessibilityService() {
         private const val MAX_COUNTED_PAGES = 1000
 
         /** Quiet time after the last scroll event before a page is fingerprinted. */
-        private const val SETTLE_QUIET_MS = 1100L
+        private const val SETTLE_QUIET_MS = 500L
 
         /** Debounce for the burst fallback when no page fingerprint is available. */
         private const val FALLBACK_FLOOR_MS = 1200L
