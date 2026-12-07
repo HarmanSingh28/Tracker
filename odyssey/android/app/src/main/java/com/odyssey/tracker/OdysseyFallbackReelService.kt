@@ -56,6 +56,7 @@ class OdysseyFallbackReelService : Service() {
         private const val CHANNEL_ID = "reel_fallback_counting"
         private const val NOTIFICATION_ID = 4101
         private const val TICK_MS = 3000L
+        private const val REELS_COOLDOWN_MS_FALLBACK = 5 * 60 * 1000L
         private const val FOREGROUND_LOOKBACK_MS = 10 * 60 * 1000L
         private const val PREFS = "odyssey_prefs"
         private const val KEY_ENABLED = "reels_counting_enabled"
@@ -149,6 +150,17 @@ class OdysseyFallbackReelService : Service() {
     private var pollLogged = false
     private val seenPiids = mutableSetOf<Int>()
 
+    // --- Polling enforcement (Regain-style whole-app blocking without Accessibility) ---
+    private lateinit var blockOverlay: BlockOverlayController
+    private var enforcementFgPkg: String? = null
+    private var delayPassedPkgF: String? = null
+    private var milestoneEntryUsedMs = 0L
+    private var milestoneEntryAt = 0L
+    private var nextMilestoneMinutes: Int? = null
+    private var lastFgPkg: String? = null
+    private var lastQueryAt = 0L
+    private var paymentHiddenSince = 0L
+
     // --- Overlay bubble (fallback tier shows it too, while a session is live) ---
     private var windowManager: WindowManager? = null
     private var bubbleView: TextView? = null
@@ -189,6 +201,33 @@ class OdysseyFallbackReelService : Service() {
     override fun onCreate() {
         super.onCreate()
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        blockOverlay = BlockOverlayController(
+            service = this,
+            handler = mainHandler,
+            onCloseApp = { goHome() },
+            onUrgent = { pkg ->
+                val app = EnforcementStore.load(this).apps[pkg]
+                if (app != null) {
+                    blockOverlay.showBorrowOffer(
+                        pkg,
+                        appLabel(pkg),
+                        EnforcementStore.borrowRemainingMinutes(this, pkg, app),
+                    )
+                }
+            },
+            onBorrow = { pkg ->
+                EnforcementStore.load(this).apps[pkg]?.let {
+                    EnforcementStore.grantBorrow(this, pkg, it)
+                }
+                blockOverlay.hideOverlay()
+            },
+            onDelayPassed = { pkg ->
+                delayPassedPkgF = pkg
+                milestoneEntryUsedMs = EnforcementStore.todayUsedMs(this, pkg)
+                milestoneEntryAt = System.currentTimeMillis()
+                nextMilestoneMinutes = milestoneCandidates().firstOrNull()
+            },
+        )
         audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
         ensureChannel()
@@ -316,53 +355,216 @@ class OdysseyFallbackReelService : Service() {
             }
             if (!suspended) {
                 maybeResetDateIfStale()
-                val fg = foregroundTrackedPackage()
-                if (fg == null) {
+                val fg = refreshForegroundPackage()
+                val tracked = fg?.takeIf { it in TRACKED_PACKAGES }
+                if (tracked == null) {
                     if (sessionPkg != null) {
                         Log.d(TAG, "Left target app — ending session")
                         sessionPkg = null
                         seenPiids.clear()
+                        pollLogged = false
                         hideBubble()
                     }
                 } else {
-                    if (fg != sessionPkg) {
-                        sessionPkg = fg
+                    if (tracked != sessionPkg) {
+                        sessionPkg = tracked
                         seenPiids.clear()
                         pollLogged = false
-                        Log.d(TAG, "session started: $fg (fallback tier)")
+                        Log.d(TAG, "session started: $tracked (fallback tier)")
                     }
-                    pollAudioPiids(fg)
-                    refreshFallbackBubble()
+                    val cooldownUntil = EnforcementStore.cooldownUntil(this)
+                    if (cooldownUntil > System.currentTimeMillis()) {
+                        if (!blockOverlay.isShowing() ||
+                            blockOverlay.currentMode() == BlockOverlayController.Mode.COOLDOWN
+                        ) {
+                            blockOverlay.showCooldown(cooldownUntil)
+                        }
+                        hideBubble()
+                    } else {
+                        pollAudioPiids(tracked)
+                        refreshFallbackBubble()
+                    }
+                }
+                if (fg != null) {
+                    evaluateFallbackEnforcement(fg)
                 }
             }
         } catch (e: Exception) {
             Log.e(TAG, "tick failed: ${e.message}")
         }
         if (!destroyed) {
-            mainHandler.postDelayed(tickRunnable, TICK_MS)
+            val hidden = EnforcementStore.isPaymentHidden(this)
+            if (hidden && paymentHiddenSince == 0L) paymentHiddenSince = System.currentTimeMillis()
+            if (!hidden) paymentHiddenSince = 0L
+            val recentlyHidden = hidden && paymentHiddenSince > 0L &&
+                System.currentTimeMillis() - paymentHiddenSince < 10 * 60 * 1000L
+            val fgApp = lastFgPkg?.let { EnforcementStore.load(this).apps[it] }
+            val fast = !suspended && (recentlyHidden ||
+                EnforcementStore.focusActive(this) ||
+                (fgApp != null && fgApp.category != "Useful"))
+            mainHandler.postDelayed(tickRunnable, if (fast) 1000L else TICK_MS)
         }
     }
 
-    /** Latest foreground package from Usage Events, if it is a tracked app. */
-    private fun foregroundTrackedPackage(): String? {
-        val usm = usageStatsManager ?: return null
+    /**
+     * Latest foreground package from Usage Events. Incremental: after the
+     * first full lookback, each tick only scans events since the last tick
+     * (with overlap), so 1-second enforcement polls stay cheap.
+     */
+    private fun refreshForegroundPackage(): String? {
+        val usm = usageStatsManager ?: return lastFgPkg
         val now = System.currentTimeMillis()
+        val begin = if (lastQueryAt == 0L) {
+            now - FOREGROUND_LOOKBACK_MS
+        } else {
+            maxOf(lastQueryAt - 5000L, now - FOREGROUND_LOOKBACK_MS)
+        }
         val events = try {
-            usm.queryEvents(now - FOREGROUND_LOOKBACK_MS, now)
+            usm.queryEvents(begin, now)
         } catch (_: Exception) {
             null
-        } ?: return null
-        val event = UsageEvents.Event()
-        var latestPkg: String? = null
-        while (events.hasNextEvent()) {
-            events.getNextEvent(event)
-            if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED ||
-                event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
-            ) {
-                latestPkg = event.packageName?.toString()
+        }
+        if (events != null) {
+            val event = UsageEvents.Event()
+            while (events.hasNextEvent()) {
+                events.getNextEvent(event)
+                if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED ||
+                    event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
+                ) {
+                    event.packageName?.toString()?.let { lastFgPkg = it }
+                }
             }
         }
-        return latestPkg?.takeIf { it in TRACKED_PACKAGES }
+        lastQueryAt = now
+        return lastFgPkg
+    }
+
+    private fun goHome() {
+        try {
+            startActivity(Intent(Intent.ACTION_MAIN).apply {
+                addCategory(Intent.CATEGORY_HOME)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            })
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun appLabel(pkg: String): String =
+        try {
+            packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
+        } catch (_: Exception) {
+            pkg
+        }
+
+    private fun milestoneCandidates(): List<Int> = listOf(5, 10, 30, 60, 90, 120)
+
+    private fun nextMilestoneAfter(minutes: Int): Int =
+        milestoneCandidates().firstOrNull { it > minutes } ?: minutes + 30
+
+    private fun formatMinutes(minutes: Int): String {
+        if (minutes < 60) return "$minutes min"
+        val hours = minutes / 60
+        val rest = minutes % 60
+        return if (rest == 0) "$hours hour" else "$hours hour $rest min"
+    }
+
+    /**
+     * Polling enforcement (Regain-style whole-app blocking without
+     * Accessibility): focus block, launch delay, daily limit, milestones —
+     * evaluated against the current foreground package every tick.
+     */
+    private fun evaluateFallbackEnforcement(pkg: String) {
+        val settings = EnforcementStore.load(this)
+        val app = settings.apps[pkg]
+        if (app == null || app.category == "Useful") {
+            if (blockOverlay.isShowing() &&
+                blockOverlay.currentMode() != BlockOverlayController.Mode.COOLDOWN
+            ) {
+                blockOverlay.hideOverlay()
+            }
+            enforcementFgPkg = null
+            return
+        }
+        val label = appLabel(pkg)
+        val entered = enforcementFgPkg != pkg
+        if (entered) {
+            enforcementFgPkg = pkg
+            delayPassedPkgF = null
+            milestoneEntryUsedMs = EnforcementStore.todayUsedMs(this, pkg)
+            milestoneEntryAt = System.currentTimeMillis()
+            nextMilestoneMinutes = milestoneCandidates().firstOrNull()
+        }
+
+        if (EnforcementStore.focusActive(this) &&
+            app.category == "Distracting" &&
+            pkg !in settings.focusAllowed &&
+            !app.allowFocusSession
+        ) {
+            blockOverlay.showFocusBlock(pkg, label)
+            return
+        }
+
+        if (app.category == "Need Friction" && delayPassedPkgF != pkg) {
+            blockOverlay.showDelay(pkg, label, app.allowSkipDelay)
+            return
+        }
+
+        val usedNowMs = milestoneEntryUsedMs + (System.currentTimeMillis() - milestoneEntryAt)
+        if (app.category == "Distracting" &&
+            usedNowMs >= EnforcementStore.effectiveLimitMs(this, pkg, app)
+        ) {
+            EnforcementStore.recordBorrowUsed(this, pkg, app, usedNowMs)
+            if (EnforcementStore.borrowRemainingMinutes(this, pkg, app) > 0) {
+                blockOverlay.showLimit(pkg, label)
+            } else {
+                blockOverlay.showHardLock(
+                    pkg,
+                    label,
+                    "Daily limit reached. This app is locked until tomorrow.",
+                )
+            }
+            return
+        }
+
+        var next = nextMilestoneMinutes
+        while (next != null && usedNowMs >= next * 60_000L) {
+            if (!blockOverlay.isShowing()) {
+                blockOverlay.showMilestone(
+                    "You are using this app for ${formatMinutes(next)}. Is it productive or not?",
+                )
+            }
+            next = nextMilestoneAfter(next)
+        }
+        nextMilestoneMinutes = next
+    }
+
+    private fun afterReelCountedFallback() {
+        try {
+            val now = System.currentTimeMillis()
+            val count = prefs.getInt(KEY_TODAY_COUNT, 0)
+            val effective = EnforcementStore.reelsEffectiveLimit(this)
+            if (count > effective) {
+                val borrowed = count - effective
+                EnforcementStore.setReelsBorrowedToday(this, borrowed)
+                val cap = EnforcementStore.reelsBorrowCap(this)
+                val midnight = EnforcementStore.midnightTonight()
+                if (borrowed >= cap && EnforcementStore.cooldownUntil(this) < midnight) {
+                    EnforcementStore.setCooldownUntil(this, midnight)
+                    blockOverlay.showCooldown(midnight)
+                    hideBubble()
+                }
+            } else if (count == effective) {
+                val until = EnforcementStore.cooldownUntil(this)
+                if (until <= now) {
+                    val end = now + REELS_COOLDOWN_MS_FALLBACK
+                    EnforcementStore.setCooldownUntil(this, end)
+                    blockOverlay.showCooldown(end)
+                    hideBubble()
+                }
+            }
+        } catch (_: Exception) {
+            // Enforcement bookkeeping must never break counting.
+        }
     }
 
     /**
@@ -370,6 +572,7 @@ class OdysseyFallbackReelService : Service() {
      * Short/Reel starts a new player; muted players still appear as configs.
      */
     private fun pollAudioPiids(pkg: String) {
+        if (::blockOverlay.isInitialized && blockOverlay.isShowing()) return
         val manager = audioManager ?: return
         val configs = try {
             manager.activePlaybackConfigurations
@@ -437,6 +640,7 @@ class OdysseyFallbackReelService : Service() {
             .putString(KEY_BY_APP, byApp)
             .putString(KEY_BY_HOUR, byHour)
             .apply()
+        afterReelCountedFallback()
     }
 
     private fun incrementJsonMap(raw: String?, key: String): String {
@@ -467,6 +671,12 @@ class OdysseyFallbackReelService : Service() {
     // --- Bubble (fallback tier) ---
 
     private fun refreshFallbackBubble() {
+        if (::blockOverlay.isInitialized &&
+            (blockOverlay.isShowing() || blockOverlay.isMilestoneShowing())
+        ) {
+            hideBubble()
+            return
+        }
         val countingEnabled = prefs.getBoolean(KEY_ENABLED, false)
         val bubbleEnabled = prefs.getBoolean(KEY_BUBBLE_ENABLED, false)
         val overlayGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

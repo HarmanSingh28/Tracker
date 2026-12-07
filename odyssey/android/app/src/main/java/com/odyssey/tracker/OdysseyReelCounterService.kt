@@ -870,7 +870,15 @@ class OdysseyReelCounterService : AccessibilityService() {
         entered: Boolean,
     ): Boolean {
         if (!::blockOverlay.isInitialized) return false
-        val app = settings.apps[pkg] ?: return false
+        val app = settings.apps[pkg]
+        if (app == null) {
+            if (blockOverlay.isShowing() &&
+                blockOverlay.currentMode() != BlockOverlayController.Mode.COOLDOWN
+            ) {
+                blockOverlay.hideOverlay()
+            }
+            return false
+        }
         val label = appLabel(pkg)
 
         if (EnforcementStore.focusActive(this) &&
@@ -1439,7 +1447,9 @@ class OdysseyReelCounterService : AccessibilityService() {
      * all on AND a short-form player is latched on screen.
      */
     private fun refreshBubble() {
-        if (::blockOverlay.isInitialized && blockOverlay.isShowing()) {
+        if (::blockOverlay.isInitialized &&
+            (blockOverlay.isShowing() || blockOverlay.isMilestoneShowing())
+        ) {
             hideBubble()
             return
         }
@@ -1524,6 +1534,11 @@ class OdysseyReelCounterService : AccessibilityService() {
 
     override fun onUnbind(intent: Intent?): Boolean {
         odysseyAccessibilityBound = false
+        // Tier hand-off: if counting is on, the fallback tier takes over
+        // immediately (payment-hide, Settings toggle-off, or system unbind).
+        if (::prefs.isInitialized && prefs.getBoolean(KEY_ENABLED, false)) {
+            OdysseyFallbackReelService.start(this)
+        }
         return super.onUnbind(intent)
     }
 

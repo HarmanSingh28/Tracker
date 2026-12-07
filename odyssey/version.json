@@ -1,11 +1,11 @@
 {
-  "versionCode": 43,
-  "versionName": "1.5.27",
+  "versionCode": 44,
+  "versionName": "1.5.28",
   "releaseDate": "2026-12-07",
   "mandatory": false,
   "changelog": [
-    "Payment apps fixed: Odyssey accessibility now switches off only while a payment app is open (BHIM included) and back on automatically when you open Odyssey again — no Settings trip",
-    "Block screens now appear instantly when you open a blocked app; Need-Friction apps get a 10-second wait even during focus sessions",
-    "Usage reminders are always on for Distracting and Need-Friction apps, and Manage App 'Allow in Focus session' now genuinely allows the app"
+    "Payment apps fixed properly: Odyssey accessibility now hides only while a payment app like BHIM is open and comes back automatically when you return to Odyssey — no Settings trip, and BHIM is now recognised",
+    "Block screens appear instantly when you open a blocked app, and blocking also works with Accessibility off through background polling",
+    "Usage reminders are always on for Distracting and Need-Friction apps, and allowing an app in Manage App now genuinely allows it during focus sessions"
   ]
 }

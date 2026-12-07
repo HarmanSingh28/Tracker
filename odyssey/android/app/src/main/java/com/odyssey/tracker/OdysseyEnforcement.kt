@@ -1,6 +1,6 @@
 package com.odyssey.tracker
 
-import android.accessibilityservice.AccessibilityService
+import android.app.Service
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.SharedPreferences
@@ -198,8 +198,17 @@ object EnforcementStore {
         }
     }
 
-    /** Today's foreground minutes from the system daily bucket, 0 when unavailable. */
+    private val usedCacheLock = Any()
+    private var cachedUsedPkg: String? = null
+    private var cachedUsedMs = 0L
+    private var cachedUsedAt = 0L
+
+    /** Today's foreground minutes from the system daily bucket, 0 when unavailable. Cached briefly. */
     fun todayUsedMs(context: Context, pkg: String): Long {
+        val now = System.currentTimeMillis()
+        synchronized(usedCacheLock) {
+            if (cachedUsedPkg == pkg && now - cachedUsedAt < 5000L) return cachedUsedMs
+        }
         val usage = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
             ?: return 0L
         val calendar = Calendar.getInstance().apply {
@@ -209,7 +218,6 @@ object EnforcementStore {
             set(Calendar.MILLISECOND, 0)
         }
         val start = calendar.timeInMillis
-        val now = System.currentTimeMillis()
         val stats = try {
             usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, start, now)
         } catch (_: Exception) {
@@ -222,6 +230,11 @@ object EnforcementStore {
             if (mid in start..now) {
                 best = max(best, entry.totalTimeInForeground)
             }
+        }
+        synchronized(usedCacheLock) {
+            cachedUsedPkg = pkg
+            cachedUsedMs = best
+            cachedUsedAt = now
         }
         return best
     }
@@ -325,7 +338,7 @@ object EnforcementStore {
  * a time; the count bubble hides while any of these is up.
  */
 class BlockOverlayController(
-    private val service: AccessibilityService,
+    private val service: Service,
     private val handler: Handler,
     private val onCloseApp: () -> Unit,
     private val onUrgent: (String) -> Unit,
@@ -354,6 +367,8 @@ class BlockOverlayController(
     }
 
     fun isShowing(): Boolean = rootView != null
+
+    fun isMilestoneShowing(): Boolean = milestoneView != null
 
     fun isShowingFor(packageName: String): Boolean = rootView != null && pkg == packageName
 
