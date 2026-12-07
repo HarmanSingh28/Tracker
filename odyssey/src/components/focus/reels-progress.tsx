@@ -23,13 +23,13 @@ export function ReelsProgress({
       <div>
         <div className="flex items-center justify-between mb-2">
           <p className="text-xs font-semibold text-on-surface">Reels by hour</p>
-          <span className="text-[10px] font-mono text-on-surface-variant">est. today</span>
+          <span className="text-[10px] font-mono text-on-surface-variant">today</span>
         </div>
         <div className="h-14 flex items-end gap-[2px]" aria-label="Hourly reels histogram">
           {bars.map((bar) => (
             <div
               key={bar.hour}
-              title={`${bar.hour}:00 · ~${bar.count} est.`}
+              title={`${bar.hour}:00 · ${bar.count}`}
               className="flex-1 h-full flex items-end"
             >
               <span
@@ -55,7 +55,7 @@ export function ReelsProgress({
             {apps.map((app) => (
               <div key={app.label} className="flex items-center justify-between text-xs">
                 <span className="text-on-surface">{app.label}</span>
-                <span className="font-mono text-on-surface-variant tabular-nums">~{app.count} est.</span>
+                <span className="font-mono text-on-surface-variant tabular-nums">{app.count}</span>
               </div>
             ))}
           </div>

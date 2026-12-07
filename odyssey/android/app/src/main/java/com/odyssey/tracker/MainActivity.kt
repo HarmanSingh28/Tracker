@@ -91,8 +91,8 @@ class MainActivity : AppCompatActivity() {
         // Schedule next cadence notification alarm if enabled or first run
         val prefs = getSharedPreferences("odyssey_prefs", Context.MODE_PRIVATE)
         // BP-1 fallback tier: if counting is on but Accessibility is off, the
-        // usage-stats/audio fallback service keeps counting (it stands down by
-        // itself once Accessibility is enabled).
+        // usage-stats polling service keeps enforcing limits (it stands down by
+        // itself once Accessibility is enabled). Counting itself is exact-only.
         if (prefs.getBoolean("reels_counting_enabled", false)) {
             OdysseyFallbackReelService.start(this)
         }

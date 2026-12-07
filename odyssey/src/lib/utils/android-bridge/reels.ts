@@ -17,9 +17,9 @@ export interface ReelStatus {
   enabled: boolean;
   /** Accessibility service is listed as enabled in system settings. */
   serviceHealthy: boolean;
-  /** Fallback tier (usage-stats + audio) is actively counting without Accessibility. */
+  /** Fallback polling-enforcement tier is running without Accessibility. It never counts reels (exact tier only). */
   fallbackActive: boolean;
-  /** Today's heuristic reel count. 0 is genuine zero, null means unavailable. */
+  /** Today's exact detected reel count. 0 is genuine zero, null means unavailable. */
   count: number | null;
   /** Local date string, YYYY-MM-DD. Empty when bridge absent. */
   today: string;
@@ -27,9 +27,9 @@ export interface ReelStatus {
   activeLimit: number;
   /** Pending limit to apply at next midnight (-1 = none pending). */
   pendingLimit: number;
-  /** Per-package reel estimates for today. */
+  /** Per-package exact reel counts for today. */
   byApp: Record<string, number>;
-  /** Per-hour (0..23) reel estimates for today. */
+  /** Per-hour (0..23) exact reel counts for today. */
   byHour: Record<string, number>;
 }
 
@@ -94,7 +94,7 @@ const REEL_APP_LABELS: Record<string, string> = {
   "com.facebook.katana": "Facebook",
 };
 
-/** Top tracked short-video apps sorted by today's estimated reel count descending. */
+/** Top tracked short-video apps sorted by today's exact reel count descending. */
 export function topReelApps(byApp: Record<string, number>): Array<{ label: string; count: number }> {
   const grouped: Record<string, number> = {};
   for (const [pkg, count] of Object.entries(byApp)) {
@@ -107,7 +107,7 @@ export function topReelApps(byApp: Record<string, number>): Array<{ label: strin
     .sort((a, b) => b.count - a.count);
 }
 
-/** 24-hour histogram buckets (0..23) for today's estimated reels. */
+/** 24-hour histogram buckets (0..23) for today's exact reels. */
 export function hourlyReelBars(byHour: Record<string, number>): Array<{ hour: number; count: number }> {
   return Array.from({ length: 24 }, (_, hour) => ({
     hour,
@@ -147,7 +147,7 @@ export function isReelBubbleEnabled(): boolean {
   return callNative<boolean>("isReelBubbleEnabled") === true;
 }
 
-/** Opt-in: when on, the service disables itself in payment apps (re-enable in Android Settings afterwards). */
+/** When on, the service disables itself in payment apps and re-enables automatically in any other app. */
 export function setHideFromPaymentsEnabled(enabled: boolean): void {
   callNative<boolean>("setHideFromPaymentsEnabled", enabled);
 }

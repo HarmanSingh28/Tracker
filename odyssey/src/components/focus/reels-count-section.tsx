@@ -173,7 +173,9 @@ export function ReelsCountSection() {
     );
   }
 
-  const unhealthy = isCountingUnhealthy(status) && !status.fallbackActive;
+  // Exact-only counting: the fallback tier enforces but never counts, so an
+  // unbound Accessibility service always means counting is paused.
+  const unhealthy = isCountingUnhealthy(status);
   const limitHit = !unhealthy && status.count !== null && status.count >= status.activeLimit;
 
   return (
@@ -188,7 +190,7 @@ export function ReelsCountSection() {
             {unhealthy ? "-" : status.count ?? "-"}
           </p>
           <p className="text-xs text-on-surface-variant mt-0.5">
-            {unhealthy ? "paused until Accessibility is allowed" : "est. reels watched today"}
+            {unhealthy ? "paused until Accessibility is allowed" : "reels watched today"}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -248,7 +250,7 @@ export function ReelsCountSection() {
         <div className="flex-1">
           <p className="text-sm font-medium text-on-surface">Hide from payment apps</p>
           <p className="text-xs text-on-surface-variant mt-0.5">
-            Turn accessibility off automatically in payment apps so they stop showing security warnings. Turn it back on in Android Settings afterwards.
+            Turn accessibility off automatically in payment apps so they stop showing security warnings. It turns back on automatically when you open any other app.
           </p>
         </div>
         <Switch

@@ -740,13 +740,19 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-08 — Exact-only reel counting; payment restore on any app (BP-1)
+>
+> Owner decision: estimate/guess counting removed completely. Fallback tier no longer counts at all (audio-piid polling, callback, increment helpers and `MODIFY_AUDIO_SETTINGS` deleted; it is polling enforcement + payment watcher only and never writes `reels_today_count`). Exact tier also dropped its settle burst-fallback: a page with no fingerprint after one retry is not counted. Fallback watcher now restores the Accessibility component as soon as foreground is any non-hide-target app (1.5.29; no Odyssey-open needed), and `onServiceConnected` immediately enforces the current foreground app. Web: counting-paused banner no longer suppressed by fallback, “est.” labels removed, hide-toggle text says Accessibility returns automatically. APK 1.5.30/46.
+>
+> **Emulator-verified (owner-requested):** settle counted once and same-page revisit suppressed with live bubble; with Accessibility OFF a sentinel count stayed unchanged after watching Shorts (exact-only proof); payment app hid the service, opening YouTube restored it and fallback stood down; polling focus block with Accessibility OFF showed “You cannot access this app in focus session” with Close app only. Caveat: emulator YouTube Shorts feed is empty (watch history off), so multi-Short counting could not be demoed — real-phone check pending. Gates: `npm run verify` green, `assembleDebug` successful, aapt confirms 46/1.5.30; APK in `public/downloads/` + Downloads; emulator stopped.
+>
 > ### 2026-12-07 — Polling enforcement in fallback tier (BP-1)
 >
 > Fallback service now enforces Regain-style without Accessibility: incremental UsageEvents foreground tracking, focus block / 10s delay / daily-limit urgent→borrow / milestones / reels-cooldown overlays on 1s ticks while hidden or enforcement-relevant (3s otherwise, suspended screen-off). Accessibility `onUnbind` starts fallback for instant tier hand-off. APK 1.5.28/44. Not emulator-tested (on-request rule).
 
 > ### 2026-12-07 — Payment-hide via component toggle; instant blocks (BP-1)
 >
-> BHIM warned + service stayed off after `disableSelf()`. Now payment detection disables the service *component* (secure entry stays; resolved list excludes us), fallback counts meanwhile, and opening Odyssey re-enables it — no Settings trip. Blocks also evaluate on windows-changed (100 ms timeout); Need Friction delays during focus; milestones always on; Manage-App allow now allows. APK 1.5.27/43. Not emulator-tested (on-request rule).
+> BHIM warned + service stayed off after `disableSelf()`. Now payment detection disables the service *component* (secure entry stays; resolved list excludes us), fallback enforces meanwhile (never counts — exact-only since 1.5.30), and opening any non-payment app re-enables it — no Settings trip. Blocks also evaluate on windows-changed (100 ms timeout); Need Friction delays during focus; milestones always on; Manage-App allow now allows. APK 1.5.27/43. Not emulator-tested (on-request rule).
 
 > ### 2026-12-07 — Clearer hide-toggle wording (BP-1)
 >
@@ -826,15 +832,13 @@ Rebuilt the debug APK from a clean Gradle 8.4 / JBR-17 `clean assembleDebug` and
 
 ### 2026-11-26 — Permission bridge and installed apps fixed (BUG-28, BUG-29)
 
-Owner asked whether the audit findings were genuine, then approved the fix. Three verified causes, all fixed: (1) `AndroidManifest.xml` had no `<queries>`, so Android 11+ filtered `queryIntentActivities` down to Odyssey itself and Reclaim fell back to 14 invented apps; a launcher-intent `<queries>` block restores the real list, both caps are now 300, and an empty answer from a real bridge yields an empty list instead of fake apps. (2) Both permission reads passed `[]`/`false` to zero-argument bridge methods, and the native service check compared the enabled-services string with `pkg/.Class` while Android stores `ComponentName.flattenToString()` (`pkg/pkg.Class`); reads are now zero-argument, Kotlin uses `ComponentName.unflattenFromString`, and the Focus card trusts `serviceHealthy` from `getReelStatus`. (3) A pre-permission explanation card now precedes Android's Accessibility warning, and the off switch stays visible while counting is paused. Profile's Reclaim card moved to a `dynamic({ssr:false})` child so the prerendered page no longer disagrees with localStorage/bridge state. BUG-29: `reels_pending_limit` is stamped with the local date and promoted to `reels_active_limit` on the first status read of a later day; the dead web helper was removed.
+Digest: manifest `<queries>` restored the real installed-app list (Android 11+ filtering had left only Odyssey + 14 invented fallbacks); permission reads are zero-argument and Kotlin parses the enabled-services entry with `ComponentName.unflattenFromString`; pre-permission explanation card precedes the Accessibility warning and the counting off-switch stays visible while paused. BUG-29: pending reel limit stamped with local date, promoted on first next-day status read. Gates: verify green (803 tests), Kotlin build successful, 390px light/dark checked; on-device confirmation was pending at the time.
 
-**Gates:** `npm run verify` EXIT 0 - 60 suites / 803 tests, lint 0 errors / 70 warnings, build OK. Kotlin offline Gradle 8.4 / JBR-17 `assembleDebug` BUILD SUCCESSFUL. Merged manifest confirms versionCode 21 / 1.5.5 and the `<queries>` intent. APK copied to `public/downloads/odyssey-latest.apk`. Browser at 390px in light and dark: explanation card uses theme tokens, Profile card shows switch and badge, 0 console errors. **No device check yet** - the phone's real app list and permission grants still need on-device confirmation.
+Full text in git history (this entry pre-compression).
 
 ### 2026-11-26 — Android permission bridge methods shipped (Accessibility + Usage Access + Overlay)
 
-Fixed the root cause blocking Permission flows: the native Kotlin bridge (`OdysseyWallpaperBridge.kt`) was missing all permission-opening methods, so JS calls silently failed. Added 6 new `@JavascriptInterface` methods: `openAccessibilitySettings()`, `isAccessibilityServiceEnabled()`, `openUsageAccessSettings()`, `isUsageAccessGranted()`, `isOverlayPermissionGranted()`, `openOverlayPermissionSettings()`. Updated TypeScript bridge interface (`core.ts`), added web wrappers (`usage.ts`), exported from barrel (`index.ts`). Wired the Profile page with a Reclaim toggle section showing Usage Access status + Grant button. Wired Reclaim page (`usage-summary.tsx`) with a Grant Usage Access button. Fixed Focus reel-count section (`reels-count-section.tsx`) to open Accessibility settings on Enable + check service health immediately. Fixed voice-guard test failure (em dash in comment).
-
-**Gates:** `npm run verify` EXIT 0 — 59 suites / 798 tests (all passing), lint 0 errors / 72 warnings, build OK. Kotlin offline build successful. APK rebuild pending (version code 20 → 21). Device test pending.
+Digest: added the 6 missing permission `@JavascriptInterface` methods to `OdysseyWallpaperBridge.kt` (Accessibility/Usage/Overlay open + status) with TS wrappers, and wired Grant buttons on Profile, Reclaim and Focus. Gates: verify green (798 tests), Kotlin build successful; APK/device check landed in the BUG-28 entry above. Full text in git history.
 
 ### 2026-11-25 — Native reel counter service, Focus reel tracking, limits and Reclaim nudges shipped (BP-1, INT-1, P8F-4/6/7/14/15/16)
 
@@ -1438,7 +1442,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-07 (APK v1.5.28 / code 44 release):** Component-toggle payment hide (auto-restore, no Settings trip), instant blocks, polling enforcement without Accessibility. `version.json` 1.5.28/44; APK in `public/downloads/` + Downloads.
-- **HEAD:** `1.5.28` / code `44` committed locally; owner pushes. `npm run verify` green. Emulator not used (on-request rule).
+- **2026-12-08 (APK v1.5.30 / code 46 release):** Exact-only reel counting (all estimate/guess counting removed; fallback enforces but never counts), payment-app Accessibility auto-restore on opening any other app, immediate enforcement on service connect. `version.json` 1.5.30/46; APK in `public/downloads/` + Downloads. Emulator-tested per owner request (§9 2026-12-08 entry) and stopped.
+- **HEAD:** `1.5.30` / code `46` committed locally; owner pushes. `npm run verify` green.
 - **Servers:** no dev server running; port 3000 untouched. No emulator running.
-- **Next feature:** none started — owner phone feedback on 1.5.28 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **Next feature:** none started — owner phone feedback on 1.5.30 first (real multi-Short counting + BHIM first-launch are the unverified items); `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.

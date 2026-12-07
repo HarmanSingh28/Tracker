@@ -97,9 +97,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         /** Reels cooldown after the daily limit, before borrowed reels resume. */
         private const val REELS_COOLDOWN_MS = 5 * 60 * 1000L
 
-        /** Debounce for the burst fallback when no page fingerprint is available. */
-        private const val FALLBACK_FLOOR_MS = 1200L
-
         /** Cap on remembered page fingerprints per session. */
         private const val MAX_COUNTED_FINGERPRINTS = 500
 
@@ -418,6 +415,11 @@ class OdysseyReelCounterService : AccessibilityService() {
         if (fg != null && fg in TRACKED_PACKAGES) {
             applyScreenState(fg, probeScreen(fg), allowRetry = true)
         }
+        // Rebound while an enforceable app is already in front (e.g. restored
+        // by the fallback watcher after a payment app): enforce immediately.
+        if (fg != null && fg != packageName && !isTransientSystemWindow(fg)) {
+            evaluateEnforcement(fg, EnforcementStore.load(this), entered = true)
+        }
     }
 
     private fun registerScreenOffReceiver() {
@@ -475,8 +477,8 @@ class OdysseyReelCounterService : AccessibilityService() {
         if (EnforcementStore.isHideTarget(this, settings, pkg)) {
             // Hide while a payment app is in front: disable our own service
             // component so resolved-enabled lists no longer return us; the
-            // fallback tier keeps counting meanwhile, and opening Odyssey
-            // re-enables the component (no Settings trip).
+            // fallback tier keeps enforcing meanwhile, and opening any
+            // non-payment app re-enables the component (no Settings trip).
             Log.d(TAG, "payment app foreground ($pkg); hiding service component")
             clearLatch("payment app")
             EnforcementStore.setServiceComponentEnabled(this, false)
@@ -1163,14 +1165,16 @@ class OdysseyReelCounterService : AccessibilityService() {
         val now = System.currentTimeMillis()
         val fingerprint = pageFingerprint(pkg)
         if (fingerprint == null) {
-            // Tree still transitioning; one retry, then fall back to burst counting.
+            // Tree still transitioning; one retry, then drop. Exact-only
+            // counting (owner decision): never guess-count a page we could
+            // not identify — a missed reel beats a double-counted revisit.
             if (!settleRetried) {
                 settleRetried = true
                 mainHandler.postDelayed(settleCheck, 600L)
             } else {
                 settleRetried = false
                 pendingSettlePkg = null
-                fallbackBurstCount(pkg, now)
+                Log.d(TAG, "settle dropped(no-fingerprint) pkg=$pkg")
             }
             return
         }
@@ -1198,17 +1202,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         lastScrollAt = now
         incrementCount(pkg)
         Log.d(TAG, "settle counted pkg=$pkg fp=$fingerprint")
-    }
-
-    private fun fallbackBurstCount(pkg: String, now: Long) {
-        if (lastCountedAt > 0L && now - lastCountedAt < FALLBACK_FLOOR_MS) return
-        if (isAdOnScreen(pkg)) {
-            Log.d(TAG, "fallback suppressed(ad) pkg=$pkg")
-            return
-        }
-        lastCountedAt = now
-        incrementCount(pkg)
-        Log.d(TAG, "fallback counted pkg=$pkg")
     }
 
     private fun addCountedFingerprint(fingerprint: Int) {

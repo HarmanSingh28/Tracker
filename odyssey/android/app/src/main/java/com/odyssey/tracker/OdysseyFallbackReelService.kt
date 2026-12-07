@@ -16,8 +16,6 @@ import android.content.pm.ServiceInfo
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
-import android.media.AudioManager
-import android.media.AudioPlaybackConfiguration
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -36,18 +34,11 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * BP-1 fallback tier: estimates reels watched from watch activity when the
- * Accessibility service is unavailable, so counting never fully stops and no
- * Accessibility permission is needed for the estimate to exist.
- *
- * Method (same shape as BrainPal's fallback tier): Usage Stats identifies the
- * foreground tracked app; every new Short/Reel starts a new audio playback
- * player, so counting unseen audio player-ids (`piid`) in that app estimates
- * reels watched, muted players included. The tier stands down by itself the
- * moment the Accessibility service is enabled (exact tier takes over).
- *
- * shortcut: increment/date helpers duplicate OdysseyReelCounterService's —
- * extract a shared ReelCountStore when a third counter appears.
+ * BP-1 fallback tier: Regain-style polling enforcement (focus block, launch
+ * delay, daily limits, milestones) plus the payment-hide watcher, active only
+ * while the Accessibility service is unavailable. Reel *counting* is exact-tier
+ * only (owner decision): this tier never estimates counts. It stands down by
+ * itself the moment the Accessibility service is enabled/bound.
  */
 class OdysseyFallbackReelService : Service() {
 
@@ -56,7 +47,6 @@ class OdysseyFallbackReelService : Service() {
         private const val CHANNEL_ID = "reel_fallback_counting"
         private const val NOTIFICATION_ID = 4101
         private const val TICK_MS = 3000L
-        private const val REELS_COOLDOWN_MS_FALLBACK = 5 * 60 * 1000L
         private const val FOREGROUND_LOOKBACK_MS = 10 * 60 * 1000L
         private const val PREFS = "odyssey_prefs"
         private const val KEY_ENABLED = "reels_counting_enabled"
@@ -75,10 +65,7 @@ class OdysseyFallbackReelService : Service() {
             "com.facebook.katana",
         )
 
-        private val PIID_REGEX = Regex("piid:(\\d+)")
-        private val PKG_REGEX = Regex("pkg:([A-Za-z0-9_.]+)")
-        private val UID_PID_REGEX = Regex("u/pid:(\\d+)/")
-        private val UID_REGEX = Regex("\\bu:(\\d+)")
+        // Exact-tier only: no estimate counting state in this tier.
 
         @Volatile
         var isRunning = false
@@ -138,7 +125,6 @@ class OdysseyFallbackReelService : Service() {
     }
 
     private lateinit var prefs: SharedPreferences
-    private var audioManager: AudioManager? = null
     private var usageStatsManager: UsageStatsManager? = null
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -147,8 +133,6 @@ class OdysseyFallbackReelService : Service() {
 
     private var suspended = false
     private var sessionPkg: String? = null
-    private var pollLogged = false
-    private val seenPiids = mutableSetOf<Int>()
 
     // --- Polling enforcement (Regain-style whole-app blocking without Accessibility) ---
     private lateinit var blockOverlay: BlockOverlayController
@@ -188,13 +172,7 @@ class OdysseyFallbackReelService : Service() {
     }
     private var receiverRegistered = false
 
-    private val audioCallback = object : AudioManager.AudioPlaybackCallback() {
-        override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
-            val pkg = sessionPkg ?: return
-            if (!suspended) pollAudioPiids(pkg)
-        }
-    }
-    private var audioCallbackRegistered = false
+    // No audio callback: exact-tier counting only.
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -228,11 +206,9 @@ class OdysseyFallbackReelService : Service() {
                 nextMilestoneMinutes = milestoneCandidates().firstOrNull()
             },
         )
-        audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
         ensureChannel()
         registerScreenReceiver()
-        registerAudioCallback()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -240,7 +216,7 @@ class OdysseyFallbackReelService : Service() {
         isRunning = true
         mainHandler.removeCallbacks(tickRunnable)
         mainHandler.post(tickRunnable)
-        Log.d(TAG, "Fallback tier active: usage-stats + audio-player counting")
+        Log.d(TAG, "Fallback tier active: usage-stats enforcement (exact counting stays in Accessibility tier)")
         return START_STICKY
     }
 
@@ -255,13 +231,6 @@ class OdysseyFallbackReelService : Service() {
             }
             receiverRegistered = false
         }
-        if (audioCallbackRegistered) {
-            try {
-                audioManager?.unregisterAudioPlaybackCallback(audioCallback)
-            } catch (_: Exception) {
-            }
-            audioCallbackRegistered = false
-        }
         hideBubble()
         super.onDestroy()
     }
@@ -275,8 +244,8 @@ class OdysseyFallbackReelService : Service() {
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_menu_view)
-            .setContentTitle("Odyssey is counting reels")
-            .setContentText("Accessibility is off — estimating from watch activity")
+            .setContentTitle("Odyssey is enforcing limits")
+            .setContentText("Accessibility is off — enforcing limits in background")
             .setContentIntent(openIntent)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
@@ -298,10 +267,10 @@ class OdysseyFallbackReelService : Service() {
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Reel counting (fallback)",
+            "Background enforcement (fallback)",
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
-            description = "Shows while Odyssey estimates reels watched without Accessibility"
+            description = "Shows while Odyssey enforces limits without Accessibility"
             setShowBadge(false)
         }
         manager.createNotificationChannel(channel)
@@ -325,15 +294,7 @@ class OdysseyFallbackReelService : Service() {
         }
     }
 
-    private fun registerAudioCallback() {
-        try {
-            audioManager?.registerAudioPlaybackCallback(audioCallback, mainHandler)
-            audioCallbackRegistered = true
-        } catch (e: Exception) {
-            // Polling in tick() still covers player changes without the callback.
-            Log.w(TAG, "audio callback not registered: ${e.message}")
-        }
-    }
+    // No audio callback: exact-tier counting only.
 
     private fun tick() {
         if (destroyed) return
@@ -343,33 +304,40 @@ class OdysseyFallbackReelService : Service() {
                 stopSelf()
                 return
             }
-            if (odysseyAccessibilityBound) {
+            if (odysseyAccessibilityBound && !EnforcementStore.isPaymentHidden(this)) {
                 Log.d(TAG, "Accessibility tier active — fallback standing down")
                 stopSelf()
                 return
             }
             if (!isUsageAccessGranted(this)) {
-                Log.d(TAG, "usage access not granted — fallback cannot count, stopping")
+                Log.d(TAG, "usage access not granted — fallback cannot enforce, stopping")
                 stopSelf()
                 return
             }
             if (!suspended) {
                 maybeResetDateIfStale()
                 val fg = refreshForegroundPackage()
+                var restoredNow = false
+                if (fg != null && EnforcementStore.isPaymentHidden(this)) {
+                    val settingsNow = EnforcementStore.load(this)
+                    if (!EnforcementStore.isHideTarget(this, settingsNow, fg)) {
+                        // Payment app left (or never was one): bring the exact tier
+                        // back right away instead of waiting for Odyssey to open.
+                        Log.d(TAG, "non-payment foreground ($fg); restoring accessibility component")
+                        EnforcementStore.setServiceComponentEnabled(this, true)
+                        restoredNow = true
+                    }
+                }
                 val tracked = fg?.takeIf { it in TRACKED_PACKAGES }
                 if (tracked == null) {
                     if (sessionPkg != null) {
                         Log.d(TAG, "Left target app — ending session")
                         sessionPkg = null
-                        seenPiids.clear()
-                        pollLogged = false
                         hideBubble()
                     }
                 } else {
                     if (tracked != sessionPkg) {
                         sessionPkg = tracked
-                        seenPiids.clear()
-                        pollLogged = false
                         Log.d(TAG, "session started: $tracked (fallback tier)")
                     }
                     val cooldownUntil = EnforcementStore.cooldownUntil(this)
@@ -381,11 +349,10 @@ class OdysseyFallbackReelService : Service() {
                         }
                         hideBubble()
                     } else {
-                        pollAudioPiids(tracked)
                         refreshFallbackBubble()
                     }
                 }
-                if (fg != null) {
+                if (fg != null && !restoredNow) {
                     evaluateFallbackEnforcement(fg)
                 }
             }
@@ -538,120 +505,11 @@ class OdysseyFallbackReelService : Service() {
         nextMilestoneMinutes = next
     }
 
-    private fun afterReelCountedFallback() {
-        try {
-            val now = System.currentTimeMillis()
-            val count = prefs.getInt(KEY_TODAY_COUNT, 0)
-            val effective = EnforcementStore.reelsEffectiveLimit(this)
-            if (count > effective) {
-                val borrowed = count - effective
-                EnforcementStore.setReelsBorrowedToday(this, borrowed)
-                val cap = EnforcementStore.reelsBorrowCap(this)
-                val midnight = EnforcementStore.midnightTonight()
-                if (borrowed >= cap && EnforcementStore.cooldownUntil(this) < midnight) {
-                    EnforcementStore.setCooldownUntil(this, midnight)
-                    blockOverlay.showCooldown(midnight)
-                    hideBubble()
-                }
-            } else if (count == effective) {
-                val until = EnforcementStore.cooldownUntil(this)
-                if (until <= now) {
-                    val end = now + REELS_COOLDOWN_MS_FALLBACK
-                    EnforcementStore.setCooldownUntil(this, end)
-                    blockOverlay.showCooldown(end)
-                    hideBubble()
-                }
-            }
-        } catch (_: Exception) {
-            // Enforcement bookkeeping must never break counting.
-        }
-    }
+    // Estimate counting removed (owner decision): exact Accessibility tier only.
 
-    /**
-     * Counts unseen audio player-ids belonging to the session app. A new
-     * Short/Reel starts a new player; muted players still appear as configs.
-     */
-    private fun pollAudioPiids(pkg: String) {
-        if (::blockOverlay.isInitialized && blockOverlay.isShowing()) return
-        val manager = audioManager ?: return
-        val configs = try {
-            manager.activePlaybackConfigurations
-        } catch (e: SecurityException) {
-            Log.w(TAG, "playback configs unavailable: ${e.message}")
-            return
-        } catch (_: Exception) {
-            return
-        } ?: return
+    // Estimate counting removed (owner decision): exact Accessibility tier only.
 
-        if (!pollLogged) {
-            pollLogged = true
-            Log.d(
-                TAG,
-                "poll configs=${configs.size} first=${configs.firstOrNull()?.toString()?.take(240)}",
-            )
-        }
-
-        for (config in configs) {
-            val usage = config.audioAttributes?.usage ?: return
-            // Media (1) and unknown (0) cover Shorts/Reels players; skip
-            // voice-call, alarm, notification and other system sounds.
-            if (usage != android.media.AudioAttributes.USAGE_MEDIA &&
-                usage != android.media.AudioAttributes.USAGE_UNKNOWN
-            ) {
-                continue
-            }
-            val text = config.toString()
-            val piid = PIID_REGEX.find(text)?.groupValues?.get(1)?.toIntOrNull() ?: continue
-            if (clientPackageOf(text) != pkg) continue
-            if (seenPiids.size > 10000) seenPiids.clear()
-            if (seenPiids.add(piid)) {
-                incrementCount(pkg)
-                Log.d(TAG, "audio piid new piid=$piid pkg=$pkg (fallback tier)")
-                refreshFallbackBubble()
-                if (bubbleAdded) {
-                    bubbleView?.text = prefs.getInt(KEY_TODAY_COUNT, 0).toString()
-                }
-            }
-        }
-    }
-
-    private fun clientPackageOf(configText: String): String? {
-        PKG_REGEX.find(configText)?.let { return it.groupValues[1] }
-        val uid = UID_PID_REGEX.find(configText)?.groupValues?.get(1)?.toIntOrNull()
-            ?: UID_REGEX.find(configText)?.groupValues?.get(1)?.toIntOrNull()
-            ?: return null
-        return try {
-            packageManager.getPackagesForUid(uid)?.firstOrNull()
-        } catch (_: Exception) {
-            null
-        }
-    }
-
-    // --- Count storage (same keys as the Accessibility tier) ---
-
-    private fun incrementCount(pkg: String) {
-        maybeResetDateIfStale()
-        val current = prefs.getInt(KEY_TODAY_COUNT, 0) + 1
-        val byApp = incrementJsonMap(prefs.getString(KEY_BY_APP, null), pkg)
-        val hourKey = Calendar.getInstance().get(Calendar.HOUR_OF_DAY).toString()
-        val byHour = incrementJsonMap(prefs.getString(KEY_BY_HOUR, null), hourKey)
-        prefs.edit()
-            .putInt(KEY_TODAY_COUNT, current)
-            .putString(KEY_BY_APP, byApp)
-            .putString(KEY_BY_HOUR, byHour)
-            .apply()
-        afterReelCountedFallback()
-    }
-
-    private fun incrementJsonMap(raw: String?, key: String): String {
-        val obj = try {
-            if (raw.isNullOrBlank()) JSONObject() else JSONObject(raw)
-        } catch (_: Exception) {
-            JSONObject()
-        }
-        obj.put(key, obj.optInt(key, 0) + 1)
-        return obj.toString()
-    }
+    // Count storage lives in the Accessibility tier only.
 
     private fun maybeResetDateIfStale() {
         val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
@@ -663,7 +521,6 @@ class OdysseyFallbackReelService : Service() {
                 .putString(KEY_BY_APP, "{}")
                 .putString(KEY_BY_HOUR, "{}")
                 .apply()
-            seenPiids.clear()
             Log.d(TAG, "Date changed from '$stored' to '$today'; count reset.")
         }
     }
