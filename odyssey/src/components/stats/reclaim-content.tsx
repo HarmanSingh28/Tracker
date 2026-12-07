@@ -275,10 +275,10 @@ function UsageDetail({
       )}
       <div className="mt-2 flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3">
         <div className="flex-1 pr-3">
-          <p className="text-sm text-on-surface">Hide Odyssey from this app&apos;s warnings</p>
-          <p className="text-xs text-on-surface-variant mt-0.5">Turn accessibility off automatically while this app is in front</p>
+          <p className="text-sm text-on-surface">Don&apos;t apply accessibility settings on this app</p>
+          <p className="text-xs text-on-surface-variant mt-0.5">Odyssey accessibility will turn off automatically while this app is in front, so it won&apos;t warn you about it</p>
         </div>
-        <Switch checked={setting.hideFromPayments} onCheckedChange={(value) => onSetting({ hideFromPayments: value })} aria-label={`Hide warnings for ${app.label}`} />
+        <Switch checked={setting.hideFromPayments} onCheckedChange={(value) => onSetting({ hideFromPayments: value })} aria-label={`Don't apply accessibility settings for ${app.label}`} />
       </div>
     </div>
   );

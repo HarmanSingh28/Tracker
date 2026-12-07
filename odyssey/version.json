@@ -1,12 +1,9 @@
 {
-  "versionCode": 41,
-  "versionName": "1.5.25",
+  "versionCode": 42,
+  "versionName": "1.5.26",
   "releaseDate": "2026-12-07",
   "mandatory": false,
   "changelog": [
-    "Screen time fixed: minutes now come from the phone's own usage diary, so every app shows its real minutes each day",
-    "App blocking is now enforced: focus sessions block distracting apps, Need-Friction apps wait 10 seconds before opening, daily limits lock with an urgent-use borrow flow, and gentle usage reminders appear while you browse",
-    "Reels limit now starts a 5-minute cooldown page; extra reels are borrowed from tomorrow's limit and deducted at midnight",
-    "Hide-from-payments is on by default and now recognises BHIM and Google Pay India"
+    "Clearer wording: the per-app toggle now says 'Don't apply accessibility settings on this app' so it's obvious what the setting does"
   ]
 }
