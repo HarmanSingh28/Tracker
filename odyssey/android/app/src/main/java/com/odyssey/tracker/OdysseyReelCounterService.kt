@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.PixelFormat
+import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Handler
@@ -23,27 +24,28 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import kotlin.math.abs
 
 /**
  * BP-1: opt-in short-form reel scroll counter.
  *
  * Watches a fixed set of short-video packages and counts ONLY short-form video
  * swipes (YouTube Shorts, Instagram Reels, TikTok, Facebook Reels, Snapchat
- * Spotlight) — never long-form videos or general app feeds.
+ * Spotlight) — never long-form videos, general app feeds, or ads.
  *
  * Uses structural container view IDs / pager class names only; never reads
  * node text, captions, titles, or screenshots (ADR 0013).
  *
- * Counting model: one count per swipe *burst*. A swipe emits a stream of
- * `TYPE_VIEW_SCROLLED` events while the fling settles; events closer together
- * than [BURST_GAP_MS] belong to the same swipe. A new swipe starts counting
- * again after that quiet gap, with [MIN_COUNT_GAP_MS] as a hard floor.
+ * Screen state is latched with hysteresis: a confirmed short-form player stays
+ * latched through transient unreadable trees and needs repeated negative probes
+ * before it clears, so the bubble does not flicker while a video plays.
  *
- * Screen detection is fail-closed: a scroll is only counted when the source
- * view ID or the window's structural container proves a short-form player.
- * If the accessibility tree is momentarily unreadable mid-swipe, the last
- * confirmed short-form state is trusted for [CONFIRM_TTL_MS] so a swipe in
- * progress is not dropped.
+ * Counting: one increment per short per continuous session. Where scroll events
+ * carry the visible page index (`toIndex`), a page already counted is never
+ * counted again. Where they do not (YouTube reports -1), the swipe's net
+ * `scrollDeltaY` is accumulated and counted once at settle only when it clears
+ * a page-turn threshold — a too-short swipe that settles back nets ≈ 0.
+ * Events within [BURST_GAP_MS] are one swipe burst.
  *
  * P8F-8: keeps the live-count bubble visible full-time while in a short-form
  * player, and hides it immediately when switching to long-form or another app.
@@ -72,8 +74,17 @@ class OdysseyReelCounterService : AccessibilityService() {
         /** Minimum interval between full accessibility-tree probes. */
         private const val PROBE_THROTTLE_MS = 900L
 
-        /** Node budget for one probe; short-form containers sit near the root. */
-        private const val PROBE_NODE_LIMIT = 700
+        /** Node budget for one probe walk; short-form containers sit near the root. */
+        private const val PROBE_NODE_LIMIT = 2500
+
+        /** Consecutive negative probes needed before a latched screen is released. */
+        private const val NEGATIVE_STREAK_LIMIT = 3
+
+        /** A latched screen is never released sooner than this after confirmation. */
+        private const val NEGATIVE_CLEAR_AFTER_MS = 1500L
+
+        /** Cap on remembered counted pages per session. */
+        private const val MAX_COUNTED_PAGES = 1000
 
         private const val PKG_TIKTOK_1 = "com.zhiliaoapp.musically"
         private const val PKG_TIKTOK_2 = "com.ss.android.ugc.trill"
@@ -92,11 +103,11 @@ class OdysseyReelCounterService : AccessibilityService() {
         )
 
         /**
-         * Structural markers that only exist inside a short-form player.
-         * Whole-screen segments, never generic words: YouTube's home feed can
-         * carry a Shorts *shelf* (`reel_shelf`), which must not count.
+         * Substrings of the view-ID segment that only exist inside a short-form
+         * player. Whole segments, never generic words: YouTube's home feed can
+         * carry a Shorts *shelf* (`reel_shelf`), which must not match.
          */
-        private val YOUTUBE_SHORTS_IDS = arrayOf(
+        private val YOUTUBE_SHORTS_MARKERS = arrayOf(
             "reel_recycler",
             "reel_watch",
             "reel_player",
@@ -104,34 +115,69 @@ class OdysseyReelCounterService : AccessibilityService() {
             "shorts_player",
             "shorts_feed",
             "shorts_pager",
+            "shorts_while",
         )
-        private val INSTAGRAM_REELS_IDS = arrayOf(
+        private val INSTAGRAM_REELS_MARKERS = arrayOf(
             "clips_viewer",
             "clips_video",
             "clips_media",
+            "clips_caption",
             "clips_root",
             "reel_viewer",
         )
-        private val TIKTOK_FEED_IDS = arrayOf(
+        private val TIKTOK_FEED_MARKERS = arrayOf(
             "feed_pager",
             "feed_recycler",
             "main_feed",
             "reel_container",
         )
-        private val FACEBOOK_REELS_IDS = arrayOf(
+        private val FACEBOOK_REELS_MARKERS = arrayOf(
             "reel_viewer",
             "reels_viewer",
             "reels_pager",
             "clips_viewer",
             "video_home_pager",
         )
-        private val SNAPCHAT_SPOTLIGHT_IDS = arrayOf(
+        private val SNAPCHAT_SPOTLIGHT_MARKERS = arrayOf(
             "spotlight",
         )
 
+        /** Full resource names searched first; the platform search is exhaustive. */
+        private val EXACT_POSITIVE_IDS: Map<String, Array<String>> = mapOf(
+            PKG_YOUTUBE to arrayOf(
+                "com.google.android.youtube:id/reel_recycler",
+                "com.google.android.youtube:id/reel_watch_player",
+                "com.google.android.youtube:id/reel_player_page_container",
+                "com.google.android.youtube:id/reel_player_page_content",
+                "com.google.android.youtube:id/reel_watch_fragment_root",
+                "com.google.android.youtube:id/reel_watch_pager_view_pager",
+            ),
+            PKG_INSTAGRAM to arrayOf(
+                "com.instagram.android:id/clips_viewer_view_pager",
+                "com.instagram.android:id/clips_video_container",
+                "com.instagram.android:id/clips_viewer_root",
+                "com.instagram.android:id/clips_media_component",
+            ),
+        )
+
         /**
-         * Source IDs of scrollables that are never the short-form pager:
-         * comment sheets, profile grids, inboxes, search, stories, DMs.
+         * YouTube ad-only view IDs (mined from the app's resource table): an
+         * organic Short never inflates the sponsored region, an ad always does.
+         */
+        private val AD_EXACT_IDS: Map<String, Array<String>> = mapOf(
+            PKG_YOUTUBE to arrayOf(
+                "com.google.android.youtube:id/sponsored_text",
+                "com.google.android.youtube:id/sponsored_region",
+                "com.google.android.youtube:id/sponsored_icon",
+                "com.google.android.youtube:id/sponsored_gradient_view",
+                "com.google.android.youtube:id/advertiser",
+                "com.google.android.youtube:id/advertiser_name_or_website",
+            ),
+        )
+
+        /**
+         * Scroll sources that are never the short-form pager: comment sheets,
+         * profile grids, inboxes, search, stories, DMs.
          */
         private val NEGATIVE_SOURCE_MARKERS = arrayOf(
             "comment",
@@ -151,29 +197,21 @@ class OdysseyReelCounterService : AccessibilityService() {
             "editor",
         )
 
-        /** Long-form YouTube watch page: must never be treated as Shorts. */
-        private val LONG_FORM_MARKERS = arrayOf(
+        /**
+         * Long-form YouTube watch page segments, matched by equality: substring
+         * matching would also hit Shorts' own `reel_watch_player`.
+         */
+        private val LONG_FORM_SEGMENTS = setOf(
             "watch_player",
             "next_gen_watch_layout",
-            "watch_fragment",
-            "related_videos",
         )
 
-        private fun sourceMarkersFor(pkg: String): Array<String> = when (pkg) {
-            PKG_YOUTUBE -> YOUTUBE_SHORTS_IDS
-            PKG_INSTAGRAM -> INSTAGRAM_REELS_IDS
-            PKG_TIKTOK_1, PKG_TIKTOK_2 -> TIKTOK_FEED_IDS
-            PKG_FACEBOOK -> FACEBOOK_REELS_IDS
-            PKG_SNAPCHAT -> SNAPCHAT_SPOTLIGHT_IDS
-            else -> emptyArray()
-        }
-
-        private fun positiveIdsFor(pkg: String): Array<String> = when (pkg) {
-            PKG_YOUTUBE -> YOUTUBE_SHORTS_IDS
-            PKG_INSTAGRAM -> INSTAGRAM_REELS_IDS
-            PKG_TIKTOK_1, PKG_TIKTOK_2 -> TIKTOK_FEED_IDS
-            PKG_FACEBOOK -> FACEBOOK_REELS_IDS
-            PKG_SNAPCHAT -> SNAPCHAT_SPOTLIGHT_IDS
+        private fun markersFor(pkg: String): Array<String> = when (pkg) {
+            PKG_YOUTUBE -> YOUTUBE_SHORTS_MARKERS
+            PKG_INSTAGRAM -> INSTAGRAM_REELS_MARKERS
+            PKG_TIKTOK_1, PKG_TIKTOK_2 -> TIKTOK_FEED_MARKERS
+            PKG_FACEBOOK -> FACEBOOK_REELS_MARKERS
+            PKG_SNAPCHAT -> SNAPCHAT_SPOTLIGHT_MARKERS
             else -> emptyArray()
         }
 
@@ -189,11 +227,25 @@ class OdysseyReelCounterService : AccessibilityService() {
                 className.contains("Pager", ignoreCase = true)
         }
 
+        /** The part after `:id/`; marker matching happens on this, never the package. */
+        private fun segmentOf(resourceId: String): String =
+            resourceId.substringAfter(":id/", resourceId)
+
+        /** Ad markers are whole tokens (`ad`, `ads`) or sponsored/advertiser segments. */
+        private fun hasAdMarker(segment: String): Boolean {
+            if (segment.contains("sponsored", ignoreCase = true) ||
+                segment.contains("advertiser", ignoreCase = true)
+            ) {
+                return true
+            }
+            return segment.split('_').any { it.equals("ad", true) || it.equals("ads", true) }
+        }
+
         private fun todayString(): String =
             SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
     }
 
-    private enum class Screen { SHORT_FORM, NOT_SHORT_FORM, UNKNOWN }
+    private enum class Screen { SHORT_FORM, AD_FORM, NOT_SHORT_FORM, UNKNOWN }
 
     private lateinit var prefs: SharedPreferences
 
@@ -202,11 +254,11 @@ class OdysseyReelCounterService : AccessibilityService() {
     private var bubbleView: TextView? = null
     private var bubbleAdded = false
 
-    // --- Screen state ---
-    /** True only while a short-form player is known to be on screen. */
+    // --- Screen state (latched, with hysteresis) ---
     private var shortFormLatched = false
     private var latchedPkg: String? = null
     private var latchedAt = 0L
+    private var negativeStreak = 0
 
     private var probePkg: String? = null
     private var probeAt = 0L
@@ -223,6 +275,14 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
     }
 
+    private val recheckClear = Runnable {
+        if (shortFormLatched && negativeStreak >= NEGATIVE_STREAK_LIMIT &&
+            System.currentTimeMillis() - latchedAt >= NEGATIVE_CLEAR_AFTER_MS
+        ) {
+            clearLatch("negative probes")
+        }
+    }
+
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == KEY_ENABLED || key == KEY_BUBBLE_ENABLED) {
             mainHandler.post { refreshBubble() }
@@ -233,16 +293,23 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
     }
 
-    // --- Swipe burst state ---
+    // --- Swipe / page state ---
     private var lastScrollAt = 0L
     private var lastCountedAt = 0L
+
+    /** Page indices already counted (or ad-suppressed) in this continuous session. */
+    private val countedPages = LinkedHashSet<Int>()
+    private var countedPagePkg: String? = null
+
+    /** Net scrollDeltaY of the swipe burst still settling (index-less pagers). */
+    private var pendingDelta = 0
+    private var pendingBurst = false
+    private val finalizeBurst = Runnable { finalizePendingBurst() }
 
     private val screenOffReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action != Intent.ACTION_SCREEN_OFF) return
-            shortFormLatched = false
-            flushSession()
-            hideBubble()
+            clearLatch("screen off")
         }
     }
 
@@ -254,6 +321,11 @@ class OdysseyReelCounterService : AccessibilityService() {
         maybeResetDateIfStale()
         registerScreenOffReceiver()
         Log.d(TAG, "Reel counter service connected. Enabled=${prefs.getBoolean(KEY_ENABLED, false)}")
+        // The service may (re)connect while a player is already on screen.
+        val fg = rootInActiveWindow?.packageName?.toString()
+        if (fg != null && fg in TRACKED_PACKAGES) {
+            applyScreenState(fg, probeScreen(fg), allowRetry = true)
+        }
     }
 
     private fun registerScreenOffReceiver() {
@@ -276,8 +348,7 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         // Re-check opt-in on every event: mid-session toggle takes effect immediately.
         if (!prefs.getBoolean(KEY_ENABLED, false)) {
-            shortFormLatched = false
-            flushSession()
+            if (shortFormLatched) clearLatch("counting disabled")
             hideBubble()
             return
         }
@@ -299,6 +370,8 @@ class OdysseyReelCounterService : AccessibilityService() {
             ?: rootInActiveWindow?.packageName?.toString()
             ?: return
 
+        if (pkg == packageName) return // our own bubble window; never a screen change
+
         if (isTransientSystemWindow(pkg)) {
             // Status bar, keyboard, system dialogs: hide the bubble but keep the
             // short-form latch so returning to the player restores it.
@@ -307,8 +380,7 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
 
         if (pkg !in TRACKED_PACKAGES) {
-            setLatched(false)
-            flushSession()
+            clearLatch("left tracked app")
             return
         }
 
@@ -322,17 +394,21 @@ class OdysseyReelCounterService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         if (pkg !in TRACKED_PACKAGES) return
 
-        val sourceId = event.source?.viewIdResourceName.orEmpty()
-        if (isNegativeSource(sourceId)) return
+        val segment = segmentOf(event.source?.viewIdResourceName ?: "")
+        if (isNegativeSource(segment)) return
 
         val now = System.currentTimeMillis()
-        if (sourceMarkersFor(pkg).any { sourceId.contains(it, ignoreCase = true) }) {
-            touchLatch(pkg, now)
+        if (hasAdMarker(segment)) {
+            confirmLatch(pkg, now)
+            return
+        }
+        if (markersFor(pkg).any { segment.contains(it, ignoreCase = true) }) {
+            confirmLatch(pkg, now)
             return
         }
 
         // Content churn inside the player does not need a tree probe; only look
-        // for a screen change.
+        // for a screen change, and never release the latch on one probe.
         applyScreenState(pkg, probeThrottled(pkg, now), allowRetry = false)
     }
 
@@ -346,32 +422,51 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
 
         val now = System.currentTimeMillis()
-        val sourceId = event.source?.viewIdResourceName.orEmpty()
+        val segment = segmentOf(event.source?.viewIdResourceName ?: "")
+        val from = event.fromIndex
+        val to = event.toIndex
+        val dy = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) event.scrollDeltaY else 0
+        val cls = event.className?.toString()?.substringAfterLast('.') ?: ""
+        Log.d(TAG, "scroll-event pkg=$pkg seg=$segment cls=$cls dy=$dy from=$from to=$to")
 
-        if (isNegativeSource(sourceId) ||
-            LONG_FORM_MARKERS.any { sourceId.contains(it, ignoreCase = true) }
-        ) {
-            setLatched(false)
-            flushSession()
+        // Comment sheets, profiles and inboxes scroll over the player but are
+        // not the player: suppress this scroll, keep the latch (the Short is
+        // still behind the sheet, and the bubble must not flicker).
+        if (isNegativeSource(segment)) {
+            lastScrollAt = now
+            Log.d(TAG, "scroll suppressed(negative-source) pkg=$pkg seg=$segment from=$from to=$to")
             return
         }
 
-        val sourceIsShorts = sourceMarkersFor(pkg).any { sourceId.contains(it, ignoreCase = true) }
+        if (segment in LONG_FORM_SEGMENTS) {
+            lastScrollAt = now
+            registerNegative(pkg, now)
+            Log.d(TAG, "scroll suppressed(long-form) pkg=$pkg seg=$segment from=$from to=$to")
+            return
+        }
+
+        if (hasAdMarker(segment)) {
+            confirmLatch(pkg, now)
+            markPageSeen(pkg, to)
+            lastScrollAt = now
+            Log.d(TAG, "scroll suppressed(ad-source) pkg=$pkg seg=$segment from=$from to=$to")
+            return
+        }
+
+        val sourceIsShorts = markersFor(pkg).any { segment.contains(it, ignoreCase = true) }
 
         // Multi-card feeds (Home, Search, Subscriptions) show 2+ items at once;
         // Shorts/Reels pagers show one item per page. Only trust this signal when
         // the source is not already a proven short-form container: a fast fling
         // through Reels can legitimately report a 2+ index jump.
-        if (!sourceIsShorts &&
-            event.fromIndex >= 0 && event.toIndex >= 0 &&
-            (event.toIndex - event.fromIndex) >= 2
-        ) {
-            setLatched(false)
-            flushSession()
+        if (!sourceIsShorts && from >= 0 && to >= 0 && (to - from) >= 2) {
+            lastScrollAt = now
+            registerNegative(pkg, now)
+            Log.d(TAG, "scroll suppressed(multi-card) pkg=$pkg seg=$segment from=$from to=$to")
             return
         }
 
-        var detection = if (sourceIsShorts) Screen.SHORT_FORM else detectFromSource(pkg, event)
+        var detection = if (sourceIsShorts) Screen.SHORT_FORM else detectFromClass(pkg, event)
         if (detection == Screen.UNKNOWN) {
             detection = probeThrottled(pkg, now)
         }
@@ -385,24 +480,33 @@ class OdysseyReelCounterService : AccessibilityService() {
         when (detection) {
             Screen.SHORT_FORM -> {
                 maybeResetDateIfStale()
-                touchLatch(pkg, now)
-                countSwipeIfNewBurst(now, pkg)
+                confirmLatch(pkg, now)
+                if (to >= 0) {
+                    considerCount(pkg, from, to, now)
+                } else {
+                    accumulateScroll(dy, now)
+                }
+            }
+            Screen.AD_FORM -> {
+                confirmLatch(pkg, now)
+                markPageSeen(pkg, to)
+                lastScrollAt = now
+                Log.d(TAG, "scroll suppressed(ad-screen) pkg=$pkg seg=$segment from=$from to=$to")
             }
             Screen.NOT_SHORT_FORM -> {
-                setLatched(false)
-                flushSession()
+                lastScrollAt = now
+                registerNegative(pkg, now)
+                Log.d(TAG, "scroll suppressed(not-short) pkg=$pkg seg=$segment from=$from to=$to")
             }
             Screen.UNKNOWN -> {
                 lastScrollAt = now
+                Log.d(TAG, "scroll suppressed(unknown) pkg=$pkg seg=$segment from=$from to=$to")
             }
         }
     }
 
     /** Cheap class-name check for packages whose resource IDs are not stable. */
-    private fun detectFromSource(
-        pkg: String,
-        event: AccessibilityEvent,
-    ): Screen {
+    private fun detectFromClass(pkg: String, event: AccessibilityEvent): Screen {
         val className = event.className?.toString().orEmpty()
         return when (pkg) {
             // YouTube/Instagram have stable container IDs. Counting on a generic
@@ -422,49 +526,71 @@ class OdysseyReelCounterService : AccessibilityService() {
     }
 
     /**
-     * Walks the active window once and looks for a short-form container ID.
-     * Fails closed for YouTube/Instagram (ids are stable there); other packages
-     * return UNKNOWN rather than guessing, so the caller keeps its last latch.
+     * Looks for a short-form container in the active window. Exact ID searches
+     * run first (the platform search is exhaustive); a breadth-first segment
+     * walk is the fallback for renamed IDs. Fails closed for YouTube/Instagram
+     * when the tree clearly has IDs but none are short-form containers.
      */
     private fun probeScreen(pkg: String): Screen {
-        val root = rootInActiveWindow ?: return Screen.UNKNOWN
-        val rootPkg = root.packageName?.toString()
-        if (rootPkg != null && rootPkg != pkg) return Screen.UNKNOWN
+        val roots = windowRoots()
+        if (roots.isEmpty()) return Screen.UNKNOWN
 
-        val positive = positiveIdsFor(pkg)
-        var idsSeen = 0
-        var sawLongForm = false
-        var visited = 0
-
-        val stack = ArrayDeque<AccessibilityNodeInfo>()
-        stack.addLast(root)
-        while (stack.isNotEmpty() && visited < PROBE_NODE_LIMIT) {
-            val node = stack.removeLast()
-            visited++
-            try {
-                val id = node.viewIdResourceName
-                if (id != null) {
-                    idsSeen++
-                    if (positive.any { id.contains(it, ignoreCase = true) }) {
-                        return Screen.SHORT_FORM
-                    }
-                    if (LONG_FORM_MARKERS.any { id.contains(it, ignoreCase = true) }) {
-                        sawLongForm = true
+        // Exact searches run in every window: ad overlays and install cards can
+        // steal the active window while the player window stays behind them.
+        EXACT_POSITIVE_IDS[pkg]?.let { exactIds ->
+            for (root in roots) {
+                for (fullId in exactIds) {
+                    try {
+                        if (root.findAccessibilityNodeInfosByViewId(fullId).isNotEmpty()) {
+                            return Screen.SHORT_FORM
+                        }
+                    } catch (_: Exception) {
+                        // Node tree stale during transition; the walk below decides.
                     }
                 }
-                for (i in 0 until node.childCount) {
-                    node.getChild(i)?.let { stack.addLast(it) }
-                }
-            } catch (_: Exception) {
-                // Node tree went stale mid-walk; the caller handles UNKNOWN.
             }
         }
 
-        return when (pkg) {
-            PKG_YOUTUBE, PKG_INSTAGRAM ->
-                if (idsSeen == 0) Screen.UNKNOWN else Screen.NOT_SHORT_FORM
-            else ->
-                if (sawLongForm) Screen.NOT_SHORT_FORM else Screen.UNKNOWN
+        val markers = markersFor(pkg)
+        var idsSeen = 0
+        var sawAd = false
+        var sawLongForm = false
+
+        for (root in roots) {
+            var visited = 0
+            val queue = ArrayDeque<AccessibilityNodeInfo>()
+            queue.addLast(root)
+            while (queue.isNotEmpty() && visited < PROBE_NODE_LIMIT) {
+                val node = queue.removeFirst()
+                visited++
+                try {
+                    val id = node.viewIdResourceName
+                    if (id != null) {
+                        idsSeen++
+                        val segment = segmentOf(id)
+                        when {
+                            segment in LONG_FORM_SEGMENTS -> sawLongForm = true
+                            hasAdMarker(segment) -> sawAd = true
+                            markers.any { segment.contains(it, ignoreCase = true) } ->
+                                return Screen.SHORT_FORM
+                        }
+                    }
+                    for (i in 0 until node.childCount) {
+                        node.getChild(i)?.let { queue.addLast(it) }
+                    }
+                } catch (_: Exception) {
+                    // Node tree went stale mid-walk; stop searching this root.
+                    break
+                }
+            }
+        }
+
+        return when {
+            sawAd -> Screen.AD_FORM
+            sawLongForm -> Screen.NOT_SHORT_FORM
+            pkg == PKG_YOUTUBE || pkg == PKG_INSTAGRAM ->
+                if (idsSeen >= 5) Screen.NOT_SHORT_FORM else Screen.UNKNOWN
+            else -> Screen.UNKNOWN
         }
     }
 
@@ -477,13 +603,111 @@ class OdysseyReelCounterService : AccessibilityService() {
         return result
     }
 
+    /** Roots of every window, so ad overlays in their own window are searched too. */
+    private fun windowRoots(): List<AccessibilityNodeInfo> {
+        val roots = mutableListOf<AccessibilityNodeInfo>()
+        val seenWindowIds = mutableSetOf<Int>()
+        try {
+            windows?.forEach { window ->
+                val root = window.root ?: return@forEach
+                if (seenWindowIds.add(root.windowId)) roots.add(root)
+            }
+        } catch (_: Exception) {
+            // Window list unavailable; the active root below still gets searched.
+        }
+        rootInActiveWindow?.let { root ->
+            if (seenWindowIds.add(root.windowId)) roots.add(root)
+        }
+        return roots
+    }
+
+    /**
+     * True when a visible sponsored/advertiser node is on screen in any window.
+     * Only called at the moment a count is about to happen, so the tree search
+     * cost is paid at most once per counted swipe.
+     */
+    private fun isAdOnScreen(pkg: String): Boolean {
+        val diagnostics = mutableListOf<String>()
+        var found = false
+        for (root in windowRoots()) {
+            AD_EXACT_IDS[pkg]?.forEach { fullId ->
+                try {
+                    val hits = root.findAccessibilityNodeInfosByViewId(fullId)
+                    if (hits.isNotEmpty()) {
+                        diagnostics.add("exact:${segmentOf(fullId)}=${hits.size}")
+                        if (hits.any { nodeCenterOnScreen(it) }) found = true
+                    }
+                } catch (_: Exception) {
+                    // Stale tree; treat as no ad evidence from this root.
+                }
+            }
+
+            // Generic fallback for other packages / renamed IDs. Off-screen pages
+            // stay composed in the tree, so only markers whose centre is actually
+            // on the display count as "the ad is showing".
+            var visited = 0
+            val queue = ArrayDeque<AccessibilityNodeInfo>()
+            queue.addLast(root)
+            while (queue.isNotEmpty() && visited < 1500) {
+                val node = queue.removeFirst()
+                visited++
+                try {
+                    val id = node.viewIdResourceName
+                    if (id != null) {
+                        val segment = segmentOf(id)
+                        if (hasAdMarker(segment) ||
+                            segment.contains("delegat", ignoreCase = true) ||
+                            segment.contains("install", ignoreCase = true)
+                        ) {
+                            if (diagnostics.size < 40) diagnostics.add(segment)
+                        }
+                        if (!found && hasAdMarker(segment) && nodeCenterOnScreen(node)) {
+                            found = true
+                        }
+                    }
+                    // Sponsored/Ad badge labels: the one text exception, owner-directed
+                    // BrainPal parity. Used only as a boolean ad signal at count time;
+                    // never stored, logged, or read for content (ADR 0013 otherwise).
+                    if (!found) {
+                        val label = (node.text ?: node.contentDescription ?: "").toString().trim()
+                        if ((label.startsWith("Sponsored", ignoreCase = true) ||
+                                label.equals("Ad", ignoreCase = true)) &&
+                            nodeCenterOnScreen(node)
+                        ) {
+                            found = true
+                        }
+                    }
+                    for (i in 0 until node.childCount) {
+                        node.getChild(i)?.let { queue.addLast(it) }
+                    }
+                } catch (_: Exception) {
+                    // Stale tree mid-walk: stop searching this root.
+                    break
+                }
+            }
+        }
+        Log.d(TAG, "adcheck pkg=$pkg found=$found diags=${diagnostics.take(40).joinToString(",")}")
+        return found
+    }
+
+    private fun nodeCenterOnScreen(node: AccessibilityNodeInfo): Boolean {
+        val rect = Rect()
+        try {
+            node.getBoundsInScreen(rect)
+        } catch (_: Exception) {
+            return false
+        }
+        if (rect.isEmpty) return false
+        val cx = (rect.left + rect.right) / 2
+        val cy = (rect.top + rect.bottom) / 2
+        val metrics = resources.displayMetrics
+        return cx in 0..metrics.widthPixels && cy in 0..metrics.heightPixels
+    }
+
     private fun applyScreenState(pkg: String, detection: Screen, allowRetry: Boolean) {
         when (detection) {
-            Screen.SHORT_FORM -> touchLatch(pkg, System.currentTimeMillis())
-            Screen.NOT_SHORT_FORM -> {
-                setLatched(false)
-                flushSession()
-            }
+            Screen.SHORT_FORM, Screen.AD_FORM -> confirmLatch(pkg, System.currentTimeMillis())
+            Screen.NOT_SHORT_FORM -> registerNegative(pkg, System.currentTimeMillis())
             Screen.UNKNOWN -> {
                 if (allowRetry) {
                     // The tree is often still building right after a window change.
@@ -495,35 +719,65 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
     }
 
-    private fun isNegativeSource(sourceId: String): Boolean =
-        NEGATIVE_SOURCE_MARKERS.any { sourceId.contains(it, ignoreCase = true) }
+    private fun isNegativeSource(segment: String): Boolean =
+        NEGATIVE_SOURCE_MARKERS.any { segment.contains(it, ignoreCase = true) }
 
     private fun isRecentlyConfirmed(pkg: String, now: Long): Boolean =
         shortFormLatched && latchedPkg == pkg && now - latchedAt <= CONFIRM_TTL_MS
 
-    /** Confirmed short-form: latch on, refresh the confirmation clock, show the bubble. */
-    private fun touchLatch(pkg: String, now: Long) {
+    /** Confirmed short-form (or ad) screen: latch on, restart the release clock, show the bubble. */
+    private fun confirmLatch(pkg: String, now: Long) {
         latchedAt = now
+        negativeStreak = 0
+        mainHandler.removeCallbacks(recheckClear)
+        if (countedPagePkg != pkg) {
+            countedPages.clear()
+            countedPagePkg = pkg
+        }
         if (!shortFormLatched || latchedPkg != pkg) {
             latchedPkg = pkg
             shortFormLatched = true
             retryPkg = null
             mainHandler.removeCallbacks(retryProbe)
             Log.d(TAG, "short-form screen entered: $pkg")
-            refreshBubble()
+        }
+        // Always re-assert: a transient window (status bar, keyboard) hides the
+        // bubble without clearing the latch, and only this call brings it back.
+        refreshBubble()
+    }
+
+    /**
+     * One negative sighting never releases the latch: playback churn makes
+     * single probes unreliable, and releasing on them flickered the bubble.
+     */
+    private fun registerNegative(pkg: String, now: Long) {
+        negativeStreak++
+        if (!shortFormLatched) return
+        if (negativeStreak < NEGATIVE_STREAK_LIMIT) return
+        val heldFor = now - latchedAt
+        if (heldFor >= NEGATIVE_CLEAR_AFTER_MS) {
+            clearLatch("negative probes")
+        } else {
+            mainHandler.removeCallbacks(recheckClear)
+            mainHandler.postDelayed(
+                recheckClear,
+                (NEGATIVE_CLEAR_AFTER_MS - heldFor + 100L).coerceAtLeast(100L),
+            )
         }
     }
 
-    private fun setLatched(on: Boolean) {
-        if (!on) {
-            if (shortFormLatched) Log.d(TAG, "short-form screen left")
-            shortFormLatched = false
-            latchedPkg = null
-            latchedAt = 0L
-        } else if (!shortFormLatched) {
-            shortFormLatched = true
-            latchedAt = System.currentTimeMillis()
+    private fun clearLatch(reason: String) {
+        mainHandler.removeCallbacks(recheckClear)
+        mainHandler.removeCallbacks(retryProbe)
+        if (shortFormLatched) {
+            Log.d(TAG, "short-form screen left ($reason)")
         }
+        shortFormLatched = false
+        latchedPkg = null
+        latchedAt = 0L
+        negativeStreak = 0
+        if (pendingBurst) finalizePendingBurst()
+        flushSession()
         refreshBubble()
     }
 
@@ -531,21 +785,110 @@ class OdysseyReelCounterService : AccessibilityService() {
     // Counting
     // -------------------------------------------------------------------------
 
-    private fun countSwipeIfNewBurst(now: Long, pkg: String) {
-        if (now - lastScrollAt < BURST_GAP_MS) {
-            // Same swipe: its fling is still emitting scroll events.
+    /**
+     * Counts a confirmed short-form scroll unless it is the same short again,
+     * part of the current swipe burst, inside the hard floor, or an ad.
+     */
+    private fun considerCount(pkg: String, from: Int, to: Int, now: Long) {
+        if (to >= 0 && countedPages.contains(to)) {
             lastScrollAt = now
+            Log.d(TAG, "count suppressed(same-page) pkg=$pkg from=$from to=$to")
             return
         }
+        if (now - lastScrollAt < BURST_GAP_MS && lastCountedAt > 0L) {
+            // Same swipe: its fling is still emitting scroll events.
+            lastScrollAt = now
+            Log.d(TAG, "count suppressed(burst) pkg=$pkg from=$from to=$to")
+            return
+        }
+        if (now - lastCountedAt < MIN_COUNT_GAP_MS && lastCountedAt > 0L) {
+            lastScrollAt = now
+            Log.d(TAG, "count suppressed(floor) pkg=$pkg from=$from to=$to")
+            return
+        }
+        if (isAdOnScreen(pkg)) {
+            if (to >= 0) addCountedPage(to)
+            lastScrollAt = now
+            Log.d(TAG, "count suppressed(ad) pkg=$pkg from=$from to=$to")
+            return
+        }
+
         lastScrollAt = now
-        if (now - lastCountedAt < MIN_COUNT_GAP_MS) return
+        lastCountedAt = now
+        if (to >= 0) addCountedPage(to)
+        incrementCount(pkg)
+        Log.d(TAG, "counted pkg=$pkg from=$from to=$to")
+    }
+
+    /**
+     * Index-less pagers (YouTube reports -1): accumulate the swipe's net
+     * scrollDeltaY. A drag that settles back onto the same short nets ≈ 0
+     * (drag out, snap back); a real page turn keeps a large net delta.
+     */
+    private fun accumulateScroll(dy: Int, now: Long) {
+        if (pendingBurst && now - lastScrollAt >= BURST_GAP_MS) {
+            finalizePendingBurst()
+        }
+        pendingBurst = true
+        pendingDelta += dy
+        lastScrollAt = now
+        mainHandler.removeCallbacks(finalizeBurst)
+        mainHandler.postDelayed(finalizeBurst, BURST_GAP_MS + 50L)
+        Log.d(TAG, "accum dy=$dy total=$pendingDelta")
+    }
+
+    private fun finalizePendingBurst() {
+        mainHandler.removeCallbacks(finalizeBurst)
+        if (!pendingBurst) return
+        pendingBurst = false
+        val total = pendingDelta
+        pendingDelta = 0
+        val threshold = (resources.displayMetrics.heightPixels * 0.20f).toInt().coerceAtLeast(300)
+        if (abs(total) < threshold) {
+            Log.d(TAG, "burst discarded total=$total thr=$threshold")
+            return
+        }
+        val pkg = latchedPkg ?: return
+        val now = System.currentTimeMillis()
+        if (lastCountedAt > 0L && now - lastCountedAt < MIN_COUNT_GAP_MS) {
+            Log.d(TAG, "burst suppressed(floor) total=$total thr=$threshold")
+            return
+        }
+        if (isAdOnScreen(pkg)) {
+            Log.d(TAG, "burst suppressed(ad) total=$total thr=$threshold")
+            return
+        }
         lastCountedAt = now
         incrementCount(pkg)
+        Log.d(TAG, "burst counted total=$total thr=$threshold")
+    }
+
+    private fun markPageSeen(pkg: String, to: Int) {
+        if (countedPagePkg != pkg) {
+            countedPages.clear()
+            countedPagePkg = pkg
+        }
+        if (to >= 0) addCountedPage(to)
+    }
+
+    private fun addCountedPage(to: Int) {
+        countedPages.add(to)
+        while (countedPages.size > MAX_COUNTED_PAGES) {
+            val eldest = countedPages.iterator()
+            if (!eldest.hasNext()) break
+            eldest.next()
+            eldest.remove()
+        }
     }
 
     private fun flushSession() {
         lastScrollAt = 0L
         lastCountedAt = 0L
+        countedPages.clear()
+        countedPagePkg = null
+        pendingDelta = 0
+        pendingBurst = false
+        mainHandler.removeCallbacks(finalizeBurst)
     }
 
     private fun incrementCount(pkg: String) {
@@ -590,8 +933,7 @@ class OdysseyReelCounterService : AccessibilityService() {
     }
 
     override fun onInterrupt() {
-        setLatched(false)
-        flushSession()
+        clearLatch("interrupted")
         Log.d(TAG, "Reel counter service interrupted.")
     }
 
@@ -601,7 +943,7 @@ class OdysseyReelCounterService : AccessibilityService() {
 
     /**
      * Shows the bubble only while counting + bubble opt-in + overlay grant are
-     * all on AND a short-form player is actually on screen.
+     * all on AND a short-form player is latched on screen.
      */
     private fun refreshBubble() {
         val countingEnabled = prefs.getBoolean(KEY_ENABLED, false)
@@ -695,6 +1037,7 @@ class OdysseyReelCounterService : AccessibilityService() {
             receiverRegistered = false
         }
         mainHandler.removeCallbacks(retryProbe)
+        mainHandler.removeCallbacks(recheckClear)
         shortFormLatched = false
         hideBubble()
         flushSession()

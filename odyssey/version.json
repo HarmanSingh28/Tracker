@@ -1,11 +1,11 @@
 {
-  "versionCode": 35,
-  "versionName": "1.5.19",
+  "versionCode": 36,
+  "versionName": "1.5.20",
   "releaseDate": "2026-12-07",
   "mandatory": false,
   "changelog": [
-    "Reel counting now verifies you are inside a Shorts/Reels player before counting, so scrolling the home feed no longer adds to today's count",
-    "Reliable swipe detection: each Shorts/Reels swipe counts once, even when the screen tree is briefly unreadable mid-swipe",
-    "The live count bubble only appears over Shorts/Reels, never on home feeds or long-form videos, and hides when the screen turns off"
+    "Reel counting fixed: a swipe that is too short to reach the next Short no longer adds to today's count, and staying on the same Short never recounts it",
+    "Ads inside Shorts/Reels no longer increase the count",
+    "The live count bubble now stays on screen consistently while you watch Shorts or Reels, and only appears there — not on home feeds or long-form videos"
   ]
 }
