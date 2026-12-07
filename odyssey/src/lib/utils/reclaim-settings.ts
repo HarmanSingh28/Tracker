@@ -63,8 +63,8 @@ export function loadReclaimSettings(apps: InstalledApp[]): Record<string, Reclai
       category: INITIAL_CATEGORIES[app.id] ?? "Useful",
       limit: 30,
       allowSkipDelay: false,
-      productiveCheck: false,
-      milestoneNudges: false,
+      productiveCheck: true,
+      milestoneNudges: true,
       allowFocusSession: false,
       hideFromPayments: isPaymentLikePackage(app.id),
     };
@@ -127,8 +127,13 @@ export function loadFocusAllowedIds(eligible: InstalledApp[], settings: Record<s
   } catch {
     /* ignore malformed stored list */
   }
-  // Default: Useful apps are allowed by default.
-  return eligible.filter((app) => (settings[app.id]?.category ?? "Useful") === "Useful").map((a) => a.id);
+  // Default: Useful apps, plus apps whose Manage App toggle allows them.
+  return eligible
+    .filter((app) => {
+      const s = settings[app.id];
+      return !s || s.category === "Useful" || s.allowFocusSession;
+    })
+    .map((a) => a.id);
 }
 
 export function saveFocusAllowedIds(ids: string[]): void {

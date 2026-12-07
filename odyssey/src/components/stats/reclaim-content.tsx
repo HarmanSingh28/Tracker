@@ -263,13 +263,7 @@ function UsageDetail({
       )}
       {showNudgeToggles && (
         <ReclaimNudgeToggles
-          nudge={{
-            productiveCheck: setting.productiveCheck,
-            milestoneNudges: setting.milestoneNudges,
-            allowFocusSession: setting.allowFocusSession,
-          }}
-          onProductiveCheck={(value) => onSetting({ productiveCheck: value })}
-          onMilestoneNudges={(value) => onSetting({ milestoneNudges: value })}
+          nudge={{ allowFocusSession: setting.allowFocusSession }}
           onAllowFocusSession={(value) => onSetting({ allowFocusSession: value })}
         />
       )}

@@ -50,6 +50,10 @@ import java.util.Locale
  * P8F-8: keeps the live-count bubble visible full-time while in a short-form
  * player, and hides it immediately when switching to long-form or another app.
  */
+/** True while the Accessibility service is bound (exact tier live). */
+@Volatile
+var odysseyAccessibilityBound = false
+
 class OdysseyReelCounterService : AccessibilityService() {
 
     private companion object {
@@ -371,6 +375,7 @@ class OdysseyReelCounterService : AccessibilityService() {
     private var receiverRegistered = false
 
     override fun onServiceConnected() {
+        odysseyAccessibilityBound = true
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         blockOverlay = BlockOverlayController(
             service = this,
@@ -393,7 +398,10 @@ class OdysseyReelCounterService : AccessibilityService() {
                 }
                 blockOverlay.hideOverlay()
             },
-            onDelayPassed = { pkg -> delayPassedPkg = pkg },
+            onDelayPassed = { pkg ->
+                delayPassedPkg = pkg
+                EnforcementStore.load(this).apps[pkg]?.let { scheduleEnforcementTimers(pkg, it) }
+            },
         )
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
         maybeResetDateIfStale()
@@ -465,13 +473,14 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         val settings = EnforcementStore.load(this)
         if (EnforcementStore.isHideTarget(this, settings, pkg)) {
-            // Opt-in (default on): leave the enabled-services list while a
-            // payment app is foreground so it stops showing accessibility
-            // security warnings. The counting preference stays on; re-enabling
-            // in Android Settings resumes counting immediately.
-            Log.d(TAG, "payment app foreground ($pkg); disabling self")
+            // Hide while a payment app is in front: disable our own service
+            // component so resolved-enabled lists no longer return us; the
+            // fallback tier keeps counting meanwhile, and opening Odyssey
+            // re-enables the component (no Settings trip).
+            Log.d(TAG, "payment app foreground ($pkg); hiding service component")
             clearLatch("payment app")
-            disableSelf()
+            EnforcementStore.setServiceComponentEnabled(this, false)
+            OdysseyFallbackReelService.start(this)
             return
         }
 
@@ -499,6 +508,31 @@ class OdysseyReelCounterService : AccessibilityService() {
 
     private fun handleWindowContentChanged(event: AccessibilityEvent) {
         val pkg = event.packageName?.toString() ?: return
+        if (event.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED &&
+            pkg != packageName && !isTransientSystemWindow(pkg)
+        ) {
+            // Windows-changed arrives as windows are created, earlier than
+            // window-state: evaluate enforcement now so blocks/delays land
+            // before the app's first frame settles.
+            val settings = EnforcementStore.load(this)
+            if (EnforcementStore.isHideTarget(this, settings, pkg)) {
+                Log.d(TAG, "payment app foreground ($pkg); hiding service component")
+                clearLatch("payment app")
+                EnforcementStore.setServiceComponentEnabled(this, false)
+                OdysseyFallbackReelService.start(this)
+                return
+            }
+            val fgChanged = pkg != currentFgPkg
+            if (fgChanged) {
+                cancelEnforcementRunnables()
+                if (delayPassedPkg != null && delayPassedPkg != pkg) delayPassedPkg = null
+                currentFgPkg = pkg
+            }
+            if (evaluateEnforcement(pkg, settings, fgChanged)) {
+                hideBubble()
+                return
+            }
+        }
         if (pkg !in TRACKED_PACKAGES) return
 
         val segment = segmentOf(event.source?.viewIdResourceName ?: "")
@@ -840,8 +874,9 @@ class OdysseyReelCounterService : AccessibilityService() {
         val label = appLabel(pkg)
 
         if (EnforcementStore.focusActive(this) &&
-            (app.category == "Distracting" || app.category == "Need Friction") &&
-            pkg !in settings.focusAllowed
+            app.category == "Distracting" &&
+            pkg !in settings.focusAllowed &&
+            !app.allowFocusSession
         ) {
             blockOverlay.showFocusBlock(pkg, label)
             Log.d(TAG, "enforcement focus-block pkg=$pkg")
@@ -920,15 +955,14 @@ class OdysseyReelCounterService : AccessibilityService() {
     }
 
     private fun milestoneCandidates(app: EnforcementStore.AppEnforcement): List<Int> {
-        val values = mutableListOf<Int>()
-        if (app.milestoneNudges) values.addAll(listOf(5, 10, 30, 60, 90, 120))
-        if (app.productiveCheck && 10 !in values) values.add(10)
-        return values.sorted()
+        // Always on for Distracting/Need Friction (owner decision): the
+        // per-app nudge toggles were removed from Manage App.
+        return listOf(5, 10, 30, 60, 90, 120)
     }
 
     private fun nextMilestoneAfter(minutes: Int, app: EnforcementStore.AppEnforcement): Int? {
         milestoneCandidates(app).firstOrNull { it > minutes }?.let { return it }
-        return if (app.milestoneNudges) minutes + 30 else null
+        return minutes + 30
     }
 
     private fun formatMinutes(minutes: Int): String {
@@ -1488,6 +1522,11 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
     }
 
+    override fun onUnbind(intent: Intent?): Boolean {
+        odysseyAccessibilityBound = false
+        return super.onUnbind(intent)
+    }
+
     override fun onDestroy() {
         if (::prefs.isInitialized) {
             prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
@@ -1502,6 +1541,7 @@ class OdysseyReelCounterService : AccessibilityService() {
         mainHandler.removeCallbacks(retryProbe)
         mainHandler.removeCallbacks(recheckClear)
         cancelEnforcementRunnables()
+        odysseyAccessibilityBound = false
         if (::blockOverlay.isInitialized) blockOverlay.hideAll()
         shortFormLatched = false
         hideBubble()

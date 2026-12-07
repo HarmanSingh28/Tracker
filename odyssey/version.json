@@ -1,9 +1,11 @@
 {
-  "versionCode": 42,
-  "versionName": "1.5.26",
+  "versionCode": 43,
+  "versionName": "1.5.27",
   "releaseDate": "2026-12-07",
   "mandatory": false,
   "changelog": [
-    "Clearer wording: the per-app toggle now says 'Don't apply accessibility settings on this app' so it's obvious what the setting does"
+    "Payment apps fixed: Odyssey accessibility now switches off only while a payment app is open (BHIM included) and back on automatically when you open Odyssey again — no Settings trip",
+    "Block screens now appear instantly when you open a blocked app; Need-Friction apps get a 10-second wait even during focus sessions",
+    "Usage reminders are always on for Distracting and Need-Friction apps, and Manage App 'Allow in Focus session' now genuinely allows the app"
   ]
 }

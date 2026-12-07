@@ -334,6 +334,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Payment-hide: bring the exact tier back now that the user is here.
+        if (getSharedPreferences("odyssey_prefs", MODE_PRIVATE).getBoolean("payment_hidden", false)) {
+            EnforcementStore.setServiceComponentEnabled(this, true)
+        }
         webView.onResume()
         // Resume the WebView's shared timers too — onPause() below suspends
         // them, and onResume() alone does not restart them.

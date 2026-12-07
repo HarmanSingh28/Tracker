@@ -155,6 +155,39 @@ object EnforcementStore {
         return isPaymentLike(pkg)
     }
 
+    private const val KEY_PAYMENT_HIDDEN = "payment_hidden"
+
+    /**
+     * Hides/shows our Accessibility service component without touching the
+     * secure-settings entry: while disabled the system unbinds the service
+     * (payment apps no longer resolve it as enabled), and re-enabling the
+     * component rebinds it automatically — no Settings trip. The fallback
+     * tier watches bound state, not the secure list, so counting continues.
+     */
+    fun setServiceComponentEnabled(context: Context, enabled: Boolean) {
+        try {
+            val component = android.content.ComponentName(
+                context.packageName,
+                OdysseyReelCounterService::class.java.name,
+            )
+            context.packageManager.setComponentEnabledSetting(
+                component,
+                if (enabled) {
+                    android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                } else {
+                    android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                },
+                android.content.pm.PackageManager.DONT_KILL_APP,
+            )
+        } catch (_: Exception) {
+            // Component toggling is best-effort; a failure leaves the previous state.
+        }
+        prefsOf(context).edit().putBoolean(KEY_PAYMENT_HIDDEN, !enabled).apply()
+    }
+
+    fun isPaymentHidden(context: Context): Boolean =
+        prefsOf(context).getBoolean(KEY_PAYMENT_HIDDEN, false)
+
     fun isPaymentLike(pkg: String): Boolean {
         if (pkg in BUILTIN_PAYMENT_PACKAGES) return true
         val lowered = pkg.lowercase(Locale.ROOT)

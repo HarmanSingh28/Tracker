@@ -832,7 +832,11 @@ class OdysseyWallpaperBridge(
                 context.packageName,
                 OdysseyReelCounterService::class.java.name
             )
-            enabledServices.split(":").any { ComponentName.unflattenFromString(it) == expected }
+            // Bound state matters too: while hidden from a payment app the
+            // component is disabled (secure list entry remains), so the exact
+            // tier is not actually running — the fallback tier is.
+            odysseyAccessibilityBound &&
+                enabledServices.split(":").any { ComponentName.unflattenFromString(it) == expected }
         } catch (_: Exception) { false }
     }
 }

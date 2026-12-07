@@ -740,21 +740,25 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-07 — Payment-hide via component toggle; instant blocks (BP-1)
+>
+> BHIM warned + service stayed off after `disableSelf()`. Now payment detection disables the service *component* (secure entry stays; resolved list excludes us), fallback counts meanwhile, and opening Odyssey re-enables it — no Settings trip. Blocks also evaluate on windows-changed (100 ms timeout); Need Friction delays during focus; milestones always on; Manage-App allow now allows. APK 1.5.27/43. Not emulator-tested (on-request rule).
+
 > ### 2026-12-07 — Clearer hide-toggle wording (BP-1)
 >
 > Manage App toggle retitled “Don't apply accessibility settings on this app” (user found “warnings” unclear). APK 1.5.26/42.
 
 > ### 2026-12-07 — D10 enforcement shipped (BP-1)
 >
-> Screen time fixed (system daily buckets for minutes, events for opens, per-day opens shown). Enforcement: Reclaim choices mirrored natively; foreground evaluation adds Focus block (Close-app only), 10s Need-Friction delay, Distracting limit with urgent→borrow (50% cap, midnight deduction), informational milestones, reels-limit 5-min cooldown with borrowed reels deducted tomorrow. Hide-from-payments default ON incl. BHIM/GPay-India. Emulator-verified: focus block, delay, limit→borrow, cooldown, paytest disable, minutes>0. Not exercised: milestone live-fire; fallback counting (API 37 restricts audio configs to own app). APK 1.5.25/41.
+> Screen-time bucket fix + D10 enforcement (focus block, 10s delay, limit urgent→borrow, milestones, reels cooldown/borrow). Hide default ON incl. BHIM/GPay-India. Emulator-verified except milestone live-fire and fallback counting (API 37 audio restriction). APK 1.5.25/41.
 
 > ### 2026-12-07 — Fallback tier + hide-from-payments (BP-1, P8F-8)
 >
-> Hide-from-payments + fallback tier (`OdysseyFallbackReelService`, UsageStats/audio estimate when Accessibility off). APK 1.5.24/40.
+> Hide-from-payments + fallback tier. APK 1.5.24/40.
 
 > ### 2026-12-07 — Settle quiet halved to 500 ms (BP-1)
 >
-> Settle quiet 1100→500 ms for fast swipes. APK 1.5.22/38.
+> Settle quiet 1100→500 ms. APK 1.5.22/38.
 
 > ### 2026-12-07 — Reel counter settle-fingerprint counting for real phones (BP-1, P8F-8)
 >
@@ -1430,7 +1434,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-07 (APK v1.5.26 / code 42 release):** Clearer per-app wording: “Don't apply accessibility settings on this app”. `version.json` 1.5.26/42; APK in `public/downloads/` + Downloads.
-- **HEAD:** `1.5.26` / code `42` committed locally; owner pushes. `npm run verify` green. Emulator not used (copy-only change).
+- **2026-12-07 (APK v1.5.27 / code 43 release):** Payment-hide via component toggle (auto re-enable on Odyssey open), instant block overlays, focus delay for Need Friction, always-on milestones. `version.json` 1.5.27/43; APK in `public/downloads/` + Downloads.
+- **HEAD:** `1.5.27` / code `43` committed locally; owner pushes. `npm run verify` green. Emulator not used (on-request rule).
 - **Servers:** no dev server running; port 3000 untouched. No emulator running.
-- **Next feature:** none started — owner phone feedback on 1.5.26 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **Next feature:** none started — owner phone feedback on 1.5.27 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.

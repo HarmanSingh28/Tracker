@@ -304,7 +304,7 @@ class OdysseyFallbackReelService : Service() {
                 stopSelf()
                 return
             }
-            if (isAccessibilityEnabled(this)) {
+            if (odysseyAccessibilityBound) {
                 Log.d(TAG, "Accessibility tier active — fallback standing down")
                 stopSelf()
                 return
