@@ -21,6 +21,8 @@ export interface UsageAppRow {
   opens: number;
   /** Oldest first, length always {@link USAGE_HISTORY_DAYS}; last entry is today. */
   dailyMs: number[];
+  /** Opens per day, same order as {@link dailyMs}. */
+  opensDaily: number[];
 }
 
 export interface UsageReport {
@@ -42,6 +44,7 @@ const emptyRow = (): UsageAppRow => ({
   todayMs: 0,
   opens: 0,
   dailyMs: Array<number>(USAGE_HISTORY_DAYS).fill(0),
+  opensDaily: Array<number>(USAGE_HISTORY_DAYS).fill(0),
 });
 
 export function parseUsageReport(raw: string | null | undefined): UsageReport | null {
@@ -62,10 +65,17 @@ export function parseUsageReport(raw: string | null | undefined): UsageReport | 
       if (!value || typeof value !== "object") continue;
       const row = value as Partial<UsageAppRow>;
       const daily = Array.isArray(row.dailyMs) ? row.dailyMs : [];
+      const opensValue = Math.floor(nonNegative(row.opens));
+      const opensDailyRaw = Array.isArray(row.opensDaily) ? row.opensDaily : [];
       apps[id] = {
         todayMs: nonNegative(row.todayMs),
-        opens: Math.floor(nonNegative(row.opens)),
+        opens: opensValue,
         dailyMs: Array.from({ length: USAGE_HISTORY_DAYS }, (_, index) => nonNegative(daily[index])),
+        opensDaily: Array.from({ length: USAGE_HISTORY_DAYS }, (_, index) =>
+          index === USAGE_HISTORY_DAYS - 1 && opensDailyRaw.length === 0
+            ? opensValue
+            : nonNegative(opensDailyRaw[index]),
+        ),
       };
     }
   }

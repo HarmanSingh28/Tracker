@@ -76,6 +76,7 @@ class OdysseyFallbackReelService : Service() {
 
         private val PIID_REGEX = Regex("piid:(\\d+)")
         private val PKG_REGEX = Regex("pkg:([A-Za-z0-9_.]+)")
+        private val UID_PID_REGEX = Regex("u/pid:(\\d+)/")
         private val UID_REGEX = Regex("\\bu:(\\d+)")
 
         @Volatile
@@ -145,6 +146,7 @@ class OdysseyFallbackReelService : Service() {
 
     private var suspended = false
     private var sessionPkg: String? = null
+    private var pollLogged = false
     private val seenPiids = mutableSetOf<Int>()
 
     // --- Overlay bubble (fallback tier shows it too, while a session is live) ---
@@ -326,6 +328,7 @@ class OdysseyFallbackReelService : Service() {
                     if (fg != sessionPkg) {
                         sessionPkg = fg
                         seenPiids.clear()
+                        pollLogged = false
                         Log.d(TAG, "session started: $fg (fallback tier)")
                     }
                     pollAudioPiids(fg)
@@ -377,6 +380,14 @@ class OdysseyFallbackReelService : Service() {
             return
         } ?: return
 
+        if (!pollLogged) {
+            pollLogged = true
+            Log.d(
+                TAG,
+                "poll configs=${configs.size} first=${configs.firstOrNull()?.toString()?.take(240)}",
+            )
+        }
+
         for (config in configs) {
             val usage = config.audioAttributes?.usage ?: return
             // Media (1) and unknown (0) cover Shorts/Reels players; skip
@@ -403,7 +414,9 @@ class OdysseyFallbackReelService : Service() {
 
     private fun clientPackageOf(configText: String): String? {
         PKG_REGEX.find(configText)?.let { return it.groupValues[1] }
-        val uid = UID_REGEX.find(configText)?.groupValues?.get(1)?.toIntOrNull() ?: return null
+        val uid = UID_PID_REGEX.find(configText)?.groupValues?.get(1)?.toIntOrNull()
+            ?: UID_REGEX.find(configText)?.groupValues?.get(1)?.toIntOrNull()
+            ?: return null
         return try {
             packageManager.getPackagesForUid(uid)?.firstOrNull()
         } catch (_: Exception) {

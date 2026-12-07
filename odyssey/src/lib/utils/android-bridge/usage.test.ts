@@ -146,7 +146,7 @@ describe("usageForApp", () => {
   });
 
   it("returns zeros for an app the phone has no usage for", () => {
-    expect(usageForApp(report(), "missing")).toEqual({ todayMs: 0, opens: 0, dailyMs: [0, 0, 0, 0, 0, 0, 0] });
+    expect(usageForApp(report(), "missing")).toEqual({ todayMs: 0, opens: 0, dailyMs: [0, 0, 0, 0, 0, 0, 0], opensDaily: [0, 0, 0, 0, 0, 0, 0] });
   });
 
   it("returns zeros when there is no report", () => {

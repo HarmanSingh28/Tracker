@@ -83,4 +83,6 @@ export {
   openUsageAccessSettings,
 } from "./usage";
 
+export { syncReclaimEnforcement } from "./enforcement";
+
 export * from "./reels";

@@ -1,5 +1,6 @@
 import { readString, writeString } from "@/lib/utils/logger";
 import type { InstalledApp } from "@/lib/utils/android-bridge";
+import { syncReclaimEnforcement } from "./android-bridge/enforcement";
 
 export type ReclaimCategory = "Distracting" | "Need Friction" | "Useful";
 
@@ -10,6 +11,7 @@ export interface ReclaimAppSetting {
   productiveCheck: boolean;
   milestoneNudges: boolean;
   allowFocusSession: boolean;
+  hideFromPayments: boolean;
 }
 
 export const RECLAIM_CATEGORIES: ReclaimCategory[] = ["Distracting", "Need Friction", "Useful"];
@@ -27,16 +29,44 @@ export function isReclaimEnabled(): boolean {
   return readString(RECLAIM_ENABLED_KEY, "1") !== "0";
 }
 
+const KNOWN_PAYMENT_PACKAGES = new Set([
+  "com.google.android.apps.wallet",
+  "com.google.android.apps.googlepay",
+  "com.google.android.apps.nbu.paisa.user",
+  "com.phonepe.app",
+  "net.one97.paytm",
+  "in.org.npci.upiapp",
+  "com.samsung.android.spay",
+  "com.dreamplug.androidapp",
+]);
+
+/** Payment/banking look by exact package or a pay/upi/wallet/bank/paisa segment. */
+export function isPaymentLikePackage(pkg: string): boolean {
+  if (KNOWN_PAYMENT_PACKAGES.has(pkg)) return true;
+  return pkg
+    .toLowerCase()
+    .split(".")
+    .some(
+      (segment) =>
+        segment.includes("pay") ||
+        segment.includes("upi") ||
+        segment.includes("wallet") ||
+        segment.includes("bank") ||
+        segment.includes("paisa"),
+    );
+}
+
 export function loadReclaimSettings(apps: InstalledApp[]): Record<string, ReclaimAppSetting> {
   const defaults: Record<string, ReclaimAppSetting> = {};
   for (const app of apps) {
     defaults[app.id] = {
       category: INITIAL_CATEGORIES[app.id] ?? "Useful",
       limit: 30,
-      allowSkipDelay: true,
+      allowSkipDelay: false,
       productiveCheck: false,
       milestoneNudges: false,
       allowFocusSession: false,
+      hideFromPayments: isPaymentLikePackage(app.id),
     };
   }
   try {
@@ -55,6 +85,7 @@ export function loadReclaimSettings(apps: InstalledApp[]): Record<string, Reclai
       if (typeof entry.productiveCheck === "boolean") defaults[id].productiveCheck = entry.productiveCheck;
       if (typeof entry.milestoneNudges === "boolean") defaults[id].milestoneNudges = entry.milestoneNudges;
       if (typeof entry.allowFocusSession === "boolean") defaults[id].allowFocusSession = entry.allowFocusSession;
+      if (typeof entry.hideFromPayments === "boolean") defaults[id].hideFromPayments = entry.hideFromPayments;
     }
   } catch {
     /* stored settings are optional */
@@ -64,6 +95,7 @@ export function loadReclaimSettings(apps: InstalledApp[]): Record<string, Reclai
 
 export function saveReclaimSettings(next: Record<string, ReclaimAppSetting>): void {
   writeString(RECLAIM_SETTINGS_KEY, JSON.stringify(next));
+  syncReclaimEnforcement();
 }
 
 /**
@@ -101,4 +133,5 @@ export function loadFocusAllowedIds(eligible: InstalledApp[], settings: Record<s
 
 export function saveFocusAllowedIds(ids: string[]): void {
   writeString(FOCUS_ALLOWED_APPS_KEY, JSON.stringify(ids));
+  syncReclaimEnforcement();
 }

@@ -215,6 +215,8 @@ encodes its reuse ladder. Source: `.agents\rules\ponytail.md`.
     commit that leaves the file over budget is not done, and "I'll trim the log next time"
     is exactly how it reached 58 entries and 45K tokens.
 
+30. **Emulator only when the user asks.** Never start the Android emulator unless the user explicitly asks for it in their current message; stop it when the task ends. (Owner rule, 2026-12-07.)
+
 ### The commit sequence — order matters
 
 No exceptions, no "I'll do the docs at the end". A commit is the boundary of a feature,

@@ -1,11 +1,12 @@
 {
-  "versionCode": 40,
-  "versionName": "1.5.24",
+  "versionCode": 41,
+  "versionName": "1.5.25",
   "releaseDate": "2026-12-07",
   "mandatory": false,
   "changelog": [
-    "Reel counting now keeps working even with Accessibility off: Odyssey estimates Shorts and Reels from watch activity in those apps, and switches back to exact counting automatically when Accessibility is on",
-    "Optional 'Hide from payment apps' keeps payment apps from showing security warnings while counting continues in estimate mode",
-    "Ads still excluded; slow settle-backs still never recount"
+    "Screen time fixed: minutes now come from the phone's own usage diary, so every app shows its real minutes each day",
+    "App blocking is now enforced: focus sessions block distracting apps, Need-Friction apps wait 10 seconds before opening, daily limits lock with an urgent-use borrow flow, and gentle usage reminders appear while you browse",
+    "Reels limit now starts a 5-minute cooldown page; extra reels are borrowed from tomorrow's limit and deducted at midnight",
+    "Hide-from-payments is on by default and now recognises BHIM and Google Pay India"
   ]
 }

@@ -740,9 +740,13 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-07 — D10 enforcement shipped (BP-1)
+>
+> Screen time fixed (system daily buckets for minutes, events for opens, per-day opens shown). Enforcement: Reclaim choices mirrored natively; foreground evaluation adds Focus block (Close-app only), 10s Need-Friction delay, Distracting limit with urgent→borrow (50% cap, midnight deduction), informational milestones, reels-limit 5-min cooldown with borrowed reels deducted tomorrow. Hide-from-payments default ON incl. BHIM/GPay-India. Emulator-verified: focus block, delay, limit→borrow, cooldown, paytest disable, minutes>0. Not exercised: milestone live-fire; fallback counting (API 37 restricts audio configs to own app). APK 1.5.25/41.
+
 > ### 2026-12-07 — Fallback tier + hide-from-payments (BP-1, P8F-8)
 >
-> Hide-from-payments (opt-in): service `disableSelf()`s in payment/banking packages; verified in emulator with a fake pay app (enabled-list emptied). Fallback tier (`OdysseyFallbackReelService`, specialUse FGS): while Accessibility is off, estimates reels from UsageStats sessions + new audio player-ids (`piid`, muted included); stands down when Accessibility enables; bubble shown in-tier. `MODIFY_AUDIO_SETTINGS` added; status gains `fallbackActive`. APK 1.5.24/40. Fallback tier not device-tested (emulator on request only now).
+> Hide-from-payments (opt-in, verified with fake pay app) + fallback tier (`OdysseyFallbackReelService`): estimates reels from UsageStats + audio player-ids while Accessibility is off; stands down when it enables. APK 1.5.24/40.
 
 > ### 2026-12-07 — Settle quiet halved to 500 ms (BP-1)
 >
@@ -754,7 +758,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > Adopted the same method in `OdysseyReelCounterService.kt`: latch/bubble/ad logic unchanged; index-less pagers (YouTube `toIndex=-1`) now count at settle (1.1 s quiet) by a structural fingerprint of the whole player fragment (`reel_watch_fragment_root`: view-ID segments + classes + bounds; captions/progress/paused/engagement subtrees excluded; never node text). A fingerprint already counted this session suppresses recounts, including swipe-back revisits; ads still suppress at settle via the all-window sponsored/badge check; TikTok keeps burst counting, indexed pagers keep page-index gating. A first attempt scoped to page content only matched every Short (title/like nodes live in sibling overlay subtrees); scoping to the fragment fixed it.
 >
-> **Verified in the emulator (final build):** distinct fingerprint per Short (3 landings counted once each), insufficient swipe suppressed same-page, swipe-back to a counted Short suppressed same-page, bubble visible throughout, no latch drops. **Gates:** `npm run verify` green; Gradle `assembleDebug` BUILD SUCCESSFUL; APK 1.5.21 / code 37 (aapt-confirmed) in `public/downloads/odyssey-latest.apk` + Downloads. Remaining: fingerprint rests on geometry (title/like bounds) so two Shorts from one channel with near-identical titles/counts could collide and undercount; Instagram/Facebook/Snapchat fingerprint paths code-reviewed, not device-verified; if the count still freezes on the real phone, next suspect is the OEM killing the accessibility service (Settings → Accessibility + battery unrestricted).
+> **Verified in emulator; APK 1.5.21/37. Geometry-collision and OEM-kill caveats recorded at the time.**
 
 > ### 2026-12-07 — Reel counter emulator fixes: bubble stability, settle-back swipes, ad exclusion (BP-1, P8F-8)
 >
@@ -1422,7 +1426,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-07 (APK v1.5.24 / code 40 release):** Added BrainPal-style fallback tier (UsageStats + audio player-ids estimate while Accessibility is off, auto stand-down when on) and opt-in hide-from-payments auto-disable. `version.json` 1.5.24/40 with update message; APK in `public/downloads/` + Downloads.
-- **HEAD:** `1.5.24` / code `40` committed locally; owner pushes. `npm run verify` green. Emulator not used (on-request rule).
+- **2026-12-07 (APK v1.5.25 / code 41 release):** D10 enforcement shipped: screen-time bucket fix, Focus blocking, 10s launch friction, daily-limit urgent→borrow, reels cooldown with borrow-from-tomorrow. `version.json` 1.5.25/41 with update message; APK in `public/downloads/` + Downloads.
+- **HEAD:** `1.5.25` / code `41` committed locally; owner pushes. `npm run verify` green. Emulator stopped after testing.
 - **Servers:** no dev server running; port 3000 untouched. No emulator running.
-- **Next feature:** none started — owner phone feedback on 1.5.24 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **Next feature:** none started — owner phone feedback on 1.5.25 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.

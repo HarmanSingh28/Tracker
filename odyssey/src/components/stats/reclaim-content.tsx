@@ -26,7 +26,7 @@ import {
   type ReclaimCategory as Category,
 } from "@/lib/utils/reclaim-settings";
 import {
-  readInstalledApps, readUsageReport, formatUsageDuration, usageForApp,
+  readInstalledApps, readUsageReport, formatUsageDuration, usageForApp, syncReclaimEnforcement,
   opensByCategory, todayTotal, dailyTotals, dailyTotalsByCategory,
   type InstalledApp, type UsageReport, type UsageCategory,
 } from "@/lib/utils/android-bridge";
@@ -77,6 +77,15 @@ function UsageList({
       return row.dailyMs[selectedDayIndex] ?? 0;
     }
     return row.todayMs;
+  };
+
+  const appOpensForDisplay = (appId: string): number => {
+    if (!report) return 0;
+    const row = usageForApp(report, appId);
+    if (selectedDayIndex !== null && selectedDayIndex !== undefined) {
+      return row.opensDaily[selectedDayIndex] ?? 0;
+    }
+    return row.opens;
   };
 
   const visible = useMemo(() => {
@@ -130,7 +139,7 @@ function UsageList({
                 <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
                 <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
               </span>
-              <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">{formatUsageDuration(report ? appMsForDisplay(app.id) : null)}</span><span className="text-[10px] text-on-surface-variant">{report ? usageForApp(report, app.id).opens : 0} opens</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
+              <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">{formatUsageDuration(report ? appMsForDisplay(app.id) : null)}</span><span className="text-[10px] text-on-surface-variant">{report ? appOpensForDisplay(app.id) : 0} opens</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
             </button>
           );
         })}
@@ -221,7 +230,7 @@ function UsageDetail({
         {isNeedFriction && (
           <div className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 space-y-3">
             <div className="space-y-1">
-              <p className="text-xs text-on-surface-variant">30 second wait before launch</p>
+              <p className="text-xs text-on-surface-variant">10 second wait before launch</p>
               <p className="text-xs italic text-on-surface-variant/70">
                 Close this app as soon as you finish your work
               </p>
@@ -264,6 +273,13 @@ function UsageDetail({
           onAllowFocusSession={(value) => onSetting({ allowFocusSession: value })}
         />
       )}
+      <div className="mt-2 flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3">
+        <div className="flex-1 pr-3">
+          <p className="text-sm text-on-surface">Hide Odyssey from this app&apos;s warnings</p>
+          <p className="text-xs text-on-surface-variant mt-0.5">Turn accessibility off automatically while this app is in front</p>
+        </div>
+        <Switch checked={setting.hideFromPayments} onCheckedChange={(value) => onSetting({ hideFromPayments: value })} aria-label={`Hide warnings for ${app.label}`} />
+      </div>
     </div>
   );
 }
@@ -299,6 +315,11 @@ export function ReclaimContent({
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [reloadReport]);
+
+  // D10: mirror the stored Reclaim choices into native prefs for enforcement.
+  useEffect(() => {
+    syncReclaimEnforcement();
+  }, []);
 
   const save = (next: Record<string, Setting>) => {
     setSettings(next);

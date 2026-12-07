@@ -293,6 +293,15 @@ class OdysseyWallpaperBridge(
                     when (event.eventType) {
                         UsageEvents.Event.ACTIVITY_RESUMED -> {
                             if (who != null && who in packages) {
+                                // Implicit close: another app resuming ends the previous
+                                // session even when the OEM never delivers PAUSED for it.
+                                val closing = activeStart.keys.filter { it != who }.toList()
+                                for (other in closing) {
+                                    val startedOther = activeStart.remove(other)
+                                    if (startedOther != null && event.timeStamp > startedOther) {
+                                        millis[other]?.let { it[index] += event.timeStamp - startedOther }
+                                    }
+                                }
                                 if (!activeStart.containsKey(who)) {
                                     activeStart[who] = maxOf(dayStart, event.timeStamp)
                                 }
@@ -333,6 +342,17 @@ class OdysseyWallpaperBridge(
                     }
                 }
 
+                // Primary minutes source: the system's own daily buckets (reliable on
+                // every OEM). Event sums above remain the fallback for days with no bucket.
+                val buckets = usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, dayStart, ends[index])
+                for (entry in buckets.orEmpty()) {
+                    val row = millis[entry.packageName] ?: continue
+                    val mid = (entry.firstTimeStamp + entry.lastTimeStamp) / 2L
+                    if (mid in dayStart until ends[index]) {
+                        row[index] = maxOf(0L, entry.totalTimeInForeground)
+                    }
+                }
+
                 // Older weeks (>7-10 days) may have rolled out of UsageEvents; fall back
                 // to daily buckets whose midpoint falls inside this local day (never sum overlaps).
                 if (eventCount == 0 && clampedOffset > 0) {
@@ -355,10 +375,13 @@ class OdysseyWallpaperBridge(
                 if (row.all { it == 0L } && todayOpens == 0) continue
                 val daily = JSONArray()
                 row.forEach { daily.put(it) }
+                val opensDaily = JSONArray()
+                (opens[pkg] ?: IntArray(7)).forEach { opensDaily.put(it) }
                 report.put(pkg, JSONObject()
                     .put("todayMs", row[6])
                     .put("opens", todayOpens)
-                    .put("dailyMs", daily))
+                    .put("dailyMs", daily)
+                    .put("opensDaily", opensDaily))
             }
             JSONObject()
                 .put("granted", true)
@@ -666,10 +689,26 @@ class OdysseyWallpaperBridge(
         }
     }
 
-    /** Opt-in hide-from-payments state. */
+    /** Opt-in hide-from-payments state (default ON). */
     @JavascriptInterface
     fun isHideFromPaymentsEnabled(): Boolean {
-        return prefs.getBoolean("reels_hide_from_payments", false)
+        return prefs.getBoolean("reels_hide_from_payments", true)
+    }
+
+    /**
+     * D10: mirror Reclaim enforcement settings (categories, limits, toggles,
+     * focus allow-list) into native prefs so the Accessibility service can
+     * enforce them. The web layer remains the only writer of the choices.
+     */
+    @JavascriptInterface
+    fun syncReclaimEnforcement(json: String): Boolean {
+        return try {
+            prefs.edit().putString(EnforcementStore.KEY_ENFORCEMENT_JSON, json).apply()
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "syncReclaimEnforcement failed: ${e.message}")
+            false
+        }
     }
 
     /** BP-1: disable the opt-in reel counter. Count is preserved so the user can see the final figure. */
@@ -723,7 +762,7 @@ class OdysseyWallpaperBridge(
             val byHour = try { JSONObject(byHourRaw) } catch (_: Exception) { JSONObject() }
             val serviceEnabled = isAccessibilityServiceEnabled()
             val pendingLimit = prefs.getInt("reels_pending_limit", -1)
-            val activeLimit = prefs.getInt("reels_active_limit", 25)
+            val activeLimit = EnforcementStore.reelsEffectiveLimit(context)
             JSONObject()
                 .put("enabled", enabled)
                 .put("serviceHealthy", serviceEnabled)

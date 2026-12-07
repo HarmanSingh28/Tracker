@@ -90,6 +90,9 @@ class OdysseyReelCounterService : AccessibilityService() {
         /** Quiet time after the last scroll event before a page is fingerprinted. */
         private const val SETTLE_QUIET_MS = 500L
 
+        /** Reels cooldown after the daily limit, before borrowed reels resume. */
+        private const val REELS_COOLDOWN_MS = 5 * 60 * 1000L
+
         /** Debounce for the burst fallback when no page fingerprint is available. */
         private const val FALLBACK_FLOOR_MS = 1200L
 
@@ -294,6 +297,12 @@ class OdysseyReelCounterService : AccessibilityService() {
 
     private lateinit var prefs: SharedPreferences
 
+    // --- D10 enforcement (block / delay / limit / milestone overlays) ---
+    private lateinit var blockOverlay: BlockOverlayController
+    private var currentFgPkg: String? = null
+    private var delayPassedPkg: String? = null
+    private val enforcementRunnables = mutableListOf<Runnable>()
+
     // --- Overlay bubble (P8F-8) ---
     private var windowManager: WindowManager? = null
     private var bubbleView: TextView? = null
@@ -363,6 +372,29 @@ class OdysseyReelCounterService : AccessibilityService() {
 
     override fun onServiceConnected() {
         prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        blockOverlay = BlockOverlayController(
+            service = this,
+            handler = mainHandler,
+            onCloseApp = { performGlobalAction(GLOBAL_ACTION_HOME) },
+            onUrgent = { pkg ->
+                val app = EnforcementStore.load(this).apps[pkg]
+                if (app != null) {
+                    blockOverlay.showBorrowOffer(
+                        pkg,
+                        appLabel(pkg),
+                        EnforcementStore.borrowRemainingMinutes(this, pkg, app),
+                    )
+                }
+            },
+            onBorrow = { pkg ->
+                val app = EnforcementStore.load(this).apps[pkg]
+                if (app != null) {
+                    EnforcementStore.grantBorrow(this, pkg, app)
+                }
+                blockOverlay.hideOverlay()
+            },
+            onDelayPassed = { pkg -> delayPassedPkg = pkg },
+        )
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
         maybeResetDateIfStale()
         registerScreenOffReceiver()
@@ -431,14 +463,26 @@ class OdysseyReelCounterService : AccessibilityService() {
             return
         }
 
-        if (prefs.getBoolean(KEY_HIDE_FROM_PAYMENTS, false) && isPaymentPackage(pkg)) {
-            // Opt-in: leave the enabled-services list while a payment app is
-            // foreground so it stops showing accessibility security warnings.
-            // The counting preference stays on; re-enabling in Android
-            // Settings resumes counting immediately.
+        val settings = EnforcementStore.load(this)
+        if (EnforcementStore.isHideTarget(this, settings, pkg)) {
+            // Opt-in (default on): leave the enabled-services list while a
+            // payment app is foreground so it stops showing accessibility
+            // security warnings. The counting preference stays on; re-enabling
+            // in Android Settings resumes counting immediately.
             Log.d(TAG, "payment app foreground ($pkg); disabling self")
             clearLatch("payment app")
             disableSelf()
+            return
+        }
+
+        val fgChanged = pkg != currentFgPkg
+        if (fgChanged) {
+            cancelEnforcementRunnables()
+            if (delayPassedPkg != null && delayPassedPkg != pkg) delayPassedPkg = null
+            currentFgPkg = pkg
+        }
+        if (evaluateEnforcement(pkg, settings, fgChanged)) {
+            hideBubble()
             return
         }
 
@@ -543,11 +587,18 @@ class OdysseyReelCounterService : AccessibilityService() {
         when (detection) {
             Screen.SHORT_FORM -> {
                 maybeResetDateIfStale()
-                confirmLatch(pkg, now)
-                when {
-                    to >= 0 -> considerCount(pkg, from, to, now)
-                    pkg == PKG_TIKTOK_1 || pkg == PKG_TIKTOK_2 -> considerCount(pkg, from, to, now)
-                    else -> scheduleSettleCheck(pkg)
+                if (::blockOverlay.isInitialized && blockOverlay.isShowing()) {
+                    lastScrollAt = now
+                } else if (reelsCooldownGate()) {
+                    lastScrollAt = now
+                    Log.d(TAG, "scroll suppressed(cooldown) pkg=$pkg")
+                } else {
+                    confirmLatch(pkg, now)
+                    when {
+                        to >= 0 -> considerCount(pkg, from, to, now)
+                        pkg == PKG_TIKTOK_1 || pkg == PKG_TIKTOK_2 -> considerCount(pkg, from, to, now)
+                        else -> scheduleSettleCheck(pkg)
+                    }
                 }
             }
             Screen.AD_FORM -> {
@@ -767,9 +818,177 @@ class OdysseyReelCounterService : AccessibilityService() {
         return cx in 0..metrics.widthPixels && cy in 0..metrics.heightPixels
     }
 
+    private fun appLabel(pkg: String): String =
+        try {
+            packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
+        } catch (_: Exception) {
+            pkg
+        }
+
+    /**
+     * D10 enforcement on foreground change (ADR 0014): Focus-session block,
+     * Need Friction launch delay, Distracting daily limit, milestone nudges.
+     * Returns true when an overlay took over (counting is suppressed).
+     */
+    private fun evaluateEnforcement(
+        pkg: String,
+        settings: EnforcementStore.Settings,
+        entered: Boolean,
+    ): Boolean {
+        if (!::blockOverlay.isInitialized) return false
+        val app = settings.apps[pkg] ?: return false
+        val label = appLabel(pkg)
+
+        if (EnforcementStore.focusActive(this) &&
+            (app.category == "Distracting" || app.category == "Need Friction") &&
+            pkg !in settings.focusAllowed
+        ) {
+            blockOverlay.showFocusBlock(pkg, label)
+            Log.d(TAG, "enforcement focus-block pkg=$pkg")
+            return true
+        }
+
+        if (app.category == "Need Friction" && delayPassedPkg != pkg) {
+            blockOverlay.showDelay(pkg, label, app.allowSkipDelay)
+            Log.d(TAG, "enforcement launch-delay pkg=$pkg")
+            return true
+        }
+
+        if (app.category == "Distracting") {
+            val usedMs = EnforcementStore.todayUsedMs(this, pkg)
+            if (usedMs >= EnforcementStore.effectiveLimitMs(this, pkg, app)) {
+                EnforcementStore.recordBorrowUsed(this, pkg, app, usedMs)
+                if (EnforcementStore.borrowRemainingMinutes(this, pkg, app) > 0) {
+                    blockOverlay.showLimit(pkg, label)
+                } else {
+                    blockOverlay.showHardLock(
+                        pkg,
+                        label,
+                        "Daily limit reached. This app is locked until tomorrow.",
+                    )
+                }
+                Log.d(TAG, "enforcement daily-limit pkg=$pkg usedMs=$usedMs")
+                return true
+            }
+        }
+
+        if (entered) {
+            scheduleEnforcementTimers(pkg, app)
+        }
+        return false
+    }
+
+    private fun cancelEnforcementRunnables() {
+        enforcementRunnables.forEach { mainHandler.removeCallbacks(it) }
+        enforcementRunnables.clear()
+    }
+
+    private fun scheduleEnforcementTimers(pkg: String, app: EnforcementStore.AppEnforcement) {
+        val usedAtEntry = EnforcementStore.todayUsedMs(this, pkg)
+        if (app.category == "Distracting") {
+            val remainingMs = EnforcementStore.effectiveLimitMs(this, pkg, app) - usedAtEntry
+            if (remainingMs > 0) {
+                val limitRunnable = Runnable {
+                    if (currentFgPkg == pkg) {
+                        evaluateEnforcement(pkg, EnforcementStore.load(this), entered = false)
+                    }
+                }
+                enforcementRunnables.add(limitRunnable)
+                mainHandler.postDelayed(limitRunnable, remainingMs)
+            }
+        }
+        val first = milestoneCandidates(app).firstOrNull() ?: return
+        scheduleMilestoneAt(pkg, app, first)
+    }
+
+    private fun scheduleMilestoneAt(pkg: String, app: EnforcementStore.AppEnforcement, minutes: Int) {
+        val delayMs = minutes * 60_000L - EnforcementStore.todayUsedMs(this, pkg)
+        if (delayMs <= 0L) {
+            nextMilestoneAfter(minutes, app)?.let { scheduleMilestoneAt(pkg, app, it) }
+            return
+        }
+        val runnable = Runnable {
+            if (currentFgPkg == pkg && !blockOverlay.isShowing()) {
+                blockOverlay.showMilestone(
+                    "You are using this app for ${formatMinutes(minutes)}. Is it productive or not?",
+                )
+            }
+            nextMilestoneAfter(minutes, app)?.let { scheduleMilestoneAt(pkg, app, it) }
+        }
+        enforcementRunnables.add(runnable)
+        mainHandler.postDelayed(runnable, delayMs)
+    }
+
+    private fun milestoneCandidates(app: EnforcementStore.AppEnforcement): List<Int> {
+        val values = mutableListOf<Int>()
+        if (app.milestoneNudges) values.addAll(listOf(5, 10, 30, 60, 90, 120))
+        if (app.productiveCheck && 10 !in values) values.add(10)
+        return values.sorted()
+    }
+
+    private fun nextMilestoneAfter(minutes: Int, app: EnforcementStore.AppEnforcement): Int? {
+        milestoneCandidates(app).firstOrNull { it > minutes }?.let { return it }
+        return if (app.milestoneNudges) minutes + 30 else null
+    }
+
+    private fun formatMinutes(minutes: Int): String {
+        if (minutes < 60) return "$minutes min"
+        val hours = minutes / 60
+        val rest = minutes % 60
+        return if (rest == 0) "$hours hour" else "$hours hour $rest min"
+    }
+
+    /** True while a reels cooldown is running; shows the cooldown overlay. */
+    private fun reelsCooldownGate(): Boolean {
+        if (!::blockOverlay.isInitialized) return false
+        val until = EnforcementStore.cooldownUntil(this)
+        if (until > System.currentTimeMillis()) {
+            blockOverlay.showCooldown(until)
+            hideBubble()
+            return true
+        }
+        return false
+    }
+
+    /**
+     * Limit bookkeeping after each counted reel: hitting the effective limit
+     * starts a 5-minute cooldown; reels beyond it are borrowed from tomorrow
+     * (capped at half of tomorrow's limit, then cooldown until midnight).
+     */
+    private fun afterReelCounted() {
+        try {
+            val now = System.currentTimeMillis()
+            val count = prefs.getInt(KEY_TODAY_COUNT, 0)
+            val effective = EnforcementStore.reelsEffectiveLimit(this)
+            if (count > effective) {
+                val borrowed = count - effective
+                EnforcementStore.setReelsBorrowedToday(this, borrowed)
+                val cap = EnforcementStore.reelsBorrowCap(this)
+                val midnight = EnforcementStore.midnightTonight()
+                if (borrowed >= cap && EnforcementStore.cooldownUntil(this) < midnight) {
+                    EnforcementStore.setCooldownUntil(this, midnight)
+                    if (::blockOverlay.isInitialized) blockOverlay.showCooldown(midnight)
+                    hideBubble()
+                }
+            } else if (count == effective) {
+                val until = EnforcementStore.cooldownUntil(this)
+                if (until <= now) {
+                    val end = now + REELS_COOLDOWN_MS
+                    EnforcementStore.setCooldownUntil(this, end)
+                    if (::blockOverlay.isInitialized) blockOverlay.showCooldown(end)
+                    hideBubble()
+                }
+            }
+        } catch (_: Exception) {
+            // Enforcement bookkeeping must never break counting.
+        }
+    }
+
     private fun applyScreenState(pkg: String, detection: Screen, allowRetry: Boolean) {
         when (detection) {
-            Screen.SHORT_FORM, Screen.AD_FORM -> confirmLatch(pkg, System.currentTimeMillis())
+            Screen.SHORT_FORM, Screen.AD_FORM -> {
+                if (!reelsCooldownGate()) confirmLatch(pkg, System.currentTimeMillis())
+            }
             Screen.NOT_SHORT_FORM -> registerNegative(pkg, System.currentTimeMillis())
             Screen.UNKNOWN -> {
                 if (allowRetry) {
@@ -1144,6 +1363,7 @@ class OdysseyReelCounterService : AccessibilityService() {
             .apply()
 
         if (bubbleAdded) bubbleView?.text = current.toString()
+        afterReelCounted()
     }
 
     private fun incrementJsonMap(raw: String?, key: String): String {
@@ -1185,6 +1405,10 @@ class OdysseyReelCounterService : AccessibilityService() {
      * all on AND a short-form player is latched on screen.
      */
     private fun refreshBubble() {
+        if (::blockOverlay.isInitialized && blockOverlay.isShowing()) {
+            hideBubble()
+            return
+        }
         val countingEnabled = prefs.getBoolean(KEY_ENABLED, false)
         val bubbleEnabled = prefs.getBoolean(KEY_BUBBLE_ENABLED, false)
         val overlayGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -1277,6 +1501,8 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
         mainHandler.removeCallbacks(retryProbe)
         mainHandler.removeCallbacks(recheckClear)
+        cancelEnforcementRunnables()
+        if (::blockOverlay.isInitialized) blockOverlay.hideAll()
         shortFormLatched = false
         hideBubble()
         flushSession()
