@@ -1,10 +1,11 @@
 {
-  "versionCode": 34,
-  "versionName": "1.5.18",
-  "releaseDate": "2026-12-06",
+  "versionCode": 35,
+  "versionName": "1.5.19",
+  "releaseDate": "2026-12-07",
   "mandatory": false,
   "changelog": [
-    "Multi-card home/search feeds (2+ visible items) no longer increment the reel counter and immediately hide the bubble",
-    "Full-screen 1-item-at-a-time Shorts/Reels swipes continue to count and keep the top-center bubble visible"
+    "Reel counting now verifies you are inside a Shorts/Reels player before counting, so scrolling the home feed no longer adds to today's count",
+    "Reliable swipe detection: each Shorts/Reels swipe counts once, even when the screen tree is briefly unreadable mid-swipe",
+    "The live count bubble only appears over Shorts/Reels, never on home feeds or long-form videos, and hides when the screen turns off"
   ]
 }
