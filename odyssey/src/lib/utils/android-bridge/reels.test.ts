@@ -32,8 +32,8 @@ describe("reels bridge utils", () => {
   });
 
   it("detects unhealthy service", () => {
-    expect(isCountingUnhealthy({ enabled: true, serviceHealthy: false, count: 0, today: "", activeLimit: 25, pendingLimit: -1, byApp: {}, byHour: {} })).toBe(true);
-    expect(isCountingUnhealthy({ enabled: true, serviceHealthy: true, count: 0, today: "", activeLimit: 25, pendingLimit: -1, byApp: {}, byHour: {} })).toBe(false);
+    expect(isCountingUnhealthy({ enabled: true, serviceHealthy: false, fallbackActive: false, count: 0, today: "", activeLimit: 25, pendingLimit: -1, byApp: {}, byHour: {} })).toBe(true);
+    expect(isCountingUnhealthy({ enabled: true, serviceHealthy: true, fallbackActive: false, count: 0, today: "", activeLimit: 25, pendingLimit: -1, byApp: {}, byHour: {} })).toBe(false);
   });
 
   it("aggregates top apps and 24-hour reel bars", () => {

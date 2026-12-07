@@ -61,6 +61,7 @@ class OdysseyReelCounterService : AccessibilityService() {
         private const val KEY_BY_APP = "reels_today_by_app"
         private const val KEY_BY_HOUR = "reels_today_by_hour"
         private const val KEY_BUBBLE_ENABLED = "reels_bubble_enabled"
+        private const val KEY_HIDE_FROM_PAYMENTS = "reels_hide_from_payments"
 
         /** Scroll events closer than this belong to one swipe; a longer gap starts a new one. */
         private const val BURST_GAP_MS = 650L
@@ -113,6 +114,26 @@ class OdysseyReelCounterService : AccessibilityService() {
             PKG_SNAPCHAT,
             PKG_FACEBOOK,
         )
+
+        /**
+         * Payment/banking packages for the opt-in hide toggle (public package
+         * names). The segment check also catches regional pay apps whose
+         * package contains a `pay` segment (PhonePe, Paytm, ...). Only ever
+         * consulted when the user opts in, so a rare false positive merely
+         * disables counting until the user re-enables the service.
+         */
+        private val PAYMENT_PACKAGES = setOf(
+            "com.google.android.apps.wallet",
+            "com.google.android.apps.googlepay",
+            "com.phonepe.app",
+            "net.one97.paytm",
+            "com.samsung.android.spay",
+        )
+
+        private fun isPaymentPackage(pkg: String): Boolean {
+            if (pkg in PAYMENT_PACKAGES) return true
+            return pkg.split('.').any { it.contains("pay", ignoreCase = true) }
+        }
 
         /**
          * Substrings of the view-ID segment that only exist inside a short-form
@@ -346,6 +367,12 @@ class OdysseyReelCounterService : AccessibilityService() {
         maybeResetDateIfStale()
         registerScreenOffReceiver()
         Log.d(TAG, "Reel counter service connected. Enabled=${prefs.getBoolean(KEY_ENABLED, false)}")
+        // Exact tier is live: the fallback tier stands down immediately.
+        try {
+            stopService(Intent(this, OdysseyFallbackReelService::class.java))
+        } catch (_: Exception) {
+            // Already stopped; nothing to clean up.
+        }
         // The service may (re)connect while a player is already on screen.
         val fg = rootInActiveWindow?.packageName?.toString()
         if (fg != null && fg in TRACKED_PACKAGES) {
@@ -401,6 +428,17 @@ class OdysseyReelCounterService : AccessibilityService() {
             // Status bar, keyboard, system dialogs: hide the bubble but keep the
             // short-form latch so returning to the player restores it.
             hideBubble()
+            return
+        }
+
+        if (prefs.getBoolean(KEY_HIDE_FROM_PAYMENTS, false) && isPaymentPackage(pkg)) {
+            // Opt-in: leave the enabled-services list while a payment app is
+            // foreground so it stops showing accessibility security warnings.
+            // The counting preference stays on; re-enabling in Android
+            // Settings resumes counting immediately.
+            Log.d(TAG, "payment app foreground ($pkg); disabling self")
+            clearLatch("payment app")
+            disableSelf()
             return
         }
 

@@ -17,6 +17,8 @@ export interface ReelStatus {
   enabled: boolean;
   /** Accessibility service is listed as enabled in system settings. */
   serviceHealthy: boolean;
+  /** Fallback tier (usage-stats + audio) is actively counting without Accessibility. */
+  fallbackActive: boolean;
   /** Today's heuristic reel count. 0 is genuine zero, null means unavailable. */
   count: number | null;
   /** Local date string, YYYY-MM-DD. Empty when bridge absent. */
@@ -34,6 +36,7 @@ export interface ReelStatus {
 const DEFAULT_STATUS: ReelStatus = {
   enabled: false,
   serviceHealthy: false,
+  fallbackActive: false,
   count: null,
   today: "",
   activeLimit: 25,
@@ -66,6 +69,7 @@ export function parseReelStatus(raw: string | null | undefined): ReelStatus {
   return {
     enabled: p.enabled === true,
     serviceHealthy: p.serviceHealthy === true,
+    fallbackActive: p.fallbackActive === true,
     count:
       typeof p.count === "number" && Number.isFinite(p.count) && p.count >= 0
         ? Math.floor(p.count)
@@ -141,6 +145,16 @@ export function disableReelBubble(): void {
 /** P8F-8: read bubble opt-in state. */
 export function isReelBubbleEnabled(): boolean {
   return callNative<boolean>("isReelBubbleEnabled") === true;
+}
+
+/** Opt-in: when on, the service disables itself in payment apps (re-enable in Android Settings afterwards). */
+export function setHideFromPaymentsEnabled(enabled: boolean): void {
+  callNative<boolean>("setHideFromPaymentsEnabled", enabled);
+}
+
+/** Opt-in hide-from-payments state. */
+export function isHideFromPaymentsEnabled(): boolean {
+  return callNative<boolean>("isHideFromPaymentsEnabled") === true;
 }
 
 /** Open Android Accessibility settings so the user can enable the service. */

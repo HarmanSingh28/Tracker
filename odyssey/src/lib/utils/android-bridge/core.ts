@@ -81,6 +81,10 @@ export interface OdysseyBridge {
   disableReelBubble?: () => boolean;
   /** P8F-8: read bubble opt-in state. */
   isReelBubbleEnabled?: () => boolean;
+  /** Opt-in: disable the Accessibility service while payment apps are foreground. */
+  setHideFromPaymentsEnabled?: (enabled: boolean) => boolean;
+  /** Opt-in hide-from-payments state. */
+  isHideFromPaymentsEnabled?: () => boolean;
   /** Reset today's reel count and splits to zero. */
   resetReelCountToday?: () => boolean;
   [key: string]: unknown;

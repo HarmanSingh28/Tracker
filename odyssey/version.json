@@ -1,10 +1,11 @@
 {
-  "versionCode": 38,
-  "versionName": "1.5.22",
+  "versionCode": 40,
+  "versionName": "1.5.24",
   "releaseDate": "2026-12-07",
   "mandatory": false,
   "changelog": [
-    "Faster reel counting: Shorts and Reels now register in about half a second, so fast scrolling counts each one",
-    "Slow or paused swipes still count correctly, settle-backs never recount, and ads remain excluded"
+    "Reel counting now keeps working even with Accessibility off: Odyssey estimates Shorts and Reels from watch activity in those apps, and switches back to exact counting automatically when Accessibility is on",
+    "Optional 'Hide from payment apps' keeps payment apps from showing security warnings while counting continues in estimate mode",
+    "Ads still excluded; slow settle-backs still never recount"
   ]
 }

@@ -614,6 +614,9 @@ class OdysseyWallpaperBridge(
                     .putString("reels_today_by_hour", "{}")
             }
             editor.putBoolean("reels_counting_enabled", true).apply()
+            // Fallback tier: starts counting now; stands down by itself if the
+            // Accessibility service is (or becomes) enabled.
+            OdysseyFallbackReelService.start(context)
             true
         } catch (e: Exception) {
             Log.e("OdysseyBridge", "enableReelCounting failed: ${e.message}")
@@ -651,11 +654,30 @@ class OdysseyWallpaperBridge(
         return prefs.getBoolean("reels_bubble_enabled", false)
     }
 
+    /** Opt-in: service disables itself while payment apps are foreground. */
+    @JavascriptInterface
+    fun setHideFromPaymentsEnabled(enabled: Boolean): Boolean {
+        return try {
+            prefs.edit().putBoolean("reels_hide_from_payments", enabled).apply()
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "setHideFromPaymentsEnabled failed: ${e.message}")
+            false
+        }
+    }
+
+    /** Opt-in hide-from-payments state. */
+    @JavascriptInterface
+    fun isHideFromPaymentsEnabled(): Boolean {
+        return prefs.getBoolean("reels_hide_from_payments", false)
+    }
+
     /** BP-1: disable the opt-in reel counter. Count is preserved so the user can see the final figure. */
     @JavascriptInterface
     fun disableReelCounting(): Boolean {
         return try {
             prefs.edit().putBoolean("reels_counting_enabled", false).apply()
+            OdysseyFallbackReelService.stop(context)
             true
         } catch (e: Exception) {
             Log.e("OdysseyBridge", "disableReelCounting failed: ${e.message}")
@@ -705,6 +727,7 @@ class OdysseyWallpaperBridge(
             JSONObject()
                 .put("enabled", enabled)
                 .put("serviceHealthy", serviceEnabled)
+                .put("fallbackActive", OdysseyFallbackReelService.isRunning)
                 .put("count", count)
                 .put("today", today)
                 .put("activeLimit", activeLimit)

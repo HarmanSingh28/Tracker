@@ -740,9 +740,13 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-07 — Fallback tier + hide-from-payments (BP-1, P8F-8)
+>
+> Hide-from-payments (opt-in): service `disableSelf()`s in payment/banking packages; verified in emulator with a fake pay app (enabled-list emptied). Fallback tier (`OdysseyFallbackReelService`, specialUse FGS): while Accessibility is off, estimates reels from UsageStats sessions + new audio player-ids (`piid`, muted included); stands down when Accessibility enables; bubble shown in-tier. `MODIFY_AUDIO_SETTINGS` added; status gains `fallbackActive`. APK 1.5.24/40. Fallback tier not device-tested (emulator on request only now).
+
 > ### 2026-12-07 — Settle quiet halved to 500 ms (BP-1)
 >
-> Owner: fast Shorts swipes were skipped at the 1.1 s settle quiet; BrainPal registers them. `SETTLE_QUIET_MS` 1100→500 in `OdysseyReelCounterService.kt`. Verified in emulator: rapid swipes counted once per landed Short, settle-backs still suppressed. APK 1.5.22 / code 38, update message in `version.json`. Context budget tight (29.8K/30K) — compress older §9 entries next session.
+> Owner: fast swipes skipped at 1.1 s settle quiet. `SETTLE_QUIET_MS` 1100→500. Verified in emulator. APK 1.5.22/38.
 
 > ### 2026-12-07 — Reel counter settle-fingerprint counting for real phones (BP-1, P8F-8)
 >
@@ -1418,7 +1422,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-07 (APK v1.5.22 / code 38 release):** Settle quiet halved 1100→500 ms so fast Shorts/Reels swipes register each landed Short (owner-reported skip at 1.1 s). Fingerprint counting, bubble and ad logic unchanged. Bumped `version.json` to `1.5.22` (code 38) with matching update message; APK copied to `public/downloads/odyssey-latest.apk` + Downloads (aapt-confirmed 38 / 1.5.22).
-- **HEAD:** `1.5.22` / code `38` committed locally; owner pushes. `npm run verify` green. Emulator stopped after verification.
+- **2026-12-07 (APK v1.5.24 / code 40 release):** Added BrainPal-style fallback tier (UsageStats + audio player-ids estimate while Accessibility is off, auto stand-down when on) and opt-in hide-from-payments auto-disable. `version.json` 1.5.24/40 with update message; APK in `public/downloads/` + Downloads.
+- **HEAD:** `1.5.24` / code `40` committed locally; owner pushes. `npm run verify` green. Emulator not used (on-request rule).
 - **Servers:** no dev server running; port 3000 untouched. No emulator running.
-- **Next feature:** none started — owner phone feedback on 1.5.22 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **Next feature:** none started — owner phone feedback on 1.5.24 first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
