@@ -24,7 +24,6 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import kotlin.math.abs
 
 /**
  * BP-1: opt-in short-form reel scroll counter.
@@ -42,10 +41,11 @@ import kotlin.math.abs
  *
  * Counting: one increment per short per continuous session. Where scroll events
  * carry the visible page index (`toIndex`), a page already counted is never
- * counted again. Where they do not (YouTube reports -1), the swipe's net
- * `scrollDeltaY` is accumulated and counted once at settle only when it clears
- * a page-turn threshold — a too-short swipe that settles back nets ≈ 0.
- * Events within [BURST_GAP_MS] are one swipe burst.
+ * counted again. Where they do not (YouTube reports -1), counting happens at
+ * settle: a structural fingerprint of the settled page (view IDs, classes and
+ * geometry — never text) must differ from every short counted this session.
+ * A too-short swipe settles back onto the same page, so its fingerprint is
+ * already counted and nothing increments.
  *
  * P8F-8: keeps the live-count bubble visible full-time while in a short-form
  * player, and hides it immediately when switching to long-form or another app.
@@ -85,6 +85,18 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         /** Cap on remembered counted pages per session. */
         private const val MAX_COUNTED_PAGES = 1000
+
+        /** Quiet time after the last scroll event before a page is fingerprinted. */
+        private const val SETTLE_QUIET_MS = 1100L
+
+        /** Debounce for the burst fallback when no page fingerprint is available. */
+        private const val FALLBACK_FLOOR_MS = 1200L
+
+        /** Cap on remembered page fingerprints per session. */
+        private const val MAX_COUNTED_FINGERPRINTS = 500
+
+        /** Node budget for one page fingerprint. */
+        private const val FINGERPRINT_NODE_LIMIT = 3000
 
         private const val PKG_TIKTOK_1 = "com.zhiliaoapp.musically"
         private const val PKG_TIKTOK_2 = "com.ss.android.ugc.trill"
@@ -157,6 +169,18 @@ class OdysseyReelCounterService : AccessibilityService() {
                 "com.instagram.android:id/clips_video_container",
                 "com.instagram.android:id/clips_viewer_root",
                 "com.instagram.android:id/clips_media_component",
+            ),
+        )
+
+        /**
+         * Whole-player roots whose subtree includes the title/channel/like
+         * overlay alongside the page content. Fingerprinting only the page
+         * content is identical for every short, so identity comes from here.
+         */
+        private val FRAGMENT_SEGMENTS: Map<String, Array<String>> = mapOf(
+            PKG_YOUTUBE to arrayOf(
+                "reel_watch_fragment_root",
+                "reel_player_overlay_root",
             ),
         )
 
@@ -301,10 +325,11 @@ class OdysseyReelCounterService : AccessibilityService() {
     private val countedPages = LinkedHashSet<Int>()
     private var countedPagePkg: String? = null
 
-    /** Net scrollDeltaY of the swipe burst still settling (index-less pagers). */
-    private var pendingDelta = 0
-    private var pendingBurst = false
-    private val finalizeBurst = Runnable { finalizePendingBurst() }
+    /** Page fingerprints counted this session, for settle-time identity (index-less pagers). */
+    private val countedFingerprints = LinkedHashSet<Int>()
+    private var pendingSettlePkg: String? = null
+    private var settleRetried = false
+    private val settleCheck = Runnable { evaluateSettle() }
 
     private val screenOffReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -481,10 +506,10 @@ class OdysseyReelCounterService : AccessibilityService() {
             Screen.SHORT_FORM -> {
                 maybeResetDateIfStale()
                 confirmLatch(pkg, now)
-                if (to >= 0) {
-                    considerCount(pkg, from, to, now)
-                } else {
-                    accumulateScroll(dy, now)
+                when {
+                    to >= 0 -> considerCount(pkg, from, to, now)
+                    pkg == PKG_TIKTOK_1 || pkg == PKG_TIKTOK_2 -> considerCount(pkg, from, to, now)
+                    else -> scheduleSettleCheck(pkg)
                 }
             }
             Screen.AD_FORM -> {
@@ -776,7 +801,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         latchedPkg = null
         latchedAt = 0L
         negativeStreak = 0
-        if (pendingBurst) finalizePendingBurst()
         flushSession()
         refreshBubble()
     }
@@ -821,46 +845,222 @@ class OdysseyReelCounterService : AccessibilityService() {
     }
 
     /**
-     * Index-less pagers (YouTube reports -1): accumulate the swipe's net
-     * scrollDeltaY. A drag that settles back onto the same short nets ≈ 0
-     * (drag out, snap back); a real page turn keeps a large net delta.
+     * Index-less pagers (YouTube reports -1): count at settle by page identity.
+     * A structural fingerprint of the settled player page (view-ID segments,
+     * classes, geometry — never node text) identifies the short, so a swipe
+     * that settles back onto the same short recounts nothing and a revisit
+     * within the session is recognised too.
      */
-    private fun accumulateScroll(dy: Int, now: Long) {
-        if (pendingBurst && now - lastScrollAt >= BURST_GAP_MS) {
-            finalizePendingBurst()
-        }
-        pendingBurst = true
-        pendingDelta += dy
-        lastScrollAt = now
-        mainHandler.removeCallbacks(finalizeBurst)
-        mainHandler.postDelayed(finalizeBurst, BURST_GAP_MS + 50L)
-        Log.d(TAG, "accum dy=$dy total=$pendingDelta")
+    private fun scheduleSettleCheck(pkg: String) {
+        pendingSettlePkg = pkg
+        settleRetried = false
+        mainHandler.removeCallbacks(settleCheck)
+        mainHandler.postDelayed(settleCheck, SETTLE_QUIET_MS)
     }
 
-    private fun finalizePendingBurst() {
-        mainHandler.removeCallbacks(finalizeBurst)
-        if (!pendingBurst) return
-        pendingBurst = false
-        val total = pendingDelta
-        pendingDelta = 0
-        val threshold = (resources.displayMetrics.heightPixels * 0.20f).toInt().coerceAtLeast(300)
-        if (abs(total) < threshold) {
-            Log.d(TAG, "burst discarded total=$total thr=$threshold")
+    private fun evaluateSettle() {
+        val pkg = pendingSettlePkg ?: return
+        if (!prefs.getBoolean(KEY_ENABLED, false) || pkg !in TRACKED_PACKAGES) return
+        val now = System.currentTimeMillis()
+        val fingerprint = pageFingerprint(pkg)
+        if (fingerprint == null) {
+            // Tree still transitioning; one retry, then fall back to burst counting.
+            if (!settleRetried) {
+                settleRetried = true
+                mainHandler.postDelayed(settleCheck, 600L)
+            } else {
+                settleRetried = false
+                pendingSettlePkg = null
+                fallbackBurstCount(pkg, now)
+            }
             return
         }
-        val pkg = latchedPkg ?: return
-        val now = System.currentTimeMillis()
-        if (lastCountedAt > 0L && now - lastCountedAt < MIN_COUNT_GAP_MS) {
-            Log.d(TAG, "burst suppressed(floor) total=$total thr=$threshold")
+        settleRetried = false
+        pendingSettlePkg = null
+        if (countedFingerprints.contains(fingerprint)) {
+            Log.d(TAG, "settle suppressed(same-page) pkg=$pkg fp=$fingerprint")
             return
         }
         if (isAdOnScreen(pkg)) {
-            Log.d(TAG, "burst suppressed(ad) total=$total thr=$threshold")
+            addCountedFingerprint(fingerprint)
+            Log.d(TAG, "settle suppressed(ad) pkg=$pkg fp=$fingerprint")
+            return
+        }
+        if (lastCountedAt > 0L && now - lastCountedAt < MIN_COUNT_GAP_MS) {
+            // Another short turned inside the floor window: re-check shortly
+            // rather than dropping this page entirely.
+            pendingSettlePkg = pkg
+            mainHandler.postDelayed(settleCheck, MIN_COUNT_GAP_MS)
+            Log.d(TAG, "settle deferred(floor) pkg=$pkg fp=$fingerprint")
+            return
+        }
+        addCountedFingerprint(fingerprint)
+        lastCountedAt = now
+        lastScrollAt = now
+        incrementCount(pkg)
+        Log.d(TAG, "settle counted pkg=$pkg fp=$fingerprint")
+    }
+
+    private fun fallbackBurstCount(pkg: String, now: Long) {
+        if (lastCountedAt > 0L && now - lastCountedAt < FALLBACK_FLOOR_MS) return
+        if (isAdOnScreen(pkg)) {
+            Log.d(TAG, "fallback suppressed(ad) pkg=$pkg")
             return
         }
         lastCountedAt = now
         incrementCount(pkg)
-        Log.d(TAG, "burst counted total=$total thr=$threshold")
+        Log.d(TAG, "fallback counted pkg=$pkg")
+    }
+
+    private fun addCountedFingerprint(fingerprint: Int) {
+        countedFingerprints.add(fingerprint)
+        while (countedFingerprints.size > MAX_COUNTED_FINGERPRINTS) {
+            val eldest = countedFingerprints.iterator()
+            if (!eldest.hasNext()) break
+            eldest.next()
+            eldest.remove()
+        }
+    }
+
+    /**
+     * Rolling hash over (segment, class, bounds) of the visible player page.
+     * Playback-varying subtrees (captions, progress, paused overlays) are
+     * skipped so the same short fingerprints identically on every settle.
+     */
+    private fun pageFingerprint(pkg: String): Int? {
+        val markers = markersFor(pkg)
+        val fragmentSegments = FRAGMENT_SEGMENTS[pkg]
+        for (root in windowRoots()) {
+            if (fragmentSegments != null) {
+                val fragment = findBySegment(root, fragmentSegments)
+                if (fragment != null) return fingerprintOf(fragment)
+            }
+            val container = findPlayerContainer(root, markers) ?: continue
+            val page = visiblePageChild(container) ?: container
+            return fingerprintOf(page)
+        }
+        return null
+    }
+
+    private fun findBySegment(
+        root: AccessibilityNodeInfo,
+        segments: Array<String>,
+    ): AccessibilityNodeInfo? {
+        var visited = 0
+        val queue = ArrayDeque<AccessibilityNodeInfo>()
+        queue.addLast(root)
+        while (queue.isNotEmpty() && visited < PROBE_NODE_LIMIT) {
+            val node = queue.removeFirst()
+            visited++
+            try {
+                val id = node.viewIdResourceName
+                if (id != null && segmentOf(id) in segments) return node
+                for (i in 0 until node.childCount) {
+                    node.getChild(i)?.let { queue.addLast(it) }
+                }
+            } catch (_: Exception) {
+                break
+            }
+        }
+        return null
+    }
+
+    private fun findPlayerContainer(
+        root: AccessibilityNodeInfo,
+        markers: Array<String>,
+    ): AccessibilityNodeInfo? {
+        var visited = 0
+        val queue = ArrayDeque<AccessibilityNodeInfo>()
+        queue.addLast(root)
+        while (queue.isNotEmpty() && visited < PROBE_NODE_LIMIT) {
+            val node = queue.removeFirst()
+            visited++
+            try {
+                val id = node.viewIdResourceName
+                if (id != null) {
+                    val segment = segmentOf(id)
+                    if (markers.any { segment.contains(it, ignoreCase = true) } &&
+                        nodeCenterOnScreen(node)
+                    ) {
+                        return node
+                    }
+                }
+                for (i in 0 until node.childCount) {
+                    node.getChild(i)?.let { queue.addLast(it) }
+                }
+            } catch (_: Exception) {
+                break
+            }
+        }
+        return null
+    }
+
+    /** For pagers, the visible page child; for single-page containers, the container itself. */
+    private fun visiblePageChild(container: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+        var best: AccessibilityNodeInfo? = null
+        var bestArea = -1L
+        val rect = Rect()
+        for (i in 0 until container.childCount) {
+            val child = container.getChild(i) ?: continue
+            try {
+                child.getBoundsInScreen(rect)
+            } catch (_: Exception) {
+                continue
+            }
+            if (rect.isEmpty || !nodeCenterOnScreen(child)) continue
+            val area = rect.width().toLong() * rect.height().toLong()
+            if (area > bestArea) {
+                bestArea = area
+                best = child
+            }
+        }
+        return best
+    }
+
+    private fun fingerprintOf(page: AccessibilityNodeInfo): Int {
+        var hash = 1
+        var visited = 0
+        val queue = ArrayDeque<AccessibilityNodeInfo>()
+        queue.addLast(page)
+        val rect = Rect()
+        while (queue.isNotEmpty() && visited < FINGERPRINT_NODE_LIMIT) {
+            val node = queue.removeFirst()
+            visited++
+            try {
+                val segment = node.viewIdResourceName?.let { segmentOf(it) } ?: ""
+                if (isFingerprintExcluded(segment)) {
+                    continue // captions/progress/paused state change during playback
+                }
+                val simpleClass = node.className?.toString()?.substringAfterLast('.') ?: ""
+                try {
+                    node.getBoundsInScreen(rect)
+                } catch (_: Exception) {
+                    rect.setEmpty()
+                }
+                hash = 31 * hash + segment.hashCode()
+                hash = 31 * hash + simpleClass.hashCode()
+                hash = 31 * hash + rect.left
+                hash = 31 * hash + rect.top
+                hash = 31 * hash + rect.right
+                hash = 31 * hash + rect.bottom
+                hash = 31 * hash + node.childCount
+                for (i in 0 until node.childCount) {
+                    node.getChild(i)?.let { queue.addLast(it) }
+                }
+            } catch (_: Exception) {
+                break
+            }
+        }
+        return hash
+    }
+
+    private fun isFingerprintExcluded(segment: String): Boolean {
+        return segment.contains("subtitle", ignoreCase = true) ||
+            segment.contains("caption", ignoreCase = true) ||
+            segment.contains("engagement", ignoreCase = true) ||
+            segment.contains("paused", ignoreCase = true) ||
+            segment.contains("time_bar", ignoreCase = true) ||
+            segment.contains("progress_bar", ignoreCase = true)
     }
 
     private fun markPageSeen(pkg: String, to: Int) {
@@ -886,9 +1086,10 @@ class OdysseyReelCounterService : AccessibilityService() {
         lastCountedAt = 0L
         countedPages.clear()
         countedPagePkg = null
-        pendingDelta = 0
-        pendingBurst = false
-        mainHandler.removeCallbacks(finalizeBurst)
+        countedFingerprints.clear()
+        pendingSettlePkg = null
+        settleRetried = false
+        mainHandler.removeCallbacks(settleCheck)
     }
 
     private fun incrementCount(pkg: String) {
