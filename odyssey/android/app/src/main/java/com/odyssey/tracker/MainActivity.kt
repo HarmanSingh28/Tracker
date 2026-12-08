@@ -334,9 +334,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Payment-hide: bring the exact tier back now that the user is here.
+        // Payment-hide: bring the exact tier back now that the user is here,
+        // and let the watcher verify the bind (recovery path if it fails).
         if (getSharedPreferences("odyssey_prefs", MODE_PRIVATE).getBoolean("payment_hidden", false)) {
             EnforcementStore.setServiceComponentEnabled(this, true)
+            OdysseyFallbackReelService.start(this)
         }
         webView.onResume()
         // Resume the WebView's shared timers too — onPause() below suspends

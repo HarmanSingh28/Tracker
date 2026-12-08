@@ -149,11 +149,48 @@ object EnforcementStore {
     fun hideMasterOn(context: Context): Boolean =
         prefsOf(context).getBoolean(KEY_HIDE_MASTER, true)
 
+    /**
+     * Should the Accessibility component be hidden while [pkg] is foreground?
+     * An explicit per-app Manage toggle wins; otherwise any payment-like
+     * package hides by default (master toggle ON). This matters because a
+     * synced settings map that does not mention BHIM yet must not leave our
+     * service visible to it.
+     */
     fun isHideTarget(context: Context, settings: Settings, pkg: String): Boolean {
         if (!hideMasterOn(context)) return false
-        if (settings.present) return settings.apps[pkg]?.hideFromPayments == true
+        settings.apps[pkg]?.let { return it.hideFromPayments }
         return isPaymentLike(pkg)
     }
+
+    /**
+     * Launchpad surfaces: moments just before another app starts — home
+     * launchers, Recents/shade (system UI), and intent choosers. The exact
+     * tier pre-disables itself on these so a payment app tapped next finds
+     * no enabled Accessibility service at its startup check.
+     */
+    private val LAUNCHPAD_PACKAGES = setOf(
+        "com.android.systemui",
+        "com.android.intentresolver",
+        "com.google.android.intentresolver",
+        "com.samsung.android.intentresolver",
+        "com.android.launcher3",
+        "com.google.android.apps.nexuslauncher",
+        "com.google.android.apps.pixel.launcher",
+        "com.sec.android.app.launcher",
+        "com.mi.android.launcher",
+        "com.miui.home",
+        "com.oppo.launcher",
+        "com.coloros.launcher",
+        "com.vivo.launcher",
+        "com.bbk.launcher2",
+        "com.huawei.android.launcher",
+        "com.oneplus.launcher",
+        "com.motorola.launcher3",
+        "com.zte.launcher",
+        "com.sonymobile.home",
+    )
+
+    fun isLaunchpadPackage(pkg: String): Boolean = pkg in LAUNCHPAD_PACKAGES
 
     private const val KEY_PAYMENT_HIDDEN = "payment_hidden"
 

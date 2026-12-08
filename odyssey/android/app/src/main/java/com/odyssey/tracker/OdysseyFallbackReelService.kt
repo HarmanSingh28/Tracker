@@ -26,6 +26,7 @@ import android.view.Gravity
 import android.view.WindowManager
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -55,6 +56,12 @@ class OdysseyFallbackReelService : Service() {
         private const val KEY_BY_APP = "reels_today_by_app"
         private const val KEY_BY_HOUR = "reels_today_by_hour"
         private const val KEY_BUBBLE_ENABLED = "reels_bubble_enabled"
+        private const val KEY_PENDING_ENABLE_AT = "a11y_pending_enable_at"
+        private const val KEY_ENABLE_STAGE = "a11y_enable_stage"
+        private const val KEY_RECOVERY_NOTIF_AT = "a11y_recovery_notif_at"
+        private const val RECOVERY_CHANNEL_ID = "a11y_recovery"
+        private const val RECOVERY_NOTIF_ID = 4102
+        private const val BIND_TIMEOUT_MS = 6000L
 
         private val TRACKED_PACKAGES = setOf(
             "com.zhiliaoapp.musically",
@@ -164,6 +171,14 @@ class OdysseyFallbackReelService : Service() {
                     suspended = false
                     Log.d(TAG, "Screen on — resuming")
                     refreshFallbackBubble()
+                    mainHandler.removeCallbacks(tickRunnable)
+                    mainHandler.post(tickRunnable)
+                }
+                Intent.ACTION_USER_PRESENT -> {
+                    // Unlock: tick immediately so the desired Accessibility
+                    // state (off for payment/launchpad, on otherwise) applies
+                    // before the unlocked app's first check wherever possible.
+                    suspended = false
                     mainHandler.removeCallbacks(tickRunnable)
                     mainHandler.post(tickRunnable)
                 }
@@ -281,6 +296,7 @@ class OdysseyFallbackReelService : Service() {
             val filter = IntentFilter().apply {
                 addAction(Intent.ACTION_SCREEN_ON)
                 addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_USER_PRESENT)
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(screenReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
@@ -296,6 +312,99 @@ class OdysseyFallbackReelService : Service() {
 
     // No audio callback: exact-tier counting only.
 
+    // --- Verified turn-on loop -------------------------------------------------
+    // Enabling the component does not guarantee the system binds the service
+    // (OEM secure-entry cleanup, stuck "crashed" markers). Every enable is
+    // therefore verified: bound within BIND_TIMEOUT_MS clears the pending
+    // state; otherwise we re-toggle once, then surface a rate-limited
+    // recovery notification instead of failing silently.
+
+    private fun markPendingEnable() {
+        if (prefs.getLong(KEY_PENDING_ENABLE_AT, 0L) <= 0L) {
+            prefs.edit().putLong(KEY_PENDING_ENABLE_AT, System.currentTimeMillis()).apply()
+        }
+    }
+
+    private fun clearPendingEnable() {
+        if (prefs.getLong(KEY_PENDING_ENABLE_AT, 0L) > 0L ||
+            prefs.getInt(KEY_ENABLE_STAGE, 0) != 0
+        ) {
+            prefs.edit().remove(KEY_PENDING_ENABLE_AT).putInt(KEY_ENABLE_STAGE, 0).apply()
+        }
+    }
+
+    private fun checkPendingEnable() {
+        val pendingAt = prefs.getLong(KEY_PENDING_ENABLE_AT, 0L)
+        if (pendingAt <= 0L) return
+        val now = System.currentTimeMillis()
+        val stage = prefs.getInt(KEY_ENABLE_STAGE, 0)
+        if (odysseyAccessibilityBound && stage != 1) {
+            Log.d(TAG, "accessibility bound — turn-on verified")
+            clearPendingEnable()
+            return
+        }
+        when {
+            stage == 1 && now >= pendingAt -> {
+                Log.d(TAG, "re-enabling accessibility component (retry)")
+                EnforcementStore.setServiceComponentEnabled(this, true)
+                prefs.edit()
+                    .putLong(KEY_PENDING_ENABLE_AT, now)
+                    .putInt(KEY_ENABLE_STAGE, 2)
+                    .apply()
+            }
+            stage == 2 && now - pendingAt >= BIND_TIMEOUT_MS -> {
+                notifyAccessibilityRecoveryIfDue()
+                prefs.edit().putLong(KEY_PENDING_ENABLE_AT, now).apply()
+            }
+            stage == 0 && now - pendingAt >= BIND_TIMEOUT_MS -> {
+                Log.d(TAG, "accessibility did not bind in ${BIND_TIMEOUT_MS}ms; re-toggling component")
+                EnforcementStore.setServiceComponentEnabled(this, false)
+                prefs.edit()
+                    .putLong(KEY_PENDING_ENABLE_AT, now + 800L)
+                    .putInt(KEY_ENABLE_STAGE, 1)
+                    .apply()
+            }
+        }
+    }
+
+    private fun notifyAccessibilityRecoveryIfDue() {
+        val now = System.currentTimeMillis()
+        if (now - prefs.getLong(KEY_RECOVERY_NOTIF_AT, 0L) < 3600_000L) return
+        prefs.edit().putLong(KEY_RECOVERY_NOTIF_AT, now).apply()
+        try {
+            val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+                ?: return
+            if (manager.getNotificationChannel(RECOVERY_CHANNEL_ID) == null) {
+                manager.createNotificationChannel(
+                    NotificationChannel(
+                        RECOVERY_CHANNEL_ID,
+                        "Accessibility needed",
+                        NotificationManager.IMPORTANCE_DEFAULT,
+                    ).apply { description = "Shows when Odyssey's Accessibility service needs re-enabling" },
+                )
+            }
+            val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            val pi = PendingIntent.getActivity(
+                this, 4103, intent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+            val notification = NotificationCompat.Builder(this, RECOVERY_CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_menu_view)
+                .setContentTitle("Odyssey Accessibility is off")
+                .setContentText("Tap to open settings and turn Odyssey on")
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .build()
+            NotificationManagerCompat.from(this).notify(RECOVERY_NOTIF_ID, notification)
+            Log.d(TAG, "accessibility recovery notification posted")
+        } catch (e: Exception) {
+            Log.w(TAG, "recovery notification failed: ${e.message}")
+        }
+    }
+
     private fun tick() {
         if (destroyed) return
         try {
@@ -306,6 +415,7 @@ class OdysseyFallbackReelService : Service() {
             }
             if (odysseyAccessibilityBound && !EnforcementStore.isPaymentHidden(this)) {
                 Log.d(TAG, "Accessibility tier active — fallback standing down")
+                clearPendingEnable()
                 stopSelf()
                 return
             }
@@ -314,18 +424,37 @@ class OdysseyFallbackReelService : Service() {
                 stopSelf()
                 return
             }
+            checkPendingEnable()
             if (!suspended) {
                 maybeResetDateIfStale()
                 val fg = refreshForegroundPackage()
                 var restoredNow = false
-                if (fg != null && EnforcementStore.isPaymentHidden(this)) {
+                var desiredOff = false
+                if (fg != null) {
+                    // Desired-state gatekeeper (owner design): Accessibility stays
+                    // OFF while a payment app or a launchpad surface (launcher,
+                    // Recents/shade, intent chooser) is in front, and turns back
+                    // ON automatically for any other foreground app. The exact
+                    // tier mirrors this instantly when bound; this watcher is
+                    // the turn-back-on path while it is unbound.
                     val settingsNow = EnforcementStore.load(this)
-                    if (!EnforcementStore.isHideTarget(this, settingsNow, fg)) {
-                        // Payment app left (or never was one): bring the exact tier
-                        // back right away instead of waiting for Odyssey to open.
-                        Log.d(TAG, "non-payment foreground ($fg); restoring accessibility component")
+                    desiredOff = EnforcementStore.isLaunchpadPackage(fg) ||
+                        EnforcementStore.isHideTarget(this, settingsNow, fg)
+                    val hiddenByUs = EnforcementStore.isPaymentHidden(this)
+                    if (desiredOff && !hiddenByUs) {
+                        Log.d(TAG, "foreground ($fg) wants accessibility off; hiding component")
+                        EnforcementStore.setServiceComponentEnabled(this, false)
+                        clearPendingEnable()
+                    } else if (!desiredOff && hiddenByUs) {
+                        Log.d(TAG, "foreground ($fg) wants accessibility on; restoring component")
                         EnforcementStore.setServiceComponentEnabled(this, true)
+                        markPendingEnable()
                         restoredNow = true
+                    } else if (!desiredOff && !odysseyAccessibilityBound) {
+                        // Component already enabled (e.g. by MainActivity) but not
+                        // bound yet: start the verification window so a failed
+                        // turn-on escalates instead of failing silently.
+                        markPendingEnable()
                     }
                 }
                 val tracked = fg?.takeIf { it in TRACKED_PACKAGES }
@@ -366,7 +495,8 @@ class OdysseyFallbackReelService : Service() {
             val recentlyHidden = hidden && paymentHiddenSince > 0L &&
                 System.currentTimeMillis() - paymentHiddenSince < 10 * 60 * 1000L
             val fgApp = lastFgPkg?.let { EnforcementStore.load(this).apps[it] }
-            val fast = !suspended && (recentlyHidden ||
+            val pendingEnable = prefs.getLong(KEY_PENDING_ENABLE_AT, 0L) > 0L
+            val fast = !suspended && (recentlyHidden || pendingEnable ||
                 EnforcementStore.focusActive(this) ||
                 (fgApp != null && fgApp.category != "Useful"))
             mainHandler.postDelayed(tickRunnable, if (fast) 1000L else TICK_MS)

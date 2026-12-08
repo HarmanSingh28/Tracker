@@ -1,9 +1,10 @@
 {
-  "versionCode": 48,
-  "versionName": "1.5.32",
+  "versionCode": 49,
+  "versionName": "1.5.33",
   "releaseDate": "2026-12-08",
   "mandatory": false,
   "changelog": [
-    "Daily reel count can no longer be reset manually — it clears on its own when the day changes"
+    "Payment apps like BHIM no longer flash a security warning: Odyssey accessibility now switches itself off before a payment app or your home screen opens, and back on automatically afterwards",
+    "The live bubble no longer appears on YouTube's home feed — it shows only inside Shorts and Reels"
   ]
 }

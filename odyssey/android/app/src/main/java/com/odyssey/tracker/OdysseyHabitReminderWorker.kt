@@ -167,6 +167,13 @@ class OdysseyHabitReminderWorker : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             armHabitReminders(context)
+            // Gatekeeper: after reboot the watcher must be the one to set the
+            // Accessibility component's initial state (off for payment/
+            // launchpad foreground, on otherwise) before any app checks it.
+            val prefs = context.getSharedPreferences("odyssey_prefs", Context.MODE_PRIVATE)
+            if (prefs.getBoolean("reels_counting_enabled", false)) {
+                OdysseyFallbackReelService.start(context)
+            }
             return
         }
 

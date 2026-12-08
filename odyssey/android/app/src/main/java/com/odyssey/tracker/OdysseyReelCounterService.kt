@@ -66,6 +66,8 @@ class OdysseyReelCounterService : AccessibilityService() {
         private const val KEY_BY_HOUR = "reels_today_by_hour"
         private const val KEY_BUBBLE_ENABLED = "reels_bubble_enabled"
         private const val KEY_HIDE_FROM_PAYMENTS = "reels_hide_from_payments"
+        private const val KEY_COUNTED_FPS = "reels_counted_fps"
+        private const val KEY_HEARTBEAT = "a11y_heartbeat_at"
 
         /** Scroll events closer than this belong to one swipe; a longer gap starts a new one. */
         private const val BURST_GAP_MS = 650L
@@ -247,6 +249,26 @@ class OdysseyReelCounterService : AccessibilityService() {
         )
 
         /**
+         * Segments of the exact player containers above. Event-source evidence
+         * for YouTube/Instagram must match by equality: substring matching
+         * also hits the home feed's Shorts shelf (`reel_shelf_recycler`) and
+         * latches the bubble on the home feed.
+         */
+        private val EXACT_SHORT_SEGMENTS = setOf(
+            "reel_recycler",
+            "reel_watch_player",
+            "reel_player_page_container",
+            "reel_player_page_content",
+            "reel_watch_fragment_root",
+            "reel_watch_pager_view_pager",
+            "reel_player_overlay_root",
+            "clips_viewer_view_pager",
+            "clips_video_container",
+            "clips_viewer_root",
+            "clips_media_component",
+        )
+
+        /**
          * Long-form YouTube watch page segments, matched by equality: substring
          * matching would also hit Shorts' own `reel_watch_player`.
          */
@@ -362,8 +384,14 @@ class OdysseyReelCounterService : AccessibilityService() {
     private val countedPages = LinkedHashSet<Int>()
     private var countedPagePkg: String? = null
 
-    /** Page fingerprints counted this session, for settle-time identity (index-less pagers). */
+    /** Page fingerprints counted today (persisted), for settle-time identity (index-less pagers). */
     private val countedFingerprints = LinkedHashSet<Int>()
+    private var fingerprintsLoaded = false
+
+    /** Last *probe-evidenced* short-form confirmation; gates the unreadable-tree shortcut. */
+    private var lastPositiveAt = 0L
+    private var lastPositivePkg: String? = null
+    private var lastHeartbeatWrite = 0L
     private var pendingSettlePkg: String? = null
     private var settleRetried = false
     private val settleCheck = Runnable { evaluateSettle() }
@@ -407,6 +435,8 @@ class OdysseyReelCounterService : AccessibilityService() {
             },
         )
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
+        lastHeartbeatWrite = 0L
+        beatHeartbeat()
         maybeResetDateIfStale()
         registerScreenOffReceiver()
         Log.d(TAG, "Reel counter service connected. Enabled=${prefs.getBoolean(KEY_ENABLED, false)}")
@@ -428,6 +458,15 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
     }
 
+    /** Bound-heartbeat for the watcher's verified turn-on loop (throttled writes). */
+    private fun beatHeartbeat() {
+        if (!::prefs.isInitialized) return
+        val now = System.currentTimeMillis()
+        if (now - lastHeartbeatWrite < 5000L) return
+        lastHeartbeatWrite = now
+        prefs.edit().putLong(KEY_HEARTBEAT, now).apply()
+    }
+
     private fun registerScreenOffReceiver() {
         try {
             val filter = IntentFilter(Intent.ACTION_SCREEN_OFF)
@@ -445,6 +484,7 @@ class OdysseyReelCounterService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null) return
+        beatHeartbeat()
 
         // Re-check opt-in on every event: mid-session toggle takes effect immediately.
         if (!prefs.getBoolean(KEY_ENABLED, false)) {
@@ -471,6 +511,18 @@ class OdysseyReelCounterService : AccessibilityService() {
             ?: return
 
         if (pkg == packageName) return // our own bubble window; never a screen change
+
+        // Launchpad pre-off (owner design): home screen, Recents/shade and
+        // intent choosers are the moments *before* the next app starts, so
+        // switching off here means a payment app tapped next finds no enabled
+        // Accessibility service at its startup check — even on first launch.
+        if (EnforcementStore.isLaunchpadPackage(pkg)) {
+            Log.d(TAG, "launchpad foreground ($pkg); hiding service component (pre-off)")
+            clearLatch("launchpad")
+            EnforcementStore.setServiceComponentEnabled(this, false)
+            OdysseyFallbackReelService.start(this)
+            return
+        }
 
         if (isTransientSystemWindow(pkg)) {
             // Status bar, keyboard, system dialogs: hide the bubble but keep the
@@ -523,6 +575,13 @@ class OdysseyReelCounterService : AccessibilityService() {
             // window-state: evaluate enforcement now so blocks/delays land
             // before the app's first frame settles.
             val settings = EnforcementStore.load(this)
+            if (EnforcementStore.isLaunchpadPackage(pkg)) {
+                Log.d(TAG, "launchpad foreground ($pkg); hiding service component (pre-off)")
+                clearLatch("launchpad")
+                EnforcementStore.setServiceComponentEnabled(this, false)
+                OdysseyFallbackReelService.start(this)
+                return
+            }
             if (EnforcementStore.isHideTarget(this, settings, pkg)) {
                 Log.d(TAG, "payment app foreground ($pkg); hiding service component")
                 clearLatch("payment app")
@@ -551,7 +610,7 @@ class OdysseyReelCounterService : AccessibilityService() {
             applyScreenState(pkg, Screen.LONG_FORM, allowRetry = false)
             return
         }
-        if (hasAdMarker(segment) || markersFor(pkg).any { segment.contains(it, ignoreCase = true) }) {
+        if (hasAdMarker(segment) || isShortsSourceSegment(pkg, segment)) {
             // Event-source evidence alone can come from nodes composed behind
             // the watch player; a throttled probe vetoes latching on long-form.
             val probed = probeThrottled(pkg, now)
@@ -616,7 +675,7 @@ class OdysseyReelCounterService : AccessibilityService() {
             return
         }
 
-        val sourceIsShorts = markersFor(pkg).any { segment.contains(it, ignoreCase = true) }
+        val sourceIsShorts = isShortsSourceSegment(pkg, segment)
 
         // Multi-card feeds (Home, Search, Subscriptions) show 2+ items at once;
         // Shorts/Reels pagers show one item per page. Only trust this signal when
@@ -750,7 +809,7 @@ class OdysseyReelCounterService : AccessibilityService() {
                 for (fullId in exactIds) {
                     try {
                         if (root.findAccessibilityNodeInfosByViewId(fullId)
-                            .any { nodeCenterOnScreen(it) }
+                            .any { nodeCenterOnScreen(it) && nodeIsPlayerSized(it) }
                         ) {
                             return Screen.SHORT_FORM
                         }
@@ -788,7 +847,7 @@ class OdysseyReelCounterService : AccessibilityService() {
                             hasAdMarker(segment) && nodeCenterOnScreen(node) ->
                                 sawAd = true
                             markers.any { segment.contains(it, ignoreCase = true) } &&
-                                nodeCenterOnScreen(node) -> sawShort = true
+                                nodeCenterOnScreen(node) && nodeIsPlayerSized(node) -> sawShort = true
                         }
                     }
                     for (i in 0 until node.childCount) {
@@ -901,6 +960,24 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
         Log.d(TAG, "adcheck pkg=$pkg found=$found diags=${diagnostics.take(40).joinToString(",")}")
         return found
+    }
+
+    /**
+     * Player-sized on screen: a Shorts/Reels page container covers most of
+     * the display; home-feed shelf thumbnails are small rectangles. This is
+     * what keeps the bubble (and counting) off the YouTube home feed.
+     */
+    private fun nodeIsPlayerSized(node: AccessibilityNodeInfo): Boolean {
+        val rect = Rect()
+        try {
+            node.getBoundsInScreen(rect)
+        } catch (_: Exception) {
+            return false
+        }
+        if (rect.isEmpty()) return false
+        val metrics = resources.displayMetrics
+        return rect.width() >= (metrics.widthPixels * 0.55f).toInt() &&
+            rect.height() >= (metrics.heightPixels * 0.45f).toInt()
     }
 
     private fun nodeCenterOnScreen(node: AccessibilityNodeInfo): Boolean {
@@ -1094,7 +1171,13 @@ class OdysseyReelCounterService : AccessibilityService() {
     private fun applyScreenState(pkg: String, detection: Screen, allowRetry: Boolean) {
         when (detection) {
             Screen.SHORT_FORM, Screen.AD_FORM -> {
-                if (!reelsCooldownGate()) confirmLatch(pkg, System.currentTimeMillis())
+                // Only probe-evidenced confirmations feed the unreadable-tree
+                // shortcut in handleScrollEvent; shortcut-derived latches must
+                // not extend their own TTL (home-feed scrolling after Shorts).
+                val now = System.currentTimeMillis()
+                lastPositiveAt = now
+                lastPositivePkg = pkg
+                if (!reelsCooldownGate()) confirmLatch(pkg, now)
             }
             // A visible watch page is conclusive, unlike generic churn: drop
             // the latch (and bubble) now instead of after the negative streak.
@@ -1114,8 +1197,21 @@ class OdysseyReelCounterService : AccessibilityService() {
     private fun isNegativeSource(segment: String): Boolean =
         NEGATIVE_SOURCE_MARKERS.any { segment.contains(it, ignoreCase = true) }
 
+    /**
+     * Event-source evidence: YouTube/Instagram require an exact player segment
+     * (substring matching latches on the home feed's Shorts shelf); packages
+     * with obfuscated IDs keep substring markers.
+     */
+    private fun isShortsSourceSegment(pkg: String, segment: String): Boolean =
+        if (pkg == PKG_YOUTUBE || pkg == PKG_INSTAGRAM) {
+            segment in EXACT_SHORT_SEGMENTS
+        } else {
+            markersFor(pkg).any { segment.contains(it, ignoreCase = true) }
+        }
+
     private fun isRecentlyConfirmed(pkg: String, now: Long): Boolean =
-        shortFormLatched && latchedPkg == pkg && now - latchedAt <= CONFIRM_TTL_MS
+        shortFormLatched && lastPositivePkg == pkg && lastPositiveAt > 0L &&
+            now - lastPositiveAt <= CONFIRM_TTL_MS
 
     /** Confirmed short-form (or ad) screen: latch on, restart the release clock, show the bubble. */
     private fun confirmLatch(pkg: String, now: Long) {
@@ -1167,6 +1263,8 @@ class OdysseyReelCounterService : AccessibilityService() {
         shortFormLatched = false
         latchedPkg = null
         latchedAt = 0L
+        lastPositiveAt = 0L
+        lastPositivePkg = null
         negativeStreak = 0
         flushSession()
         refreshBubble()
@@ -1246,6 +1344,7 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
         settleRetried = false
         pendingSettlePkg = null
+        ensureFingerprintsLoaded()
         if (countedFingerprints.contains(fingerprint)) {
             Log.d(TAG, "settle suppressed(same-page) pkg=$pkg fp=$fingerprint")
             return
@@ -1270,7 +1369,27 @@ class OdysseyReelCounterService : AccessibilityService() {
         Log.d(TAG, "settle counted pkg=$pkg fp=$fingerprint")
     }
 
+    /**
+     * Counted fingerprints persist for the day in prefs: the service is
+     * unbound/rebound whenever the component toggles (payment/launchpad
+     * pre-off), and without persistence a toggle would forget every Short
+     * counted today and recount revisits after each rebind.
+     */
+    private fun ensureFingerprintsLoaded() {
+        if (fingerprintsLoaded) return
+        fingerprintsLoaded = true
+        if (prefs.getString(KEY_TODAY_DATE, "") != todayString()) return
+        val raw = prefs.getString(KEY_COUNTED_FPS, null) ?: return
+        raw.split(',').mapNotNull { it.trim().toIntOrNull() }
+            .forEach { countedFingerprints.add(it) }
+    }
+
+    private fun persistFingerprints() {
+        prefs.edit().putString(KEY_COUNTED_FPS, countedFingerprints.joinToString(",")).apply()
+    }
+
     private fun addCountedFingerprint(fingerprint: Int) {
+        ensureFingerprintsLoaded()
         countedFingerprints.add(fingerprint)
         while (countedFingerprints.size > MAX_COUNTED_FINGERPRINTS) {
             val eldest = countedFingerprints.iterator()
@@ -1278,6 +1397,7 @@ class OdysseyReelCounterService : AccessibilityService() {
             eldest.next()
             eldest.remove()
         }
+        persistFingerprints()
     }
 
     /**
@@ -1444,7 +1564,8 @@ class OdysseyReelCounterService : AccessibilityService() {
         lastCountedAt = 0L
         countedPages.clear()
         countedPagePkg = null
-        countedFingerprints.clear()
+        // countedFingerprints deliberately NOT cleared: they persist for the
+        // day across latch releases and bind cycles (see ensureFingerprintsLoaded).
         pendingSettlePkg = null
         settleRetried = false
         mainHandler.removeCallbacks(settleCheck)
@@ -1486,7 +1607,10 @@ class OdysseyReelCounterService : AccessibilityService() {
                 .putString(KEY_TODAY_DATE, today)
                 .putString(KEY_BY_APP, "{}")
                 .putString(KEY_BY_HOUR, "{}")
+                .putString(KEY_COUNTED_FPS, "")
                 .apply()
+            countedFingerprints.clear()
+            fingerprintsLoaded = false
             flushSession()
             Log.d(TAG, "Date changed from '$stored' to '$today'; count reset.")
         }

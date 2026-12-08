@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-08 — Launchpad pre-off, verified turn-on, home-feed bubble fix (BP-1)
+>
+> Accessibility now switches **off before a payment app opens**: the exact tier self-disables on launchpad surfaces (launcher, Recents/shade, intent choosers) and payment foreground; the watcher gatekeeper turns it back on for any other foreground (boot/unlock included), with a verified turn-on loop (6s pending → re-toggle → rate-limited recovery notification) instead of silent stuck-off. Payment hiding: explicit per-app toggle else payment-like package. Homepage bubble fixed: YouTube/Instagram positives require player-sized bounds (≥55%×45% — shelf thumbnails fail), exact player segments for event-source evidence, and the unreadable-tree shortcut only trusts probe-evidenced confirmations. Fingerprints persist per day across toggles (no recounts). APK 1.5.33/49; verify green, aapt 49. **Not device-tested** (none attached): BHIM timeline + phone matrix still pending.
+>
 > ### 2026-12-08 — No manual reel-count reset (BP-1)
 >
 > Owner: the daily watched-reels count must not be resettable by the user in any way; it clears only when the day changes. Removed the Reset button from the Focus reels box, the `resetReelCountToday()` web wrapper + bridge member, and the native `@JavascriptInterface` method in `OdysseyWallpaperBridge.kt` (repo-wide grep clean). Date-change clearing (`maybeResetDateIfStale`) untouched. APK 1.5.32/48. Gates: verify green, assembleDebug successful, aapt 48.
@@ -1279,26 +1283,7 @@ pause controls now keep both states mounted and cross-fade with one explicit
 300ms transition in both directions (Resume returns to the single Pause
 button).
 
-The dial had three real defects. (1) The selection band's `bg-surface-container/80`
-sat above the rows at z-20, dimming exactly the centre value the owner wanted
-brightest; it is now transparent. (2) The global `button` rule outranks Tailwind
-utilities, so number rows animated in 150ms with one easing while the tick
-marks animated in 200ms with another: both now carry the same inline
-`transform/opacity 200ms ease-out`. (3) Tick width and number font-size were
-animated as layout properties, which lagged and smeared at the ends; ticks use
-`scaleX` and rows use one constant font size with a shared distance-based
-scale, and both columns fade at the top/bottom mask so the minute and break
-wheels no longer leave a trail at the first value.
-
-**Gates:** `npm run verify` EXIT 0 - 55 suites / 708 tests (2 new), lint 0
-errors / 70 warnings, build with `/focus`. Browser: goal window has no subtitle
-or chips, 25 options starting "Not selected, 30 min, 1h..." through 12h, list
-unchanged while picking 1h 30 min, then 24 options without "Not selected" on
-reopen; page copy says "of 1h 30 min goal"; pause/resume fades matched at
-0.3s ease-out both ways; centre row computed opacity 1 vs 0.76/0.52 away, band
-background transparent; minute and break wheels at their first value have
-correct transforms/opacities with the edge mask; screenshots checked; 0 console
-errors. Server stopped, 3000 untouched.
+Digest: dial fixes — selection band transparent (was dimming the centre row), rows/ticks unified on inline `transform/opacity 200ms`, ticks animate `scaleX` with constant row font size and edge fade masks. Gates: verify green (708 tests), browser-checked wheels/copy/opacities, 0 console errors. Full text in git history.
 
 ### 2026-11-24 — Focus completion loop and first-visit goal prompt
 
@@ -1429,7 +1414,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-08 (APK v1.5.32 / code 48 release):** No manual reel-count reset anywhere — button, web bridge and native method removed; the count clears only when the day changes. `version.json` 1.5.32/48; APK in `public/downloads/` + Downloads.
-- **HEAD:** `1.5.32` / code `48` committed locally; owner pushes. `npm run verify` green.
+- **2026-12-08 (APK v1.5.33 / code 49 release):** Launchpad pre-off (Accessibility off before payment apps/launchers/Recents/choosers open, verified turn-back-on with recovery escalation), home-feed bubble fixed (player-sized evidence only), fingerprints persist across toggles. `version.json` 1.5.33/49; APK in `public/downloads/` + Downloads.
+- **HEAD:** `1.5.33` / code `49` committed locally; owner pushes. `npm run verify` green. No device attached this round — phone matrix pending (see §9 2026-12-08 launchpad entry).
 - **Servers:** no dev server running; port 3000 untouched. No emulator running (not requested this round).
-- **Next feature:** none started — owner phone feedback first (long-form bubble check + real multi-Short counting + BHIM first-launch outstanding); `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **Next feature:** none started — owner phone feedback first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
