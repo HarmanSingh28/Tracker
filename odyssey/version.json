@@ -1,10 +1,9 @@
 {
-  "versionCode": 46,
-  "versionName": "1.5.30",
+  "versionCode": 47,
+  "versionName": "1.5.31",
   "releaseDate": "2026-12-08",
   "mandatory": false,
   "changelog": [
-    "Accessibility now comes back automatically as soon as you leave a payment app and open any other app — no need to open Odyssey first",
-    "Reel counting is exact-only now: estimate guessing removed, so every counted reel is a real detected Short or Reel"
+    "Live count bubble now appears only on Shorts and Reels — it no longer shows over long-form YouTube videos"
   ]
 }

@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-08 — Bubble only on Shorts/Reels, never long-form YouTube (BP-1)
+>
+> Owner: bubble appeared over long-form watch pages. Cause: reel_* nodes stay composed in the watch-page tree (off-screen/behind the player) and probe + event-source paths latched on any sighting. Fix in `OdysseyReelCounterService.kt`: visible `watch_player`/`next_gen_watch_layout` now vetoes all short-form evidence (`Screen.LONG_FORM` clears latch + bubble immediately), positive evidence requires the node center on screen, event-source confirms are probe-vetoed, and fresh probes refresh the throttle cache. APK 1.5.31/47. Gates: verify green, assembleDebug successful, aapt 47. Not emulator-tested (owner did not ask this round); real-phone watch-page check pending.
+>
 > ### 2026-12-08 — Exact-only reel counting; payment restore on any app (BP-1)
 >
 > Owner decision: estimate/guess counting removed completely. Fallback tier no longer counts at all (audio-piid polling, callback, increment helpers and `MODIFY_AUDIO_SETTINGS` deleted; it is polling enforcement + payment watcher only and never writes `reels_today_count`). Exact tier also dropped its settle burst-fallback: a page with no fingerprint after one retry is not counted. Fallback watcher now restores the Accessibility component as soon as foreground is any non-hide-target app (1.5.29; no Odyssey-open needed), and `onServiceConnected` immediately enforces the current foreground app. Web: counting-paused banner no longer suppressed by fallback, “est.” labels removed, hide-toggle text says Accessibility returns automatically. APK 1.5.30/46.
@@ -846,28 +850,7 @@ Shipped the native Accessibility service (`OdysseyReelCounterService.kt`) watchi
 
 **Gates:** `npm run verify` EXIT 0 — 59 suites / 798 tests (all passing), lint 0 errors / 72 warnings, build OK. APK 1.5.4 (code 20) built.
 
-Stats > Reclaim now reads seven local days of real usage from the phone.
-The Android bridge reads `UsageStatsManager` on demand — one opt-in
-`PACKAGE_USAGE_STATS` permission, AppOps-checked at read time — and hands back
-per-app foreground time plus today's app-open count. An open is a foreground
-**transition** with consecutive same-package events deduped, so navigating
-inside an app is not a new open and a launch the user backed out of never
-counts (ADR 0014). The web layer mirrors it read-only in `usage.ts`; every
-figure degrades to the same honest placeholder when the bridge is absent,
-usage access is off, or the payload is malformed — a refused grant is never
-shown as a measured zero. The summary card and per-app rows render real chart
-bars, totals and `25 Nov`-style dates from the payload; no background service,
-alarm, receiver or polling loop, local only, zero upload.
-
-**Gates:** `npm run verify` EXIT 0 — 57 suites / 741 tests (24 new pure-function
-tests in `usage.test.ts` pin the contract), lint 0 errors / 70 warnings, build
-OK. Gradle 8.4 offline JBR-17 `compileDebugKotlin` + `assembleDebug` BUILD
-SUCCESSFUL; version 1.5.4 / code 20, APK copied to
-`public/downloads/odyssey-latest.apk`. **No device check yet** — real usage
-data on a physical phone is still unverified. Fleet/swarm note: both
-`fleet_dispatch` agents and one subagent died with "Free usage limit reached"
-(`spawn opencode ENOENT` in the fleet shim), so the cruise loop's Android half
-was implemented by the coordinator instead; the fleet run was cleaned up.
+Digest (same session): Stats > Reclaim began reading seven local days of real phone usage via `UsageStatsManager` (AppOps-checked, on-demand only); an open is a deduped foreground transition so backed-out launches never count (ADR 0014); the web layer degrades to an honest placeholder, never a fake zero. Gates: verify green (741 tests), Gradle build successful, 1.5.4/20 APK copied; phone data then unverified. Full text in git history.
 
 ### 2026-11-25 — Phase 8 plan extended: P8F-14/15/16, INT-1, ADR 0014 (PLAN ONLY)
 
@@ -1442,7 +1425,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-08 (APK v1.5.30 / code 46 release):** Exact-only reel counting (all estimate/guess counting removed; fallback enforces but never counts), payment-app Accessibility auto-restore on opening any other app, immediate enforcement on service connect. `version.json` 1.5.30/46; APK in `public/downloads/` + Downloads. Emulator-tested per owner request (§9 2026-12-08 entry) and stopped.
-- **HEAD:** `1.5.30` / code `46` committed locally; owner pushes. `npm run verify` green.
-- **Servers:** no dev server running; port 3000 untouched. No emulator running.
-- **Next feature:** none started — owner phone feedback on 1.5.30 first (real multi-Short counting + BHIM first-launch are the unverified items); `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **2026-12-08 (APK v1.5.31 / code 47 release):** Live bubble is Shorts/Reels-only — a visible long-form YouTube watch page vetoes all short-form evidence and drops the bubble immediately. `version.json` 1.5.31/47; APK in `public/downloads/` + Downloads.
+- **HEAD:** `1.5.31` / code `47` committed locally; owner pushes. `npm run verify` green.
+- **Servers:** no dev server running; port 3000 untouched. No emulator running (not requested this round).
+- **Next feature:** none started — owner phone feedback on 1.5.31 first (long-form bubble check + real multi-Short counting + BHIM first-launch outstanding); `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.

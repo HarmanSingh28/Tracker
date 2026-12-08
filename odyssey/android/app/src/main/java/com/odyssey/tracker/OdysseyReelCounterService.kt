@@ -255,6 +255,12 @@ class OdysseyReelCounterService : AccessibilityService() {
             "next_gen_watch_layout",
         )
 
+        /** Full resource names for the long-form watch page veto (see probeScreen). */
+        private val YOUTUBE_LONG_FORM_IDS = arrayOf(
+            "com.google.android.youtube:id/watch_player",
+            "com.google.android.youtube:id/next_gen_watch_layout",
+        )
+
         private fun markersFor(pkg: String): Array<String> = when (pkg) {
             PKG_YOUTUBE -> YOUTUBE_SHORTS_MARKERS
             PKG_INSTAGRAM -> INSTAGRAM_REELS_MARKERS
@@ -294,7 +300,7 @@ class OdysseyReelCounterService : AccessibilityService() {
             SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
     }
 
-    private enum class Screen { SHORT_FORM, AD_FORM, NOT_SHORT_FORM, UNKNOWN }
+    private enum class Screen { SHORT_FORM, AD_FORM, LONG_FORM, NOT_SHORT_FORM, UNKNOWN }
 
     private lateinit var prefs: SharedPreferences
 
@@ -541,11 +547,18 @@ class OdysseyReelCounterService : AccessibilityService() {
         if (isNegativeSource(segment)) return
 
         val now = System.currentTimeMillis()
-        if (hasAdMarker(segment)) {
-            confirmLatch(pkg, now)
+        if (segment in LONG_FORM_SEGMENTS) {
+            applyScreenState(pkg, Screen.LONG_FORM, allowRetry = false)
             return
         }
-        if (markersFor(pkg).any { segment.contains(it, ignoreCase = true) }) {
+        if (hasAdMarker(segment) || markersFor(pkg).any { segment.contains(it, ignoreCase = true) }) {
+            // Event-source evidence alone can come from nodes composed behind
+            // the watch player; a throttled probe vetoes latching on long-form.
+            val probed = probeThrottled(pkg, now)
+            if (probed == Screen.LONG_FORM || probed == Screen.NOT_SHORT_FORM) {
+                applyScreenState(pkg, probed, allowRetry = false)
+                return
+            }
             confirmLatch(pkg, now)
             return
         }
@@ -583,12 +596,19 @@ class OdysseyReelCounterService : AccessibilityService() {
 
         if (segment in LONG_FORM_SEGMENTS) {
             lastScrollAt = now
-            registerNegative(pkg, now)
+            applyScreenState(pkg, Screen.LONG_FORM, allowRetry = false)
             Log.d(TAG, "scroll suppressed(long-form) pkg=$pkg seg=$segment from=$from to=$to")
             return
         }
 
         if (hasAdMarker(segment)) {
+            val probed = probeThrottled(pkg, now)
+            if (probed == Screen.LONG_FORM || probed == Screen.NOT_SHORT_FORM) {
+                lastScrollAt = now
+                applyScreenState(pkg, probed, allowRetry = false)
+                Log.d(TAG, "scroll suppressed(ad-source-long-form) pkg=$pkg seg=$segment from=$from to=$to")
+                return
+            }
             confirmLatch(pkg, now)
             markPageSeen(pkg, to)
             lastScrollAt = now
@@ -643,6 +663,11 @@ class OdysseyReelCounterService : AccessibilityService() {
                 lastScrollAt = now
                 Log.d(TAG, "scroll suppressed(ad-screen) pkg=$pkg seg=$segment from=$from to=$to")
             }
+            Screen.LONG_FORM -> {
+                lastScrollAt = now
+                applyScreenState(pkg, Screen.LONG_FORM, allowRetry = false)
+                Log.d(TAG, "scroll suppressed(long-form-screen) pkg=$pkg seg=$segment from=$from to=$to")
+            }
             Screen.NOT_SHORT_FORM -> {
                 lastScrollAt = now
                 registerNegative(pkg, now)
@@ -680,18 +705,53 @@ class OdysseyReelCounterService : AccessibilityService() {
      * run first (the platform search is exhaustive); a breadth-first segment
      * walk is the fallback for renamed IDs. Fails closed for YouTube/Instagram
      * when the tree clearly has IDs but none are short-form containers.
+     *
+     * Owner rule: the bubble is Shorts/Reels-only. A *visible* long-form watch
+     * page (watch_player / next_gen_watch_layout) vetoes every reel_* node —
+     * YouTube keeps the Shorts player and shelf nodes composed in the tree
+     * behind the watch player, and invisible nodes must never latch the
+     * bubble on a long-form video. Positive evidence likewise requires the
+     * node center to be on screen.
      */
     private fun probeScreen(pkg: String): Screen {
+        val result = probeScreenUncached(pkg)
+        probePkg = pkg
+        probeAt = System.currentTimeMillis()
+        probeResult = result
+        return result
+    }
+
+    private fun probeScreenUncached(pkg: String): Screen {
         val roots = windowRoots()
         if (roots.isEmpty()) return Screen.UNKNOWN
 
+        // Long-form veto first: a visible watch page beats any reel_* evidence.
+        if (pkg == PKG_YOUTUBE) {
+            for (root in roots) {
+                for (fullId in YOUTUBE_LONG_FORM_IDS) {
+                    try {
+                        if (root.findAccessibilityNodeInfosByViewId(fullId)
+                            .any { nodeCenterOnScreen(it) }
+                        ) {
+                            return Screen.LONG_FORM
+                        }
+                    } catch (_: Exception) {
+                        // Stale tree; the walk below decides.
+                    }
+                }
+            }
+        }
+
         // Exact searches run in every window: ad overlays and install cards can
         // steal the active window while the player window stays behind them.
+        // Only hits whose center is on screen count as short-form evidence.
         EXACT_POSITIVE_IDS[pkg]?.let { exactIds ->
             for (root in roots) {
                 for (fullId in exactIds) {
                     try {
-                        if (root.findAccessibilityNodeInfosByViewId(fullId).isNotEmpty()) {
+                        if (root.findAccessibilityNodeInfosByViewId(fullId)
+                            .any { nodeCenterOnScreen(it) }
+                        ) {
                             return Screen.SHORT_FORM
                         }
                     } catch (_: Exception) {
@@ -705,6 +765,7 @@ class OdysseyReelCounterService : AccessibilityService() {
         var idsSeen = 0
         var sawAd = false
         var sawLongForm = false
+        var sawShort = false
 
         for (root in roots) {
             var visited = 0
@@ -718,11 +779,16 @@ class OdysseyReelCounterService : AccessibilityService() {
                     if (id != null) {
                         idsSeen++
                         val segment = segmentOf(id)
+                        // No early return on a marker: a later node in the same
+                        // tree can still be the visible watch player, and an
+                        // off-screen reel node proves nothing on its own.
                         when {
-                            segment in LONG_FORM_SEGMENTS -> sawLongForm = true
-                            hasAdMarker(segment) -> sawAd = true
-                            markers.any { segment.contains(it, ignoreCase = true) } ->
-                                return Screen.SHORT_FORM
+                            segment in LONG_FORM_SEGMENTS && nodeCenterOnScreen(node) ->
+                                sawLongForm = true
+                            hasAdMarker(segment) && nodeCenterOnScreen(node) ->
+                                sawAd = true
+                            markers.any { segment.contains(it, ignoreCase = true) } &&
+                                nodeCenterOnScreen(node) -> sawShort = true
                         }
                     }
                     for (i in 0 until node.childCount) {
@@ -736,8 +802,9 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
 
         return when {
+            sawLongForm -> Screen.LONG_FORM
             sawAd -> Screen.AD_FORM
-            sawLongForm -> Screen.NOT_SHORT_FORM
+            sawShort -> Screen.SHORT_FORM
             pkg == PKG_YOUTUBE || pkg == PKG_INSTAGRAM ->
                 if (idsSeen >= 5) Screen.NOT_SHORT_FORM else Screen.UNKNOWN
             else -> Screen.UNKNOWN
@@ -746,11 +813,7 @@ class OdysseyReelCounterService : AccessibilityService() {
 
     private fun probeThrottled(pkg: String, now: Long): Screen {
         if (probePkg == pkg && now - probeAt < PROBE_THROTTLE_MS) return probeResult
-        val result = probeScreen(pkg)
-        probePkg = pkg
-        probeAt = now
-        probeResult = result
-        return result
+        return probeScreen(pkg)
     }
 
     /** Roots of every window, so ad overlays in their own window are searched too. */
@@ -1033,6 +1096,9 @@ class OdysseyReelCounterService : AccessibilityService() {
             Screen.SHORT_FORM, Screen.AD_FORM -> {
                 if (!reelsCooldownGate()) confirmLatch(pkg, System.currentTimeMillis())
             }
+            // A visible watch page is conclusive, unlike generic churn: drop
+            // the latch (and bubble) now instead of after the negative streak.
+            Screen.LONG_FORM -> clearLatch("long-form watch page")
             Screen.NOT_SHORT_FORM -> registerNegative(pkg, System.currentTimeMillis())
             Screen.UNKNOWN -> {
                 if (allowRetry) {
