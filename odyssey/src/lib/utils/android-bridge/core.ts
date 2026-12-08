@@ -87,8 +87,6 @@ export interface OdysseyBridge {
   isHideFromPaymentsEnabled?: () => boolean;
   /** D10: mirror Reclaim enforcement settings into native prefs. */
   syncReclaimEnforcement?: (json: string) => boolean;
-  /** Reset today's reel count and splits to zero. */
-  resetReelCountToday?: () => boolean;
   [key: string]: unknown;
 }
 

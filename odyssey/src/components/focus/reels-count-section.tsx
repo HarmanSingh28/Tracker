@@ -7,7 +7,6 @@ import {
   readReelStatus,
   enableReelCounting,
   disableReelCounting,
-  resetReelCountToday,
   setReelLimit,
   isCountingUnhealthy,
   openAccessibilitySettings,
@@ -194,18 +193,6 @@ export function ReelsCountSection() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          {!unhealthy && (status.count ?? 0) > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                resetReelCountToday();
-                setStatus(readReelStatus());
-              }}
-              className="text-xs font-semibold text-on-surface-variant hover:text-on-surface cursor-pointer"
-            >
-              Reset
-            </button>
-          )}
           <Switch
             checked
             onCheckedChange={() => {

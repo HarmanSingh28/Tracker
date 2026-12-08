@@ -724,23 +724,8 @@ class OdysseyWallpaperBridge(
         }
     }
 
-    /** Reset today's reel count and splits to zero. */
-    @JavascriptInterface
-    fun resetReelCountToday(): Boolean {
-        return try {
-            val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(java.util.Date())
-            prefs.edit()
-                .putInt("reels_today_count", 0)
-                .putString("reels_today_date", today)
-                .putString("reels_today_by_app", "{}")
-                .putString("reels_today_by_hour", "{}")
-                .apply()
-            true
-        } catch (e: Exception) {
-            Log.e("OdysseyBridge", "resetReelCountToday failed: ${e.message}")
-            false
-        }
-    }
+    // No manual reel-count reset (owner decision): today's count clears only
+    // when the date changes (maybeResetDateIfStale in the counter services).
 
     /**
      * BP-1: read today's reel count, counting enabled flag, and accessibility-service health.

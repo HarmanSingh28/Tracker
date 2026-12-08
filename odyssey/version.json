@@ -1,9 +1,9 @@
 {
-  "versionCode": 47,
-  "versionName": "1.5.31",
+  "versionCode": 48,
+  "versionName": "1.5.32",
   "releaseDate": "2026-12-08",
   "mandatory": false,
   "changelog": [
-    "Live count bubble now appears only on Shorts and Reels — it no longer shows over long-form YouTube videos"
+    "Daily reel count can no longer be reset manually — it clears on its own when the day changes"
   ]
 }

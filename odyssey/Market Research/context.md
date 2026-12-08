@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-08 — No manual reel-count reset (BP-1)
+>
+> Owner: the daily watched-reels count must not be resettable by the user in any way; it clears only when the day changes. Removed the Reset button from the Focus reels box, the `resetReelCountToday()` web wrapper + bridge member, and the native `@JavascriptInterface` method in `OdysseyWallpaperBridge.kt` (repo-wide grep clean). Date-change clearing (`maybeResetDateIfStale`) untouched. APK 1.5.32/48. Gates: verify green, assembleDebug successful, aapt 48.
+>
 > ### 2026-12-08 — Bubble only on Shorts/Reels, never long-form YouTube (BP-1)
 >
 > Owner: bubble appeared over long-form watch pages. Cause: reel_* nodes stay composed in the watch-page tree (off-screen/behind the player) and probe + event-source paths latched on any sighting. Fix in `OdysseyReelCounterService.kt`: visible `watch_player`/`next_gen_watch_layout` now vetoes all short-form evidence (`Screen.LONG_FORM` clears latch + bubble immediately), positive evidence requires the node center on screen, event-source confirms are probe-vetoed, and fresh probes refresh the throttle cache. APK 1.5.31/47. Gates: verify green, assembleDebug successful, aapt 47. Not emulator-tested (owner did not ask this round); real-phone watch-page check pending.
@@ -1425,7 +1429,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-08 (APK v1.5.31 / code 47 release):** Live bubble is Shorts/Reels-only — a visible long-form YouTube watch page vetoes all short-form evidence and drops the bubble immediately. `version.json` 1.5.31/47; APK in `public/downloads/` + Downloads.
-- **HEAD:** `1.5.31` / code `47` committed locally; owner pushes. `npm run verify` green.
+- **2026-12-08 (APK v1.5.32 / code 48 release):** No manual reel-count reset anywhere — button, web bridge and native method removed; the count clears only when the day changes. `version.json` 1.5.32/48; APK in `public/downloads/` + Downloads.
+- **HEAD:** `1.5.32` / code `48` committed locally; owner pushes. `npm run verify` green.
 - **Servers:** no dev server running; port 3000 untouched. No emulator running (not requested this round).
-- **Next feature:** none started — owner phone feedback on 1.5.31 first (long-form bubble check + real multi-Short counting + BHIM first-launch outstanding); `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **Next feature:** none started — owner phone feedback first (long-form bubble check + real multi-Short counting + BHIM first-launch outstanding); `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
