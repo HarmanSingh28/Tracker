@@ -24,15 +24,17 @@ import kotlin.math.sin
 
 /**
  * D10 enforcement shared state: the Reclaim settings mirrored from the web
- * layer, Focus-session state, daily-limit borrow accounting, and reels-limit
- * borrow/cooldown accounting. The Accessibility service is the only reader;
- * all of it is local-device only (ADR 0014).
+ * layer plus the Focus-session window the native watcher reads. Blocking and
+ * friction run only while a session is live; all of it is local-device only
+ * (ADR 0014).
+ *
+ * The reels borrow/cooldown keys are kept for the parked BP-1 counter; no
+ * focus-tier code reads them.
  */
 object EnforcementStore {
 
     private const val PREFS = "odyssey_prefs"
     const val KEY_ENFORCEMENT_JSON = "reclaim_enforcement_json"
-    private const val KEY_HIDE_MASTER = "reels_hide_from_payments"
     private const val KEY_FOCUS_RUNNING = "focus_session_running"
     private const val KEY_FOCUS_END = "focus_session_end_at"
     private const val KEY_REELS_ACTIVE = "reels_active_limit"
@@ -50,7 +52,6 @@ object EnforcementStore {
         val productiveCheck: Boolean,
         val milestoneNudges: Boolean,
         val allowFocusSession: Boolean,
-        val hideFromPayments: Boolean,
     )
 
     data class Settings(
@@ -58,17 +59,6 @@ object EnforcementStore {
         val focusAllowed: Set<String>,
         /** True when the web layer has synced settings at least once. */
         val present: Boolean,
-    )
-
-    private val BUILTIN_PAYMENT_PACKAGES = setOf(
-        "com.google.android.apps.wallet",
-        "com.google.android.apps.googlepay",
-        "com.google.android.apps.nbu.paisa.user",
-        "com.phonepe.app",
-        "net.one97.paytm",
-        "in.org.npci.upiapp",
-        "com.samsung.android.spay",
-        "com.dreamplug.androidapp",
     )
 
     @Volatile
@@ -106,7 +96,6 @@ object EnforcementStore {
                     productiveCheck = a.optBoolean("productiveCheck", false),
                     milestoneNudges = a.optBoolean("milestoneNudges", false),
                     allowFocusSession = a.optBoolean("allowFocusSession", false),
-                    hideFromPayments = a.optBoolean("hideFromPayments", false),
                 )
             }
             val focusAllowed = mutableSetOf<String>()
@@ -141,98 +130,11 @@ object EnforcementStore {
 
     fun focusActive(context: Context): Boolean {
         val prefs = prefsOf(context)
-        return prefs.getBoolean(KEY_FOCUS_RUNNING, false) &&
-            prefs.getLong(KEY_FOCUS_END, 0L) > System.currentTimeMillis()
-    }
-
-    /** Master hide toggle, default ON (the user asked for protection by default). */
-    fun hideMasterOn(context: Context): Boolean =
-        prefsOf(context).getBoolean(KEY_HIDE_MASTER, true)
-
-    /**
-     * Should the Accessibility component be hidden while [pkg] is foreground?
-     * An explicit per-app Manage toggle wins; otherwise any payment-like
-     * package hides by default (master toggle ON). This matters because a
-     * synced settings map that does not mention BHIM yet must not leave our
-     * service visible to it.
-     */
-    fun isHideTarget(context: Context, settings: Settings, pkg: String): Boolean {
-        if (!hideMasterOn(context)) return false
-        settings.apps[pkg]?.let { return it.hideFromPayments }
-        return isPaymentLike(pkg)
-    }
-
-    /**
-     * Launchpad surfaces: moments just before another app starts — home
-     * launchers, Recents/shade (system UI), and intent choosers. The exact
-     * tier pre-disables itself on these so a payment app tapped next finds
-     * no enabled Accessibility service at its startup check.
-     */
-    private val LAUNCHPAD_PACKAGES = setOf(
-        "com.android.systemui",
-        "com.android.intentresolver",
-        "com.google.android.intentresolver",
-        "com.samsung.android.intentresolver",
-        "com.android.launcher3",
-        "com.google.android.apps.nexuslauncher",
-        "com.google.android.apps.pixel.launcher",
-        "com.sec.android.app.launcher",
-        "com.mi.android.launcher",
-        "com.miui.home",
-        "com.oppo.launcher",
-        "com.coloros.launcher",
-        "com.vivo.launcher",
-        "com.bbk.launcher2",
-        "com.huawei.android.launcher",
-        "com.oneplus.launcher",
-        "com.motorola.launcher3",
-        "com.zte.launcher",
-        "com.sonymobile.home",
-    )
-
-    fun isLaunchpadPackage(pkg: String): Boolean = pkg in LAUNCHPAD_PACKAGES
-
-    private const val KEY_PAYMENT_HIDDEN = "payment_hidden"
-
-    /**
-     * Hides/shows our Accessibility service component without touching the
-     * secure-settings entry: while disabled the system unbinds the service
-     * (payment apps no longer resolve it as enabled), and re-enabling the
-     * component rebinds it automatically — no Settings trip. The fallback
-     * tier watches bound state, not the secure list, so counting continues.
-     */
-    fun setServiceComponentEnabled(context: Context, enabled: Boolean) {
-        try {
-            val component = android.content.ComponentName(
-                context.packageName,
-                OdysseyReelCounterService::class.java.name,
-            )
-            context.packageManager.setComponentEnabledSetting(
-                component,
-                if (enabled) {
-                    android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                } else {
-                    android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-                },
-                android.content.pm.PackageManager.DONT_KILL_APP,
-            )
-        } catch (_: Exception) {
-            // Component toggling is best-effort; a failure leaves the previous state.
-        }
-        prefsOf(context).edit().putBoolean(KEY_PAYMENT_HIDDEN, !enabled).apply()
-    }
-
-    fun isPaymentHidden(context: Context): Boolean =
-        prefsOf(context).getBoolean(KEY_PAYMENT_HIDDEN, false)
-
-    fun isPaymentLike(pkg: String): Boolean {
-        if (pkg in BUILTIN_PAYMENT_PACKAGES) return true
-        val lowered = pkg.lowercase(Locale.ROOT)
-        return lowered.split('.').any { segment ->
-            segment.contains("pay") || segment.contains("upi") ||
-                segment.contains("wallet") || segment.contains("bank") ||
-                segment.contains("paisa")
-        }
+        if (!prefs.getBoolean(KEY_FOCUS_RUNNING, false)) return false
+        // A stopwatch has no end time; the running flag plus the web Stop is
+        // its only stop signal. Countdown modes end at their stored end time.
+        if (prefs.getString("focus_session_mode", "timer") == "stopwatch") return true
+        return prefs.getLong(KEY_FOCUS_END, 0L) > System.currentTimeMillis()
     }
 
     private val usedCacheLock = Any()
@@ -369,10 +271,10 @@ object EnforcementStore {
 }
 
 /**
- * Full-screen enforcement overlays drawn by the Accessibility service:
- * focus-session block, launch delay, daily-limit/urgent/borrow flow, reels
- * cooldown (with breathing dot), and the small milestone card. One overlay at
- * a time; the count bubble hides while any of these is up.
+ * Full-screen enforcement cards drawn by the focus watcher (no Accessibility
+ * service involved): focus-session block and launch delay are the modes the
+ * focus-only tier uses; limit/borrow/cooldown modes belong to the parked
+ * always-on tier and are kept for when that returns. One card at a time.
  */
 class BlockOverlayController(
     private val service: Service,
@@ -426,6 +328,8 @@ class BlockOverlayController(
         rootView?.let { return it }
         val root = FrameLayout(service).apply {
             setBackgroundColor(0xFF17102B.toInt())
+            // Cards fade in (see buildContent): start transparent.
+            alpha = 0f
         }
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -441,7 +345,10 @@ class BlockOverlayController(
         try {
             windowManager?.addView(root, params)
         } catch (e: Exception) {
+            // Not showing: leave rootView null so isShowing() stays honest and
+            // the next tick retries instead of believing a card is up.
             android.util.Log.e("OdysseyBlock", "overlay add failed: ${e.message}")
+            return root
         }
         rootView = root
         handler.post(tickRunnable)
@@ -555,6 +462,9 @@ class BlockOverlayController(
             column.addView(close)
         }
         root.addView(column)
+        // Fade the card in: gentler when it appears over an app the user is
+        // already inside (e.g. right at a break-to-focus flip) than a pop.
+        root.animate().alpha(1f).setDuration(350).start()
         return column
     }
 

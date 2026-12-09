@@ -2,13 +2,17 @@ import { callNative } from "./core";
 import { readString } from "../logger";
 
 const SETTINGS_KEY = "odyssey_reclaim_app_settings";
-const FOCUS_ALLOWED_KEY = "odyssey_focus_allowed_apps";
 
 /**
  * D10: mirror the Reclaim choices (stored by the web layer) into native prefs
- * so the Accessibility service can enforce category limits, launch delay,
- * focus blocking, milestone nudges and hide-from-payments. Read-only mirror:
- * the web layer remains the only writer of the choices themselves.
+ * so the focus watcher can block Distracting apps and add launch friction to
+ * Need Friction apps while a session runs. Read-only mirror: the web layer
+ * remains the only writer of the choices themselves.
+ *
+ * Which apps are allowed during a session is decided only by those choices
+ * (category + the per-app "Allow in Focus session" toggle in Reclaim): the
+ * old setup-sheet allow-list picker was removed 2026-12-09, so `focusAllowed`
+ * is always empty and any list stored by older builds is ignored.
  */
 export function syncReclaimEnforcement(): void {
   let apps: unknown = {};
@@ -18,14 +22,5 @@ export function syncReclaimEnforcement(): void {
   } catch {
     /* malformed stored settings sync as empty; enforcement stays inert */
   }
-  let focusAllowed: string[] = [];
-  try {
-    const parsed: unknown = JSON.parse(readString(FOCUS_ALLOWED_KEY, "[]"));
-    if (Array.isArray(parsed)) {
-      focusAllowed = parsed.filter((id): id is string => typeof id === "string");
-    }
-  } catch {
-    /* ignore malformed stored list */
-  }
-  callNative<boolean>("syncReclaimEnforcement", JSON.stringify({ apps, focusAllowed }));
+  callNative<boolean>("syncReclaimEnforcement", JSON.stringify({ apps, focusAllowed: [] }));
 }

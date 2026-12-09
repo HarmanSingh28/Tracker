@@ -90,10 +90,10 @@ class MainActivity : AppCompatActivity() {
 
         // Schedule next cadence notification alarm if enabled or first run
         val prefs = getSharedPreferences("odyssey_prefs", Context.MODE_PRIVATE)
-        // BP-1 fallback tier: if counting is on but Accessibility is off, the
-        // usage-stats polling service keeps enforcing limits (it stands down by
-        // itself once Accessibility is enabled). Counting itself is exact-only.
-        if (prefs.getBoolean("reels_counting_enabled", false)) {
+        // D10: while a focus session runs, the enforcement tier watches the
+        // foreground app and blocks/frictions what the user chose. It stops
+        // itself when the session ends, so nothing runs outside focus.
+        if (EnforcementStore.focusActive(this)) {
             OdysseyFallbackReelService.start(this)
         }
         val notificationsEnabled = prefs.getBoolean("cadence_notifications_enabled", true)
@@ -334,12 +334,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Payment-hide: bring the exact tier back now that the user is here,
-        // and let the watcher verify the bind (recovery path if it fails).
-        if (getSharedPreferences("odyssey_prefs", MODE_PRIVATE).getBoolean("payment_hidden", false)) {
-            EnforcementStore.setServiceComponentEnabled(this, true)
-            OdysseyFallbackReelService.start(this)
-        }
         webView.onResume()
         // Resume the WebView's shared timers too — onPause() below suspends
         // them, and onResume() alone does not restart them.

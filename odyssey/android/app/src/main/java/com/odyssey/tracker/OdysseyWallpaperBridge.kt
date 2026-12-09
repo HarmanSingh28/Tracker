@@ -349,7 +349,10 @@ class OdysseyWallpaperBridge(
                     val row = millis[entry.packageName] ?: continue
                     val mid = (entry.firstTimeStamp + entry.lastTimeStamp) / 2L
                     if (mid in dayStart until ends[index]) {
-                        row[index] = maxOf(0L, entry.totalTimeInForeground)
+                        // Never let a lagging bucket erase the event sum: the
+                        // in-progress day's bucket can still read 0 right after
+                        // a reboot, which would hide every app used today.
+                        row[index] = maxOf(row[index], maxOf(0L, entry.totalTimeInForeground))
                     }
                 }
 
@@ -418,6 +421,60 @@ class OdysseyWallpaperBridge(
     }
 
     @JavascriptInterface
+    fun startStopwatchSession(startAtMs: Long): Boolean {
+        return try {
+            OdysseyFocusTimerService.start(context, 0L, 0L, "stopwatch", startAtMs)
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "startStopwatchSession failed: ${e.message}", e)
+            false
+        }
+    }
+
+    /**
+     * Scheduled session: the native timer owns phase cycling (focus/break)
+     * so the schedule advances while Odyssey is closed. The web page reads
+     * the current phase back via [readFocusSession] and banks minutes.
+     */
+    @JavascriptInterface
+    fun startFocusSessionScheduled(
+        endAt: Long,
+        durationMs: Long,
+        mode: String,
+        phase: String,
+        segmentIndex: Int,
+        focusMin: Int,
+        breakMin: Int,
+        breakCount: Int,
+        plannedMs: Long,
+        startAtMs: Long,
+        bankedThrough: Long,
+        bankedSegment: Int,
+    ): Boolean {
+        return try {
+            val safeMode = if (mode == "pomodoro") "pomodoro" else "timer"
+            OdysseyFocusTimerService.start(
+                context, endAt, durationMs, safeMode, startAtMs,
+                phase, segmentIndex, focusMin, breakMin, breakCount,
+                plannedMs, bankedThrough, bankedSegment,
+            )
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "startFocusSessionScheduled failed: ${e.message}", e)
+            false
+        }
+    }
+
+    @JavascriptInterface
+    fun markFocusBankedThrough(throughMs: Long, segment: Int): Boolean {
+        return try {
+            OdysseyFocusTimerService.markBankedThrough(context, throughMs, segment)
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "markFocusBankedThrough failed: ${e.message}", e)
+            false
+        }
+    }
+
+    @JavascriptInterface
     fun stopFocusSession(): Boolean {
         return try {
             OdysseyFocusTimerService.stop(context)
@@ -432,13 +489,28 @@ class OdysseyWallpaperBridge(
     fun readFocusSession(): String {
         return try {
             if (!prefs.getBoolean("focus_session_running", false)) return "{\"running\":false}"
+            val mode = prefs.getString("focus_session_mode", "timer") ?: "timer"
+            val startAt = prefs.getLong("focus_session_start_at", 0L)
+            if (mode == "stopwatch") {
+                // A stopwatch has no end; the start instant is the whole truth.
+                if (startAt <= 0L) return "{\"running\":false}"
+                return "{\"running\":true,\"endAt\":0,\"durationMs\":0,\"startAt\":$startAt,\"mode\":\"stopwatch\"}"
+            }
             val endAt = prefs.getLong("focus_session_end_at", 0L)
             val durationMs = prefs.getLong("focus_session_duration_ms", 0L)
             if (endAt <= 0L || durationMs <= 0L) return "{\"running\":false}"
-            val mode = prefs.getString("focus_session_mode", "timer") ?: "timer"
             // An elapsed but readable session is returned as-is so the web page
             // can bank its minutes; an unreadable one is never shown as stale.
-            "{\"running\":true,\"endAt\":$endAt,\"durationMs\":$durationMs,\"mode\":\"$mode\"}"
+            val resolvedStart = if (startAt > 0L) startAt else endAt - durationMs
+            val phase = prefs.getString("focus_session_phase", "focus") ?: "focus"
+            val segment = prefs.getInt("focus_session_segment", 0)
+            val plannedMs = prefs.getLong("focus_session_planned_ms", durationMs)
+            val bankedThrough = prefs.getLong("focus_banked_through", resolvedStart)
+            val bankedSegment = prefs.getInt("focus_banked_segment", -1)
+            val focusMin = prefs.getInt("focus_session_focus_min", 0)
+            val breakMin = prefs.getInt("focus_session_break_min", 0)
+            val breakCount = prefs.getInt("focus_session_break_count", 0)
+            "{\"running\":true,\"endAt\":$endAt,\"durationMs\":$durationMs,\"startAt\":$resolvedStart,\"mode\":\"$mode\",\"phase\":\"$phase\",\"segmentIndex\":$segment,\"plannedMs\":$plannedMs,\"bankedThrough\":$bankedThrough,\"bankedSegment\":$bankedSegment,\"focusMin\":$focusMin,\"breakMin\":$breakMin,\"breakCount\":$breakCount}"
         } catch (e: Exception) {
             Log.w("OdysseyBridge", "readFocusSession failed: ${e.message}")
             "{\"running\":false}"
@@ -637,9 +709,7 @@ class OdysseyWallpaperBridge(
                     .putString("reels_today_by_hour", "{}")
             }
             editor.putBoolean("reels_counting_enabled", true).apply()
-            // Fallback tier: starts counting now; stands down by itself if the
-            // Accessibility service is (or becomes) enabled.
-            OdysseyFallbackReelService.start(context)
+            // BP-1 is on hold: counting no longer starts any background tier.
             true
         } catch (e: Exception) {
             Log.e("OdysseyBridge", "enableReelCounting failed: ${e.message}")
@@ -677,28 +747,10 @@ class OdysseyWallpaperBridge(
         return prefs.getBoolean("reels_bubble_enabled", false)
     }
 
-    /** Opt-in: service disables itself while payment apps are foreground. */
-    @JavascriptInterface
-    fun setHideFromPaymentsEnabled(enabled: Boolean): Boolean {
-        return try {
-            prefs.edit().putBoolean("reels_hide_from_payments", enabled).apply()
-            true
-        } catch (e: Exception) {
-            Log.e("OdysseyBridge", "setHideFromPaymentsEnabled failed: ${e.message}")
-            false
-        }
-    }
-
-    /** Opt-in hide-from-payments state (default ON). */
-    @JavascriptInterface
-    fun isHideFromPaymentsEnabled(): Boolean {
-        return prefs.getBoolean("reels_hide_from_payments", true)
-    }
-
     /**
-     * D10: mirror Reclaim enforcement settings (categories, limits, toggles,
-     * focus allow-list) into native prefs so the Accessibility service can
-     * enforce them. The web layer remains the only writer of the choices.
+     * D10: mirror Reclaim enforcement settings (categories, friction toggles,
+     * focus allow-list) into native prefs so the focus watcher can enforce
+     * them. The web layer remains the only writer of the choices.
      */
     @JavascriptInterface
     fun syncReclaimEnforcement(json: String): Boolean {
@@ -817,9 +869,8 @@ class OdysseyWallpaperBridge(
                 context.packageName,
                 OdysseyReelCounterService::class.java.name
             )
-            // Bound state matters too: while hidden from a payment app the
-            // component is disabled (secure list entry remains), so the exact
-            // tier is not actually running — the fallback tier is.
+            // The secure list can still name a disabled component, so the
+            // bound flag is what proves the service is actually running.
             odysseyAccessibilityBound &&
                 enabledServices.split(":").any { ComponentName.unflattenFromString(it) == expected }
         } catch (_: Exception) { false }

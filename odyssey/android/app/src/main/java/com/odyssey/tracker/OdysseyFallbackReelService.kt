@@ -7,72 +7,65 @@ import android.app.Service
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.ServiceInfo
-import android.graphics.Color
-import android.graphics.PixelFormat
-import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.provider.Settings
 import android.util.Log
-import android.view.Gravity
-import android.view.WindowManager
-import android.widget.TextView
 import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import org.json.JSONObject
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 /**
- * BP-1 fallback tier: Regain-style polling enforcement (focus block, launch
- * delay, daily limits, milestones) plus the payment-hide watcher, active only
- * while the Accessibility service is unavailable. Reel *counting* is exact-tier
- * only (owner decision): this tier never estimates counts. It stands down by
- * itself the moment the Accessibility service is enabled/bound.
+ * D10 enforcement tier: the only native watcher that blocks apps.
+ *
+ * While a Focus session is running it polls the foreground app and covers it:
+ *   - Distracting apps  -> full-screen block card
+ *   - Need Friction apps -> launch-delay card (optional skip)
+ *   - Useful / allow-listed apps -> untouched
+ *
+ * Outside a running session the service does nothing and is stopped: all apps
+ * work normally, with no watcher, notification or overlay.
+ *
+ * No Accessibility service is involved (BP-1 is on hold by owner decision),
+ * so no bank or UPI app can find an Odyssey accessibility component. The only
+ * permissions are Usage access (foreground detection) and the overlay grant
+ * (the card itself); if either is missing the service stops instead of
+ * pretending to enforce.
+ *
+ * Class name note: this was OdysseyFallbackReelService from BP-1. The reel
+ * counter is on hold and no longer starts this service; the name is kept for
+ * now so the parked counter file still compiles. It counts nothing.
  */
 class OdysseyFallbackReelService : Service() {
 
     companion object {
-        private const val TAG = "FallbackCounter"
-        private const val CHANNEL_ID = "reel_fallback_counting"
+        private const val TAG = "FocusEnforcement"
+        private const val CHANNEL_ID = "focus_enforcement"
         private const val NOTIFICATION_ID = 4101
-        private const val TICK_MS = 3000L
+        private const val TICK_MS = 1000L
         private const val FOREGROUND_LOOKBACK_MS = 10 * 60 * 1000L
+        // First tick after (re)start scans far back: the user may already be
+        // inside an app (e.g. waiting out a break), so its resume event can
+        // be hours old. Later ticks stay incremental and cheap.
+        private const val FIRST_LOOKBACK_MS = 6 * 60 * 60 * 1000L
+        private const val UNKNOWN_RESET_MS = 2_000L
         private const val PREFS = "odyssey_prefs"
-        private const val KEY_ENABLED = "reels_counting_enabled"
-        private const val KEY_TODAY_COUNT = "reels_today_count"
-        private const val KEY_TODAY_DATE = "reels_today_date"
-        private const val KEY_BY_APP = "reels_today_by_app"
-        private const val KEY_BY_HOUR = "reels_today_by_hour"
-        private const val KEY_BUBBLE_ENABLED = "reels_bubble_enabled"
-        private const val KEY_PENDING_ENABLE_AT = "a11y_pending_enable_at"
-        private const val KEY_ENABLE_STAGE = "a11y_enable_stage"
-        private const val KEY_RECOVERY_NOTIF_AT = "a11y_recovery_notif_at"
-        private const val RECOVERY_CHANNEL_ID = "a11y_recovery"
-        private const val RECOVERY_NOTIF_ID = 4102
-        private const val BIND_TIMEOUT_MS = 6000L
 
-        private val TRACKED_PACKAGES = setOf(
-            "com.zhiliaoapp.musically",
-            "com.ss.android.ugc.trill",
-            "com.google.android.youtube",
-            "com.instagram.android",
-            "com.snapchat.android",
-            "com.facebook.katana",
+        /** Fallback if HOME resolution is visibility-filtered on some OEM. */
+        private val KNOWN_LAUNCHER_PACKAGES = setOf(
+            "com.google.android.apps.nexuslauncher",
+            "com.google.android.apps.pixellauncher",
+            "com.android.launcher3",
+            "com.sec.android.app.launcher",
+            "com.miui.home",
+            "com.oneplus.launcher",
         )
-
-        // Exact-tier only: no estimate counting state in this tier.
 
         @Volatile
         var isRunning = false
@@ -84,7 +77,7 @@ class OdysseyFallbackReelService : Service() {
                     Intent(context, OdysseyFallbackReelService::class.java),
                 )
             } catch (e: Exception) {
-                Log.e(TAG, "fallback start failed: ${e.message}")
+                Log.e(TAG, "enforcement start failed: ${e.message}")
             }
         }
 
@@ -93,20 +86,6 @@ class OdysseyFallbackReelService : Service() {
                 context.stopService(Intent(context, OdysseyFallbackReelService::class.java))
             } catch (_: Exception) {
                 // Already stopped; nothing to clean up.
-            }
-        }
-
-        fun isAccessibilityEnabled(context: Context): Boolean {
-            val enabled = Settings.Secure.getString(
-                context.contentResolver,
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
-            ) ?: return false
-            val target = ComponentName(
-                context.packageName,
-                OdysseyReelCounterService::class.java.name,
-            )
-            return enabled.split(':').any { entry ->
-                ComponentName.unflattenFromString(entry) == target
             }
         }
 
@@ -139,23 +118,13 @@ class OdysseyFallbackReelService : Service() {
     private var destroyed = false
 
     private var suspended = false
-    private var sessionPkg: String? = null
 
-    // --- Polling enforcement (Regain-style whole-app blocking without Accessibility) ---
     private lateinit var blockOverlay: BlockOverlayController
     private var enforcementFgPkg: String? = null
     private var delayPassedPkgF: String? = null
-    private var milestoneEntryUsedMs = 0L
-    private var milestoneEntryAt = 0L
-    private var nextMilestoneMinutes: Int? = null
+    private var unknownSinceMs = 0L
     private var lastFgPkg: String? = null
     private var lastQueryAt = 0L
-    private var paymentHiddenSince = 0L
-
-    // --- Overlay bubble (fallback tier shows it too, while a session is live) ---
-    private var windowManager: WindowManager? = null
-    private var bubbleView: TextView? = null
-    private var bubbleAdded = false
 
     private val tickRunnable = Runnable { tick() }
 
@@ -164,21 +133,11 @@ class OdysseyFallbackReelService : Service() {
             when (intent?.action) {
                 Intent.ACTION_SCREEN_OFF -> {
                     suspended = true
-                    hideBubble()
                     Log.d(TAG, "Screen off — suspending")
                 }
                 Intent.ACTION_SCREEN_ON -> {
                     suspended = false
                     Log.d(TAG, "Screen on — resuming")
-                    refreshFallbackBubble()
-                    mainHandler.removeCallbacks(tickRunnable)
-                    mainHandler.post(tickRunnable)
-                }
-                Intent.ACTION_USER_PRESENT -> {
-                    // Unlock: tick immediately so the desired Accessibility
-                    // state (off for payment/launchpad, on otherwise) applies
-                    // before the unlocked app's first check wherever possible.
-                    suspended = false
                     mainHandler.removeCallbacks(tickRunnable)
                     mainHandler.post(tickRunnable)
                 }
@@ -186,8 +145,6 @@ class OdysseyFallbackReelService : Service() {
         }
     }
     private var receiverRegistered = false
-
-    // No audio callback: exact-tier counting only.
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -198,27 +155,12 @@ class OdysseyFallbackReelService : Service() {
             service = this,
             handler = mainHandler,
             onCloseApp = { goHome() },
-            onUrgent = { pkg ->
-                val app = EnforcementStore.load(this).apps[pkg]
-                if (app != null) {
-                    blockOverlay.showBorrowOffer(
-                        pkg,
-                        appLabel(pkg),
-                        EnforcementStore.borrowRemainingMinutes(this, pkg, app),
-                    )
-                }
-            },
-            onBorrow = { pkg ->
-                EnforcementStore.load(this).apps[pkg]?.let {
-                    EnforcementStore.grantBorrow(this, pkg, it)
-                }
-                blockOverlay.hideOverlay()
-            },
+            // Limits/borrow are not enforced in the focus-only tier; the
+            // controller keeps the modes for a later always-on limits feature.
+            onUrgent = { },
+            onBorrow = { },
             onDelayPassed = { pkg ->
                 delayPassedPkgF = pkg
-                milestoneEntryUsedMs = EnforcementStore.todayUsedMs(this, pkg)
-                milestoneEntryAt = System.currentTimeMillis()
-                nextMilestoneMinutes = milestoneCandidates().firstOrNull()
             },
         )
         usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
@@ -231,7 +173,7 @@ class OdysseyFallbackReelService : Service() {
         isRunning = true
         mainHandler.removeCallbacks(tickRunnable)
         mainHandler.post(tickRunnable)
-        Log.d(TAG, "Fallback tier active: usage-stats enforcement (exact counting stays in Accessibility tier)")
+        Log.d(TAG, "Focus enforcement active")
         return START_STICKY
     }
 
@@ -246,7 +188,10 @@ class OdysseyFallbackReelService : Service() {
             }
             receiverRegistered = false
         }
-        hideBubble()
+        try {
+            blockOverlay.hideOverlay()
+        } catch (_: Exception) {
+        }
         super.onDestroy()
     }
 
@@ -259,8 +204,8 @@ class OdysseyFallbackReelService : Service() {
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_menu_view)
-            .setContentTitle("Odyssey is enforcing limits")
-            .setContentText("Accessibility is off — enforcing limits in background")
+            .setContentTitle("Focus session running")
+            .setContentText("Distracting apps are blocked until the session ends")
             .setContentIntent(openIntent)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
@@ -282,10 +227,10 @@ class OdysseyFallbackReelService : Service() {
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Background enforcement (fallback)",
+            "Focus blocking",
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
-            description = "Shows while Odyssey enforces limits without Accessibility"
+            description = "Shows only while a focus session blocks distracting apps"
             setShowBadge(false)
         }
         manager.createNotificationChannel(channel)
@@ -296,7 +241,6 @@ class OdysseyFallbackReelService : Service() {
             val filter = IntentFilter().apply {
                 addAction(Intent.ACTION_SCREEN_ON)
                 addAction(Intent.ACTION_SCREEN_OFF)
-                addAction(Intent.ACTION_USER_PRESENT)
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(screenReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
@@ -310,212 +254,54 @@ class OdysseyFallbackReelService : Service() {
         }
     }
 
-    // No audio callback: exact-tier counting only.
-
-    // --- Verified turn-on loop -------------------------------------------------
-    // Enabling the component does not guarantee the system binds the service
-    // (OEM secure-entry cleanup, stuck "crashed" markers). Every enable is
-    // therefore verified: bound within BIND_TIMEOUT_MS clears the pending
-    // state; otherwise we re-toggle once, then surface a rate-limited
-    // recovery notification instead of failing silently.
-
-    private fun markPendingEnable() {
-        if (prefs.getLong(KEY_PENDING_ENABLE_AT, 0L) <= 0L) {
-            prefs.edit().putLong(KEY_PENDING_ENABLE_AT, System.currentTimeMillis()).apply()
-        }
-    }
-
-    private fun clearPendingEnable() {
-        if (prefs.getLong(KEY_PENDING_ENABLE_AT, 0L) > 0L ||
-            prefs.getInt(KEY_ENABLE_STAGE, 0) != 0
-        ) {
-            prefs.edit().remove(KEY_PENDING_ENABLE_AT).putInt(KEY_ENABLE_STAGE, 0).apply()
-        }
-    }
-
-    private fun checkPendingEnable() {
-        val pendingAt = prefs.getLong(KEY_PENDING_ENABLE_AT, 0L)
-        if (pendingAt <= 0L) return
-        val now = System.currentTimeMillis()
-        val stage = prefs.getInt(KEY_ENABLE_STAGE, 0)
-        if (odysseyAccessibilityBound && stage != 1) {
-            Log.d(TAG, "accessibility bound — turn-on verified")
-            clearPendingEnable()
-            return
-        }
-        when {
-            stage == 1 && now >= pendingAt -> {
-                Log.d(TAG, "re-enabling accessibility component (retry)")
-                EnforcementStore.setServiceComponentEnabled(this, true)
-                prefs.edit()
-                    .putLong(KEY_PENDING_ENABLE_AT, now)
-                    .putInt(KEY_ENABLE_STAGE, 2)
-                    .apply()
-            }
-            stage == 2 && now - pendingAt >= BIND_TIMEOUT_MS -> {
-                notifyAccessibilityRecoveryIfDue()
-                prefs.edit().putLong(KEY_PENDING_ENABLE_AT, now).apply()
-            }
-            stage == 0 && now - pendingAt >= BIND_TIMEOUT_MS -> {
-                Log.d(TAG, "accessibility did not bind in ${BIND_TIMEOUT_MS}ms; re-toggling component")
-                EnforcementStore.setServiceComponentEnabled(this, false)
-                prefs.edit()
-                    .putLong(KEY_PENDING_ENABLE_AT, now + 800L)
-                    .putInt(KEY_ENABLE_STAGE, 1)
-                    .apply()
-            }
-        }
-    }
-
-    private fun notifyAccessibilityRecoveryIfDue() {
-        val now = System.currentTimeMillis()
-        if (now - prefs.getLong(KEY_RECOVERY_NOTIF_AT, 0L) < 3600_000L) return
-        prefs.edit().putLong(KEY_RECOVERY_NOTIF_AT, now).apply()
-        try {
-            val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-                ?: return
-            if (manager.getNotificationChannel(RECOVERY_CHANNEL_ID) == null) {
-                manager.createNotificationChannel(
-                    NotificationChannel(
-                        RECOVERY_CHANNEL_ID,
-                        "Accessibility needed",
-                        NotificationManager.IMPORTANCE_DEFAULT,
-                    ).apply { description = "Shows when Odyssey's Accessibility service needs re-enabling" },
-                )
-            }
-            val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
-            val pi = PendingIntent.getActivity(
-                this, 4103, intent,
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-            )
-            val notification = NotificationCompat.Builder(this, RECOVERY_CHANNEL_ID)
-                .setSmallIcon(android.R.drawable.ic_menu_view)
-                .setContentTitle("Odyssey Accessibility is off")
-                .setContentText("Tap to open settings and turn Odyssey on")
-                .setContentIntent(pi)
-                .setAutoCancel(true)
-                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                .build()
-            NotificationManagerCompat.from(this).notify(RECOVERY_NOTIF_ID, notification)
-            Log.d(TAG, "accessibility recovery notification posted")
-        } catch (e: Exception) {
-            Log.w(TAG, "recovery notification failed: ${e.message}")
-        }
-    }
-
     private fun tick() {
         if (destroyed) return
         try {
-            if (!prefs.getBoolean(KEY_ENABLED, false)) {
-                Log.d(TAG, "counting disabled — stopping")
-                stopSelf()
-                return
-            }
-            if (odysseyAccessibilityBound && !EnforcementStore.isPaymentHidden(this)) {
-                Log.d(TAG, "Accessibility tier active — fallback standing down")
-                clearPendingEnable()
+            if (!EnforcementStore.focusActive(this)) {
+                Log.d(TAG, "focus session ended — stopping")
+                blockOverlay.hideOverlay()
                 stopSelf()
                 return
             }
             if (!isUsageAccessGranted(this)) {
-                Log.d(TAG, "usage access not granted — fallback cannot enforce, stopping")
+                Log.d(TAG, "usage access not granted — cannot enforce, stopping")
                 stopSelf()
                 return
             }
-            checkPendingEnable()
+            if (!Settings.canDrawOverlays(this)) {
+                Log.d(TAG, "overlay permission missing — cannot enforce, stopping")
+                stopSelf()
+                return
+            }
             if (!suspended) {
-                maybeResetDateIfStale()
                 val fg = refreshForegroundPackage()
-                var restoredNow = false
-                var desiredOff = false
                 if (fg != null) {
-                    // Desired-state gatekeeper (owner design): Accessibility stays
-                    // OFF while a payment app or a launchpad surface (launcher,
-                    // Recents/shade, intent chooser) is in front, and turns back
-                    // ON automatically for any other foreground app. The exact
-                    // tier mirrors this instantly when bound; this watcher is
-                    // the turn-back-on path while it is unbound.
-                    val settingsNow = EnforcementStore.load(this)
-                    desiredOff = EnforcementStore.isLaunchpadPackage(fg) ||
-                        EnforcementStore.isHideTarget(this, settingsNow, fg)
-                    val hiddenByUs = EnforcementStore.isPaymentHidden(this)
-                    if (desiredOff && !hiddenByUs) {
-                        Log.d(TAG, "foreground ($fg) wants accessibility off; hiding component")
-                        EnforcementStore.setServiceComponentEnabled(this, false)
-                        clearPendingEnable()
-                    } else if (!desiredOff && hiddenByUs) {
-                        Log.d(TAG, "foreground ($fg) wants accessibility on; restoring component")
-                        EnforcementStore.setServiceComponentEnabled(this, true)
-                        markPendingEnable()
-                        restoredNow = true
-                    } else if (!desiredOff && !odysseyAccessibilityBound) {
-                        // Component already enabled (e.g. by MainActivity) but not
-                        // bound yet: start the verification window so a failed
-                        // turn-on escalates instead of failing silently.
-                        markPendingEnable()
-                    }
-                }
-                val tracked = fg?.takeIf { it in TRACKED_PACKAGES }
-                if (tracked == null) {
-                    if (sessionPkg != null) {
-                        Log.d(TAG, "Left target app — ending session")
-                        sessionPkg = null
-                        hideBubble()
-                    }
-                } else {
-                    if (tracked != sessionPkg) {
-                        sessionPkg = tracked
-                        Log.d(TAG, "session started: $tracked (fallback tier)")
-                    }
-                    val cooldownUntil = EnforcementStore.cooldownUntil(this)
-                    if (cooldownUntil > System.currentTimeMillis()) {
-                        if (!blockOverlay.isShowing() ||
-                            blockOverlay.currentMode() == BlockOverlayController.Mode.COOLDOWN
-                        ) {
-                            blockOverlay.showCooldown(cooldownUntil)
-                        }
-                        hideBubble()
-                    } else {
-                        refreshFallbackBubble()
-                    }
-                }
-                if (fg != null && !restoredNow) {
-                    evaluateFallbackEnforcement(fg)
+                    evaluateFocusEnforcement(fg)
                 }
             }
         } catch (e: Exception) {
             Log.e(TAG, "tick failed: ${e.message}")
         }
         if (!destroyed) {
-            val hidden = EnforcementStore.isPaymentHidden(this)
-            if (hidden && paymentHiddenSince == 0L) paymentHiddenSince = System.currentTimeMillis()
-            if (!hidden) paymentHiddenSince = 0L
-            val recentlyHidden = hidden && paymentHiddenSince > 0L &&
-                System.currentTimeMillis() - paymentHiddenSince < 10 * 60 * 1000L
-            val fgApp = lastFgPkg?.let { EnforcementStore.load(this).apps[it] }
-            val pendingEnable = prefs.getLong(KEY_PENDING_ENABLE_AT, 0L) > 0L
-            val fast = !suspended && (recentlyHidden || pendingEnable ||
-                EnforcementStore.focusActive(this) ||
-                (fgApp != null && fgApp.category != "Useful"))
-            mainHandler.postDelayed(tickRunnable, if (fast) 1000L else TICK_MS)
+            mainHandler.postDelayed(tickRunnable, TICK_MS)
         }
     }
 
     /**
      * Latest foreground package from Usage Events. Incremental: after the
      * first full lookback, each tick only scans events since the last tick
-     * (with overlap), so 1-second enforcement polls stay cheap.
+     * (with overlap), so a 1-second poll during a focus session stays cheap.
      */
     private fun refreshForegroundPackage(): String? {
         val usm = usageStatsManager ?: return lastFgPkg
         val now = System.currentTimeMillis()
-        val begin = if (lastQueryAt == 0L) {
-            now - FOREGROUND_LOOKBACK_MS
+        val firstScan = lastQueryAt == 0L
+        val begin = if (firstScan) {
+            now - FIRST_LOOKBACK_MS
         } else {
             maxOf(lastQueryAt - 5000L, now - FOREGROUND_LOOKBACK_MS)
         }
+        var foundResume = false
         val events = try {
             usm.queryEvents(begin, now)
         } catch (_: Exception) {
@@ -528,8 +314,24 @@ class OdysseyFallbackReelService : Service() {
                 if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED ||
                     event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
                 ) {
-                    event.packageName?.toString()?.let { lastFgPkg = it }
+                    event.packageName?.toString()?.let {
+                        lastFgPkg = it
+                        foundResume = true
+                    }
                 }
+            }
+        }
+        if (!foundResume && lastFgPkg == null) {
+            // No resume event in the window (pruned history, or the app has
+            // been foreground since before it): fall back to the most
+            // recently used package in the same window.
+            try {
+                val best = usm.queryUsageStats(UsageStatsManager.INTERVAL_BEST, begin, now)
+                    ?.maxByOrNull { it.lastTimeUsed }
+                if (best != null && best.lastTimeUsed >= begin) {
+                    lastFgPkg = best.packageName
+                }
+            } catch (_: Exception) {
             }
         }
         lastQueryAt = now
@@ -553,195 +355,74 @@ class OdysseyFallbackReelService : Service() {
             pkg
         }
 
-    private fun milestoneCandidates(): List<Int> = listOf(5, 10, 30, 60, 90, 120)
-
-    private fun nextMilestoneAfter(minutes: Int): Int =
-        milestoneCandidates().firstOrNull { it > minutes } ?: minutes + 30
-
-    private fun formatMinutes(minutes: Int): String {
-        if (minutes < 60) return "$minutes min"
-        val hours = minutes / 60
-        val rest = minutes % 60
-        return if (rest == 0) "$hours hour" else "$hours hour $rest min"
+    private val homePackage: String? by lazy {
+        try {
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            packageManager.resolveActivity(intent, 0)?.activityInfo?.packageName
+        } catch (_: Exception) {
+            null
+        }
     }
 
+    private fun isHomePackage(pkg: String): Boolean =
+        pkg == homePackage || pkg in KNOWN_LAUNCHER_PACKAGES
+
     /**
-     * Polling enforcement (Regain-style whole-app blocking without
-     * Accessibility): focus block, launch delay, daily limit, milestones —
-     * evaluated against the current foreground package every tick.
+     * Focus-only rules, evaluated against the current foreground package:
+     *   Distracting  -> block (unless allowed for this session)
+     *   Need Friction -> one launch-delay card per entry (optional skip)
+     *   Useful       -> nothing
      */
-    private fun evaluateFallbackEnforcement(pkg: String) {
+    private fun evaluateFocusEnforcement(pkg: String) {
         val settings = EnforcementStore.load(this)
         val app = settings.apps[pkg]
-        if (app == null || app.category == "Useful") {
-            if (blockOverlay.isShowing() &&
-                blockOverlay.currentMode() != BlockOverlayController.Mode.COOLDOWN
-            ) {
-                blockOverlay.hideOverlay()
+        // Unknown packages are usually transient system windows (permission
+        // dialogs, share sheets): ignoring them briefly keeps a running
+        // delay card (and its passed state) intact instead of restarting
+        // the countdown when they flicker through. But if an unknown
+        // foreground persists, it is a real departure (e.g. the launcher
+        // on an OEM where HOME resolution is filtered): reset after a
+        // grace period so reopening the app re-triggers friction. The
+        // launcher and Odyssey itself reset immediately below.
+        if (app == null && pkg != packageName && !isHomePackage(pkg)) {
+            val now = System.currentTimeMillis()
+            if (unknownSinceMs == 0L) unknownSinceMs = now
+            if (now - unknownSinceMs >= UNKNOWN_RESET_MS) {
+                unknownSinceMs = 0L
+                if (blockOverlay.isShowing()) blockOverlay.hideOverlay()
+                enforcementFgPkg = null
+                delayPassedPkgF = null
             }
+            return
+        }
+        unknownSinceMs = 0L
+        val allowed = app == null ||
+            app.category == "Useful" ||
+            pkg in settings.focusAllowed ||
+            app.allowFocusSession
+
+        if (allowed) {
+            if (blockOverlay.isShowing()) blockOverlay.hideOverlay()
             enforcementFgPkg = null
             return
         }
+
         val label = appLabel(pkg)
-        val entered = enforcementFgPkg != pkg
-        if (entered) {
+        if (enforcementFgPkg != pkg) {
             enforcementFgPkg = pkg
             delayPassedPkgF = null
-            milestoneEntryUsedMs = EnforcementStore.todayUsedMs(this, pkg)
-            milestoneEntryAt = System.currentTimeMillis()
-            nextMilestoneMinutes = milestoneCandidates().firstOrNull()
         }
 
-        if (EnforcementStore.focusActive(this) &&
-            app.category == "Distracting" &&
-            pkg !in settings.focusAllowed &&
-            !app.allowFocusSession
-        ) {
-            blockOverlay.showFocusBlock(pkg, label)
-            return
-        }
-
-        if (app.category == "Need Friction" && delayPassedPkgF != pkg) {
-            blockOverlay.showDelay(pkg, label, app.allowSkipDelay)
-            return
-        }
-
-        val usedNowMs = milestoneEntryUsedMs + (System.currentTimeMillis() - milestoneEntryAt)
-        if (app.category == "Distracting" &&
-            usedNowMs >= EnforcementStore.effectiveLimitMs(this, pkg, app)
-        ) {
-            EnforcementStore.recordBorrowUsed(this, pkg, app, usedNowMs)
-            if (EnforcementStore.borrowRemainingMinutes(this, pkg, app) > 0) {
-                blockOverlay.showLimit(pkg, label)
-            } else {
-                blockOverlay.showHardLock(
-                    pkg,
-                    label,
-                    "Daily limit reached. This app is locked until tomorrow.",
-                )
+        when (app?.category) {
+            "Distracting" -> blockOverlay.showFocusBlock(pkg, label)
+            "Need Friction" -> {
+                if (delayPassedPkgF != pkg) {
+                    blockOverlay.showDelay(pkg, label, app.allowSkipDelay)
+                } else if (blockOverlay.isShowing()) {
+                    blockOverlay.hideOverlay()
+                }
             }
-            return
-        }
-
-        var next = nextMilestoneMinutes
-        while (next != null && usedNowMs >= next * 60_000L) {
-            if (!blockOverlay.isShowing()) {
-                blockOverlay.showMilestone(
-                    "You are using this app for ${formatMinutes(next)}. Is it productive or not?",
-                )
-            }
-            next = nextMilestoneAfter(next)
-        }
-        nextMilestoneMinutes = next
-    }
-
-    // Estimate counting removed (owner decision): exact Accessibility tier only.
-
-    // Estimate counting removed (owner decision): exact Accessibility tier only.
-
-    // Count storage lives in the Accessibility tier only.
-
-    private fun maybeResetDateIfStale() {
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
-        val stored = prefs.getString(KEY_TODAY_DATE, "")
-        if (stored != today) {
-            prefs.edit()
-                .putInt(KEY_TODAY_COUNT, 0)
-                .putString(KEY_TODAY_DATE, today)
-                .putString(KEY_BY_APP, "{}")
-                .putString(KEY_BY_HOUR, "{}")
-                .apply()
-            Log.d(TAG, "Date changed from '$stored' to '$today'; count reset.")
-        }
-    }
-
-    // --- Bubble (fallback tier) ---
-
-    private fun refreshFallbackBubble() {
-        if (::blockOverlay.isInitialized &&
-            (blockOverlay.isShowing() || blockOverlay.isMilestoneShowing())
-        ) {
-            hideBubble()
-            return
-        }
-        val countingEnabled = prefs.getBoolean(KEY_ENABLED, false)
-        val bubbleEnabled = prefs.getBoolean(KEY_BUBBLE_ENABLED, false)
-        val overlayGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            Settings.canDrawOverlays(this)
-        } else true
-        if (countingEnabled && bubbleEnabled && overlayGranted && sessionPkg != null && !suspended) {
-            showBubble()
-        } else {
-            hideBubble()
-        }
-    }
-
-    private fun showBubble() {
-        val countText = prefs.getInt(KEY_TODAY_COUNT, 0).toString()
-        if (bubbleAdded) {
-            bubbleView?.text = countText
-            return
-        }
-        try {
-            if (windowManager == null) {
-                windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-            }
-            val params = WindowManager.LayoutParams(
-                WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.WRAP_CONTENT,
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                else
-                    @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
-                PixelFormat.TRANSLUCENT,
-            )
-            params.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            params.x = 0
-            params.y = 80
-
-            val density = resources.displayMetrics.density
-            val pill = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                cornerRadius = 18f * density
-                setColor(0xFF6C00FF.toInt())
-            }
-
-            val tv = TextView(this).apply {
-                text = countText
-                setTextColor(Color.WHITE)
-                textSize = 14f
-                setPadding(
-                    (14 * density).toInt(),
-                    (8 * density).toInt(),
-                    (14 * density).toInt(),
-                    (8 * density).toInt(),
-                )
-                background = pill
-                contentDescription = "Reels watched today: $countText"
-            }
-            tv.setOnTouchListener { v, event ->
-                event.x in 0f..v.width.toFloat() && event.y in 0f..v.height.toFloat()
-            }
-            windowManager?.addView(tv, params)
-            bubbleView = tv
-            bubbleAdded = true
-        } catch (e: Exception) {
-            Log.e(TAG, "showBubble failed: ${e.message}")
-            bubbleAdded = false
-        }
-    }
-
-    private fun hideBubble() {
-        try {
-            if (bubbleAdded && bubbleView != null) {
-                windowManager?.removeView(bubbleView)
-            }
-        } catch (_: Exception) {
-        } finally {
-            bubbleView = null
-            bubbleAdded = false
+            else -> if (blockOverlay.isShowing()) blockOverlay.hideOverlay()
         }
     }
 }

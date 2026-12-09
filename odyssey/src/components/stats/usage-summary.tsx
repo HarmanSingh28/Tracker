@@ -297,7 +297,7 @@ function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset, onDayChan
 const LEGEND: { label: string; category: UsageCategory }[] = [
   { label: "Distracting", category: "Distracting" },
   { label: "Productive", category: "Useful" },
-  { label: "Others", category: "Need Friction" },
+  { label: "Need Friction", category: "Need Friction" },
 ];
 
 /** `null` figures stay placeholders: a refused grant is never shown as zero. */

@@ -15,8 +15,6 @@ import {
   enableReelBubble,
   disableReelBubble,
   isReelBubbleEnabled,
-  setHideFromPaymentsEnabled,
-  isHideFromPaymentsEnabled,
   type ReelStatus,
 } from "@/lib/utils/android-bridge";
 import { ReelsPermissionGuide } from "./reels-permission-guide";
@@ -232,23 +230,8 @@ export function ReelsCountSection() {
         />
       </div>
 
-      {/* Opt-in: hide the Accessibility service from payment apps' security warnings. */}
-      <div className="rounded-xl bg-surface-container-lowest shadow-sm px-4 py-3 flex items-center justify-between gap-4">
-        <div className="flex-1">
-          <p className="text-sm font-medium text-on-surface">Hide from payment apps</p>
-          <p className="text-xs text-on-surface-variant mt-0.5">
-            Turn accessibility off automatically in payment apps so they stop showing security warnings. It turns back on automatically when you open any other app.
-          </p>
-        </div>
-        <Switch
-          checked={isHideFromPaymentsEnabled()}
-          onCheckedChange={(checked) => {
-            setHideFromPaymentsEnabled(checked);
-            setStatus(readReelStatus());
-          }}
-          aria-label="Toggle hide from payment apps"
-        />
-      </div>
+      {/* BP-1 is on hold: the accessibility hide-from-payments toggle was
+          removed with the service. Reel counting is not wired into the app. */}
 
       {!unhealthy && <ReelsProgress byApp={status.byApp} byHour={status.byHour} />}
 

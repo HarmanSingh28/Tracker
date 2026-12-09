@@ -740,10 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
-> ### 2026-12-08 — Launchpad pre-off, verified turn-on, home-feed bubble fix (BP-1)
+> ### 2026-12-09 — Focus-only app blocking; reel counter disconnected (D10, BP-1)
 >
-> Accessibility now switches **off before a payment app opens**: the exact tier self-disables on launchpad surfaces (launcher, Recents/shade, intent choosers) and payment foreground; the watcher gatekeeper turns it back on for any other foreground (boot/unlock included), with a verified turn-on loop (6s pending → re-toggle → rate-limited recovery notification) instead of silent stuck-off. Payment hiding: explicit per-app toggle else payment-like package. Homepage bubble fixed: YouTube/Instagram positives require player-sized bounds (≥55%×45% — shelf thumbnails fail), exact player segments for event-source evidence, and the unreadable-tree shortcut only trusts probe-evidenced confirmations. Fingerprints persist per day across toggles (no recounts). APK 1.5.33/49; verify green, aapt 49. **Not device-tested** (none attached): BHIM timeline + phone matrix still pending.
->
+> Owner scope: blocking/friction only while a focus session runs; outside focus every app works normally; website blocking parked (D6). The 1 s UsageStats watcher (ex-fallback tier) now starts/stops with the native focus session — timer, Pomodoro focus phases (breaks unblocked) and stopwatch (open-ended native session, ends only on Stop) — and covers Distracting apps with the block card and Need Friction apps with the 10 s delay card (optional skip); Useful/allow-listed untouched. Always-on daily limits, borrow, milestone nudges and hide-from-payments deleted from UI + native store (limit modal, nudge logic, borrow section gone). BP-1 Accessibility service unregistered in the manifest — implementation parked in tree, ReelsCountSection unwired — so no bank/UPI app can see an Odyssey accessibility component; Regain analysis confirmed it has no DNS/VPN and no payment exemption, so this route avoids the whole problem. Blocking needs only Usage Access + Display over other apps: both prompted on Profile, warned on Focus when missing, and the watcher stops itself rather than pretending to enforce. APK 1.5.33/49. Gates: `npm run verify` green; `assembleDebug` successful; aapt confirms 49/1.5.33, no accessibility service in the shipped manifest, and the copied APK hash-matches the build output. **Not device-tested** (no device; emulator not requested) — owner phone test pending: block card, delay/skip, stopwatch session, break unblocking, Paytm/BHIM first launch clean.
+
 > ### 2026-12-08 — No manual reel-count reset (BP-1)
 >
 > Owner: the daily watched-reels count must not be resettable by the user in any way; it clears only when the day changes. Removed the Reset button from the Focus reels box, the `resetReelCountToday()` web wrapper + bridge member, and the native `@JavascriptInterface` method in `OdysseyWallpaperBridge.kt` (repo-wide grep clean). Date-change clearing (`maybeResetDateIfStale`) untouched. APK 1.5.32/48. Gates: verify green, assembleDebug successful, aapt 48.
@@ -754,9 +754,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > ### 2026-12-08 — Exact-only reel counting; payment restore on any app (BP-1)
 >
-> Owner decision: estimate/guess counting removed completely. Fallback tier no longer counts at all (audio-piid polling, callback, increment helpers and `MODIFY_AUDIO_SETTINGS` deleted; it is polling enforcement + payment watcher only and never writes `reels_today_count`). Exact tier also dropped its settle burst-fallback: a page with no fingerprint after one retry is not counted. Fallback watcher now restores the Accessibility component as soon as foreground is any non-hide-target app (1.5.29; no Odyssey-open needed), and `onServiceConnected` immediately enforces the current foreground app. Web: counting-paused banner no longer suppressed by fallback, “est.” labels removed, hide-toggle text says Accessibility returns automatically. APK 1.5.30/46.
->
-> **Emulator-verified (owner-requested):** settle counted once and same-page revisit suppressed with live bubble; with Accessibility OFF a sentinel count stayed unchanged after watching Shorts (exact-only proof); payment app hid the service, opening YouTube restored it and fallback stood down; polling focus block with Accessibility OFF showed “You cannot access this app in focus session” with Close app only. Caveat: emulator YouTube Shorts feed is empty (watch history off), so multi-Short counting could not be demoed — real-phone check pending. Gates: `npm run verify` green, `assembleDebug` successful, aapt confirms 46/1.5.30; APK in `public/downloads/` + Downloads; emulator stopped.
+> Estimate/guess counting removed completely; fallback tier never counted; payment-hide restored the Accessibility component on any non-payment app. APK 1.5.30/46, emulator-verified at the time (settle counted once, revisit suppressed, Accessibility-OFF sentinel unchanged). Full entry in git history.
 >
 > ### 2026-12-07 — Polling enforcement in fallback tier (BP-1)
 >
@@ -792,12 +790,8 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 
 > ### 2026-12-07 — Reel counter emulator fixes: bubble stability, settle-back swipes, ad exclusion (BP-1, P8F-8)
 >
-> Owner tested 1.5.19 in the emulator: bubble flickered/disappeared during Shorts, too-short swipes that settled back on the same Short kept counting, staying on one Short recounted it, and a Shorts ad counted. Reproduced and diagnosed from service logs: (1) our own bubble window fired window-state events with our package, read as "left tracked app", clearing the latch within a millisecond of counting; (2) a transient window hid the bubble and re-confirmation never re-showed it (`confirmLatch` only refreshed on transitions); (3) probes searched only `rootInActiveWindow`, missing the player behind ad-overlay windows (`flagRetrieveInteractiveWindows` now set; all windows searched); (4) YouTube reports `fromIndex/toIndex = -1`, so page-index gating never engaged and every burst counted, including settle-backs.
+> Owner-reported on 1.5.19: bubble flicker, settle-back swipes counting, one Short recounting, ads counting. Fixes: own-package window events ignored, `confirmLatch` always re-asserts the bubble, probes search every window, index-less pagers count once at settle past a 20%-of-screen scroll threshold, ads suppressed via sponsored-ID search. Emulator-verified on Pixel_8 AVD; APK 1.5.20/36. Full entry in git history.
 >
-> Fixes in `OdysseyReelCounterService.kt`: own-package window events ignored; `confirmLatch` always re-asserts the bubble; probes and the ad check search every window; index-less pagers accumulate net `scrollDeltaY` per burst and count once at settle only past a 20%-of-screen threshold (measured: settle-back ≈ 0..-130, real page turn ≈ -1600..-2100); ads suppressed at count time via all-window sponsored-ID search (IDs mined from YouTube's resource table) plus a visible Sponsored/Ad badge-label check — the one text exception, owner-directed BrainPal parity (BrainPal's APK inspected: same `reel_recycler`/`clips_viewer_view_pager`/`spotlight_container` IDs and `app_engagement_panel` exclusion; badge used only as a boolean, never stored). Negative-probe hysteresis stays so playback churn cannot flicker the bubble.
->
-> **Verified in the emulator (Pixel_8 AVD, final build):** latch entered once per Shorts session with no drops; too-short swipes discarded (count unchanged); each page-changing swipe counted exactly once; home-feed scrolling stayed at zero; one ad landing logged `adcheck found=true` → `burst suppressed(ad)` with no increment; bubble visible in every Shorts screenshot. **Gates:** `npm run verify` green; Gradle `assembleDebug` BUILD SUCCESSFUL; APK 1.5.20 / code 36 (aapt-confirmed). Remaining: swipe-back to a seen Short counts again (it is a new page turn); Instagram/TikTok/Facebook/Snapchat paths code-reviewed but not device-verified; the full-screen install-takeover ad may hide the bubble while still not counting.
-
 > ### 2026-12-07 — Reel counter correctness rewrite (BP-1, P8F-8)
 >
 > Owner-reported: Shorts swipes sometimes did not count, and home-feed scrolling often did. Causes verified in source: `isShortFormScreen()`/`isLongFormWatchPage()` existed but were never called after release 1.5.17; any `TYPE_WINDOW_STATE_CHANGED` from a tracked package set `inShortForm = true`; `accessibility_service_config.xml` omitted `typeWindowContentChanged` (ADR 0013 lists it); and a 1500 ms debounce plus tree probes that fail mid-swipe (`rootInActiveWindow == null`) dropped real swipes.
@@ -1283,7 +1277,26 @@ pause controls now keep both states mounted and cross-fade with one explicit
 300ms transition in both directions (Resume returns to the single Pause
 button).
 
-Digest: dial fixes — selection band transparent (was dimming the centre row), rows/ticks unified on inline `transform/opacity 200ms`, ticks animate `scaleX` with constant row font size and edge fade masks. Gates: verify green (708 tests), browser-checked wheels/copy/opacities, 0 console errors. Full text in git history.
+The dial had three real defects. (1) The selection band's `bg-surface-container/80`
+sat above the rows at z-20, dimming exactly the centre value the owner wanted
+brightest; it is now transparent. (2) The global `button` rule outranks Tailwind
+utilities, so number rows animated in 150ms with one easing while the tick
+marks animated in 200ms with another: both now carry the same inline
+`transform/opacity 200ms ease-out`. (3) Tick width and number font-size were
+animated as layout properties, which lagged and smeared at the ends; ticks use
+`scaleX` and rows use one constant font size with a shared distance-based
+scale, and both columns fade at the top/bottom mask so the minute and break
+wheels no longer leave a trail at the first value.
+
+**Gates:** `npm run verify` EXIT 0 - 55 suites / 708 tests (2 new), lint 0
+errors / 70 warnings, build with `/focus`. Browser: goal window has no subtitle
+or chips, 25 options starting "Not selected, 30 min, 1h..." through 12h, list
+unchanged while picking 1h 30 min, then 24 options without "Not selected" on
+reopen; page copy says "of 1h 30 min goal"; pause/resume fades matched at
+0.3s ease-out both ways; centre row computed opacity 1 vs 0.76/0.52 away, band
+background transparent; minute and break wheels at their first value have
+correct transforms/opacities with the edge mask; screenshots checked; 0 console
+errors. Server stopped, 3000 untouched.
 
 ### 2026-11-24 — Focus completion loop and first-visit goal prompt
 
@@ -1414,7 +1427,15 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-08 (APK v1.5.33 / code 49 release):** Launchpad pre-off (Accessibility off before payment apps/launchers/Recents/choosers open, verified turn-back-on with recovery escalation), home-feed bubble fixed (player-sized evidence only), fingerprints persist across toggles. `version.json` 1.5.33/49; APK in `public/downloads/` + Downloads.
-- **HEAD:** `1.5.33` / code `49` committed locally; owner pushes. `npm run verify` green. No device attached this round — phone matrix pending (see §9 2026-12-08 launchpad entry).
-- **Servers:** no dev server running; port 3000 untouched. No emulator running (not requested this round).
-- **Next feature:** none started — owner phone feedback first; `node scripts/plan.js next` -> `C5` (PARTIAL), Phase 9 (`UIR-1`) waits.
+- **2026-12-09 (APK v1.5.33 / code 49 release):** Focus-only blocking + friction shipped (D10 PARTIAL): watcher runs only during a live focus session, no Accessibility service in the manifest; BP-1 ON HOLD/disconnected; always-on limits/borrow/milestones removed. `version.json` 1.5.33/49; APK in `public/downloads/` + Downloads (hash-verified).
+- **2026-12-09 follow-up (pre-push, still 1.5.33/49):** start-focus allow-list picker removed (category + Reclaim toggle only; sync always sends empty focusAllowed); Reclaim today-bucket bug fixed. APK rebuilt.
+- **Emulator = local code (standing, owner 2026-12-09):** run `scripts/emulator-local.ps1` whenever the emulator starts; script keeps server/reverse/pin up. AGENTS.md rule 30 carries the rule.
+- **Reclaim All Apps (2026-12-09, pre-push):** an "All apps" block at the end of the used-apps list opens every installed app (searchable, alphabetical); tapping any app opens its manage page, so unused apps can be categorized before first use. Verified on the emulator local build (block, list, Calendar detail); friction also re-verified end-to-end (card, countdown unlock, re-entry, skip, YouTube block) with Chrome = Need Friction synced.
+- **Label rename (2026-12-09):** Reclaim shows Need Friction everywhere; no "Others" remains.
+- **Break-end cards (2026-12-09):** watcher first-scan lookback 6h + stats fallback finds the app you're in at focus start; cards fade in (350ms).
+- **Friction hardening (2026-12-09):** transient windows no longer reset a delay; 10s per owner.
+- **Friction reopen fix (2026-12-09):** HOME visibility + fallback + 2s unknown reset; without it, Skip -> Home -> reopen wrongly skipped the wait.
+- **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot); phases advance while closed.
+- **HEAD:** this commit locally; owner pushes. `npm run verify` green; `assembleDebug` successful; aapt confirms 49/1.5.33 + no accessibility declaration.
+- **Servers:** no dev server running; port 3000 untouched. No emulator running (not requested).
+- **Next feature:** none started — owner phone test first (block card, delay/skip, stopwatch session, Pomodoro break unblocked, Paytm/BHIM first launch clean). Website blocking parked (D6); `node scripts/plan.js next` resumable after that.

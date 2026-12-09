@@ -528,7 +528,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **D4** -- Focus rooms/presence. `NOT BUILT` · spec: `plans/phase-2.md L74`
 - [ ] **D6** -- App/site blocking + Study Mode (allow-list YouTube). `NOT BUILT` · spec: `plans/phase-2.md L75`
 - [ ] **D7** -- Social unlock with avatar consequences. `NOT BUILT` · spec: `plans/phase-2.md L76`
-- [ ] **D10** -- Enforce the app and reels/shorts restrictions chosen in the Stats Reclaim tab. `NOT BUILT` · spec: `plans/phase-2.md L77`
+- [ ] **D10** -- Enforce the app and reels/shorts restrictions chosen in the Stats Reclaim tab. `PARTIAL` · spec: `plans/phase-2.md L77`
 **4.5 Stats & reflection — `§5 E L274–300`**
 - [x] **E1** -- Monthly heatmap. `SHIPPED` · spec: `plans/phase-2.md L81`
 - [x] **E2** -- Per-habit history separate from global. `SHIPPED` · spec: `plans/phase-2.md L82`
@@ -793,7 +793,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **P8F-4** -- Shorts/Reels count state on the focus page. `SHIPPED` · spec: `plans/phase-8.md L56`
 - [x] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `SHIPPED` · spec: `plans/phase-8.md L58`
 **10.2 Counting features moved into this phase**
-- [x] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `SHIPPED` · spec: `plans/phase-8.md L65`
+- [x] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `ON HOLD` · spec: `plans/phase-8.md L65`
 - [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `NOT BUILT` · spec: `plans/phase-8.md L67`
 - [x] **INT-1** -- Screen-time dashboard & app-open counter (`UsageStatsManager`). `SHIPPED` · spec: `plans/phase-8.md L69`
 - [ ] **INT-2** -- Multi-category app tracking (`UsageStatsManager` session-level breakdown). `NOT BUILT` · spec: `plans/phase-8.md L71`

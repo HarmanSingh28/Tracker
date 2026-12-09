@@ -24,9 +24,14 @@ import {
 } from "@/lib/utils/focus-timer";
 import {
   hasNativeFocusSession,
+  hasNativeScheduledSession,
+  markNativeBankedThrough,
   readNativeFocusSession,
   startNativeFocusSession,
+  startNativeSessionScheduled,
+  startNativeStopwatchSession,
   stopNativeFocusSession,
+  syncReclaimEnforcement,
   type NativeFocusMode,
 } from "@/lib/utils/android-bridge";
 import { useFocusCountdown } from "./focus-countdown";
@@ -35,7 +40,7 @@ import { FocusSetupSheet } from "./focus-setup-sheet";
 import { DailyTargetModal } from "./daily-target-modal";
 import { FocusCompleteModal } from "./focus-complete-modal";
 import { FocusProgress } from "./focus-progress";
-import { ReelsCountSection } from "./reels-count-section";
+import { FocusBlockingSetup } from "./focus-blocking-setup";
 import { HabitSessionConnectSheet } from "@/components/habits/habit-session-connect";
 
 const TARGET_KEY = "odyssey_focus_daily_target_minutes";
@@ -69,6 +74,13 @@ function writeLastFocusConfig(config: FocusConfig) {
   writeString(LAST_CONFIG_KEY, JSON.stringify(config));
 }
 
+/** Local calendar date (yyyy-MM-dd) for a timestamp, for ledger banking. */
+function localDateStr(ts: number): string {
+  const d = new Date(ts);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
 /** P8F-2: the Focus page, built from the owner's Stitch project HTML. */
 export function FocusContent() {
   // A session that was running when the app closed is read ONCE, before the
@@ -79,7 +91,15 @@ export function FocusContent() {
   const restoredFocusMin = Math.max(1, Math.round(sessionAtMount.durationMs / 60_000));
   const [config, setConfig] = useState<FocusConfig>(() => {
     if (restored) {
-      return { ...DEFAULT_FOCUS_CONFIG, mode: restoredMode, focusMin: restoredFocusMin };
+      return {
+        ...DEFAULT_FOCUS_CONFIG,
+        mode: restoredMode,
+        focusMin: sessionAtMount.focusMin > 0 ? sessionAtMount.focusMin : restoredFocusMin,
+        breakMin: sessionAtMount.breakMin > 0 ? sessionAtMount.breakMin : DEFAULT_FOCUS_CONFIG.breakMin,
+        breakCount: restoredMode === "timer"
+          ? sessionAtMount.breakCount
+          : DEFAULT_FOCUS_CONFIG.breakCount,
+      };
     }
     return readLastFocusConfig() ?? DEFAULT_FOCUS_CONFIG;
   });
@@ -96,13 +116,20 @@ export function FocusContent() {
     () => Math.round((focusHoursByDate(focusLogs)[getLocalTodayStr()] ?? 0) * 60),
     [focusLogs]
   );
+  // The native schedule owns phase timing: this start instant is the current
+  // phase's start (stopwatch: the session start). Falls back to end minus the
+  // planned duration for sessions stored by older builds.
   const [startAt, setStartAt] = useState<number | null>(
-    () => restored ? sessionAtMount.endAt - sessionAtMount.durationMs : null
+    () => restored
+      ? (sessionAtMount.startAt > 0 ? sessionAtMount.startAt : sessionAtMount.endAt - sessionAtMount.durationMs)
+      : null
   );
   const [bankedMs, setBankedMs] = useState(0);
   const [running, setRunning] = useState(restored);
-  const [phase, setPhase] = useState<FocusPhase>("focus");
-  const [segmentIndex, setSegmentIndex] = useState(0);
+  const [phase, setPhase] = useState<FocusPhase>(() =>
+    restored && sessionAtMount.phase === "break" ? "break" : "focus"
+  );
+  const [segmentIndex, setSegmentIndex] = useState(() => (restored ? sessionAtMount.segmentIndex : 0));
   const [sessionBankedMin, setSessionBankedMin] = useState(0);
   const sessionBaseTotalRef = useRef<number | null>(null);
   const [complete, setComplete] = useState<{ from: number; to: number; minutes: number } | null>(null);
@@ -116,6 +143,13 @@ export function FocusContent() {
   // True only while the phone owns a live session. A restored session counts
   // too, so finishing it clears the notification as well.
   const nativeRunning = useRef(restored);
+  // Native-schedule banking cursor: focus time ending at/before
+  // bankedThroughRef is already in the ledger (segment = last banked focus).
+  const bankedThroughRef = useRef(restored ? sessionAtMount.bankedThrough : 0);
+  const bankedSegmentRef = useRef(restored ? sessionAtMount.bankedSegment : -1);
+  const nativeScheduledRef = useRef(hasNativeScheduledSession());
+  const catchupDoneRef = useRef(false);
+  const logsLoadedRef = useRef(false);
   const rolloverBusy = useRef(false);
 
   const userId = useUserStore((state) => state.user?.id ?? "");
@@ -127,7 +161,10 @@ export function FocusContent() {
 
   // Cold-starting straight onto /focus (e.g. from notification tap) must still
   // load userId and habits without waiting for /planner or /habits to warm up.
+  // Re-syncing enforcement here also guarantees the phone never blocks from a
+  // stale allow-list synced by an older build.
   useEffect(() => {
+    syncReclaimEnforcement();
     void fetchUser();
   }, [fetchUser]);
 
@@ -146,7 +183,10 @@ export function FocusContent() {
     const load = async () => {
       if (!userId) return;
       const logs = await getFocusLogs(userId);
-      if (active) setFocusLogs(logs);
+      if (active) {
+        setFocusLogs(logs);
+        logsLoadedRef.current = true;
+      }
     };
     void load();
     return () => { active = false; };
@@ -167,7 +207,7 @@ export function FocusContent() {
   useEffect(() => {
     const syncNotificationStop = () => {
       if (document.visibilityState !== "visible") return;
-      if (!running || config.mode === "stopwatch" || !nativeRunning.current || finishing.current) return;
+      if (!running || !nativeRunning.current || finishing.current) return;
       if (!hasNativeFocusSession()) return;
       if (!readNativeFocusSession().running) {
         nativeRunning.current = false;
@@ -183,7 +223,7 @@ export function FocusContent() {
     };
     document.addEventListener("visibilitychange", syncNotificationStop);
     return () => document.removeEventListener("visibilitychange", syncNotificationStop);
-  }, [running, config.mode]);
+  }, [running]);
 
   const bankFocusSegment = useCallback(async (minutes: number, dateStr: string, id: string) => {
     if (minutes <= 0 || !id) return;
@@ -196,6 +236,63 @@ export function FocusContent() {
     await refresh(id);
   }, [habits, linkedHabitId, todayLogs, setHabitLogValue, refresh]);
 
+  /**
+   * Banks every focus phase completed before [targetStart] (the current
+   * native phase's start) that has not been banked yet, walking the same
+   * schedule the native timer owns. Returns minutes banked by this call.
+   * The cursor persists in refs and natively, so reopening the app never
+   * double-banks phases that finished while it was closed.
+   */
+  const bankCompletedThrough = useCallback(async (targetStart: number): Promise<number> => {
+    if (!userId) return 0;
+    let cursor = bankedThroughRef.current;
+    if (cursor <= 0) {
+      bankedThroughRef.current = targetStart;
+      markNativeBankedThrough(targetStart, bankedSegmentRef.current);
+      return 0;
+    }
+    if (cursor >= targetStart) return 0;
+    let walkPhase: FocusPhase = bankedSegmentRef.current < 0 ? "focus" : "break";
+    let walkSeg = bankedSegmentRef.current < 0 ? 0 : bankedSegmentRef.current;
+    let bankedNow = 0;
+    while (cursor < targetStart) {
+      const planned = plannedPhaseMs(config, walkPhase, walkSeg);
+      if (planned <= 0) break;
+      if (walkPhase === "focus") {
+        const minutes = Math.floor(planned / 60_000);
+        if (minutes > 0) {
+          await bankFocusSegment(minutes, localDateStr(cursor + planned - 1), userId);
+          bankedNow += minutes;
+        }
+        bankedSegmentRef.current = walkSeg;
+      }
+      const next = nextPhaseAfterComplete(config, walkPhase, walkSeg);
+      cursor += planned;
+      if (!next) break;
+      walkPhase = next.phase;
+      walkSeg = next.segmentIndex;
+    }
+    bankedThroughRef.current = targetStart;
+    markNativeBankedThrough(targetStart, bankedSegmentRef.current);
+    return bankedNow;
+  }, [config, bankFocusSegment, userId]);
+
+  // A restored session may have cycled phases while the app was closed:
+  // bank everything completed up to the current phase start, once.
+  useEffect(() => {
+    if (!restored || catchupDoneRef.current || !userId || !logsLoadedRef.current) return;
+    catchupDoneRef.current = true;
+    void (async () => {
+      if (sessionBaseTotalRef.current === null) {
+        sessionBaseTotalRef.current = Math.round(
+          (focusHoursByDate(focusLogs)[getLocalTodayStr()] ?? 0) * 60
+        );
+      }
+      const bankedNow = await bankCompletedThrough(sessionAtMount.startAt);
+      if (bankedNow > 0) setSessionBankedMin((m) => m + bankedNow);
+    })();
+  }, [restored, userId, focusLogs, sessionAtMount.startAt, bankCompletedThrough]);
+
   const finish = useCallback(async (elapsed: number, id: string, forceEnd = false) => {
     if (finishing.current) return;
     finishing.current = true;
@@ -205,6 +302,78 @@ export function FocusContent() {
         ? focusMinutesFromElapsed(config, elapsed)
         : Math.floor(Math.min(elapsed, currentPhaseMs) / 60_000))
       : 0;
+
+    // Scheduled sessions: the native timer owns phase cycling, so adopt its
+    // current phase instead of driving the transition from here. This keeps
+    // focus/break advancing (and enforcement matching) while the app is
+    // closed; banking catches up through the native phase start.
+    if (!forceEnd && nativeScheduledRef.current && nativeRunning.current && config.mode !== "stopwatch") {
+      const native = readNativeFocusSession();
+      if (native.running && native.mode === config.mode) {
+        let current = native;
+        if (current.endAt > 0 && current.endAt <= Date.now()) {
+          await new Promise((resolve) => setTimeout(resolve, 600));
+          current = readNativeFocusSession();
+          const unchanged = current.running && current.startAt === native.startAt && current.endAt === native.endAt;
+          if (unchanged) {
+            // Native schedule truly finished (Timer final segment).
+            if (sessionBaseTotalRef.current === null) sessionBaseTotalRef.current = todayMinutes;
+            const bankedNow = await bankCompletedThrough(current.startAt);
+            let finalMinutes = 0;
+            if (current.phase === "focus") {
+              finalMinutes = Math.floor(plannedPhaseMs(config, current.phase, current.segmentIndex) / 60_000);
+              await bankFocusSegment(finalMinutes, localDateStr(Math.max(current.startAt, current.endAt - 1)), id);
+            }
+            const total = sessionBankedMin + bankedNow + finalMinutes;
+            if (nativeRunning.current) {
+              stopNativeFocusSession();
+              nativeRunning.current = false;
+            }
+            setRunning(false);
+            setStartAt(null);
+            setBankedMs(0);
+            setSessionControlsOpen(false);
+            const fromBase = sessionBaseTotalRef.current ?? todayMinutes;
+            setPhase("focus");
+            setSegmentIndex(0);
+            setSessionBankedMin(0);
+            sessionBaseTotalRef.current = null;
+            setComplete({ from: fromBase, to: fromBase + total, minutes: total });
+            finishing.current = false;
+            return;
+          }
+          if (!current.running || current.mode !== config.mode) {
+            // Native session vanished mid-transition: complete like a stop.
+            if (sessionBaseTotalRef.current === null) sessionBaseTotalRef.current = todayMinutes;
+            const bankedNow = await bankCompletedThrough(native.startAt);
+            const total = sessionBankedMin + bankedNow;
+            nativeRunning.current = false;
+            setRunning(false);
+            setStartAt(null);
+            setBankedMs(0);
+            setSessionControlsOpen(false);
+            const fromBase = sessionBaseTotalRef.current ?? todayMinutes;
+            setPhase("focus");
+            setSegmentIndex(0);
+            setSessionBankedMin(0);
+            sessionBaseTotalRef.current = null;
+            setComplete({ from: fromBase, to: fromBase + total, minutes: total });
+            finishing.current = false;
+            return;
+          }
+        }
+        if (sessionBaseTotalRef.current === null) sessionBaseTotalRef.current = todayMinutes;
+        const bankedNow = await bankCompletedThrough(current.startAt);
+        if (bankedNow > 0) setSessionBankedMin((m) => m + bankedNow);
+        setPhase(current.phase);
+        setSegmentIndex(current.segmentIndex);
+        setBankedMs(0);
+        setStartAt(current.startAt);
+        setSessionControlsOpen(false);
+        finishing.current = false;
+        return;
+      }
+    }
 
     if (!forceEnd) {
       const next = nextPhaseAfterComplete(config, phase, segmentIndex);
@@ -254,7 +423,7 @@ export function FocusContent() {
     setSessionBankedMin(0);
     sessionBaseTotalRef.current = null;
     setComplete({ from, to: from + totalSessionMinutes, minutes: totalSessionMinutes });
-  }, [config, phase, segmentIndex, todayMinutes, sessionBankedMin, bankFocusSegment]);
+  }, [config, phase, segmentIndex, todayMinutes, sessionBankedMin, bankFocusSegment, bankCompletedThrough]);
 
   /** Crossing local midnight banks the part of the session already done to
    * the day that just ended, then restarts the same mode for the new day. */
@@ -292,6 +461,11 @@ export function FocusContent() {
     setSessionControlsOpen(false);
     if (config.mode === "stopwatch") {
       setBankedMs(0);
+      // The new day's stopwatch is a fresh native session too, so blocking
+      // continues across midnight instead of stopping with the old day.
+      if (hasNativeFocusSession()) {
+        nativeRunning.current = startNativeStopwatchSession(restartAt);
+      }
       setRolloverMessage(`Day changed. Saved ${minutes}m for ${previousDate}. Stopwatch restarted from zero.`);
     } else {
       const remaining = Math.max(0, config.focusMin * 60_000 - elapsedBefore);
@@ -299,14 +473,37 @@ export function FocusContent() {
       // shows the same remaining time as the message and the phone timer.
       setBankedMs(elapsedBefore);
       if (remaining > 0 && hasNativeFocusSession()) {
-        nativeRunning.current = startNativeFocusSession(restartAt + remaining, remaining, config.mode);
+        if (nativeScheduledRef.current) {
+          // Rollover already banked the pre-midnight part directly; restart
+          // the schedule at the adjusted phase start with the walk cursor
+          // reset to match (previous segment treated as banked through).
+          const adjustedStart = restartAt - elapsedBefore;
+          bankedThroughRef.current = adjustedStart;
+          bankedSegmentRef.current = segmentIndex > 0 ? segmentIndex - 1 : -1;
+          nativeRunning.current = startNativeSessionScheduled({
+            endAt: restartAt + remaining,
+            durationMs: remaining,
+            mode: config.mode,
+            phase: "focus",
+            segmentIndex,
+            focusMin: config.focusMin,
+            breakMin: config.breakMin,
+            breakCount: config.breakCount,
+            plannedMs: plannedPhaseMs(config, "focus", segmentIndex),
+            startAtMs: Math.max(1, adjustedStart),
+            bankedThrough: adjustedStart,
+            bankedSegment: bankedSegmentRef.current,
+          });
+        } else {
+          nativeRunning.current = startNativeFocusSession(restartAt + remaining, remaining, config.mode);
+        }
       }
       setRolloverMessage(`Day changed. Saved ${minutes}m for ${previousDate}. Restarted with ${formatCountdown(remaining)} left.`);
     }
     finishing.current = false;
     rolloverBusy.current = false;
     window.setTimeout(() => setRolloverMessage(null), 5000);
-  }, [running, startAt, bankedMs, config, userId, habits, todayLogs, linkedHabitId, setHabitLogValue, refresh]);
+  }, [running, startAt, bankedMs, config, userId, habits, todayLogs, linkedHabitId, setHabitLogValue, refresh, segmentIndex]);
 
   useEffect(() => {
     if (!running || startAt === null) return;
@@ -341,10 +538,33 @@ export function FocusContent() {
     setSessionControlsOpen(false);
     finishing.current = false;
     nativeRunning.current = false;
-    // Only countdown modes have an end time. A stopwatch stays web-only.
-    if (next.mode !== "stopwatch" && hasNativeFocusSession()) {
+    // D10: every session mode gets a native session so blocking runs while
+    // the app is closed. Countdown modes carry an end time; a stopwatch is
+    // open-ended and ends only on Stop.
+    if (next.mode === "stopwatch") {
+      nativeScheduledRef.current = false;
+      if (hasNativeFocusSession()) {
+        nativeRunning.current = startNativeStopwatchSession(now);
+      }
+    } else if (hasNativeFocusSession()) {
       const durationMs = plannedPhaseMs(next, "focus", 0);
-      nativeRunning.current = startNativeFocusSession(now + durationMs, durationMs, next.mode);
+      bankedThroughRef.current = now;
+      bankedSegmentRef.current = -1;
+      nativeScheduledRef.current = hasNativeScheduledSession();
+      nativeRunning.current = startNativeSessionScheduled({
+        endAt: now + durationMs,
+        durationMs,
+        mode: next.mode === "pomodoro" ? "pomodoro" : "timer",
+        phase: "focus",
+        segmentIndex: 0,
+        focusMin: next.focusMin,
+        breakMin: next.breakMin,
+        breakCount: next.breakCount,
+        plannedMs: durationMs,
+        startAtMs: now,
+        bankedThrough: now,
+        bankedSegment: -1,
+      });
     }
   };
 
@@ -366,8 +586,34 @@ export function FocusContent() {
   const resume = () => {
     const now = Date.now();
     const remaining = Math.max(0, currentPhaseMs - bankedMs);
-    if (config.mode !== "stopwatch" && phase === "focus" && remaining > 0 && hasNativeFocusSession()) {
-      nativeRunning.current = startNativeFocusSession(now + remaining, remaining, config.mode);
+    if (config.mode === "stopwatch") {
+      // Reopen the native session at the web clock's own start instant
+      // (now minus everything banked while paused), so blocking resumes
+      // exactly where the pause left it.
+      if (hasNativeFocusSession()) {
+        nativeRunning.current = startNativeStopwatchSession(Math.max(1, now - bankedMs));
+      }
+    } else if (remaining > 0 && hasNativeFocusSession()) {
+      if (nativeScheduledRef.current) {
+        // Restart the native schedule for the rest of this phase (any
+        // phase, breaks included: enforcement follows the phase).
+        nativeRunning.current = startNativeSessionScheduled({
+          endAt: now + remaining,
+          durationMs: remaining,
+          mode: config.mode,
+          phase,
+          segmentIndex,
+          focusMin: config.focusMin,
+          breakMin: config.breakMin,
+          breakCount: config.breakCount,
+          plannedMs: currentPhaseMs,
+          startAtMs: Math.max(1, now - bankedMs),
+          bankedThrough: bankedThroughRef.current,
+          bankedSegment: bankedSegmentRef.current,
+        });
+      } else if (phase === "focus") {
+        nativeRunning.current = startNativeFocusSession(now + remaining, remaining, config.mode);
+      }
     }
     setStartAt(now);
     setSessionControlsOpen(false);
@@ -466,6 +712,8 @@ export function FocusContent() {
         </div>
       )}
 
+      <FocusBlockingSetup />
+
       <section className="mt-3">
         <button
           type="button"
@@ -487,8 +735,6 @@ export function FocusContent() {
         targetMin={targetMin}
         onEditGoal={() => setTargetOpen(true)}
       />
-
-      {!running && <ReelsCountSection />}
 
       <FocusSetupSheet
         open={setupOpen}

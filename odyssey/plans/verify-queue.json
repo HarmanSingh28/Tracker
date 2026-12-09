@@ -17,6 +17,12 @@
       "brief": "live-count bubble over tracked apps, default-off opt-in",
       "status": "SHIPPED",
       "added": "2026-12-01"
+    },
+    {
+      "id": "D10",
+      "brief": "Focus-only app blocking and launch friction, no accessibility needed",
+      "status": "PARTIAL",
+      "added": "2026-12-09"
     }
   ]
 }

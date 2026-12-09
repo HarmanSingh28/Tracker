@@ -1,10 +1,12 @@
 {
   "versionCode": 49,
   "versionName": "1.5.33",
-  "releaseDate": "2026-12-08",
+  "releaseDate": "2026-12-09",
   "mandatory": false,
   "changelog": [
-    "Payment apps like BHIM no longer flash a security warning: Odyssey accessibility now switches itself off before a payment app or your home screen opens, and back on automatically afterwards",
-    "The live bubble no longer appears on YouTube's home feed — it shows only inside Shorts and Reels"
+    "Focus sessions now block the distracting apps you picked, and add a short wait before apps you marked Need Friction — only while a session is running",
+    "Outside a focus session every app works normally, with no watcher running",
+    "No Accessibility permission is needed any more, so payment and banking apps are never warned about Odyssey",
+    "Daily limits, borrowing and milestone nudges were removed to keep blocking simple; the reels counter is parked for now"
   ]
 }

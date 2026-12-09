@@ -1,7 +1,6 @@
 "use client";
 
 import { Switch } from "@/components/ui/switch";
-import type { UsageReport } from "@/lib/utils/android-bridge";
 
 export function ReclaimNudgeToggles({
   nudge,
@@ -25,56 +24,8 @@ export function ReclaimNudgeToggles({
         />
       </div>
       <p className="text-[11px] text-on-surface-variant">
-        Usage reminders appear automatically while you use Distracting and Need Friction apps.
+        Blocking and launch friction apply only while a focus session is running.
       </p>
-    </section>
-  );
-}
-
-export function ReclaimBorrowSection({
-  limitMinutes,
-  borrowedMinutes,
-  report,
-  appId,
-  onBorrow,
-}: {
-  limitMinutes: number;
-  borrowedMinutes: number;
-  report: UsageReport | null;
-  appId: string;
-  onBorrow: (amount: number) => void;
-}) {
-  const usageRecord = report ? report.apps[appId] : undefined;
-  const usedMs = usageRecord ? usageRecord.todayMs : 0;
-  const usedMins = Math.floor(usedMs / 60000);
-  const isOverLimit = usedMins >= limitMinutes;
-  
-  if (!report || !isOverLimit) return null;
-
-  const maxBorrow = Math.floor(limitMinutes * 0.5);
-  const remainingBorrow = Math.max(0, maxBorrow - borrowedMinutes);
-  const exhausted = remainingBorrow === 0;
-
-  return (
-    <section className="space-y-2 rounded-2xl bg-surface-container-low p-4">
-      <h3 className="text-sm font-bold text-on-surface">Borrow time</h3>
-      {exhausted ? (
-        <p className="text-sm text-[var(--category-distracting)] font-semibold">Limit reached for today</p>
-      ) : (
-        <div className="space-y-3">
-          <p className="text-xs text-on-surface-variant">Borrow up to {maxBorrow}m from tomorrow if you hit the limit today.</p>
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-on-surface">Borrowed: {borrowedMinutes}m / {maxBorrow}m</span>
-            <button
-              type="button"
-              onClick={() => onBorrow(5)}
-              className="px-3 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold cursor-pointer"
-            >
-              Borrow 5m more
-            </button>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

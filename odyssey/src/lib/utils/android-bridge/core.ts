@@ -53,6 +53,15 @@ export interface OdysseyBridge {
   getAppVersionName?: () => string;
   /** P8F-9: absolute end time, no alarms and no accrued tick. */
   startFocusSession?: (endAt: number, durationMs: number, mode: string) => boolean;
+  /** D10: open-ended stopwatch session (no end time); blocking runs until stopped. */
+  startStopwatchSession?: (startAtMs: number) => boolean;
+  /** Scheduled session: native timer owns focus/break cycling while closed. */
+  startFocusSessionScheduled?: (
+    endAt: number, durationMs: number, mode: string, phase: string, segmentIndex: number,
+    focusMin: number, breakMin: number, breakCount: number, plannedMs: number,
+    startAtMs: number, bankedThrough: number, bankedSegment: number
+  ) => boolean;
+  markFocusBankedThrough?: (throughMs: number, segment: number) => boolean;
   stopFocusSession?: () => boolean;
   readFocusSession?: () => string;
   /** PERF-21: native header and tabs over the WebView. */
@@ -81,10 +90,6 @@ export interface OdysseyBridge {
   disableReelBubble?: () => boolean;
   /** P8F-8: read bubble opt-in state. */
   isReelBubbleEnabled?: () => boolean;
-  /** Opt-in: disable the Accessibility service while payment apps are foreground. */
-  setHideFromPaymentsEnabled?: (enabled: boolean) => boolean;
-  /** Opt-in hide-from-payments state. */
-  isHideFromPaymentsEnabled?: () => boolean;
   /** D10: mirror Reclaim enforcement settings into native prefs. */
   syncReclaimEnforcement?: (json: string) => boolean;
   [key: string]: unknown;

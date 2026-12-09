@@ -6,16 +6,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  ChevronDown, ChevronRight, Search, Grid2x2,
+  ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, Search, Grid2x2,
   Camera, Globe, MessageCircle, BookOpen, PlaySquare, CalendarDays, ShoppingBag, Phone, RotateCcw,
   type LucideIcon,
 } from "lucide-react";
-import { LimitModal, formatLimit } from "./limit-modal";
 import { UsageSummary, type UsageViewData } from "./usage-summary";
-import { ReclaimNudgeToggles, ReclaimBorrowSection } from "./reclaim-nudge-section";
+import { ReclaimNudgeToggles } from "./reclaim-nudge-section";
 import { Switch } from "@/components/ui/switch";
-import { readString, writeString } from "@/lib/utils/logger";
-import { getLocalTodayStr } from "@/lib/utils/habit-colors";
 import { useOnBecomeActive } from "@/lib/utils/route-active";
 import {
   isReclaimEnabled,
@@ -30,7 +27,6 @@ import {
   opensByCategory, todayTotal, dailyTotals, dailyTotalsByCategory,
   type InstalledApp, type UsageReport, type UsageCategory,
 } from "@/lib/utils/android-bridge";
-import { maxBorrowMinutes, borrowStorageKey } from "@/lib/utils/reclaim-nudge-logic";
 
 const CATEGORIES = RECLAIM_CATEGORIES;
 const ICONS: Record<string, LucideIcon> = {
@@ -52,7 +48,97 @@ const categoryColor = (category: Category) =>
     ? "text-[var(--category-friction)]"
     : "text-[var(--category-useful)]";
 const chipLabel = (category: Category) =>
-  category === "Need Friction" ? "Others" : category === "Useful" ? "Productive" : category;
+  category === "Useful" ? "Productive" : category;
+
+/**
+ * Every installed app, used or not, so an app can be categorized before its
+ * first use. Tapping a row opens the same manage page (UsageDetail) as the
+ * used-apps list.
+ */
+function AllAppsList({
+  apps, settings, query, onQuery, report, selectedDayIndex, onBack, onSelect,
+}: {
+  apps: InstalledApp[];
+  settings: Record<string, Setting>;
+  query: string;
+  onQuery: (value: string) => void;
+  report: UsageReport | null;
+  selectedDayIndex?: number | null;
+  onBack: () => void;
+  onSelect: (id: string) => void;
+}) {
+  const filtered = useMemo(
+    () =>
+      apps
+        .filter((app) => app.label.toLowerCase().includes(query.toLowerCase()))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    [apps, query]
+  );
+
+  const msFor = (appId: string): number => {
+    if (!report) return 0;
+    const row = usageForApp(report, appId);
+    return selectedDayIndex !== null && selectedDayIndex !== undefined
+      ? (row.dailyMs[selectedDayIndex] ?? 0)
+      : row.todayMs;
+  };
+
+  return (
+    <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-4">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label="Back to used apps"
+          className="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0 cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <div className="min-w-0">
+          <h2 className="text-base font-bold text-on-surface">All apps</h2>
+          <p className="text-[11px] text-on-surface-variant">{filtered.length} apps on this device</p>
+        </div>
+      </div>
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant" />
+        <input value={query} onChange={(event) => onQuery(event.target.value)} placeholder="Search apps" aria-label="Search apps"
+          className="w-full rounded-lg bg-surface-container-lowest border border-outline/10 py-3 pl-10 pr-4 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none" />
+      </div>
+      <div className="space-y-2">
+        {filtered.map((app) => {
+          const Icon = ICONS[app.id] ?? Grid2x2;
+          const value = settings[app.id];
+          const ms = msFor(app.id);
+          return (
+            <button key={app.id} type="button" onClick={() => onSelect(app.id)} className="w-full flex items-center justify-between gap-3 rounded-lg bg-surface-container-low p-3 cursor-pointer text-left">
+              <span className="flex items-center gap-3 min-w-0">
+                <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span>
+                  {value && (
+                    <span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />
+                      {chipLabel(value.category)}
+                    </span>
+                  )}
+                </span>
+              </span>
+              <span className="flex items-center gap-2 shrink-0">
+                {ms > 0 && <span className="text-xs font-mono text-on-surface">{formatUsageDuration(ms)}</span>}
+                <ChevronRight className="w-4 h-4 text-on-surface-variant" />
+              </span>
+            </button>
+          );
+        })}
+        {filtered.length === 0 && (
+          <p className="py-8 text-center text-xs text-on-surface-variant">
+            {apps.length === 0 ? "Could not read the apps on this phone." : "No apps match your search."}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function UsageList({
   apps, settings, filter, onFilter, query, onQuery, onSelect, onWeekChange, onDayChange, selectedDayIndex, usage, report,
@@ -70,6 +156,7 @@ function UsageList({
   usage: UsageViewData;
   report: UsageReport | null;
 }) {
+  const [showAllApps, setShowAllApps] = useState(false);
   const appMsForDisplay = (appId: string): number => {
     if (!report) return 0;
     const row = usageForApp(report, appId);
@@ -113,10 +200,19 @@ function UsageList({
     });
   }, [apps, settings, filter, query, report, selectedDayIndex]);
 
+  if (showAllApps) {
+    return (
+      <AllAppsList
+        apps={apps} settings={settings} query={query} onQuery={onQuery} report={report}
+        selectedDayIndex={selectedDayIndex} onBack={() => setShowAllApps(false)} onSelect={onSelect}
+      />
+    );
+  }
+
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-4">
       <div className="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
-        {["All apps", "Distracting", "Productive", "Others"].map((item) => (
+        {["All apps", "Distracting", "Productive", "Need Friction"].map((item) => (
           <button key={item} type="button" onClick={() => onFilter(item)} aria-pressed={filter === item}
             className={`shrink-0 px-3 py-1.5 rounded-md text-xs cursor-pointer ${filter === item ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface-variant"}`}>
             {item}
@@ -149,12 +245,27 @@ function UsageList({
           </p>
         )}
       </div>
+      <button
+        type="button"
+        onClick={() => setShowAllApps(true)}
+        aria-label="Show all apps on this device"
+        className="w-full flex items-center gap-3 rounded-2xl bg-surface-container-low border border-outline/10 p-4 cursor-pointer text-left"
+      >
+        <span className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+          <LayoutGrid className="w-5 h-5" />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="block text-sm font-bold text-on-surface">All apps</span>
+          <span className="block text-[11px] text-on-surface-variant mt-0.5">Every app on this device, used or not</span>
+        </span>
+        <ChevronRight className="w-4 h-4 text-on-surface-variant shrink-0" />
+      </button>
     </div>
   );
 }
 
 function UsageDetail({
-  app, setting, usage, report, onWeekChange, onCategory, onLimit, onSetting, onDayChange, selectedDayIndex,
+  app, setting, usage, report, onWeekChange, onCategory, onSetting, onDayChange, selectedDayIndex,
 }: {
   app: InstalledApp;
   setting: Setting;
@@ -162,31 +273,14 @@ function UsageDetail({
   report: UsageReport | null;
   onWeekChange?: (offset: number) => void;
   onCategory: (category: Category) => void;
-  onLimit: (minutes: number) => void;
   onSetting: (patch: Partial<Setting>) => void;
   onDayChange?: (dayIndex: number | null) => void;
   selectedDayIndex?: number | null;
 }) {
   const [showCategories, setShowCategories] = useState(false);
-  const [limitOpen, setLimitOpen] = useState(false);
   const isNeedFriction = setting.category === "Need Friction";
   const isDistracting = setting.category === "Distracting";
   const showNudgeToggles = isNeedFriction || isDistracting;
-
-  // Today's borrow state - keyed by app + local date so midnight rollover
-  // matches the local-midnight contract.
-  const today = getLocalTodayStr();
-  const borrowKey = borrowStorageKey(app.id, today);
-  const [borrowedMinutes, setBorrowedMinutes] = useState(() => {
-    try { return JSON.parse(readString(borrowKey, "{}")).borrowed ?? 0; } catch { return 0; }
-  });
-
-  const handleBorrow = (amount: number) => {
-    const max = maxBorrowMinutes(setting.limit);
-    const next = Math.min(borrowedMinutes + amount, max);
-    setBorrowedMinutes(next);
-    writeString(borrowKey, JSON.stringify({ borrowed: next }));
-  };
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-5">
@@ -217,15 +311,9 @@ function UsageDetail({
           )}
         </div>
         {isDistracting && (
-          <div className="mt-2 flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3">
-            <div>
-              <p className="text-[11px] text-on-surface-variant">Daily limit</p>
-              <p className="text-sm font-bold tabular-nums text-on-surface">{formatLimit(setting.limit)}</p>
-            </div>
-            <button type="button" onClick={() => setLimitOpen(true)} aria-label={`Edit daily limit for ${app.label}`} className="px-3 py-1.5 rounded-lg bg-surface-container text-primary text-xs font-semibold cursor-pointer">
-              Edit
-            </button>
-          </div>
+          <p className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 text-xs text-on-surface-variant">
+            Blocked during a focus session unless you allow it for that session.
+          </p>
         )}
         {isNeedFriction && (
           <div className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 space-y-3">
@@ -245,35 +333,13 @@ function UsageDetail({
             </div>
           </div>
         )}
-        <LimitModal
-          open={limitOpen}
-          value={setting.limit}
-          onSave={(minutes) => { onLimit(minutes); setLimitOpen(false); }}
-          onClose={() => setLimitOpen(false)}
-        />
       </section>
-      {isDistracting && (
-        <ReclaimBorrowSection
-          appId={app.id}
-          limitMinutes={setting.limit}
-          borrowedMinutes={borrowedMinutes}
-          report={report}
-          onBorrow={handleBorrow}
-        />
-      )}
       {showNudgeToggles && (
         <ReclaimNudgeToggles
           nudge={{ allowFocusSession: setting.allowFocusSession }}
           onAllowFocusSession={(value) => onSetting({ allowFocusSession: value })}
         />
       )}
-      <div className="mt-2 flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3">
-        <div className="flex-1 pr-3">
-          <p className="text-sm text-on-surface">Don&apos;t apply accessibility settings on this app</p>
-          <p className="text-xs text-on-surface-variant mt-0.5">Odyssey accessibility will turn off automatically while this app is in front, so it won&apos;t warn you about it</p>
-        </div>
-        <Switch checked={setting.hideFromPayments} onCheckedChange={(value) => onSetting({ hideFromPayments: value })} aria-label={`Don't apply accessibility settings for ${app.label}`} />
-      </div>
     </div>
   );
 }
@@ -354,8 +420,7 @@ export function ReclaimContent({
   /** Filter the ids to only those matching the given category label, or all if "All apps". */
   const filterIds = (categoryLabel: string): string[] => {
     if (categoryLabel === "All apps") return ids;
-    const target = categoryLabel === "Productive" ? "Useful" :
-                   categoryLabel === "Others" ? "Need Friction" : "Distracting";
+    const target = categoryLabel === "Productive" ? "Useful" : categoryLabel;
     return ids.filter((id) => categories[id] === target);
   };
 
@@ -412,7 +477,6 @@ export function ReclaimContent({
         onDayChange={handleDayChange}
         selectedDayIndex={selectedDayIndex}
         onCategory={setCategory}
-        onLimit={(limit) => save({ ...settings, [app.id]: { ...setting, limit } })}
         onSetting={(patch) => save({ ...settings, [app.id]: { ...setting, ...patch } })} />
     );
     if (phase !== "idle") {

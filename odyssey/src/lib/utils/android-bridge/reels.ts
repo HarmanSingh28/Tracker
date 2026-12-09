@@ -143,16 +143,6 @@ export function isReelBubbleEnabled(): boolean {
   return callNative<boolean>("isReelBubbleEnabled") === true;
 }
 
-/** When on, the service disables itself in payment apps and re-enables automatically in any other app. */
-export function setHideFromPaymentsEnabled(enabled: boolean): void {
-  callNative<boolean>("setHideFromPaymentsEnabled", enabled);
-}
-
-/** Opt-in hide-from-payments state. */
-export function isHideFromPaymentsEnabled(): boolean {
-  return callNative<boolean>("isHideFromPaymentsEnabled") === true;
-}
-
 /** Open Android Accessibility settings so the user can enable the service. */
 export function openAccessibilitySettings(): void {
   callNative<void>("openAccessibilitySettings");

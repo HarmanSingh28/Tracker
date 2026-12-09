@@ -30,6 +30,12 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- HOME visibility so the watcher can resolve the launcher package
+             (Android 11+ package visibility otherwise returns null). -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
     </queries>
 
     <application
@@ -75,14 +81,15 @@
                 android:value="focusTimer" />
         </service>
 
-        <!-- BP-1 fallback tier: polling enforcement + payment watcher when Accessibility is off. Counting is exact-tier only. -->
+        <!-- D10: focus-only app blocking. Runs only while a Focus session is
+             live; stops itself when the session ends. No Accessibility service. -->
         <service
             android:name=".OdysseyFallbackReelService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Enforces limits when Accessibility is unavailable" />
+                android:value="Blocks distracting apps while a Focus session is running" />
         </service>
 
         <receiver
@@ -126,18 +133,11 @@
             </intent-filter>
         </receiver>
 
-        <!-- BP-1: opt-in reel counter. canPerformGestures is NOT declared (Odyssey deviation). -->
-        <service
-            android:name=".OdysseyReelCounterService"
-            android:exported="false"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
+        <!-- BP-1 reel counter is ON HOLD (owner decision 2026-12-08): the
+             Accessibility service is deliberately unregistered so no banking app
+             can see an Odyssey Accessibility service in the resolved list. The
+             implementation stays in OdysseyReelCounterService.kt for when the
+             feature returns; see plans/phase-8.md BP-1 (DEFERRED). -->
 
     </application>
 
