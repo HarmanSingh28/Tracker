@@ -67,11 +67,6 @@ import {
   Zap,
 } from "lucide-react";
 
-// D5 , Focus Guard nudge: opt-in, remembers choice; dismissals are per-block per-day.
-type FocusGuardPref = "unset" | "on" | "off";
-const FOCUS_GUARD_PREF_KEY = "odyssey_focus_guard_pref";
-const focusGuardDismissedKey = (date: string) => `odyssey_focus_guard_dismissed_${date}`;
-
 // Hour arithmetic for the drag/swap. Hours are whole (`HH:00`), so only the hour
 // part matters; `hourLabel` wraps midnight back to `00:00` the way the seed data does.
 const hourOf = (t: string) => parseInt(t.split(":")[0], 10);
@@ -153,14 +148,6 @@ export function PlannerContent() {
   // Post-session "Mark done?" prompt; never writes without the owner's tap.
   const [markDonePrompt, setMarkDonePrompt] = useState<ScheduleBlock | null>(null);
   useEscapeDismiss(!!markDonePrompt, () => setMarkDonePrompt(null));
-  // D5 , Focus Guard nudge (opt-in). "unset" = show one-time enable prompt when eligible.
-  const [focusGuardPref, setFocusGuardPref] = useState<FocusGuardPref>(() => {
-    if (typeof window === "undefined") return "unset";
-    const v = readString(FOCUS_GUARD_PREF_KEY, "unset");
-    return v === "on" || v === "off" ? v : "unset";
-  });
-  // Bumped after writing a dismissal so the derived set re-reads storage for today.
-  const [focusGuardDismissVersion, setFocusGuardDismissVersion] = useState(0);
   const [recentlySavedHour, setRecentlySavedHour] = useState<number | null>(null);
   const [floatingBlocks, setFloatingBlocks] = useState<ScheduleBlock[]>([]);
   const [saveToast, setSaveToast] = useState<{ title: string; time: string } | null>(null);
@@ -317,28 +304,10 @@ export function PlannerContent() {
     await fetchUser();
   };
 
-  // D5: dismissed/addressed Focus Guard nudges are per-block, per-day (keyed by today).
-  const focusGuardDismissed = useMemo(() => {
-    void focusGuardDismissVersion; // bump forces re-read after a local dismissal write
-    const ids = readJson<string[]>(focusGuardDismissedKey(todayStr), []);
-    return new Set(Array.isArray(ids) ? ids : []);
-  }, [todayStr, focusGuardDismissVersion]);
-
-  const markFocusGuardAddressed = useCallback((blockId: string) => {
-    const key = focusGuardDismissedKey(todayStr);
-    const ids = readJson<string[]>(key, []);
-    const arr = Array.isArray(ids) ? ids : [];
-    if (arr.includes(blockId)) return;
-    arr.push(blockId);
-    writeJson(key, arr);
-    setFocusGuardDismissVersion((v) => v + 1);
-  }, [todayStr]);
-
   // P8F-2 (owner 2026-11-23): the Deep Focus icon opens the Focus page.
-  const handleOpenFocus = useCallback((block: ScheduleBlock) => {
-    markFocusGuardAddressed(block.id);
+  const handleOpenFocus = useCallback(() => {
     router.push("/focus");
-  }, [markFocusGuardAddressed, router]);
+  }, [router]);
 
   // A missing/deleted/archived habit resolves to "no habit" (ADR 0009): the
   // stored id is left alone , no silent cleanup mutation , and the session
@@ -372,42 +341,6 @@ export function PlannerContent() {
     }
     return vals;
   }, [habits, selectedDate, todayStr, todayLogs, historyLogs, historyValues]);
-
-  // D5 , the active Deep Focus block eligible for a Focus Guard nudge (today only).
-  const focusGuardTarget = useMemo(() => {
-    if (selectedDate !== todayStr) return null;
-    if (focusBlock) return null; // already in a focus session
-    const nowMin = now.getHours() * 60 + now.getMinutes();
-    for (const b of dayBlocks) {
-      if (b.status && b.status !== "pending") continue;
-      if (focusGuardDismissed.has(b.id)) continue;
-      if (getPlannerCatStyle(b.category || "", true).key !== "work") continue;
-      const start = minuteOfLabel(b.startTime);
-      const end = minuteOfLabel(b.endTime);
-      if (start == null || end == null) continue;
-      // Active now: within [start, end). Handles same-day blocks.
-      if (nowMin >= start && nowMin < end) return b;
-    }
-    return null;
-  }, [selectedDate, todayStr, focusBlock, dayBlocks, focusGuardDismissed, now]);
-
-  const enableFocusGuard = useCallback(() => {
-    setFocusGuardPref("on");
-    writeString(FOCUS_GUARD_PREF_KEY, "on");
-  }, []);
-
-  const declineFocusGuard = useCallback(() => {
-    setFocusGuardPref("off");
-    writeString(FOCUS_GUARD_PREF_KEY, "off");
-  }, []);
-
-  const dismissFocusGuard = useCallback(() => {
-    if (focusGuardTarget) markFocusGuardAddressed(focusGuardTarget.id);
-  }, [focusGuardTarget, markFocusGuardAddressed]);
-
-  const startFocusGuard = useCallback(() => {
-    if (focusGuardTarget) handleOpenFocus(focusGuardTarget);
-  }, [focusGuardTarget, handleOpenFocus]);
 
   const handleConnectHabit = async (habitId: string) => {
     if (!focusBlock) return;
@@ -1251,64 +1184,6 @@ export function PlannerContent() {
           strip, which opens the Distribution pop-up for that day instead of
           the bar duplicating it here. Tapping a different date selects it and
           shows its schedule  -  it does not open a breakdown. */}
-
-      {/* D5  -  Focus Guard nudge (opt-in, planner-only). Shows only for an active
-          Deep Focus block happening now that hasn't been started or dismissed. */}
-      {focusGuardPref !== "off" && focusGuardTarget && (
-        focusGuardPref === "unset" ? (
-          <div className="rounded-2xl border border-primary/25 bg-primary/5 p-4 space-y-3">
-            <div>
-              <p className="text-sm font-semibold text-on-surface">Turn on Focus Guard?</p>
-              <p className="text-xs text-on-surface-variant mt-0.5">
-                Get a gentle nudge to start Deep Focus blocks when you&apos;re in one.
-              </p>
-            </div>
-            <div className="flex items-center gap-2 justify-end">
-              <button
-                type="button"
-                onClick={declineFocusGuard}
-                className="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface text-xs font-bold cursor-pointer active:scale-95 transition-transform"
-              >
-                No thanks
-              </button>
-              <button
-                type="button"
-                onClick={enableFocusGuard}
-                className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
-              >
-                Turn on
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-primary/25 bg-primary/5 p-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-on-surface truncate">
-                Deep Focus now: {focusGuardTarget.title || "Focus session"}
-              </p>
-              <p className="text-xs text-on-surface-variant mt-0.5">
-                Ready to start a focus session?
-              </p>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={dismissFocusGuard}
-                className="px-3 py-2 rounded-full bg-surface-container-high text-on-surface text-xs font-bold cursor-pointer active:scale-95 transition-transform"
-              >
-                Not now
-              </button>
-              <button
-                type="button"
-                onClick={startFocusGuard}
-                className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
-              >
-                Start focus
-              </button>
-            </div>
-          </div>
-        )
-      )}
 
       {/* M3 - Zero-block state for the selected day.
           Only shown when there are NO blocks - hides the 24-hour timeline.
