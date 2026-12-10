@@ -12,6 +12,13 @@ them independent of:
 At `2026-10-29`, versions are pinned in `package.json`: `@playwright/mcp@0.0.83`,
 `rea-agents@6.5.0`.
 
+**2026-12-10 security update:** `rea-agents@7.1.0` and `shadcn@4.24.1` pinned;
+`@magicuidesign/mcp` removed (unused, unfixable transitive zod). rea 7.x
+requires Node `^22.23.4 || ^24.22.1 || >=26.12.1` — update Node before the rea
+handshake in `reinstall.cmd` will pass. Three moderate minimatch alerts remain
+inside rea-agents' bundled frida dependency tree; no consumer-side fix exists
+(rea ships that tree in its tarball).
+
 ## Config
 
 `~/.config/opencode/opencode.jsonc` is the single OpenCode config. Its

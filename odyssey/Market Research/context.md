@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-10 — Dependency security updates (Dependabot: 48 alerts)
+>
+> odyssey audit 20→0: next + eslint-config-next 16.3.5→16.5.1, vitest + @vitest/coverage-v8 3.2.7→5.1.2, @types/node ^20→^22 (vitest 5 peer), transitive audit fix. `npm run verify` green on the new majors. .mcp-servers: rea-agents 6.5.0→7.1.0, shadcn 4.23.0→4.24.1, @magicuidesign/mcp removed (unused anywhere; its zod ^3.25 had no fix). Remaining 3 moderate minimatch inside rea-agents' bundled frida tree (ships in its tarball; overrides/direct pins do not move it — no consumer fix). rea ≥6.8 needs Node ^24.22.1+; this machine runs 24.12.0, so the rea handshake fails until Node updates (rea is not wired in the current config and never called).
+>
 > ### 2026-12-10 — Block Schedule tap-to-start redesign (P8F-17)
 >
 > Owner change: schedules no longer start by themselves. The form pre-selects Timer/Pomodoro/Stopwatch and its settings; at the scheduled time a silent notification (own default-importance channel, no sound) asks instead, and tapping it or its **Start session** action starts exactly that pre-selected session through the native timer (skipped if a session is already running). Pixel shade bundling merges the prompt with other Odyssey notifications, so a bundle-row tap only expands/opens the app — the Start session action and the expanded child row are the reliable paths (all emulator-verified: Timer via child tap and via action in two sessions, Pomodoro + Stopwatch prompts posted with correct labels at their times with Odyssey swiped away, Chrome friction card inside tap-started sessions). Also fixed: the Focus page now adopts a session started outside it when the page returns to the foreground — it showed "Start focus" over a live native session until the page remounted. Gates: `npm run verify` green, `assembleDebug` successful. Not phone-tested: Oppo shade bundling behaviour is the open check.
@@ -1429,6 +1433,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Friction hardening (2026-12-09):** transient windows don't reset delays.
 - **Friction reopen fix (2026-12-09):** HOME visibility fix.
 - **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot).
+- **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **HEAD:** 1.5.34/50 published (666e370f) + local commits since, incl. P8F-17 tap-to-start; owner pushes.
 - **Servers:** local :3100 left running for emulator testing; port 3000 untouched. Emulator running (owner testing).
 - **Next feature:** owner phone/emulator testing first. Website blocking parked (D6).

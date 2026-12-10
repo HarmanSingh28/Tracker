@@ -4,9 +4,8 @@
   "private": true,
   "description": "Dedicated install for OpenCode MCP servers. Years-long stable location; run reinstall.cmd to repair.",
   "dependencies": {
-    "@magicuidesign/mcp": "2.1.1",
     "@playwright/mcp": "0.0.83",
-    "rea-agents": "6.5.0",
-    "shadcn": "4.23.0"
+    "rea-agents": "7.1.0",
+    "shadcn": "4.24.1"
   }
 }
