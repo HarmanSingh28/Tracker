@@ -79,7 +79,7 @@ Systems" but are wallpaper features.
 `XL16` (Reels/Shorts tally on the widget) moved to **Phase 8 §10.2** by owner
 decision 2026-11-23, alongside `BP-1`. Its `DECLINED` status is unchanged.
 
-- [ ] **XL12** — Android Glance home-screen widgets (2×2 and 4×1). `NOT BUILT` · src: `§12 L606`
+- [ ] **XL12** — Android Glance home-screen widgets (2×2 and 4×1). `NOT BUILT` · src: `§12 L606` · status 2026-12-10: NOT BUILT -- Expanded 2026-12-10 (owner, Regain parity): include Regain-style faces - today focus progress, goal/streak, unlock reminder - alongside the 2x2 and 4x1 widgets
 - [ ] **XL13** — Persistent notification-shade progress HUD. `NOT BUILT` · src: `§12 L607`
 - [ ] **XL15** — Daily schedule replay video generator. `NOT BUILT` · → shared with Phase 2 · also: `E12`, `G11`
 - [ ] **HD28** — Shareable timetable image exporter. `NOT BUILT` · → **Phase 5 widgets** by owner decision 2026-11-19 (image export lives beside the widget/ambient surfaces, not in Phase 2) · also: `C9` (share half declined, not re-opened), `G11` (replay export, still Phase 5)

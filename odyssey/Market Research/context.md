@@ -1429,18 +1429,19 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 
 - **2026-12-09 (APK v1.5.33 / code 49 release):** Focus-only blocking + friction shipped (D10 PARTIAL); no Accessibility service in the manifest; BP-1 ON HOLD/disconnected.
 - **Picker removed (2026-12-09):** start-focus allow-list picker deleted; category-only sync.
-- **Emulator = local code (standing, owner 2026-12-09):** run `scripts/emulator-local.ps1` whenever the emulator starts; script keeps server/reverse/pin up.
-- **Reclaim All Apps (2026-12-09, pre-push):** an "All apps" block at the end of the used-apps list opens every installed app (searchable) into its manage page.
+- **Emulator = local code (standing, owner 2026-12-09):** run `scripts/emulator-local.ps1` on emulator start.
+- **Reclaim All Apps (2026-12-09, pre-push):** "All apps" block opens every app into manage page.
 - **Label rename:** Need Friction by name.
 - **Break-end cards (2026-12-09):** first-scan 6h + stats fallback finds current app at focus start.
 - **Outside-focus tiering (2026-12-10):** watcher always-on when Reclaim on; outside focus Distracting gets 10s delay, Need Friction untouched. Built. Observer system-only; watcher polls 3s outside, pauses screen-off.
 - **Regain parity (2026-12-10):** stopWithTask=false + onTaskRemoved restart on watcher/timer (MyMonitorService pattern).
 - **Reel bubble removed (2026-12-10):** live-count bubble code, bridge opt-ins and parked Focus section deleted; counter stays parked, no bubble can appear.
-- **Screen-time alerts (2026-12-10):** app-switch notification shows app today + total today from UsageStats (no Accessibility); piggybacks Reclaim toggle. Built. Silent + persistent in shade, clears on leave. Watcher title updated.
+- **Screen-time alerts (2026-12-10):** app-switch notification shows app today + total today from UsageStats (no Accessibility); piggybacks Reclaim toggle. Built. Silent + persistent in shade, clears on leave.
+- **Planned (2026-12-10, owner):** P8F-17 Block Schedule first (implementing now), P8F-18 Block Notifications, P8F-19 anti-bypass (NOT APPROVED), P8F-20 limits+borrowing restore; POL-2 guided setup (Phase 6); XL12 widgets expanded (Phase 5). Focus music declined.
 - **Survival parity (2026-12-10):** battery-exemption + exact-alarm restart prompts (Focus strip + Profile); onTaskRemoved schedules alarm restart. Built; owner Oppo test.
 - **Friction hardening (2026-12-09):** transient windows don't reset delays.
 - **Friction reopen fix (2026-12-09):** HOME visibility fix.
 - **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot).
-- **HEAD:** this commit locally; owner pushes. `npm run verify` green; `assembleDebug` successful; aapt confirms 49/1.5.33 + no accessibility declaration.
-- **Servers:** no dev server running; port 3000 untouched. No emulator running (not requested).
-- **Next feature:** none started — owner phone test first (block card, delay/skip, stopwatch session, Pomodoro break unblocked, Paytm/BHIM first launch clean). Website blocking parked (D6); `node scripts/plan.js next` resumable after that.
+- **HEAD:** 1.5.34/50 published (666e370f) + local commits since; owner pushes.
+- **Servers:** local :3100 left running for emulator testing; port 3000 untouched. Emulator running (owner testing).
+- **Next feature:** owner phone/emulator testing first. Website blocking parked (D6).

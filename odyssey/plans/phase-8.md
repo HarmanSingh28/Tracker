@@ -135,6 +135,14 @@ Odyssey deviations (deliberate, recorded so nobody "fixes" them back):
 
 - [x] **P8F-16** — Focus-session app blocking & Manage App allow-list toggle. `SHIPPED` — Owner 2026-11-25: block `Distracting` and `Need Friction` apps during an active Focus session (`/focus`), while allowing `Useful` apps by default. In Manage App (`reclaim-content.tsx`), add a per-app toggle on `Need Friction` and `Distracting` apps to **show this app in the Focus session allowed-apps list** (default OFF). On the `/focus` setup sheet, users can select which allowed apps they want to use during the session (`Useful` apps are allowed by default; `Need Friction`/`Distracting` apps only appear if their Manage App toggle is ON, and are otherwise blocked by default during Focus). · src: `src/components/focus/focus-setup-sheet.tsx`, `src/components/stats/reclaim-content.tsx` · also: `P8F-2`, `P8F-12`, `D10` · done 2026-11-25: Manage app blocking & allow-list toggle shipped · done 2026-11-25: Focus-session app blocking & allow-list
 
+- [ ] **P8F-17** — Block Schedule (auto-start focus sessions). `NOT BUILT` — Owner 2026-12-10 (Regain parity; first implementation priority): user-defined weekly schedules (days + start time + duration) auto-start a focus session via exact alarm, enforced by the native timer/watcher while Odyssey is closed; schedules sync from the Focus page, reschedule on boot/sync, and skip when a session is already running. · also: `P8F-2`, `P8F-9`, `D10`
+
+- [ ] **P8F-18** — Block Notifications during focus. `NOT BUILT` — Owner 2026-12-10 (Regain parity): suppress/silence notifications from Distracting (and optionally Need Friction) apps while a focus phase runs, via Notification Listener access granted by the user; notification contents are never stored or uploaded. Needs owner acceptance of the notification-access tradeoff before building. · also: `P8F-16`, `D10`
+
+- [ ] **P8F-19** — Anti-bypass protections. `NOT APPROVED` — Owner 2026-12-10 (Regain parity): split-screen/floating-window bypass blocking, permission-removal blocking and uninstall protection. Regain implements these via Accessibility/Device Admin, which conflict with Odyssey's no-Accessibility stance — requires a fresh owner decision on that tradeoff before any build. · also: `D10`, `P8F-16`
+
+- [ ] **P8F-20** — Daily app limits + borrowing (restore). `NOT BUILT` — Owner 2026-12-10: restore per-app daily limits for Distracting apps removed in the 1.5.33 focus-only redesign, with next-day borrowing up to 50% of the next day's allowance (revives `P8F-15` behaviour); how limits interact with the outside-focus delay is re-decided at build time. · also: `P8F-15`, `P8F-12`, `D10`
+
 ### 10.5 Reviewed and deliberately not in Phase 8 (owner decision 2026-11-23)
 
 | Analysed behaviour | Source | Decision | Reason |

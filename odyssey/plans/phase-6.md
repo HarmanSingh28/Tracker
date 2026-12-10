@@ -68,6 +68,8 @@ src: `MASTER_TODO_REVISED.md §19 Tier 4 L1046–1065`
 - [ ] **SCI-7** — Habit recommendation engine (curated mappings first). `NOT BUILT` · → **Phase 7** · also: `I22`
 - [ ] **SCI-8** — Mood logging (exploratory, lower confidence, no diagnosis). `NOT BUILT`
 
+- [ ] **POL-2** — Guided permission setup. `NOT BUILT` — Owner 2026-12-10 (Regain parity): one guided flow for Usage Access, Display-over-apps, battery exemption and exact alarms with plain-language reasons and per-step status, replacing scattered prompts. · also: `BUG-28`, `P8F-12`
+
 **Phase 6 exit gate:** free/Pro difference understandable; purchase+restore work; core usable without a trial; integrations behind explicit permission.
 
 ---
