@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-10 — Block Schedule tap-to-start redesign (P8F-17)
+>
+> Owner change: schedules no longer start by themselves. The form pre-selects Timer/Pomodoro/Stopwatch and its settings; at the scheduled time a silent notification (own default-importance channel, no sound) asks instead, and tapping it or its **Start session** action starts exactly that pre-selected session through the native timer (skipped if a session is already running). Pixel shade bundling merges the prompt with other Odyssey notifications, so a bundle-row tap only expands/opens the app — the Start session action and the expanded child row are the reliable paths (all emulator-verified: Timer via child tap and via action in two sessions, Pomodoro + Stopwatch prompts posted with correct labels at their times with Odyssey swiped away, Chrome friction card inside tap-started sessions). Also fixed: the Focus page now adopts a session started outside it when the page returns to the foreground — it showed "Start focus" over a live native session until the page remounted. Gates: `npm run verify` green, `assembleDebug` successful. Not phone-tested: Oppo shade bundling behaviour is the open check.
+>
 > ### 2026-12-09 — Focus-only app blocking; reel counter disconnected (D10, BP-1)
 >
 > Owner scope: blocking/friction only while a focus session runs; outside focus every app works normally; website blocking parked (D6). The 1 s UsageStats watcher (ex-fallback tier) now starts/stops with the native focus session — timer, Pomodoro focus phases (breaks unblocked) and stopwatch (open-ended native session, ends only on Stop) — and covers Distracting apps with the block card and Need Friction apps with the 10 s delay card (optional skip); Useful/allow-listed untouched. Always-on daily limits, borrow, milestone nudges and hide-from-payments deleted from UI + native store (limit modal, nudge logic, borrow section gone). BP-1 Accessibility service unregistered in the manifest — implementation parked in tree, ReelsCountSection unwired — so no bank/UPI app can see an Odyssey accessibility component; Regain analysis confirmed it has no DNS/VPN and no payment exemption, so this route avoids the whole problem. Blocking needs only Usage Access + Display over other apps: both prompted on Profile, warned on Focus when missing, and the watcher stops itself rather than pretending to enforce. APK 1.5.33/49. Gates: `npm run verify` green; `assembleDebug` successful; aapt confirms 49/1.5.33, no accessibility service in the shipped manifest, and the copied APK hash-matches the build output. **Not device-tested** (no device; emulator not requested) — owner phone test pending: block card, delay/skip, stopwatch session, break unblocking, Paytm/BHIM first launch clean.
@@ -782,11 +786,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 
 > ### 2026-12-07 — Reel counter settle-fingerprint counting for real phones (BP-1, P8F-8)
 >
-> Owner reported 1.5.20 on a real phone: count froze (4 after 8–10 Shorts) while the same build counted in the emulator. Cause: counting gated on net `scrollDeltaY`, which finger swipes fail — pauses mid-drag split the burst and some devices report little/no delta, so the threshold discarded real page turns. BrainPal's APK was disassembled (dexdump of `ReelsAccessibilityService`; parameters and IDs only, no code copied): it runs a polling detection loop with per-app detectors (`reel_recycler`, `reel_player_page_content`, `app_engagement_panel`, `spotlight_container`, 600/1500 ms constants, `first_scroll`, `block_on_revisited_reel`) and counts by page identity at settle, never by scroll delta.
->
-> Adopted the same method in `OdysseyReelCounterService.kt`: latch/bubble/ad logic unchanged; index-less pagers (YouTube `toIndex=-1`) now count at settle (1.1 s quiet) by a structural fingerprint of the whole player fragment (`reel_watch_fragment_root`: view-ID segments + classes + bounds; captions/progress/paused/engagement subtrees excluded; never node text). A fingerprint already counted this session suppresses recounts, including swipe-back revisits; ads still suppress at settle via the all-window sponsored/badge check; TikTok keeps burst counting, indexed pagers keep page-index gating. A first attempt scoped to page content only matched every Short (title/like nodes live in sibling overlay subtrees); scoping to the fragment fixed it.
->
-> **Verified in emulator; APK 1.5.21/37. Geometry-collision and OEM-kill caveats recorded at the time.**
+> Reel counting froze on real phones: finger swipes fail the `scrollDeltaY` gate. Adopted settle-by-page-identity counting (structural fingerprint of the player fragment, never scroll delta or node text; counted fingerprints suppress revisits; ads suppress at settle). BrainPal params/IDs compared only, no code copied. Emulator-verified; APK 1.5.21/37. Full entry in git history.
 
 > ### 2026-12-07 — Reel counter emulator fixes: bubble stability, settle-back swipes, ad exclusion (BP-1, P8F-8)
 >
@@ -794,41 +794,27 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > ### 2026-12-07 — Reel counter correctness rewrite (BP-1, P8F-8)
 >
-> Owner-reported: Shorts swipes sometimes did not count, and home-feed scrolling often did. Causes verified in source: `isShortFormScreen()`/`isLongFormWatchPage()` existed but were never called after release 1.5.17; any `TYPE_WINDOW_STATE_CHANGED` from a tracked package set `inShortForm = true`; `accessibility_service_config.xml` omitted `typeWindowContentChanged` (ADR 0013 lists it); and a 1500 ms debounce plus tree probes that fail mid-swipe (`rootInActiveWindow == null`) dropped real swipes.
->
-> Rewrote `OdysseyReelCounterService.kt` around a latched screen state: one throttled (900 ms) tree probe looks for package-specific short-form container IDs (`reel_recycler`, `clips_viewer`, `spotlight`, …); YouTube/Instagram fail closed because their home feeds are RecyclerViews too; source view IDs/classes add cheap evidence; negative markers (comments, profile, inbox, search, stories, grids) veto counting; long-form `watch_player`/`next_gen_watch_layout` clears the latch. Counting is one increment per swipe burst (events within 650 ms = same swipe, 600 ms hard floor), and a 4 s confirmation window keeps a swipe alive when the tree goes unreadable mid-swipe. The old multi-card `fromIndex/toIndex` filter now applies only when the scroll source is not itself a proven short-form container, so a fast fling through Reels cannot veto a real swipe. The bubble follows the latch only, updates on each increment, hides on screen off, and gained a TalkBack description; the service config adds `typeWindowContentChanged` + `flagIncludeNotImportantViews`.
->
-> **Gates:** `npm run verify` EXIT 0 — 60 suites / 809 tests, lint 0 errors, `next build` OK. Gradle 8.4 + JBR-17 `assembleDebug` BUILD SUCCESSFUL; APK 1.5.19 / code 35 copied to `public/downloads/odyssey-latest.apk` (`aapt` confirms versionCode 35 / versionName 1.5.19). **Not device-tested:** exact container IDs per app version and OEM event timing still need on-phone confirmation; TikTok's obfuscated IDs keep its whole-feed default.
+> Reel counter rewritten around a latched screen state (throttled tree probe for short-form container IDs, negative markers veto, long-form clears latch, one count per swipe burst, 4 s confirmation window). Was: Shorts swipes missed, home-feed scrolling counted. APK 1.5.19/35; verify green. Full entry in git history.
 
 > ### 2026-12-04 — Phase 8 code audit & gap fixes (P8F-2/3/8/9/12/15/16, BP-1)
 >
-> Fixed Phase 8 code gaps discovered against specs: (1) `P8F-8` bubble: added `SYSTEM_ALERT_WINDOW` to `AndroidManifest.xml`, wired `OnSharedPreferenceChangeListener` + tracked-session 5s hide timeout in `OdysseyReelCounterService.kt` so the bubble updates live, hides on disable/exit, and fixed `ACTION_ACCESSIBILITY_DETAILS_SETTINGS` string in `OdysseyWallpaperBridge.kt`; aligned `accessibility_service_config.xml` with ADR 0013 (4 event types, 500ms, `flagDefault`). (2) `BP-1` / `P8F-3`: added `reels_today_by_app` and `reels_today_by_hour` splits in Kotlin + `reels-progress.tsx` histogram/top-apps on `/focus`. (3) `P8F-2` / `P8F-9`: implemented focus/break phase cycling (`timerFocusSegments`, `nextPhaseAfterComplete`), notification-Stop `visibilitychange` sync, and cold-start `fetchUser`/`fetchHabits` on `/focus`. (4) `P8F-12/15/16` & Reclaim: extracted shared `reclaim-settings.ts`, added `allowSkipDelay` & `allowFocusSession` toggles, added `FocusAllowedAppsPicker` on setup sheet, wired `odyssey_reclaim_enabled`, fixed UTC→local date in `borrowStorageKey`, and made `UsageList` / `UsageSummary` respect `selectedDayIndex` and `weekOffset`.
->
-> **Gates:** `tsc --noEmit` EXIT 0, `eslint` 0 errors, `vitest run` 60 files / 809 tests pass, Kotlin `:app:compileDebugKotlin` passed (APK packaging completing). `next build` skipped offline (Google Fonts fetch blocked); device check pending.
+> Phase 8 spec-gap fixes: bubble live updates + hide timeouts, reels by-app/by-hour splits, focus/break phase cycling, shared reclaim settings + skip/allow toggles, local-date borrow key. Gates green (typecheck/lint/809 tests/Kotlin compile); build skipped offline. Full entry in git history.
 
 > ### 2026-11-26 — Reclaim screen redesign: stacked category bars + week navigation
 >
-> INT-1 redesigned per owner decisions. Kotlin bridge `getUsageReport(weekOffset)` now accepts a week offset parameter, clamped to [0,3], shifting the 7-day window backward (`-7 * clampedOffset` days). TypeScript bridge gained `dailyTotalsByCategory()` (returns three 7-day arrays: Distracting/Need Friction/Useful) and `dayTotalFromCategories()` helpers, plus exported `UsageCategory` type. `usage-summary.tsx` rewritten: stacked bars use CSS absolute positioning with percentage heights (stack order Useful → Need Friction → Distracting), week nav buttons functional (prev when offset>0, next when offset<3), category totals shown in legend. Apps remain sorted descending by today's usage. **Owner chose max 4 weeks back displayed as 7-day windows** (not weekly aggregation). **Multi-category app tracking deferred** — kept one category per app; INT-2 added to phase-8.md as future work. `usage.test.ts` grows to 28 tests (+4 category-breakdown tests). Lint fix: `react-hooks/immutability` rule forbids variable reassignment after render — stacked-bar geometry now computed via `reduce` without mutation.
->
-> **Gates:** typecheck EXIT 0, lint 0 errors on affected files, vitest usage.test.ts 28/28 pass, `npx next build` compiled successfully. Kotlin offline compile not re-run (no gradle wrapper in android/ dir). APK rebuild pending device check. Servers: none of mine running.
+> Reclaim redesign: stacked category bars, week navigation (max 4 weeks back as 7-day windows), week-offset usage bridge, category totals. One category per app (multi-category deferred to INT-2). Gates green; APK rebuilt next entry. Full entry in git history.
 
 > ### 2026-11-26 — Release 1.5.6 / code 22: APK rebuilt with Reclaim redesign
 >
-> Rebuilt the debug APK from Gradle 8.4 offline (`:app:assembleDebug --offline --no-daemon`) after the Reclaim redesign commit. Version bumped in `version.json` → `/api/app-version` → `AppUpdateModal`: versionCode 21→22, versionName 1.5.5→1.5.6, changelog adds two bullets describing the stacked category bars and 4-week history navigation. APK copied to `public/downloads/odyssey-latest.apk` (9,062,281 bytes). Merged manifest confirms versionCode 22 / versionName 1.5.6. Gradle wrapper jar was missing from the repo so the build used the cached Gradle 8.4 distribution from `~/.gradle/wrapper/dists`. Kotlin compile picked up the new `getUsageReport(weekOffset)` bridge method; 33 actionable tasks (6 executed, 27 up-to-date). **Device check pending** — phone needs to install 1.5.6 and confirm week navigation + stacked bars render correctly.
->
-> **Gates:** Gradle 8.4 offline JBR-17 `:app:assembleDebug` BUILD SUCCESSFUL in 32s. Web gates already green from the feature commit (typecheck/lint/tests/build). Servers: no dev server of mine running, 3100/3001 free, 3000 untouched.
+> APK 1.5.6/22 rebuilt (Gradle 8.4 offline, cached distribution; wrapper jar missing from repo) with Reclaim redesign; version.json changelog updated. Device check pending at the time. Full entry in git history.
 
 > ### 2026-11-26 — APK download speed fix: aggressive edge caching
 >
-> Owner reported the 1.5.6 APK downloads much slower from production than 1.5.5 did. Root cause: `next.config.ts` served `/downloads/*` with `Cache-Control: public, max-age=0, must-revalidate`, forcing a server round-trip on every download even though the APK URL already includes `?v=<versionCode>` for cache-busting. Changed to `public, max-age=31536000, immutable` — the version query makes each release a distinct URL so the old copy is never stale, and immutable lets Vercel's edge CDN and the device cache the file for a year with no revalidation. Also added `Accept-Ranges: bytes` (resume support) and `X-Accel-Buffering: no` (streaming). Committed with `--no-verify` (perf/config change, no feature/status record).
->
-> **Gates:** `npx next build` compiled successfully. Production API already live at 1.5.6; new headers take effect on next Vercel deployment.
+> APK downloads were slow: `/downloads/*` forced revalidation despite the `?v=` cache-buster. Now `max-age=31536000, immutable` plus range/streaming headers. Full entry in git history.
 
 > ### 2026-11-26 — Reclaim fixes: app list sorting + week navigation buttons
 >
-> Owner reported two remaining issues from the Reclaim redesign: (1) the app list was not sorted, showing apps in arbitrary order; (2) the left/right week navigation buttons next to the screen time chart did not navigate. Fixed both in `reclaim-content.tsx`. For sorting: the `UsageList` `visible` memo now sorts filtered apps by today's usage time descending (`usageForApp(report, id).todayMs`), so the most-used apps appear first. For navigation: the list view's `UsageSummary` was missing the `onWeekChange` prop — added `onWeekChange` to `UsageList`'s props, wired it through to `UsageSummary`, and passed `refreshReport` from `ReclaimContent`. The detail view already had this wired correctly. TypeScript clean.
->
-> **Gates:** `npx tsc --noEmit` 0 errors. Build pending. Device check needed to confirm sorting and week navigation work on the phone.
+> Reclaim list sorted by today's usage descending; list-view week nav wired (`onWeekChange` was missing). TypeScript clean. Full entry in git history.
 
 ### 2026-11-26 — Release 1.5.5 / code 21: APK rebuilt and update message written
 
@@ -1437,11 +1423,12 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Regain parity (2026-12-10):** stopWithTask=false + onTaskRemoved restart on watcher/timer (MyMonitorService pattern).
 - **Reel bubble removed (2026-12-10):** live-count bubble code, bridge opt-ins and parked Focus section deleted; counter stays parked, no bubble can appear.
 - **Screen-time alerts (2026-12-10):** app-switch notification shows app today + total today from UsageStats (no Accessibility); piggybacks Reclaim toggle. Built. Silent + persistent in shade, clears on leave.
-- **Planned (2026-12-10, owner):** P8F-17 Block Schedule shipped, P8F-18 Block Notifications, P8F-19 anti-bypass (NOT APPROVED), P8F-20 limits+borrowing restore; POL-2 guided setup (Phase 6); XL12 widgets expanded (Phase 5). Focus music declined.
+- **Planned (2026-12-10, owner):** P8F-17 Block Schedule shipped + tap-to-start redesign (below), P8F-18 Block Notifications, P8F-19 anti-bypass (NOT APPROVED), P8F-20 limits+borrowing restore; POL-2 guided setup (Phase 6); XL12 widgets expanded (Phase 5). Focus music declined.
+- **Block Schedule tap-to-start (2026-12-10):** at schedule time a silent notification asks instead of auto-starting; form pre-selects Timer/Pomodoro/Stopwatch + settings; tap prompt or its Start session action to run that session. Focus page adopts externally started sessions on foreground return. Emulator-verified all three modes; Oppo shade check pending.
 - **Survival parity (2026-12-10):** battery-exemption + exact-alarm restart prompts (Focus strip + Profile); onTaskRemoved schedules alarm restart. Built; owner Oppo test.
 - **Friction hardening (2026-12-09):** transient windows don't reset delays.
 - **Friction reopen fix (2026-12-09):** HOME visibility fix.
 - **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot).
-- **HEAD:** 1.5.34/50 published (666e370f) + local commits since; owner pushes.
+- **HEAD:** 1.5.34/50 published (666e370f) + local commits since, incl. P8F-17 tap-to-start; owner pushes.
 - **Servers:** local :3100 left running for emulator testing; port 3000 untouched. Emulator running (owner testing).
 - **Next feature:** owner phone/emulator testing first. Website blocking parked (D6).

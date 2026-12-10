@@ -197,9 +197,15 @@ export interface NativeSchedule {
   id: string;
   /** Weekday numbers, Monday=1 .. Sunday=7. */
   days: number[];
-  /** Minutes after midnight the session starts. */
+  /** Minutes after midnight the notification fires. */
   startMinute: number;
+  /** Legacy single-block duration (kept in sync with focusMin on save). */
   durationMin: number;
+  /** Pre-selected session type started when the notification is tapped. */
+  mode: "timer" | "pomodoro" | "stopwatch";
+  focusMin: number;
+  breakMin: number;
+  breakCount: number;
   enabled: boolean;
 }
 

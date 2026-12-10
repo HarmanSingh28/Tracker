@@ -204,13 +204,49 @@ export function FocusContent() {
     if (readString(GOAL_PROMPTED_KEY, "") !== "1") writeString(GOAL_PROMPTED_KEY, "1");
   }, []);
 
-  // Reconcile if the user tapped Stop on the Android notification while backgrounded.
+  // Reconcile with the phone when this page returns to the foreground: a
+  // Stop tapped on the Android notification clears a running session, and a
+  // Block Schedule notification tap starts one while this page sits mounted.
   useEffect(() => {
-    const syncNotificationStop = () => {
+    const syncExternalSession = () => {
       if (document.visibilityState !== "visible") return;
-      if (!running || !nativeRunning.current || finishing.current) return;
+      if (finishing.current) return;
       if (!hasNativeFocusSession()) return;
-      if (!readNativeFocusSession().running) {
+      const native = readNativeFocusSession();
+      if (!running) {
+        if (!native.running || nativeRunning.current) return;
+        nativeRunning.current = true;
+        nativeScheduledRef.current = hasNativeScheduledSession();
+        bankedThroughRef.current = native.bankedThrough;
+        bankedSegmentRef.current = native.bankedSegment;
+        setConfig({
+          mode: native.mode,
+          focusMin:
+            native.focusMin > 0
+              ? native.focusMin
+              : Math.max(1, Math.round(native.durationMs / 60_000)),
+          breakMin: native.breakMin > 0 ? native.breakMin : DEFAULT_FOCUS_CONFIG.breakMin,
+          breakCount:
+            native.mode === "timer" ? native.breakCount : DEFAULT_FOCUS_CONFIG.breakCount,
+        });
+        setPhase(native.phase === "break" ? "break" : "focus");
+        setSegmentIndex(native.segmentIndex);
+        setStartAt(
+          native.startAt > 0
+            ? native.startAt
+            : native.endAt > 0
+              ? native.endAt - native.durationMs
+              : Date.now()
+        );
+        setBankedMs(0);
+        setSessionBankedMin(0);
+        sessionBaseTotalRef.current = null;
+        setComplete(null);
+        setRunning(true);
+        return;
+      }
+      if (!nativeRunning.current) return;
+      if (!native.running) {
         nativeRunning.current = false;
         setRunning(false);
         setStartAt(null);
@@ -222,8 +258,12 @@ export function FocusContent() {
         setSessionControlsOpen(false);
       }
     };
-    document.addEventListener("visibilitychange", syncNotificationStop);
-    return () => document.removeEventListener("visibilitychange", syncNotificationStop);
+    document.addEventListener("visibilitychange", syncExternalSession);
+    window.addEventListener("focus", syncExternalSession);
+    return () => {
+      document.removeEventListener("visibilitychange", syncExternalSession);
+      window.removeEventListener("focus", syncExternalSession);
+    };
   }, [running]);
 
   const bankFocusSegment = useCallback(async (minutes: number, dateStr: string, id: string) => {

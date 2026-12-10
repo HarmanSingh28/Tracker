@@ -26,7 +26,7 @@
     },
     {
       "id": "P8F-17",
-      "brief": "Scheduled focus sessions that start themselves at set times",
+      "brief": "Scheduled focus: notification asks first, tap starts the pre-selected Timer/Pomodoro/Stopwatch session",
       "status": "SHIPPED",
       "added": "2026-12-10"
     }
