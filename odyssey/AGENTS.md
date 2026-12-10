@@ -242,6 +242,10 @@ uncommitted diff has. `context.md` is the only orientation record. A commit that
 neither leaves the next session guessing what happened, which is precisely the failure
 mode `context.md` §0.2 exists to prevent.
 
+**Pushing is the owner's job (owner rule, 2026-12-10): agents commit locally and
+NEVER run `git push`.** Publishing stays with the owner; a local commit left ahead
+of origin is the correct end state for an agent session.
+
 ### Background servers — one script, no prose to remember
 
 `Start-Process` returns as soon as the process spawns and leaves the server
