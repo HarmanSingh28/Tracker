@@ -84,12 +84,14 @@ export interface OdysseyBridge {
   isOverlayPermissionGranted?: () => boolean;
   /** P8F-8: opens the overlay permission settings screen. */
   openOverlayPermissionSettings?: () => void;
-  /** P8F-8: enable the live-count bubble opt-in. */
-  enableReelBubble?: () => boolean;
-  /** P8F-8: disable the live-count bubble opt-in. */
-  disableReelBubble?: () => boolean;
-  /** P8F-8: read bubble opt-in state. */
-  isReelBubbleEnabled?: () => boolean;
+  /** Survival: true when battery optimization already ignores this app. */
+  isBatteryOptimizationIgnored?: () => boolean;
+  /** Survival: ask the user to exempt this app from battery optimization. */
+  requestIgnoreBatteryOptimizations?: () => boolean;
+  /** Survival: true when exact alarms may be scheduled (true pre-Android 12). */
+  canScheduleExactAlarms?: () => boolean;
+  /** Survival: open exact-alarm permission settings for this app. */
+  openExactAlarmSettings?: () => boolean;
   /** D10: mirror Reclaim enforcement settings into native prefs. */
   syncReclaimEnforcement?: (json: string) => boolean;
   [key: string]: unknown;

@@ -112,6 +112,29 @@ export function openUsageAccessSettings(): void {
 }
 
 /**
+ * Survival parity (Regain): true when battery optimization already ignores
+ * this app. A missing bridge counts as already ignored (never prompt).
+ */
+export function isBatteryOptimizationIgnored(): boolean {
+  return callNative<boolean>("isBatteryOptimizationIgnored") !== false;
+}
+
+/** Ask the user to exempt Odyssey from battery optimization. */
+export function requestIgnoreBatteryOptimizations(): void {
+  callNative<boolean>("requestIgnoreBatteryOptimizations");
+}
+
+/** True when exact alarms may be scheduled (always true pre-Android 12). */
+export function canScheduleExactAlarms(): boolean {
+  return callNative<boolean>("canScheduleExactAlarms") !== false;
+}
+
+/** Open Android exact-alarm permission settings for this app. */
+export function openExactAlarmSettings(): void {
+  callNative<boolean>("openExactAlarmSettings");
+}
+
+/**
  * `-- h -- m` while there is nothing measured, so an unavailable figure never
  * looks like a small real one.
  */

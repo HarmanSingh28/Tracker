@@ -19,24 +19,32 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 
 /**
  * D10 enforcement tier: the only native watcher that blocks apps.
  *
- * While a Focus session is running it polls the foreground app and covers it:
+ * While a Focus phase is running it polls the foreground app and covers it:
  *   - Distracting apps  -> full-screen block card
  *   - Need Friction apps -> launch-delay card (optional skip)
  *   - Useful / allow-listed apps -> untouched
  *
- * Outside a running session the service does nothing and is stopped: all apps
- * work normally, with no watcher, notification or overlay.
+ * Outside a focus phase (break, or no session at all) the watcher keeps
+ * running in delay-only mode: Distracting apps get the launch-delay card,
+ * everything else (Need Friction included) is untouched. It only stops
+ * when Reclaim is disabled, settings were never synced, or a permission
+ * is missing.
  *
  * No Accessibility service is involved (BP-1 is on hold by owner decision),
  * so no bank or UPI app can find an Odyssey accessibility component. The only
  * permissions are Usage access (foreground detection) and the overlay grant
  * (the card itself); if either is missing the service stops instead of
  * pretending to enforce.
+ *
+ * On every switch into a categorized app it also posts a screen-time
+ * notification (that app today, plus total today) from the same
+ * UsageStats data; no Accessibility service is involved.
  *
  * Class name note: this was OdysseyFallbackReelService from BP-1. The reel
  * counter is on hold and no longer starts this service; the name is kept for
@@ -46,9 +54,12 @@ class OdysseyFallbackReelService : Service() {
 
     companion object {
         private const val TAG = "FocusEnforcement"
-        private const val CHANNEL_ID = "focus_enforcement"
+        private const val CHANNEL_ID = "focus_enforcement_v2"
         private const val NOTIFICATION_ID = 4101
+        private const val SCREEN_CHANNEL_ID = "screen_time_alerts_v3"
+        private const val SCREEN_NOTIFICATION_ID = 4102
         private const val TICK_MS = 1000L
+        private const val OUTSIDE_TICK_MS = 3000L
         private const val FOREGROUND_LOOKBACK_MS = 10 * 60 * 1000L
         // First tick after (re)start scans far back: the user may already be
         // inside an app (e.g. waiting out a break), so its resume event can
@@ -108,6 +119,45 @@ class OdysseyFallbackReelService : Service() {
             }
             return mode == android.app.AppOpsManager.MODE_ALLOWED
         }
+
+        private const val RESTART_REQUEST_CODE = 4104
+        private const val RESTART_DELAY_MS = 5_000L
+
+        /**
+         * Belt-and-braces restart after task removal: even if the OEM kills
+         * the process before the immediate onTaskRemoved restart lands, an
+         * exact alarm (inexact fallback when not granted) wakes the
+         * restart receiver seconds later.
+         */
+        fun scheduleRestartAlarm(context: Context) {
+            try {
+                val alarmManager = context.getSystemService(Context.ALARM_SERVICE)
+                    as? android.app.AlarmManager ?: return
+                val intent = Intent(context, OdysseyRestartReceiver::class.java)
+                    .setAction(OdysseyRestartReceiver.ACTION)
+                val pendingIntent = PendingIntent.getBroadcast(
+                    context,
+                    RESTART_REQUEST_CODE,
+                    intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                )
+                val triggerAt = System.currentTimeMillis() + RESTART_DELAY_MS
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    !alarmManager.canScheduleExactAlarms()
+                ) {
+                    alarmManager.setAndAllowWhileIdle(
+                        android.app.AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent
+                    )
+                } else {
+                    alarmManager.setExactAndAllowWhileIdle(
+                        android.app.AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent
+                    )
+                }
+                Log.d(TAG, "restart alarm scheduled")
+            } catch (e: Exception) {
+                Log.w(TAG, "scheduleRestartAlarm failed: ${e.message}")
+            }
+        }
     }
 
     private lateinit var prefs: SharedPreferences
@@ -122,6 +172,8 @@ class OdysseyFallbackReelService : Service() {
     private lateinit var blockOverlay: BlockOverlayController
     private var enforcementFgPkg: String? = null
     private var delayPassedPkgF: String? = null
+    private var lastNotifiedFgPkg: String? = null
+    private var notifiedFocusMode: String? = null
     private var unknownSinceMs = 0L
     private var lastFgPkg: String? = null
     private var lastQueryAt = 0L
@@ -177,6 +229,25 @@ class OdysseyFallbackReelService : Service() {
         return START_STICKY
     }
 
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        // Regain parity (MyMonitorService): come back after task removal
+        // while Reclaim is on, so enforcement survives swipe-away even on
+        // OEMs that stop foreground services with the task.
+        try {
+            val settings = EnforcementStore.load(this)
+            if (settings.present && settings.enabled) {
+                ContextCompat.startForegroundService(
+                    this,
+                    Intent(this, OdysseyFallbackReelService::class.java)
+                )
+                scheduleRestartAlarm(this)
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "restart on task removed failed: ${e.message}")
+        }
+    }
+
     override fun onDestroy() {
         destroyed = true
         isRunning = false
@@ -195,21 +266,31 @@ class OdysseyFallbackReelService : Service() {
         super.onDestroy()
     }
 
-    private fun startForegroundCompat() {
+    private fun buildEnforcementNotification(inFocus: Boolean): android.app.Notification {
         val openIntent = PendingIntent.getActivity(
             this,
             0,
             Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val notification = NotificationCompat.Builder(this, CHANNEL_ID)
+        return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_menu_view)
-            .setContentTitle("Focus session running")
-            .setContentText("Distracting apps are blocked until the session ends")
+            .setContentTitle(if (inFocus) "Focus session running" else "Odyssey Reclaim is on")
+            .setContentText(
+                if (inFocus) "Distracting apps are blocked; Need Friction apps are delayed"
+                else "Distracting apps get a 10-second wait"
+            )
             .setContentIntent(openIntent)
             .setOngoing(true)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setBadgeIconType(NotificationCompat.BADGE_ICON_NONE)
             .build()
+    }
+
+    private fun startForegroundCompat() {
+        val inFocus = EnforcementStore.focusPhaseActive(this)
+        notifiedFocusMode = if (inFocus) "focus" else "outside"
+        val notification = buildEnforcementNotification(inFocus)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(
                 NOTIFICATION_ID,
@@ -221,19 +302,54 @@ class OdysseyFallbackReelService : Service() {
         }
     }
 
+    /** Keeps the persistent notification honest when focus starts/ends. */
+    private fun updateNotificationMode(inFocus: Boolean) {
+        val modeKey = if (inFocus) "focus" else "outside"
+        if (notifiedFocusMode == modeKey) return
+        notifiedFocusMode = modeKey
+        try {
+            NotificationManagerCompat.from(this)
+                .notify(NOTIFICATION_ID, buildEnforcementNotification(inFocus))
+        } catch (e: Exception) {
+            Log.w(TAG, "notification update failed: ${e.message}")
+        }
+    }
+
     private fun ensureChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
-        if (manager.getNotificationChannel(CHANNEL_ID) != null) return
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            "Focus blocking",
-            NotificationManager.IMPORTANCE_LOW,
-        ).apply {
-            description = "Shows only while a focus session blocks distracting apps"
-            setShowBadge(false)
+        // Minimal persistent notification: IMPORTANCE_MIN keeps it out of
+        // the shade (status-bar dot only). Android still requires some
+        // notification for a foreground service; this is the quietest form.
+        manager.deleteNotificationChannel("focus_enforcement")
+        if (manager.getNotificationChannel(CHANNEL_ID) == null) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                "Focus blocking",
+                NotificationManager.IMPORTANCE_MIN,
+            ).apply {
+                description = "Shows while Odyssey delays or blocks distracting apps"
+                setShowBadge(false)
+            }
+            manager.createNotificationChannel(channel)
         }
-        manager.createNotificationChannel(channel)
+        // Persistent silent channel: LOW importance puts the alert in the
+        // shade's silent section (no sound, no heads-up). Older channel
+        // ids are deleted on sight (importance is immutable per channel).
+        manager.deleteNotificationChannel("screen_time_alerts")
+        manager.deleteNotificationChannel("screen_time_alerts_v2")
+        if (manager.getNotificationChannel(SCREEN_CHANNEL_ID) == null) {
+            val screenChannel = NotificationChannel(
+                SCREEN_CHANNEL_ID,
+                "App screen time",
+                NotificationManager.IMPORTANCE_LOW,
+            ).apply {
+                description = "Shows today's screen time when you switch apps"
+                setShowBadge(false)
+                setSound(null, null)
+            }
+            manager.createNotificationChannel(screenChannel)
+        }
     }
 
     private fun registerScreenReceiver() {
@@ -256,10 +372,13 @@ class OdysseyFallbackReelService : Service() {
 
     private fun tick() {
         if (destroyed) return
+        var nextDelayMs = TICK_MS
         try {
-            if (!EnforcementStore.focusActive(this)) {
-                Log.d(TAG, "focus session ended — stopping")
+            val settings = EnforcementStore.load(this)
+            if (!settings.present || !settings.enabled) {
+                Log.d(TAG, "reclaim off or settings absent — stopping")
                 blockOverlay.hideOverlay()
+                cancelScreenTimeNotification()
                 stopSelf()
                 return
             }
@@ -273,17 +392,23 @@ class OdysseyFallbackReelService : Service() {
                 stopSelf()
                 return
             }
+            val inFocus = EnforcementStore.focusPhaseActive(this)
+            if (!inFocus) nextDelayMs = OUTSIDE_TICK_MS
+            updateNotificationMode(inFocus)
             if (!suspended) {
                 val fg = refreshForegroundPackage()
                 if (fg != null) {
-                    evaluateFocusEnforcement(fg)
+                    evaluateEnforcement(fg, settings, inFocus)
+                    maybeNotifyScreenTime(fg, settings)
                 }
             }
         } catch (e: Exception) {
             Log.e(TAG, "tick failed: ${e.message}")
         }
-        if (!destroyed) {
-            mainHandler.postDelayed(tickRunnable, TICK_MS)
+        // Screen off: stop the loop entirely (the SCREEN_ON receiver
+        // restarts ticking). No pointless 1s wakeups all night.
+        if (!destroyed && !suspended) {
+            mainHandler.postDelayed(tickRunnable, nextDelayMs)
         }
     }
 
@@ -367,14 +492,77 @@ class OdysseyFallbackReelService : Service() {
     private fun isHomePackage(pkg: String): Boolean =
         pkg == homePackage || pkg in KNOWN_LAUNCHER_PACKAGES
 
+    /** "12m", "1h" or "1h 8m" in the same style as the Reclaim list. */
+    private fun fmtDuration(ms: Long): String {
+        val totalMin = ms / 60_000L
+        val hours = totalMin / 60
+        val mins = totalMin % 60
+        return when {
+            hours > 0 && mins > 0L -> "${hours}h ${mins}m"
+            hours > 0 -> "${hours}h"
+            else -> "${mins}m"
+        }
+    }
+
+    private fun cancelScreenTimeNotification() {
+        try {
+            NotificationManagerCompat.from(this).cancel(SCREEN_NOTIFICATION_ID)
+        } catch (_: Exception) {
+        }
+    }
+
     /**
-     * Focus-only rules, evaluated against the current foreground package:
-     *   Distracting  -> block (unless allowed for this session)
-     *   Need Friction -> one launch-delay card per entry (optional skip)
-     *   Useful       -> nothing
+     * Screen-time alert on entering a categorized app: that app's today
+     * minutes on the title line, device total today underneath. One
+     * persistent notification (same id, ongoing) pinned in the silent
+     * shade section, so app hopping updates it instead of piling up or
+     * disappearing. Computed only on the switch.
      */
-    private fun evaluateFocusEnforcement(pkg: String) {
-        val settings = EnforcementStore.load(this)
+    private fun maybeNotifyScreenTime(fg: String, settings: EnforcementStore.Settings) {
+        if (fg == packageName || !settings.apps.containsKey(fg)) return
+        if (fg == lastNotifiedFgPkg) return
+        lastNotifiedFgPkg = fg
+        try {
+            val today = EnforcementStore.todayScreenTime(this)
+            val appMs = today.perAppMs[fg] ?: 0L
+            val openIntent = PendingIntent.getActivity(
+                this,
+                0,
+                Intent(this, MainActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+            val notification = NotificationCompat.Builder(this, SCREEN_CHANNEL_ID)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle("${appLabel(fg)} \u00B7 ${fmtDuration(appMs)} today")
+                .setContentText("Total screen time today: ${fmtDuration(today.totalMs)}")
+                .setContentIntent(openIntent)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setCategory(NotificationCompat.CATEGORY_STATUS)
+                .setSilent(true)
+                // Pinned in the silent section: ongoing, not auto-cancelled,
+                // no timeout. Replaced in place on the next app switch.
+                .setOngoing(true)
+                .setAutoCancel(false)
+                .build()
+            NotificationManagerCompat.from(this).notify(SCREEN_NOTIFICATION_ID, notification)
+        } catch (e: Exception) {
+            Log.w(TAG, "screen time notify failed: ${e.message}")
+        }
+    }
+
+    /**
+     * Rules evaluated against the current foreground package:
+     *   In focus:  Distracting -> block (unless allowed for this session),
+     *              Need Friction -> launch-delay card (optional skip),
+     *              Useful / allow-listed -> nothing
+     *   Outside focus (break or no session): Distracting -> launch-delay
+     *              card, everything else (Need Friction included) -> nothing
+     */
+    private fun evaluateEnforcement(
+        pkg: String,
+        settings: EnforcementStore.Settings,
+        inFocus: Boolean,
+    ) {
         val app = settings.apps[pkg]
         // Unknown packages are usually transient system windows (permission
         // dialogs, share sheets): ignoring them briefly keeps a running
@@ -396,6 +584,26 @@ class OdysseyFallbackReelService : Service() {
             return
         }
         unknownSinceMs = 0L
+        if (!inFocus) {
+            // Outside focus (break or no session): only Distracting apps get
+            // the wait card; Need Friction and everything else is untouched.
+            if (app != null && app.category == "Distracting") {
+                val label = appLabel(pkg)
+                if (enforcementFgPkg != pkg) {
+                    enforcementFgPkg = pkg
+                    delayPassedPkgF = null
+                }
+                if (delayPassedPkgF != pkg) {
+                    blockOverlay.showDelay(pkg, label, app.allowSkipDelay)
+                } else if (blockOverlay.isShowing()) {
+                    blockOverlay.hideOverlay()
+                }
+            } else {
+                if (blockOverlay.isShowing()) blockOverlay.hideOverlay()
+                enforcementFgPkg = null
+            }
+            return
+        }
         val allowed = app == null ||
             app.category == "Useful" ||
             pkg in settings.focusAllowed ||

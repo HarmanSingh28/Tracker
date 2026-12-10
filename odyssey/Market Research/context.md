@@ -1427,15 +1427,20 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 > `git log` (every commit already carries its plan + context write-back), and durable
 > learnings live in §9 and Hindsight. Anything worth keeping belongs in §9, not here.
 
-- **2026-12-09 (APK v1.5.33 / code 49 release):** Focus-only blocking + friction shipped (D10 PARTIAL): watcher runs only during a live focus session, no Accessibility service in the manifest; BP-1 ON HOLD/disconnected; always-on limits/borrow/milestones removed. `version.json` 1.5.33/49; APK in `public/downloads/` + Downloads (hash-verified).
-- **2026-12-09 follow-up (pre-push, still 1.5.33/49):** start-focus allow-list picker removed (category + Reclaim toggle only; sync always sends empty focusAllowed); Reclaim today-bucket bug fixed. APK rebuilt.
-- **Emulator = local code (standing, owner 2026-12-09):** run `scripts/emulator-local.ps1` whenever the emulator starts; script keeps server/reverse/pin up. AGENTS.md rule 30 carries the rule.
-- **Reclaim All Apps (2026-12-09, pre-push):** an "All apps" block at the end of the used-apps list opens every installed app (searchable, alphabetical); tapping any app opens its manage page, so unused apps can be categorized before first use. Verified on the emulator local build (block, list, Calendar detail); friction also re-verified end-to-end (card, countdown unlock, re-entry, skip, YouTube block) with Chrome = Need Friction synced.
-- **Label rename (2026-12-09):** Reclaim shows Need Friction everywhere; no "Others" remains.
-- **Break-end cards (2026-12-09):** watcher first-scan lookback 6h + stats fallback finds the app you're in at focus start; cards fade in (350ms).
-- **Friction hardening (2026-12-09):** transient windows no longer reset a delay; 10s per owner.
-- **Friction reopen fix (2026-12-09):** HOME visibility + fallback + 2s unknown reset; without it, Skip -> Home -> reopen wrongly skipped the wait.
-- **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot); phases advance while closed.
+- **2026-12-09 (APK v1.5.33 / code 49 release):** Focus-only blocking + friction shipped (D10 PARTIAL); no Accessibility service in the manifest; BP-1 ON HOLD/disconnected.
+- **Picker removed (2026-12-09):** start-focus allow-list picker deleted; category-only sync.
+- **Emulator = local code (standing, owner 2026-12-09):** run `scripts/emulator-local.ps1` whenever the emulator starts; script keeps server/reverse/pin up.
+- **Reclaim All Apps (2026-12-09, pre-push):** an "All apps" block at the end of the used-apps list opens every installed app (searchable) into its manage page.
+- **Label rename:** Need Friction by name.
+- **Break-end cards (2026-12-09):** first-scan 6h + stats fallback finds current app at focus start.
+- **Outside-focus tiering (2026-12-10):** watcher always-on when Reclaim on; outside focus Distracting gets 10s delay, Need Friction untouched. Built. Usage observer is system-API only (hybrid impossible); watcher polls 3s outside focus, pauses screen-off.
+- **Regain parity (2026-12-10):** stopWithTask=false + onTaskRemoved restart on watcher/timer (MyMonitorService pattern).
+- **Reel bubble removed (2026-12-10):** live-count bubble code, bridge opt-ins and parked Focus section deleted; counter stays parked, no bubble can appear.
+- **Screen-time alerts (2026-12-10):** app-switch notification shows app today + total today from UsageStats (no Accessibility); piggybacks Reclaim toggle. Built. Silent + persistent in shade.
+- **Survival parity (2026-12-10):** battery-exemption + exact-alarm restart prompts (Focus strip + Profile); onTaskRemoved schedules alarm restart. Built; owner Oppo test.
+- **Friction hardening (2026-12-09):** transient windows don't reset delays.
+- **Friction reopen fix (2026-12-09):** HOME visibility fix.
+- **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot).
 - **HEAD:** this commit locally; owner pushes. `npm run verify` green; `assembleDebug` successful; aapt confirms 49/1.5.33 + no accessibility declaration.
 - **Servers:** no dev server running; port 3000 untouched. No emulator running (not requested).
 - **Next feature:** none started — owner phone test first (block card, delay/skip, stopwatch session, Pomodoro break unblocked, Paytm/BHIM first launch clean). Website blocking parked (D6); `node scripts/plan.js next` resumable after that.

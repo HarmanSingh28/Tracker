@@ -80,6 +80,9 @@ class MainActivity : AppCompatActivity() {
         // A background session survives a killed process; restore its own end
         // time once the app opens instead of starting a fresh countdown.
         OdysseyFocusTimerService.resumeIfRunning(this)
+        // Always-on watcher for outside-focus Distracting delays.
+        EnforcementStore.load(this).takeIf { it.present && it.enabled }
+            ?.let { OdysseyFallbackReelService.start(this) }
 
         // Request POST_NOTIFICATIONS permission on Android 13+ (API 33+)
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {

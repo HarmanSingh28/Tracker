@@ -10,14 +10,18 @@
 import { useEffect, useState } from "react";
 import { ShieldAlert } from "lucide-react";
 import {
+  canScheduleExactAlarms,
+  isBatteryOptimizationIgnored,
   isNativeBridgeAvailable,
   isOverlayPermissionGranted,
   isUsageAccessGranted,
+  openExactAlarmSettings,
   openOverlayPermissionSettings,
   openUsageAccessSettings,
+  requestIgnoreBatteryOptimizations,
 } from "@/lib/utils/android-bridge";
 
-type Grants = { usage: boolean; overlay: boolean };
+type Grants = { usage: boolean; overlay: boolean; battery: boolean; exact: boolean };
 
 export function FocusBlockingSetup() {
   const [grants, setGrants] = useState<Grants | null>(null);
@@ -28,7 +32,12 @@ export function FocusBlockingSetup() {
         setGrants(null);
         return;
       }
-      setGrants({ usage: isUsageAccessGranted(), overlay: isOverlayPermissionGranted() });
+      setGrants({
+        usage: isUsageAccessGranted(),
+        overlay: isOverlayPermissionGranted(),
+        battery: isBatteryOptimizationIgnored(),
+        exact: canScheduleExactAlarms(),
+      });
     };
     read();
     const onVisibility = () => {
@@ -38,14 +47,14 @@ export function FocusBlockingSetup() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  if (!grants || (grants.usage && grants.overlay)) return null;
+  if (!grants || (grants.usage && grants.overlay && grants.battery && grants.exact)) return null;
 
   return (
     <section className="rounded-2xl border border-[var(--category-friction)]/40 bg-[var(--category-friction)]/10 px-4 py-3 space-y-2">
       <div className="flex items-center gap-2">
         <ShieldAlert className="w-4 h-4 text-[var(--category-friction)]" />
         <p className="text-xs font-semibold text-on-surface">
-          Blocking is off until both permissions are granted
+          Some protections are off until these are granted
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -65,6 +74,24 @@ export function FocusBlockingSetup() {
             className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold cursor-pointer"
           >
             Allow display over apps
+          </button>
+        )}
+        {!grants.battery && (
+          <button
+            type="button"
+            onClick={() => requestIgnoreBatteryOptimizations()}
+            className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold cursor-pointer"
+          >
+            Allow background battery use
+          </button>
+        )}
+        {!grants.exact && (
+          <button
+            type="button"
+            onClick={() => openExactAlarmSettings()}
+            className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold cursor-pointer"
+          >
+            Allow exact alarms
           </button>
         )}
       </div>

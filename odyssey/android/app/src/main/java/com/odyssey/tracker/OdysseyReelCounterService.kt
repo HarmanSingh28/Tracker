@@ -64,7 +64,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         private const val KEY_TODAY_DATE = "reels_today_date"
         private const val KEY_BY_APP = "reels_today_by_app"
         private const val KEY_BY_HOUR = "reels_today_by_hour"
-        private const val KEY_BUBBLE_ENABLED = "reels_bubble_enabled"
         private const val KEY_HIDE_FROM_PAYMENTS = "reels_hide_from_payments"
 
         /** Scroll events closer than this belong to one swipe; a longer gap starts a new one. */
@@ -310,10 +309,8 @@ class OdysseyReelCounterService : AccessibilityService() {
     private var delayPassedPkg: String? = null
     private val enforcementRunnables = mutableListOf<Runnable>()
 
-    // --- Overlay bubble (P8F-8) ---
-    private var windowManager: WindowManager? = null
-    private var bubbleView: TextView? = null
-    private var bubbleAdded = false
+    // Reel bubble removed entirely (owner decision 2026-12-09):
+    // counting stays parked with no live-count bubble anywhere.
 
     // --- Screen state (latched, with hysteresis) ---
     private var shortFormLatched = false
@@ -344,15 +341,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
     }
 
-    private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == KEY_ENABLED || key == KEY_BUBBLE_ENABLED) {
-            mainHandler.post { refreshBubble() }
-        } else if (key == KEY_TODAY_COUNT && bubbleAdded) {
-            mainHandler.post {
-                bubbleView?.text = prefs.getInt(KEY_TODAY_COUNT, 0).toString()
-            }
-        }
-    }
 
     // --- Swipe / page state ---
     private var lastScrollAt = 0L
@@ -406,7 +394,6 @@ class OdysseyReelCounterService : AccessibilityService() {
                 EnforcementStore.load(this).apps[pkg]?.let { scheduleEnforcementTimers(pkg, it) }
             },
         )
-        prefs.registerOnSharedPreferenceChangeListener(prefListener)
         maybeResetDateIfStale()
         registerScreenOffReceiver()
         Log.d(TAG, "Reel counter service connected. Enabled=${prefs.getBoolean(KEY_ENABLED, false)}")
@@ -449,7 +436,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         // Re-check opt-in on every event: mid-session toggle takes effect immediately.
         if (!prefs.getBoolean(KEY_ENABLED, false)) {
             if (shortFormLatched) clearLatch("counting disabled")
-            hideBubble()
             return
         }
 
@@ -475,7 +461,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         if (isTransientSystemWindow(pkg)) {
             // Status bar, keyboard, system dialogs: hide the bubble but keep the
             // short-form latch so returning to the player restores it.
-            hideBubble()
             return
         }
 
@@ -488,7 +473,6 @@ class OdysseyReelCounterService : AccessibilityService() {
             currentFgPkg = pkg
         }
         if (evaluateEnforcement(pkg, settings, fgChanged)) {
-            hideBubble()
             return
         }
 
@@ -519,7 +503,6 @@ class OdysseyReelCounterService : AccessibilityService() {
                 currentFgPkg = pkg
             }
             if (evaluateEnforcement(pkg, settings, fgChanged)) {
-                hideBubble()
                 return
             }
         }
@@ -1033,7 +1016,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         val until = EnforcementStore.cooldownUntil(this)
         if (until > System.currentTimeMillis()) {
             blockOverlay.showCooldown(until)
-            hideBubble()
             return true
         }
         return false
@@ -1057,7 +1039,6 @@ class OdysseyReelCounterService : AccessibilityService() {
                 if (borrowed >= cap && EnforcementStore.cooldownUntil(this) < midnight) {
                     EnforcementStore.setCooldownUntil(this, midnight)
                     if (::blockOverlay.isInitialized) blockOverlay.showCooldown(midnight)
-                    hideBubble()
                 }
             } else if (count == effective) {
                 val until = EnforcementStore.cooldownUntil(this)
@@ -1065,7 +1046,6 @@ class OdysseyReelCounterService : AccessibilityService() {
                     val end = now + REELS_COOLDOWN_MS
                     EnforcementStore.setCooldownUntil(this, end)
                     if (::blockOverlay.isInitialized) blockOverlay.showCooldown(end)
-                    hideBubble()
                 }
             }
         } catch (_: Exception) {
@@ -1117,7 +1097,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         }
         // Always re-assert: a transient window (status bar, keyboard) hides the
         // bubble without clearing the latch, and only this call brings it back.
-        refreshBubble()
     }
 
     /**
@@ -1151,7 +1130,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         latchedAt = 0L
         negativeStreak = 0
         flushSession()
-        refreshBubble()
     }
 
     // -------------------------------------------------------------------------
@@ -1445,7 +1423,6 @@ class OdysseyReelCounterService : AccessibilityService() {
             .putString(KEY_BY_HOUR, byHour)
             .apply()
 
-        if (bubbleAdded) bubbleView?.text = current.toString()
         afterReelCounted()
     }
 
@@ -1483,96 +1460,6 @@ class OdysseyReelCounterService : AccessibilityService() {
     // Live-count bubble (P8F-8)
     // -------------------------------------------------------------------------
 
-    /**
-     * Shows the bubble only while counting + bubble opt-in + overlay grant are
-     * all on AND a short-form player is latched on screen.
-     */
-    private fun refreshBubble() {
-        if (::blockOverlay.isInitialized &&
-            (blockOverlay.isShowing() || blockOverlay.isMilestoneShowing())
-        ) {
-            hideBubble()
-            return
-        }
-        val countingEnabled = prefs.getBoolean(KEY_ENABLED, false)
-        val bubbleEnabled = prefs.getBoolean(KEY_BUBBLE_ENABLED, false)
-        val overlayGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            android.provider.Settings.canDrawOverlays(this)
-        } else true
-
-        if (countingEnabled && bubbleEnabled && overlayGranted && shortFormLatched) {
-            showBubble()
-        } else {
-            hideBubble()
-        }
-    }
-
-    private fun showBubble() {
-        val countText = prefs.getInt(KEY_TODAY_COUNT, 0).toString()
-        if (bubbleAdded) {
-            bubbleView?.text = countText
-            return
-        }
-        try {
-            if (windowManager == null) {
-                windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-            }
-            val params = WindowManager.LayoutParams(
-                WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.WRAP_CONTENT,
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                else
-                    @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
-                PixelFormat.TRANSLUCENT
-            )
-            params.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            params.x = 0
-            params.y = 80
-
-            val density = resources.displayMetrics.density
-            val pill = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                cornerRadius = 18f * density
-                setColor(0xFF6C00FF.toInt())
-            }
-
-            val tv = TextView(this).apply {
-                text = countText
-                setTextColor(Color.WHITE)
-                textSize = 14f
-                setPadding((14 * density).toInt(), (8 * density).toInt(), (14 * density).toInt(), (8 * density).toInt())
-                background = pill
-                contentDescription = "Reels watched today: $countText"
-            }
-            // Consume touches only inside the pill; taps outside fall through
-            // to the app underneath (ADR 0015).
-            tv.setOnTouchListener { v, event ->
-                event.x in 0f..v.width.toFloat() && event.y in 0f..v.height.toFloat()
-            }
-            windowManager?.addView(tv, params)
-            bubbleView = tv
-            bubbleAdded = true
-        } catch (e: Exception) {
-            Log.e(TAG, "showBubble failed: ${e.message}")
-            bubbleAdded = false
-        }
-    }
-
-    private fun hideBubble() {
-        try {
-            if (bubbleAdded && bubbleView != null) {
-                windowManager?.removeView(bubbleView)
-            }
-        } catch (_: Exception) {
-        } finally {
-            bubbleView = null
-            bubbleAdded = false
-        }
-    }
-
     override fun onUnbind(intent: Intent?): Boolean {
         odysseyAccessibilityBound = false
         // Tier hand-off: if counting is on, the fallback tier takes over
@@ -1584,9 +1471,6 @@ class OdysseyReelCounterService : AccessibilityService() {
     }
 
     override fun onDestroy() {
-        if (::prefs.isInitialized) {
-            prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
-        }
         if (receiverRegistered) {
             try {
                 unregisterReceiver(screenOffReceiver)
@@ -1600,7 +1484,6 @@ class OdysseyReelCounterService : AccessibilityService() {
         odysseyAccessibilityBound = false
         if (::blockOverlay.isInitialized) blockOverlay.hideAll()
         shortFormLatched = false
-        hideBubble()
         flushSession()
         super.onDestroy()
     }

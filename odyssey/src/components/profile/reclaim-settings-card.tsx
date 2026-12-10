@@ -13,14 +13,19 @@
  */
 
 import { useEffect, useState } from "react";
-import { Eye, Layers, Shield } from "lucide-react";
+import { AlarmClock, BatteryMedium, Eye, Layers, Shield } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { readString, writeString } from "@/lib/utils/logger";
 import {
+  canScheduleExactAlarms,
+  isBatteryOptimizationIgnored,
   isOverlayPermissionGranted,
   isUsageAccessGranted,
+  openExactAlarmSettings,
   openOverlayPermissionSettings,
   openUsageAccessSettings,
+  requestIgnoreBatteryOptimizations,
+  syncReclaimEnforcement,
 } from "@/lib/utils/android-bridge";
 
 const RECLAIM_ENABLED_KEY = "odyssey_reclaim_enabled";
@@ -63,11 +68,15 @@ export function ReclaimSettingsCard() {
   const [enabled, setEnabled] = useState(() => readString(RECLAIM_ENABLED_KEY, "1") !== "0");
   const [usageGranted, setUsageGranted] = useState(() => isUsageAccessGranted());
   const [overlayGranted, setOverlayGranted] = useState(() => isOverlayPermissionGranted());
+  const [batteryGranted, setBatteryGranted] = useState(() => isBatteryOptimizationIgnored());
+  const [exactGranted, setExactGranted] = useState(() => canScheduleExactAlarms());
 
   useEffect(() => {
     const refresh = () => {
       setUsageGranted(isUsageAccessGranted());
       setOverlayGranted(isOverlayPermissionGranted());
+      setBatteryGranted(isBatteryOptimizationIgnored());
+      setExactGranted(canScheduleExactAlarms());
     };
     const onVisibility = () => {
       if (document.visibilityState === "visible") refresh();
@@ -79,6 +88,9 @@ export function ReclaimSettingsCard() {
   const toggle = (checked: boolean) => {
     setEnabled(checked);
     writeString(RECLAIM_ENABLED_KEY, checked ? "1" : "0");
+    // The native watcher follows this toggle immediately (start on enable,
+    // stop on disable) instead of waiting for the next Reclaim/Focus sync.
+    syncReclaimEnforcement();
     if (checked && !usageGranted) openUsageAccessSettings();
   };
 
@@ -111,6 +123,18 @@ export function ReclaimSettingsCard() {
             label="Display over other apps"
             granted={overlayGranted}
             onOpen={() => openOverlayPermissionSettings()}
+          />
+          <PermissionRow
+            icon={BatteryMedium}
+            label="Background battery use"
+            granted={batteryGranted}
+            onOpen={() => requestIgnoreBatteryOptimizations()}
+          />
+          <PermissionRow
+            icon={AlarmClock}
+            label="Exact alarms (restart)"
+            granted={exactGranted}
+            onOpen={() => openExactAlarmSettings()}
           />
         </div>
       )}

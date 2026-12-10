@@ -1,12 +1,13 @@
 {
-  "versionCode": 49,
-  "versionName": "1.5.33",
-  "releaseDate": "2026-12-09",
+  "versionCode": 50,
+  "versionName": "1.5.34",
+  "releaseDate": "2026-12-10",
   "mandatory": false,
   "changelog": [
-    "Focus sessions now block the distracting apps you picked, and add a short wait before apps you marked Need Friction — only while a session is running",
-    "Outside a focus session every app works normally, with no watcher running",
-    "No Accessibility permission is needed any more, so payment and banking apps are never warned about Odyssey",
-    "Daily limits, borrowing and milestone nudges were removed to keep blocking simple; the reels counter is parked for now"
+    "Outside focus sessions, Distracting apps now get a 10-second wait instead of opening instantly; Need Friction apps open normally",
+    "Screen-time alerts: switching apps shows that app's time today and your total today, quietly pinned in the notification shade",
+    "Sessions survive closing the app, with battery and restart protections like Regain",
+    "Reclaim now shows every app on your device under All apps, and Need Friction apps are labelled by their real name",
+    "The reels live-count bubble has been removed for now"
   ]
 }

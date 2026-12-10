@@ -1,6 +1,7 @@
 package com.odyssey.tracker
 
 import android.app.Service
+import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.SharedPreferences
@@ -59,6 +60,8 @@ object EnforcementStore {
         val focusAllowed: Set<String>,
         /** True when the web layer has synced settings at least once. */
         val present: Boolean,
+        /** Reclaim master toggle from the web layer (default on). */
+        val enabled: Boolean,
     )
 
     @Volatile
@@ -82,7 +85,7 @@ object EnforcementStore {
     }
 
     private fun parse(raw: String?): Settings {
-        if (raw.isNullOrBlank()) return Settings(emptyMap(), emptySet(), false)
+        if (raw.isNullOrBlank()) return Settings(emptyMap(), emptySet(), false, false)
         return try {
             val obj = JSONObject(raw)
             val appsObj = obj.optJSONObject("apps") ?: JSONObject()
@@ -105,9 +108,9 @@ object EnforcementStore {
                     arr.optString(i).takeIf { it.isNotEmpty() }?.let { focusAllowed.add(it) }
                 }
             }
-            Settings(map, focusAllowed, true)
+            Settings(map, focusAllowed, true, obj.optBoolean("enabled", true))
         } catch (_: Exception) {
-            Settings(emptyMap(), emptySet(), false)
+            Settings(emptyMap(), emptySet(), false, false)
         }
     }
 
@@ -135,6 +138,101 @@ object EnforcementStore {
         // its only stop signal. Countdown modes end at their stored end time.
         if (prefs.getString("focus_session_mode", "timer") == "stopwatch") return true
         return prefs.getLong(KEY_FOCUS_END, 0L) > System.currentTimeMillis()
+    }
+
+    /** True only during an actual focus phase (not a break, not ended). */
+    fun focusPhaseActive(context: Context): Boolean {
+        val prefs = prefsOf(context)
+        if (!prefs.getBoolean(KEY_FOCUS_RUNNING, false)) return false
+        if (prefs.getString("focus_session_mode", "timer") == "stopwatch") return true
+        if (prefs.getLong(KEY_FOCUS_END, 0L) <= System.currentTimeMillis()) return false
+        return prefs.getString("focus_session_phase", "focus") != "break"
+    }
+
+    data class TodayScreenTime(
+        val perAppMs: Map<String, Long>,
+        val totalMs: Long,
+    )
+
+    /**
+     * Today's foreground time per package plus the device total, computed
+     * the same way as the Reclaim report: event-sum from midnight, raised
+     * to the system daily bucket where that is higher (the bucket lags on
+     * the in-progress day, events can miss a close). Computed on demand
+     * (app switches), never per tick.
+     */
+    fun todayScreenTime(context: Context): TodayScreenTime {
+        val usage = context.getSystemService(Context.USAGE_STATS_SERVICE)
+            as? UsageStatsManager ?: return TodayScreenTime(emptyMap(), 0L)
+        val calendar = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val midnight = calendar.timeInMillis
+        val now = System.currentTimeMillis()
+        val eventMs = HashMap<String, Long>()
+        try {
+            val events = usage.queryEvents(midnight, now)
+            if (events != null) {
+                val activeStart = HashMap<String, Long>()
+                val event = UsageEvents.Event()
+                while (events.hasNextEvent()) {
+                    events.getNextEvent(event)
+                    val who = event.packageName ?: continue
+                    when (event.eventType) {
+                        UsageEvents.Event.ACTIVITY_RESUMED -> {
+                            val closing = activeStart.keys.filter { it != who }.toList()
+                            for (other in closing) {
+                                val started = activeStart.remove(other)
+                                if (started != null && event.timeStamp > started) {
+                                    eventMs[other] = (eventMs[other] ?: 0L) + (event.timeStamp - started)
+                                }
+                            }
+                            if (!activeStart.containsKey(who)) {
+                                activeStart[who] = maxOf(midnight, event.timeStamp)
+                            }
+                        }
+                        UsageEvents.Event.ACTIVITY_PAUSED,
+                        UsageEvents.Event.ACTIVITY_STOPPED -> {
+                            val started = activeStart.remove(who)
+                            if (started != null && event.timeStamp > started) {
+                                eventMs[who] = (eventMs[who] ?: 0L) + (event.timeStamp - started)
+                            }
+                        }
+                        UsageEvents.Event.SCREEN_NON_INTERACTIVE,
+                        UsageEvents.Event.DEVICE_SHUTDOWN -> {
+                            for ((pkg, started) in activeStart) {
+                                if (event.timeStamp > started) {
+                                    eventMs[pkg] = (eventMs[pkg] ?: 0L) + (event.timeStamp - started)
+                                }
+                            }
+                            activeStart.clear()
+                        }
+                    }
+                }
+                for ((pkg, started) in activeStart) {
+                    if (now > started) eventMs[pkg] = (eventMs[pkg] ?: 0L) + (now - started)
+                }
+            }
+        } catch (_: Exception) {
+        }
+        val bucketMs = HashMap<String, Long>()
+        try {
+            val tomorrow = midnight + 24 * 60 * 60 * 1000L
+            val buckets = usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, midnight, tomorrow)
+            for (entry in buckets.orEmpty()) {
+                val mid = (entry.firstTimeStamp + entry.lastTimeStamp) / 2L
+                if (mid in midnight until tomorrow) {
+                    bucketMs[entry.packageName] = maxOf(0L, entry.totalTimeInForeground)
+                }
+            }
+        } catch (_: Exception) {
+        }
+        val perApp = (eventMs.keys + bucketMs.keys)
+            .associateWith { maxOf(eventMs[it] ?: 0L, bucketMs[it] ?: 0L) }
+        return TodayScreenTime(perApp, perApp.values.sum())
     }
 
     private val usedCacheLock = Any()

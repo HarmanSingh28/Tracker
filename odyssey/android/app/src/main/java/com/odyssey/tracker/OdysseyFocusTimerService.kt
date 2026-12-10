@@ -114,8 +114,8 @@ class OdysseyFocusTimerService : Service() {
             } catch (e: Exception) {
                 Log.w(TAG, "Could not stop focus service: ${e.message}")
             }
-            // D10: blocking lives only as long as the session.
-            OdysseyFallbackReelService.stop(context)
+            // Watcher keeps running: outside focus it only delays
+            // Distracting apps (and stops itself if Reclaim is off).
             try {
                 NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
             } catch (e: Exception) {
@@ -250,12 +250,9 @@ class OdysseyFocusTimerService : Service() {
                         putExtra(EXTRA_START_AT, resolvedStart)
                     }
                 )
-                // D10: enforcement runs only in focus phases, never breaks.
-                if (resolvedPhase == "focus") {
-                    OdysseyFallbackReelService.start(context)
-                } else {
-                    OdysseyFallbackReelService.stop(context)
-                }
+                // The watcher runs in both modes (focus rules vs outside
+                // delay-only rules) and decides per tick from stored phase.
+                OdysseyFallbackReelService.start(context)
                 true
             } catch (e: Exception) {
                 Log.e(TAG, "Could not start focus service: ${e.message}", e)
@@ -414,11 +411,7 @@ class OdysseyFocusTimerService : Service() {
             stopSelf()
             return true
         }
-        if (phase == "focus") {
-            OdysseyFallbackReelService.start(this)
-        } else {
-            OdysseyFallbackReelService.stop(this)
-        }
+        OdysseyFallbackReelService.start(this)
         finishHandler.removeCallbacksAndMessages(null)
         finishHandler.postDelayed({ onPhaseEnd() }, maxOf(0L, endAt - System.currentTimeMillis()))
         return true
@@ -465,11 +458,8 @@ class OdysseyFocusTimerService : Service() {
             stopSelf()
             return
         }
-        if (next.first == "focus") {
-            OdysseyFallbackReelService.start(this)
-        } else {
-            OdysseyFallbackReelService.stop(this)
-        }
+        // Watcher keeps running in outside mode (Distracting delay only);
+        // it stops itself when Reclaim is disabled or settings are absent.
         finishHandler.removeCallbacksAndMessages(null)
         finishHandler.postDelayed({ onPhaseEnd() }, maxOf(0L, newEnd - System.currentTimeMillis()))
     }
@@ -549,14 +539,30 @@ class OdysseyFocusTimerService : Service() {
             )
             .build()
         stopForeground(STOP_FOREGROUND_REMOVE)
-        // D10: the session is over; stop blocking immediately.
-        OdysseyFallbackReelService.stop(this)
+        // Watcher continues in outside mode (Distracting delay only).
         try {
             NotificationManagerCompat.from(this).notify(NOTIFICATION_ID, finished)
         } catch (e: Exception) {
             Log.w(TAG, "Could not post completion notification: ${e.message}")
         }
         stopSelf()
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        // Regain parity: bring the schedule back after task removal so
+        // phases keep cycling while the app is closed.
+        if (prefs(this).getBoolean(KEY_RUNNING, false)) {
+            try {
+                ContextCompat.startForegroundService(
+                    this,
+                    Intent(this, OdysseyFocusTimerService::class.java)
+                )
+                OdysseyFallbackReelService.scheduleRestartAlarm(this)
+            } catch (e: Exception) {
+                Log.w(TAG, "restart on task removed failed: ${e.message}")
+            }
+        }
     }
 
     override fun onDestroy() {

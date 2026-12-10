@@ -2,6 +2,7 @@ import { callNative } from "./core";
 import { readString } from "../logger";
 
 const SETTINGS_KEY = "odyssey_reclaim_app_settings";
+const ENABLED_KEY = "odyssey_reclaim_enabled";
 
 /**
  * D10: mirror the Reclaim choices (stored by the web layer) into native prefs
@@ -22,5 +23,6 @@ export function syncReclaimEnforcement(): void {
   } catch {
     /* malformed stored settings sync as empty; enforcement stays inert */
   }
-  callNative<boolean>("syncReclaimEnforcement", JSON.stringify({ apps, focusAllowed: [] }));
+  const enabled = readString(ENABLED_KEY, "1") !== "0";
+  callNative<boolean>("syncReclaimEnforcement", JSON.stringify({ apps, focusAllowed: [], enabled }));
 }

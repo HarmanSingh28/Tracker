@@ -128,21 +128,6 @@ export function disableReelCounting(): void {
   callNative<boolean>("disableReelCounting");
 }
 
-/** P8F-8: enable the live-count bubble opt-in (requires overlay permission + counting). */
-export function enableReelBubble(): void {
-  callNative<boolean>("enableReelBubble");
-}
-
-/** P8F-8: disable the live-count bubble opt-in. */
-export function disableReelBubble(): void {
-  callNative<boolean>("disableReelBubble");
-}
-
-/** P8F-8: read bubble opt-in state. */
-export function isReelBubbleEnabled(): boolean {
-  return callNative<boolean>("isReelBubbleEnabled") === true;
-}
-
 /** Open Android Accessibility settings so the user can enable the service. */
 export function openAccessibilitySettings(): void {
   callNative<void>("openAccessibilitySettings");

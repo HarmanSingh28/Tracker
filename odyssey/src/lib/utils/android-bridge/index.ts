@@ -87,6 +87,10 @@ export {
   opensByCategory,
   isUsageAccessGranted,
   openUsageAccessSettings,
+  isBatteryOptimizationIgnored,
+  requestIgnoreBatteryOptimizations,
+  canScheduleExactAlarms,
+  openExactAlarmSettings,
 } from "./usage";
 
 export { syncReclaimEnforcement } from "./enforcement";

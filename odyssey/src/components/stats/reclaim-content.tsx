@@ -312,13 +312,13 @@ function UsageDetail({
         </div>
         {isDistracting && (
           <p className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 text-xs text-on-surface-variant">
-            Blocked during a focus session unless you allow it for that session.
+            Blocked during focus (unless allowed for that session); 10-second wait outside focus.
           </p>
         )}
         {isNeedFriction && (
           <div className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 space-y-3">
             <div className="space-y-1">
-              <p className="text-xs text-on-surface-variant">10 second wait before launch</p>
+              <p className="text-xs text-on-surface-variant">10 second wait during focus sessions</p>
               <p className="text-xs italic text-on-surface-variant/70">
                 Close this app as soon as you finish your work
               </p>

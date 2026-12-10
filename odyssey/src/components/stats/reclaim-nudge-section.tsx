@@ -24,7 +24,7 @@ export function ReclaimNudgeToggles({
         />
       </div>
       <p className="text-[11px] text-on-surface-variant">
-        Blocking and launch friction apply only while a focus session is running.
+        In focus: Distracting apps are blocked and Need Friction apps are delayed. Outside focus: Distracting apps get a 10-second wait.
       </p>
     </section>
   );

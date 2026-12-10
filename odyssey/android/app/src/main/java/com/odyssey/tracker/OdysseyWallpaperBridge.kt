@@ -691,6 +691,81 @@ class OdysseyWallpaperBridge(
         }
     }
 
+    /** True when battery optimization already ignores Odyssey (survival on aggressive OEMs). */
+    @JavascriptInterface
+    fun isBatteryOptimizationIgnored(): Boolean {
+        return try {
+            val pm = context.getSystemService(Context.POWER_SERVICE) as? android.os.PowerManager
+            pm?.isIgnoringBatteryOptimizations(context.packageName) ?: true
+        } catch (_: Exception) {
+            true
+        }
+    }
+
+    /** Asks the user to exempt Odyssey from battery optimization (Regain-style survival prompt). */
+    @JavascriptInterface
+    fun requestIgnoreBatteryOptimizations(): Boolean {
+        return try {
+            val intent = Intent(
+                android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                Uri.parse("package:${context.packageName}")
+            )
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+            true
+        } catch (e: Exception) {
+            try {
+                val fallback = Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(fallback)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+    }
+
+    /** True when exact alarms may be scheduled (always true below Android 12). */
+    @JavascriptInterface
+    fun canScheduleExactAlarms(): Boolean {
+        return if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            true
+        } else {
+            try {
+                val am = context.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager
+                am?.canScheduleExactAlarms() ?: true
+            } catch (_: Exception) {
+                true
+            }
+        }
+    }
+
+    /** Opens Android exact-alarm permission settings for Odyssey. */
+    @JavascriptInterface
+    fun openExactAlarmSettings(): Boolean {
+        return try {
+            val intent = Intent(
+                android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                Uri.parse("package:${context.packageName}")
+            )
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+            true
+        } catch (e: Exception) {
+            try {
+                val fallback = Intent(
+                    android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:${context.packageName}")
+                )
+                fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(fallback)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+    }
+
     // -------------------------------------------------------------------------
     // BP-1: opt-in reel / Shorts scroll counter bridge methods
     // -------------------------------------------------------------------------
@@ -717,36 +792,6 @@ class OdysseyWallpaperBridge(
         }
     }
 
-    /** P8F-8: enable the live-count bubble opt-in. Requires overlay permission + counting on. */
-    @JavascriptInterface
-    fun enableReelBubble(): Boolean {
-        return try {
-            prefs.edit().putBoolean("reels_bubble_enabled", true).apply()
-            true
-        } catch (e: Exception) {
-            Log.e("OdysseyBridge", "enableReelBubble failed: ${e.message}")
-            false
-        }
-    }
-
-    /** P8F-8: disable the live-count bubble opt-in. */
-    @JavascriptInterface
-    fun disableReelBubble(): Boolean {
-        return try {
-            prefs.edit().putBoolean("reels_bubble_enabled", false).apply()
-            true
-        } catch (e: Exception) {
-            Log.e("OdysseyBridge", "disableReelBubble failed: ${e.message}")
-            false
-        }
-    }
-
-    /** P8F-8: read bubble opt-in state. */
-    @JavascriptInterface
-    fun isReelBubbleEnabled(): Boolean {
-        return prefs.getBoolean("reels_bubble_enabled", false)
-    }
-
     /**
      * D10: mirror Reclaim enforcement settings (categories, friction toggles,
      * focus allow-list) into native prefs so the focus watcher can enforce
@@ -756,6 +801,15 @@ class OdysseyWallpaperBridge(
     fun syncReclaimEnforcement(json: String): Boolean {
         return try {
             prefs.edit().putString(EnforcementStore.KEY_ENFORCEMENT_JSON, json).apply()
+            // Always-on watcher follows the synced choices: run it whenever
+            // Reclaim is enabled (outside focus it only delays Distracting
+            // apps), stop it when disabled or never synced.
+            val stored = EnforcementStore.load(context)
+            if (stored.present && stored.enabled) {
+                OdysseyFallbackReelService.start(context)
+            } else {
+                OdysseyFallbackReelService.stop(context)
+            }
             true
         } catch (e: Exception) {
             Log.e("OdysseyBridge", "syncReclaimEnforcement failed: ${e.message}")

@@ -44,6 +44,10 @@ if (Test-Listening $port) {
 }
 
 # 2. Emulator: start Pixel_8 detached when none is running, then wait for boot.
+# adb writes progress to stderr ("daemon starting"); under Stop that aborts
+# the script in PowerShell 5.1, so relax it for the adb section (the explicit
+# boot check below still fails the script when the emulator never comes up).
+$ErrorActionPreference = 'Continue'
 $device = & $adb devices 2>$null | Select-String 'emulator-.*device$' | Select-Object -First 1
 if (-not $device) {
   if (-not (Test-Path $emu)) { Write-Output "emulator not found at $emu"; exit 1 }
@@ -100,7 +104,14 @@ if ($count -ge 1) {
   Write-Output 'app address pinned'
 }
 
-# 5. (Re)launch so the pinned address takes effect.
+# 5. Install the latest local APK when present (data preserved).
+$apk = Join-Path $root 'public\downloads\odyssey-latest.apk'
+if (Test-Path $apk) {
+  Write-Output 'installing latest local APK...'
+  & $adb install -r $apk | Out-Null
+}
+
+# 6. (Re)launch so the pinned address takes effect.
 if (-not $NoLaunch) {
   & $adb shell am force-stop com.odyssey.tracker
   & $adb shell am start -n com.odyssey.tracker/.MainActivity | Out-Null
