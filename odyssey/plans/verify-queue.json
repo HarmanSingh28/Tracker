@@ -23,6 +23,12 @@
       "brief": "Focus-only app blocking and launch friction, no accessibility needed",
       "status": "PARTIAL",
       "added": "2026-12-09"
+    },
+    {
+      "id": "P8F-17",
+      "brief": "Scheduled focus sessions that start themselves at set times",
+      "status": "SHIPPED",
+      "added": "2026-12-10"
     }
   ]
 }

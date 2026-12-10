@@ -193,6 +193,21 @@ export function markNativeBankedThrough(throughMs: number, segment: number): voi
   callNativeBool("markFocusBankedThrough", [Math.floor(throughMs), Math.floor(segment)]);
 }
 
+export interface NativeSchedule {
+  id: string;
+  /** Weekday numbers, Monday=1 .. Sunday=7. */
+  days: number[];
+  /** Minutes after midnight the session starts. */
+  startMinute: number;
+  durationMin: number;
+  enabled: boolean;
+}
+
+/** Mirror Block Schedules to the native alarm scheduler (no-op in browser). */
+export function syncNativeFocusSchedules(schedules: NativeSchedule[]): void {
+  callNativeBool("syncFocusSchedules", [JSON.stringify(schedules)]);
+}
+
 export function stopNativeFocusSession(): boolean {
   return callNativeBool("stopFocusSession");
 }

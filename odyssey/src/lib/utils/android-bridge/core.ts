@@ -62,6 +62,8 @@ export interface OdysseyBridge {
     startAtMs: number, bankedThrough: number, bankedSegment: number
   ) => boolean;
   markFocusBankedThrough?: (throughMs: number, segment: number) => boolean;
+  /** P8F-17: mirror Block Schedules JSON and (re)arm their exact alarms. */
+  syncFocusSchedules?: (json: string) => boolean;
   stopFocusSession?: () => boolean;
   readFocusSession?: () => string;
   /** PERF-21: native header and tabs over the WebView. */

@@ -817,6 +817,23 @@ class OdysseyWallpaperBridge(
         }
     }
 
+    /**
+     * P8F-17: mirror Block Schedules into native prefs and (re)arm their
+     * exact alarms. Schedules are the web layer's only writer; the native
+     * side reads them on boot/launch/alarm fire.
+     */
+    @JavascriptInterface
+    fun syncFocusSchedules(json: String): Boolean {
+        return try {
+            prefs.edit().putString(OdysseyScheduleReceiver.KEY_SCHEDULES, json).apply()
+            OdysseyScheduleReceiver.scheduleAll(context)
+            true
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "syncFocusSchedules failed: ${e.message}", e)
+            false
+        }
+    }
+
     /** BP-1: disable the opt-in reel counter. Count is preserved so the user can see the final figure. */
     @JavascriptInterface
     fun disableReelCounting(): Boolean {

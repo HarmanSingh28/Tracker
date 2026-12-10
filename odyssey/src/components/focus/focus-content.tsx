@@ -41,6 +41,7 @@ import { DailyTargetModal } from "./daily-target-modal";
 import { FocusCompleteModal } from "./focus-complete-modal";
 import { FocusProgress } from "./focus-progress";
 import { FocusBlockingSetup } from "./focus-blocking-setup";
+import { FocusSchedulesSection } from "./focus-schedules";
 import { HabitSessionConnectSheet } from "@/components/habits/habit-session-connect";
 
 const TARGET_KEY = "odyssey_focus_daily_target_minutes";
@@ -729,6 +730,8 @@ export function FocusContent() {
           <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
         </button>
       </section>
+
+      <FocusSchedulesSection />
 
       <FocusProgress
         logs={focusLogs}

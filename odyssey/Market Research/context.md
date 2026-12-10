@@ -1437,7 +1437,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Regain parity (2026-12-10):** stopWithTask=false + onTaskRemoved restart on watcher/timer (MyMonitorService pattern).
 - **Reel bubble removed (2026-12-10):** live-count bubble code, bridge opt-ins and parked Focus section deleted; counter stays parked, no bubble can appear.
 - **Screen-time alerts (2026-12-10):** app-switch notification shows app today + total today from UsageStats (no Accessibility); piggybacks Reclaim toggle. Built. Silent + persistent in shade, clears on leave.
-- **Planned (2026-12-10, owner):** P8F-17 Block Schedule first (implementing now), P8F-18 Block Notifications, P8F-19 anti-bypass (NOT APPROVED), P8F-20 limits+borrowing restore; POL-2 guided setup (Phase 6); XL12 widgets expanded (Phase 5). Focus music declined.
+- **Planned (2026-12-10, owner):** P8F-17 Block Schedule shipped, P8F-18 Block Notifications, P8F-19 anti-bypass (NOT APPROVED), P8F-20 limits+borrowing restore; POL-2 guided setup (Phase 6); XL12 widgets expanded (Phase 5). Focus music declined.
 - **Survival parity (2026-12-10):** battery-exemption + exact-alarm restart prompts (Focus strip + Profile); onTaskRemoved schedules alarm restart. Built; owner Oppo test.
 - **Friction hardening (2026-12-09):** transient windows don't reset delays.
 - **Friction reopen fix (2026-12-09):** HOME visibility fix.

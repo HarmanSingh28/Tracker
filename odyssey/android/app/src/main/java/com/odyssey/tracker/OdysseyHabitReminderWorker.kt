@@ -168,6 +168,7 @@ class OdysseyHabitReminderWorker : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             // A focus session survives reboot too: resume its schedule.
             OdysseyFocusTimerService.resumeIfRunning(context)
+            OdysseyScheduleReceiver.scheduleAll(context)
             // Always-on watcher for outside-focus Distracting delays.
             EnforcementStore.load(context).takeIf { it.present && it.enabled }
                 ?.let { OdysseyFallbackReelService.start(context) }

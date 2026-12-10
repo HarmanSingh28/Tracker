@@ -99,6 +99,11 @@
         </service>
 
         <!-- Exact-alarm wake-up that restarts watcher/timer after task removal. -->
+        <!-- Block Schedule (P8F-17): exact-alarm wake-up receiver. -->
+        <receiver
+            android:name=".OdysseyScheduleReceiver"
+            android:exported="false" />
+
         <receiver
             android:name=".OdysseyRestartReceiver"
             android:exported="false" />

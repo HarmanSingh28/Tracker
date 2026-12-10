@@ -48,6 +48,7 @@ export {
   type NativeFocusMode,
   type NativeFocusPhase,
   type NativeSessionSchedule,
+  type NativeSchedule,
   type NativeFocusSession,
   NO_NATIVE_FOCUS_SESSION,
   hasNativeFocusSession,
@@ -58,6 +59,7 @@ export {
   startNativeSessionScheduled,
   hasNativeScheduledSession,
   markNativeBankedThrough,
+  syncNativeFocusSchedules,
   startNativeStopwatchSession,
   stopNativeFocusSession,
 } from "./focus-session";
