@@ -275,7 +275,7 @@ class OdysseyFallbackReelService : Service() {
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_menu_view)
-            .setContentTitle(if (inFocus) "Focus session running" else "Odyssey Reclaim is on")
+            .setContentTitle(if (inFocus) "Focus session running" else "Odyssey is helping you not get distracted")
             .setContentText(
                 if (inFocus) "Distracting apps are blocked; Need Friction apps are delayed"
                 else "Distracting apps get a 10-second wait"
@@ -515,12 +515,25 @@ class OdysseyFallbackReelService : Service() {
      * Screen-time alert on entering a categorized app: that app's today
      * minutes on the title line, device total today underneath. One
      * persistent notification (same id, ongoing) pinned in the silent
-     * shade section, so app hopping updates it instead of piling up or
-     * disappearing. Computed only on the switch.
+     * shade section while that app is in front; leaving it clears the
+     * alert, entering another categorized app replaces it. Computed only
+     * on the switch.
      */
     private fun maybeNotifyScreenTime(fg: String, settings: EnforcementStore.Settings) {
-        if (fg == packageName || !settings.apps.containsKey(fg)) return
         if (fg == lastNotifiedFgPkg) return
+        val categorized = fg != packageName && settings.apps.containsKey(fg)
+        val goneHome = fg == packageName || isHomePackage(fg)
+        if (!categorized && !goneHome) {
+            // Transient system window over the still-open app: keep showing it.
+            return
+        }
+        // Left the previously notified app (or entering a new categorized
+        // one): clear the stale alert first; re-post below if categorized.
+        lastNotifiedFgPkg = null
+        if (!categorized) {
+            cancelScreenTimeNotification()
+            return
+        }
         lastNotifiedFgPkg = fg
         try {
             val today = EnforcementStore.todayScreenTime(this)
