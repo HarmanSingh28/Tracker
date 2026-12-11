@@ -37,6 +37,12 @@ describe("native focus session mirror (P8F-9)", () => {
       focusMin: 0,
       breakMin: 0,
       breakCount: 0,
+      paused: false,
+      pausedRemainingMs: 0,
+      pausedElapsedMs: 0,
+      manualBreak: false,
+      resumeRemainingMs: 0,
+      stopwatchElapsedMs: 0,
     });
     expect(parseNativeFocusSession('{"running":true,"endAt":9000,"durationMs":3000,"startAt":6000,"mode":"timer"}')).toEqual({
       running: true,
@@ -52,6 +58,12 @@ describe("native focus session mirror (P8F-9)", () => {
       focusMin: 0,
       breakMin: 0,
       breakCount: 0,
+      paused: false,
+      pausedRemainingMs: 0,
+      pausedElapsedMs: 0,
+      manualBreak: false,
+      resumeRemainingMs: 0,
+      stopwatchElapsedMs: 0,
     });
     // Scheduled payload (native owns cycling): break phase reads through.
     expect(parseNativeFocusSession(
@@ -70,6 +82,12 @@ describe("native focus session mirror (P8F-9)", () => {
       focusMin: 25,
       breakMin: 5,
       breakCount: 2,
+      paused: false,
+      pausedRemainingMs: 0,
+      pausedElapsedMs: 0,
+      manualBreak: false,
+      resumeRemainingMs: 0,
+      stopwatchElapsedMs: 0,
     });
   });
 
@@ -88,6 +106,12 @@ describe("native focus session mirror (P8F-9)", () => {
       focusMin: 0,
       breakMin: 0,
       breakCount: 0,
+      paused: false,
+      pausedRemainingMs: 0,
+      pausedElapsedMs: 0,
+      manualBreak: false,
+      resumeRemainingMs: 0,
+      stopwatchElapsedMs: 0,
     });
     expect(parseNativeFocusSession('{"running":true,"endAt":0,"durationMs":0,"mode":"stopwatch"}')).toEqual(
       NO_NATIVE_FOCUS_SESSION
@@ -95,6 +119,26 @@ describe("native focus session mirror (P8F-9)", () => {
     expect(parseNativeFocusSession('{"running":true,"endAt":0,"durationMs":0,"startAt":0,"mode":"stopwatch"}')).toEqual(
       NO_NATIVE_FOCUS_SESSION
     );
+  });
+
+  it("reads paused and manual-break state from the native payload", () => {
+    const paused = parseNativeFocusSession(
+      '{"running":true,"endAt":9000,"durationMs":3000,"startAt":6000,"mode":"timer","paused":true,"pausedRemainingMs":1200,"pausedElapsedMs":1800}'
+    );
+    expect(paused.paused).toBe(true);
+    expect(paused.pausedRemainingMs).toBe(1200);
+    expect(paused.pausedElapsedMs).toBe(1800);
+    expect(paused.manualBreak).toBe(false);
+
+    const manual = parseNativeFocusSession(
+      '{"running":true,"endAt":20000,"durationMs":600000,"startAt":14000,"mode":"stopwatch","phase":"break","segmentIndex":0,"plannedMs":600000,"focusMin":25,"breakMin":10,"breakCount":2,"manualBreak":true,"resumeRemainingMs":0,"stopwatchElapsedMs":900000}'
+    );
+    expect(manual.mode).toBe("stopwatch");
+    expect(manual.phase).toBe("break");
+    expect(manual.manualBreak).toBe(true);
+    expect(manual.resumeRemainingMs).toBe(0);
+    expect(manual.stopwatchElapsedMs).toBe(900000);
+    expect(manual.paused).toBe(false);
   });
 
   it("derives remaining from the absolute end, never from an accrued tick", () => {

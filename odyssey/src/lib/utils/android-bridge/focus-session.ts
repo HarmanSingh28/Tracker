@@ -36,6 +36,18 @@ export interface NativeFocusSession {
   focusMin: number;
   breakMin: number;
   breakCount: number;
+  /** Clock frozen by Pause; the session (and its restrictions) stay live. */
+  paused: boolean;
+  /** Phase time left when paused (countdown modes). */
+  pausedRemainingMs: number;
+  /** Phase time already spent when paused. */
+  pausedElapsedMs: number;
+  /** A manual break is running: restrictions lifted until it ends. */
+  manualBreak: boolean;
+  /** Focus time left in the frozen segment when the manual break began. */
+  resumeRemainingMs: number;
+  /** Stopwatch elapsed frozen when a manual break began a stopwatch session. */
+  stopwatchElapsedMs: number;
 }
 
 export const NO_NATIVE_FOCUS_SESSION: NativeFocusSession = {
@@ -52,6 +64,12 @@ export const NO_NATIVE_FOCUS_SESSION: NativeFocusSession = {
   focusMin: 0,
   breakMin: 0,
   breakCount: 0,
+  paused: false,
+  pausedRemainingMs: 0,
+  pausedElapsedMs: 0,
+  manualBreak: false,
+  resumeRemainingMs: 0,
+  stopwatchElapsedMs: 0,
 };
 
 /** Tolerates a missing bridge, an empty string and a malformed payload. */
@@ -69,9 +87,19 @@ export function parseNativeFocusSession(raw: string | undefined | null): NativeF
       if (!Number.isFinite(startAt) || startAt <= 0) return NO_NATIVE_FOCUS_SESSION;
       return {
         running: true, endAt: 0, durationMs: 0, startAt, mode,
-        phase: "focus", segmentIndex: 0, plannedMs: 0,
+        phase: value.phase === "break" ? "break" : "focus",
+        segmentIndex: Math.floor(Math.max(0, Number(value.segmentIndex) || 0)),
+        plannedMs: Math.max(0, Number(value.plannedMs) || 0),
         bankedThrough: startAt, bankedSegment: -1,
-        focusMin: 0, breakMin: 0, breakCount: 0,
+        focusMin: Math.floor(Math.max(0, Number(value.focusMin) || 0)),
+        breakMin: Math.floor(Math.max(0, Number(value.breakMin) || 0)),
+        breakCount: Math.floor(Math.max(0, Number(value.breakCount) || 0)),
+        paused: value.paused === true,
+        pausedRemainingMs: Math.max(0, Number(value.pausedRemainingMs) || 0),
+        pausedElapsedMs: Math.max(0, Number(value.pausedElapsedMs) || 0),
+        manualBreak: value.manualBreak === true,
+        resumeRemainingMs: Math.max(0, Number(value.resumeRemainingMs) || 0),
+        stopwatchElapsedMs: Math.max(0, Number(value.stopwatchElapsedMs) || 0),
       };
     }
     const endAt = Number(value.endAt);
@@ -99,6 +127,12 @@ export function parseNativeFocusSession(raw: string | undefined | null): NativeF
       focusMin: Math.floor(numOr(value.focusMin, 0)),
       breakMin: Math.floor(numOr(value.breakMin, 0)),
       breakCount: Math.floor(numOr(value.breakCount, 0)),
+      paused: value.paused === true,
+      pausedRemainingMs: Math.max(0, numOr(value.pausedRemainingMs, 0)),
+      pausedElapsedMs: Math.max(0, numOr(value.pausedElapsedMs, 0)),
+      manualBreak: value.manualBreak === true,
+      resumeRemainingMs: Math.max(0, numOr(value.resumeRemainingMs, 0)),
+      stopwatchElapsedMs: Math.max(0, numOr(value.stopwatchElapsedMs, 0)),
     };
   } catch {
     return NO_NATIVE_FOCUS_SESSION;
@@ -216,4 +250,46 @@ export function syncNativeFocusSchedules(schedules: NativeSchedule[]): void {
 
 export function stopNativeFocusSession(): boolean {
   return callNativeBool("stopFocusSession");
+}
+
+/** Freezes the native phase clock; the session and its restrictions stay live. */
+export function pauseNativeFocusSession(): boolean {
+  return callNativeBool("pauseFocusSession");
+}
+
+export function hasNativeManualBreak(): boolean {
+  return hasNative("startManualBreakSession");
+}
+
+export interface NativeManualBreak {
+  breakMs: number;
+  segmentIndex: number;
+  focusMin: number;
+  breakMin: number;
+  breakCount: number;
+  /** Focus time left in the frozen segment (timer mode). */
+  resumeRemainingMs: number;
+  /** Stopwatch elapsed frozen at break start (stopwatch mode). */
+  stopwatchElapsedMs: number;
+  originalMode: "timer" | "stopwatch";
+}
+
+/** Starts a manual break: restrictions lift for breakMs, then the frozen focus phase resumes. */
+export function startNativeManualBreak(brk: NativeManualBreak): boolean {
+  if (!Number.isFinite(brk.breakMs) || brk.breakMs <= 0) return false;
+  return callNativeBool("startManualBreakSession", [
+    Math.floor(brk.breakMs),
+    Math.floor(brk.segmentIndex),
+    Math.floor(brk.focusMin),
+    Math.floor(brk.breakMin),
+    Math.floor(brk.breakCount),
+    Math.floor(brk.resumeRemainingMs),
+    Math.floor(brk.stopwatchElapsedMs),
+    brk.originalMode,
+  ]);
+}
+
+/** Ends a manual break now and restores the frozen focus phase. */
+export function resumeNativeManualBreak(): boolean {
+  return callNativeBool("resumeManualBreak");
 }

@@ -18,7 +18,7 @@ export const DEFAULT_FOCUS_CONFIG: FocusConfig = {
   mode: "timer",
   focusMin: 25,
   breakMin: 10,
-  breakCount: 2,
+  breakCount: 0,
 };
 
 /** 0 means the owner has not chosen a daily target yet. */
@@ -58,8 +58,10 @@ export function timerFocusSegments(focusMin: number, breakCount: number): number
 
 /** Planned duration (ms) for the active focus or break phase. */
 export function plannedPhaseMs(config: FocusConfig, phase: FocusPhase, segmentIndex: number): number {
-  if (config.mode === "stopwatch") return Number.MAX_SAFE_INTEGER;
+  // A break is timed even inside a stopwatch session (manual break), so the
+  // break length wins over the stopwatch's open-ended focus phase.
   if (phase === "break") return Math.max(1, config.breakMin) * 60_000;
+  if (config.mode === "stopwatch") return Number.MAX_SAFE_INTEGER;
   if (config.mode === "pomodoro") return Math.max(1, config.focusMin) * 60_000;
   const segments = timerFocusSegments(config.focusMin, config.breakCount);
   const segMin = segments[Math.min(segmentIndex, segments.length - 1)] ?? config.focusMin;

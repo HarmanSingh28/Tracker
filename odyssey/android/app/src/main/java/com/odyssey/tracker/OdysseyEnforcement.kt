@@ -134,6 +134,8 @@ object EnforcementStore {
     fun focusActive(context: Context): Boolean {
         val prefs = prefsOf(context)
         if (!prefs.getBoolean(KEY_FOCUS_RUNNING, false)) return false
+        // Paused keeps the session (and its restrictions); only the clock froze.
+        if (prefs.getBoolean("focus_session_paused", false)) return true
         // A stopwatch has no end time; the running flag plus the web Stop is
         // its only stop signal. Countdown modes end at their stored end time.
         if (prefs.getString("focus_session_mode", "timer") == "stopwatch") return true
@@ -144,6 +146,10 @@ object EnforcementStore {
     fun focusPhaseActive(context: Context): Boolean {
         val prefs = prefsOf(context)
         if (!prefs.getBoolean(KEY_FOCUS_RUNNING, false)) return false
+        // Paused in a focus phase is still a focus phase for enforcement.
+        if (prefs.getBoolean("focus_session_paused", false)) {
+            return prefs.getString("focus_session_phase", "focus") != "break"
+        }
         if (prefs.getString("focus_session_mode", "timer") == "stopwatch") return true
         if (prefs.getLong(KEY_FOCUS_END, 0L) <= System.currentTimeMillis()) return false
         return prefs.getString("focus_session_phase", "focus") != "break"

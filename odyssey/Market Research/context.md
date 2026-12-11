@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-11 — Manual breaks + restriction-keeping Pause (P8F-2)
+>
+> Timer/Stopwatch sessions with breaks selected (default now 0) get a **Take a break** button during focus. Break freezes the focus clock at its left-off point, lifts restrictions for the break length (native-owned break phase, survives app closure), then restores the frozen remainder; the break screen shows the left-off point with Resume focus / Stop session. **Pause** now freezes the native clock too but keeps the session, so restrictions stay on (previously pause stopped the native session and restrictions lifted). Native: paused/manual-break prefs + transitions in `OdysseyFocusTimerService`, paused checks in Enforcement + schedule running check, bridge pause/manual-break/resume + extended session read. Verify green + `assembleDebug`; APK refreshed in Downloads. Not device-tested: take break, resume-early, stop during break, pause-keeps-restrictions are the owner phone checks.
+>
 > ### 2026-12-10 — Schedule form is now an overlay sheet with dial labels (P8F-17)
 >
 > Add schedule opens a Start-focus-style sheet over the page instead of expanding inline and pushing content down. Every mode labels the start dials "Select starting time"; Pomodoro also labels its dials "Focus length" / "Break length". Form extracted to `focus-schedule-form.tsx` (start-time defaults now compute when the sheet opens, not at page mount). Verify green. Not visually verified (no browser/emulator this round).
@@ -1434,6 +1438,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Planned (2026-12-10, owner):** P8F-17 Block Schedule shipped + tap-to-start redesign (below), P8F-18 Block Notifications, P8F-19 anti-bypass (NOT APPROVED), P8F-20 limits+borrowing restore; POL-2 guided setup (Phase 6); XL12 widgets expanded (Phase 5). Focus music declined.
 - **Block Schedule tap-to-start (2026-12-10):** at schedule time a silent notification asks instead of auto-starting; form pre-selects Timer/Pomodoro/Stopwatch + settings; tap prompt or its Start session action to run that session. Focus page adopts externally started sessions on foreground return. Emulator-verified all three modes; Oppo shade check pending.
 - **Schedule form sheet (2026-12-10):** Add schedule opens an overlay sheet with "Select starting time" (+ Pomodoro "Focus length"/"Break length") dial labels; no inline expansion.
+- **Manual breaks + Pause (2026-12-11):** Take a break freezes focus at left-off point, lifts restrictions for break length, then resumes remainder; break screen shows left-off point + Resume/Stop. Pause freezes clock but keeps restrictions. Default breaks 0. Built + APK in Downloads; owner phone check pending.
 - **Survival parity (2026-12-10):** battery-exemption + exact-alarm restart prompts (Focus strip + Profile); onTaskRemoved schedules alarm restart. Built; owner Oppo test.
 - **Friction hardening (2026-12-09):** transient windows don't reset delays.
 - **Friction reopen fix (2026-12-09):** HOME visibility fix.

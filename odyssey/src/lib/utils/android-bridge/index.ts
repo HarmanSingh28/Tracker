@@ -62,6 +62,11 @@ export {
   syncNativeFocusSchedules,
   startNativeStopwatchSession,
   stopNativeFocusSession,
+  pauseNativeFocusSession,
+  hasNativeManualBreak,
+  type NativeManualBreak,
+  startNativeManualBreak,
+  resumeNativeManualBreak,
 } from "./focus-session";
 
 export {

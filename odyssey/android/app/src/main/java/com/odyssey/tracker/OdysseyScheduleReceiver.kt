@@ -276,6 +276,7 @@ class OdysseyScheduleReceiver : BroadcastReceiver() {
         private fun isSessionRunning(context: Context): Boolean {
             val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             if (!p.getBoolean("focus_session_running", false)) return false
+            if (p.getBoolean("focus_session_paused", false)) return true
             if (p.getString("focus_session_mode", "timer") == "stopwatch") return true
             return p.getLong("focus_session_end_at", 0L) > System.currentTimeMillis()
         }

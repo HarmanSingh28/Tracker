@@ -24,15 +24,20 @@ import {
 } from "@/lib/utils/focus-timer";
 import {
   hasNativeFocusSession,
+  hasNativeManualBreak,
   hasNativeScheduledSession,
   markNativeBankedThrough,
+  pauseNativeFocusSession,
   readNativeFocusSession,
+  resumeNativeManualBreak,
   startNativeFocusSession,
+  startNativeManualBreak,
   startNativeSessionScheduled,
   startNativeStopwatchSession,
   stopNativeFocusSession,
   syncReclaimEnforcement,
   type NativeFocusMode,
+  type NativeFocusSession,
 } from "@/lib/utils/android-bridge";
 import { useFocusCountdown } from "./focus-countdown";
 import { FocusRing } from "./focus-ring";
@@ -48,6 +53,49 @@ const TARGET_KEY = "odyssey_focus_daily_target_minutes";
 const GOAL_PROMPTED_KEY = "odyssey_focus_goal_prompted";
 const LINK_KEY = "odyssey_focus_linked_habit";
 const LAST_CONFIG_KEY = "odyssey_focus_last_config";
+
+/** Where the focus clock was frozen when a manual break began. */
+interface ManualBreakInfo {
+  segmentIndex: number;
+  /** Timer: focus time left in the frozen segment. */
+  resumeRemainingMs: number;
+  /** Stopwatch: elapsed frozen at break start. */
+  stopwatchElapsedMs: number;
+}
+
+/** A phase whose real planned length differs from the config table (a resumed segment, or a stopwatch break). */
+interface PlannedOverride {
+  segmentIndex: number;
+  plannedMs: number;
+}
+
+/**
+ * The planned length the page should count down for a native session it
+ * just adopted, when that differs from the config table: a manual-break
+ * stopwatch (elapsed + break, so one countdown shows the break) or a focus
+ * segment resumed after a manual break (only its leftover remains).
+ */
+function plannedOverrideForNative(n: NativeFocusSession): PlannedOverride | null {
+  if (n.manualBreak && n.mode === "stopwatch") {
+    return {
+      segmentIndex: n.segmentIndex,
+      plannedMs: n.stopwatchElapsedMs + n.plannedMs,
+    };
+  }
+  if (n.paused || n.phase !== "focus" || n.mode === "stopwatch") return null;
+  const cfg: FocusConfig = {
+    mode: n.mode,
+    focusMin:
+      n.focusMin > 0 ? n.focusMin : Math.max(1, Math.round(n.durationMs / 60_000)),
+    breakMin: n.breakMin > 0 ? n.breakMin : DEFAULT_FOCUS_CONFIG.breakMin,
+    breakCount:
+      n.mode === "timer" ? n.breakCount : DEFAULT_FOCUS_CONFIG.breakCount,
+  };
+  const expected = plannedPhaseMs(cfg, "focus", n.segmentIndex);
+  return n.plannedMs > 0 && n.plannedMs !== expected
+    ? { segmentIndex: n.segmentIndex, plannedMs: n.plannedMs }
+    : null;
+}
 
 function readLastFocusConfig(): FocusConfig | null {
   try {
@@ -122,20 +170,51 @@ export function FocusContent() {
   // planned duration for sessions stored by older builds.
   const [startAt, setStartAt] = useState<number | null>(
     () => restored
-      ? (sessionAtMount.startAt > 0 ? sessionAtMount.startAt : sessionAtMount.endAt - sessionAtMount.durationMs)
+      ? (sessionAtMount.paused
+          ? null
+          : (sessionAtMount.startAt > 0 ? sessionAtMount.startAt : sessionAtMount.endAt - sessionAtMount.durationMs))
       : null
   );
-  const [bankedMs, setBankedMs] = useState(0);
+  const [bankedMs, setBankedMs] = useState<number>(() =>
+    restored && sessionAtMount.manualBreak && sessionAtMount.mode === "stopwatch"
+      ? sessionAtMount.stopwatchElapsedMs
+      : restored && sessionAtMount.paused
+        ? sessionAtMount.pausedElapsedMs
+        : 0
+  );
   const [running, setRunning] = useState(restored);
   const [phase, setPhase] = useState<FocusPhase>(() =>
     restored && sessionAtMount.phase === "break" ? "break" : "focus"
   );
   const [segmentIndex, setSegmentIndex] = useState(() => (restored ? sessionAtMount.segmentIndex : 0));
+  // Manual-break freeze point and any adopted planned-length override.
+  // Refs mirror the state because finish() reads them inside callbacks.
+  const [breakInfo, setBreakInfoState] = useState<ManualBreakInfo | null>(() =>
+    restored && sessionAtMount.manualBreak
+      ? {
+          segmentIndex: sessionAtMount.segmentIndex,
+          resumeRemainingMs: sessionAtMount.resumeRemainingMs,
+          stopwatchElapsedMs: sessionAtMount.stopwatchElapsedMs,
+        }
+      : null
+  );
+  const breakInfoRef = useRef<ManualBreakInfo | null>(breakInfo);
+  const updateBreakInfo = (next: ManualBreakInfo | null) => {
+    breakInfoRef.current = next;
+    setBreakInfoState(next);
+  };
+  const [plannedOverride, setPlannedOverrideState] = useState<PlannedOverride | null>(() =>
+    restored ? plannedOverrideForNative(sessionAtMount) : null
+  );
+  const plannedOverrideRef = useRef<PlannedOverride | null>(plannedOverride);
+  const updatePlannedOverride = (next: PlannedOverride | null) => {
+    plannedOverrideRef.current = next;
+    setPlannedOverrideState(next);
+  };
   const [sessionBankedMin, setSessionBankedMin] = useState(0);
   const sessionBaseTotalRef = useRef<number | null>(null);
   const [complete, setComplete] = useState<{ from: number; to: number; minutes: number } | null>(null);
   const [connectOpen, setConnectOpen] = useState(false);
-  const [sessionControlsOpen, setSessionControlsOpen] = useState(false);
   const [rolloverMessage, setRolloverMessage] = useState<string | null>(null);
   const [linkedHabitId, setLinkedHabitId] = useState(() => readString(LINK_KEY, "") || null);
   // One write per session: a double Stop, or a countdown tick racing the stop,
@@ -232,13 +311,31 @@ export function FocusContent() {
         setPhase(native.phase === "break" ? "break" : "focus");
         setSegmentIndex(native.segmentIndex);
         setStartAt(
-          native.startAt > 0
-            ? native.startAt
-            : native.endAt > 0
-              ? native.endAt - native.durationMs
-              : Date.now()
+          native.paused
+            ? null
+            : native.startAt > 0
+              ? native.startAt
+              : native.endAt > 0
+                ? native.endAt - native.durationMs
+                : Date.now()
         );
-        setBankedMs(0);
+        setBankedMs(
+          native.manualBreak && native.mode === "stopwatch"
+            ? native.stopwatchElapsedMs
+            : native.paused
+              ? native.pausedElapsedMs
+              : 0
+        );
+        updateBreakInfo(
+          native.manualBreak
+            ? {
+                segmentIndex: native.segmentIndex,
+                resumeRemainingMs: native.resumeRemainingMs,
+                stopwatchElapsedMs: native.stopwatchElapsedMs,
+              }
+            : null
+        );
+        updatePlannedOverride(plannedOverrideForNative(native));
         setSessionBankedMin(0);
         sessionBaseTotalRef.current = null;
         setComplete(null);
@@ -249,13 +346,14 @@ export function FocusContent() {
       if (!native.running) {
         nativeRunning.current = false;
         setRunning(false);
+        updateBreakInfo(null);
+        updatePlannedOverride(null);
         setStartAt(null);
         setBankedMs(0);
         setPhase("focus");
         setSegmentIndex(0);
         setSessionBankedMin(0);
         sessionBaseTotalRef.current = null;
-        setSessionControlsOpen(false);
       }
     };
     document.addEventListener("visibilitychange", syncExternalSession);
@@ -337,12 +435,64 @@ export function FocusContent() {
   const finish = useCallback(async (elapsed: number, id: string, forceEnd = false) => {
     if (finishing.current) return;
     finishing.current = true;
-    const currentPhaseMs = plannedPhaseMs(config, phase, segmentIndex);
-    const segmentMinutes = phase === "focus"
-      ? (config.mode === "stopwatch"
-        ? focusMinutesFromElapsed(config, elapsed)
-        : Math.floor(Math.min(elapsed, currentPhaseMs) / 60_000))
-      : 0;
+    const fullSegmentMs = plannedPhaseMs(config, phase, segmentIndex);
+    const activeOverride =
+      plannedOverrideRef.current?.segmentIndex === segmentIndex
+        ? plannedOverrideRef.current.plannedMs
+        : null;
+    const currentPhaseMs = activeOverride ?? fullSegmentMs;
+    // A manual break froze the focus segment: stopping during it banks the
+    // part of the segment already spent before the break. A resumed segment
+    // (override) counts its deficit toward the full segment.
+    const segmentMinutes = (() => {
+      if (phase === "break" && breakInfoRef.current) {
+        const info = breakInfoRef.current;
+        return config.mode === "stopwatch"
+          ? Math.floor(info.stopwatchElapsedMs / 60_000)
+          : Math.floor(
+              Math.max(
+                0,
+                plannedPhaseMs(config, "focus", info.segmentIndex) - info.resumeRemainingMs
+              ) / 60_000
+            );
+      }
+      if (phase !== "focus") return 0;
+      if (config.mode === "stopwatch") return focusMinutesFromElapsed(config, elapsed);
+      return Math.floor(
+        Math.min(elapsed + (fullSegmentMs - currentPhaseMs), fullSegmentMs) / 60_000
+      );
+    })();
+
+    // Manual break over (countdown finished, or Resume tapped early).
+    // Stopwatch: restart its clock from the preserved elapsed. Timer with
+    // no native session: restart the frozen segment's remainder here.
+    // Timer with a native session falls through to adoption below, which
+    // syncs from the focus phase the native timer already restored.
+    if (phase === "break" && breakInfoRef.current && !forceEnd) {
+      const info = breakInfoRef.current;
+      if (config.mode === "stopwatch") {
+        updateBreakInfo(null);
+        updatePlannedOverride(null);
+        setPhase("focus");
+        setSegmentIndex(0);
+        setStartAt(Date.now());
+        finishing.current = false;
+        return;
+      }
+      if (!nativeRunning.current) {
+        updateBreakInfo(null);
+        updatePlannedOverride({
+          segmentIndex: info.segmentIndex,
+          plannedMs: info.resumeRemainingMs,
+        });
+        setPhase("focus");
+        setSegmentIndex(info.segmentIndex);
+        setBankedMs(0);
+        setStartAt(Date.now());
+        finishing.current = false;
+        return;
+      }
+    }
 
     // Scheduled sessions: the native timer owns phase cycling, so adopt its
     // current phase instead of driving the transition from here. This keeps
@@ -371,9 +521,10 @@ export function FocusContent() {
               nativeRunning.current = false;
             }
             setRunning(false);
+            updateBreakInfo(null);
+            updatePlannedOverride(null);
             setStartAt(null);
             setBankedMs(0);
-            setSessionControlsOpen(false);
             const fromBase = sessionBaseTotalRef.current ?? todayMinutes;
             setPhase("focus");
             setSegmentIndex(0);
@@ -390,9 +541,10 @@ export function FocusContent() {
             const total = sessionBankedMin + bankedNow;
             nativeRunning.current = false;
             setRunning(false);
+            updateBreakInfo(null);
+            updatePlannedOverride(null);
             setStartAt(null);
             setBankedMs(0);
-            setSessionControlsOpen(false);
             const fromBase = sessionBaseTotalRef.current ?? todayMinutes;
             setPhase("focus");
             setSegmentIndex(0);
@@ -410,7 +562,21 @@ export function FocusContent() {
         setSegmentIndex(current.segmentIndex);
         setBankedMs(0);
         setStartAt(current.startAt);
-        setSessionControlsOpen(false);
+        // Landing back in focus after a manual break: count down only the
+        // frozen remainder the native timer restored, not the full segment.
+        if (breakInfoRef.current && current.phase === "focus") {
+          updatePlannedOverride({
+            segmentIndex: current.segmentIndex,
+            plannedMs: current.plannedMs,
+          });
+          updateBreakInfo(null);
+        } else if (
+          plannedOverrideRef.current &&
+          (current.phase !== "focus" ||
+            current.segmentIndex !== plannedOverrideRef.current.segmentIndex)
+        ) {
+          updatePlannedOverride(null);
+        }
         finishing.current = false;
         return;
       }
@@ -431,7 +597,6 @@ export function FocusContent() {
         const nextMs = plannedPhaseMs(config, next.phase, next.segmentIndex);
         setBankedMs(0);
         setStartAt(now);
-        setSessionControlsOpen(false);
         if (nativeRunning.current) stopNativeFocusSession();
         if (next.phase === "focus" && hasNativeFocusSession()) {
           nativeRunning.current = startNativeFocusSession(now + nextMs, nextMs, config.mode === "pomodoro" ? "pomodoro" : "timer");
@@ -450,9 +615,10 @@ export function FocusContent() {
       nativeRunning.current = false;
     }
     setRunning(false);
+    updateBreakInfo(null);
+    updatePlannedOverride(null);
     setStartAt(null);
     setBankedMs(0);
-    setSessionControlsOpen(false);
 
     if (segmentMinutes > 0 && id) {
       await bankFocusSegment(segmentMinutes, getLocalTodayStr(), id);
@@ -499,7 +665,6 @@ export function FocusContent() {
 
     const restartAt = Date.now();
     setStartAt(restartAt);
-    setSessionControlsOpen(false);
     if (config.mode === "stopwatch") {
       setBankedMs(0);
       // The new day's stopwatch is a fresh native session too, so blocking
@@ -554,7 +719,10 @@ export function FocusContent() {
     return () => window.clearTimeout(timer);
   }, [running, startAt, handleRollover]);
 
-  const currentPhaseMs = plannedPhaseMs(config, phase, segmentIndex);
+  const currentPhaseMs =
+    plannedOverride?.segmentIndex === segmentIndex
+      ? plannedOverride.plannedMs
+      : plannedPhaseMs(config, phase, segmentIndex);
   const countdown = useFocusCountdown({
     // Stopwatch has no planned end: only the user's Stop button ends it.
     plannedMs: currentPhaseMs,
@@ -576,7 +744,6 @@ export function FocusContent() {
     sessionBaseTotalRef.current = todayMinutes;
     setStartAt(now);
     setRunning(true);
-    setSessionControlsOpen(false);
     finishing.current = false;
     nativeRunning.current = false;
     // D10: every session mode gets a native session so blocking runs while
@@ -615,13 +782,83 @@ export function FocusContent() {
 
   const pause = () => {
     if (startAt === null) return;
+    // Pause freezes the clock but keeps the session: the native timer stops
+    // advancing while its stored phase stays, so focus restrictions remain
+    // in place. (Take a break is the opposite: restrictions lift.)
+    if (nativeRunning.current && hasNativeFocusSession()) {
+      pauseNativeFocusSession();
+    }
     setBankedMs(bankedMs + Math.max(0, Date.now() - startAt));
     setStartAt(null);
-    // Paused means no background work at all: give up the phone session.
-    if (nativeRunning.current) {
-      stopNativeFocusSession();
-      nativeRunning.current = false;
+  };
+
+  const canTakeBreak =
+    running &&
+    startAt !== null &&
+    phase === "focus" &&
+    config.mode !== "pomodoro" &&
+    config.breakCount > 0;
+  const isManualBreak = phase === "break" && breakInfo !== null;
+
+  const takeBreak = () => {
+    if (!canTakeBreak || startAt === null) return;
+    const now = Date.now();
+    const elapsedInPhase = bankedMs + Math.max(0, now - startAt);
+    const isStopwatch = config.mode === "stopwatch";
+    const resumeRemainingMs = isStopwatch
+      ? 0
+      : Math.max(0, plannedPhaseMs(config, "focus", segmentIndex) - elapsedInPhase);
+    if (!isStopwatch && resumeRemainingMs <= 0) return;
+    const breakMs = Math.max(1, config.breakMin) * 60_000;
+    if (hasNativeFocusSession()) {
+      // Older builds have no manual-break bridge: leave the session
+      // untouched instead of faking a break the phone cannot time.
+      if (!hasNativeManualBreak()) return;
+      const started = startNativeManualBreak({
+        breakMs,
+        segmentIndex,
+        focusMin: config.focusMin,
+        breakMin: config.breakMin,
+        breakCount: config.breakCount,
+        resumeRemainingMs,
+        stopwatchElapsedMs: isStopwatch ? elapsedInPhase : 0,
+        originalMode: config.mode === "stopwatch" ? "stopwatch" : "timer",
+      });
+      if (!started) return;
+      nativeRunning.current = true;
     }
+    updateBreakInfo({
+      segmentIndex,
+      resumeRemainingMs,
+      stopwatchElapsedMs: isStopwatch ? elapsedInPhase : 0,
+    });
+    if (isStopwatch) {
+      // One countdown shows the break: planned = already-elapsed + break.
+      setBankedMs(elapsedInPhase);
+      updatePlannedOverride({
+        segmentIndex,
+        plannedMs: elapsedInPhase + breakMs,
+      });
+    } else {
+      setBankedMs(0);
+      updatePlannedOverride(null);
+    }
+    setPhase("break");
+    setStartAt(now);
+  };
+
+  const resumeFromBreak = () => {
+    if (hasNativeFocusSession() && hasNativeManualBreak()) {
+      resumeNativeManualBreak();
+    }
+    // The native transition lands async; adoption (or the stopwatch resume
+    // in finish) picks the restored focus phase up right after.
+    window.setTimeout(() => {
+      void finish(
+        bankedMs + Math.max(0, Date.now() - (startAt ?? Date.now())),
+        userId
+      );
+    }, 350);
   };
 
   const resume = () => {
@@ -657,7 +894,6 @@ export function FocusContent() {
       }
     }
     setStartAt(now);
-    setSessionControlsOpen(false);
   };
 
   const saveTarget = (minutes: number) => {
@@ -689,11 +925,11 @@ export function FocusContent() {
       <section className="flex flex-col items-center my-4">
         <FocusRing
           progress={
-            running && config.mode !== "stopwatch"
+            running && (config.mode !== "stopwatch" || phase === "break")
               ? 1 - countdown.remaining / Math.max(1, currentPhaseMs)
               : targetMin > 0 ? Math.min(1, todayMinutes / targetMin) : 0
           }
-          label={running ? (config.mode === "stopwatch" ? countdown.elapsedText : countdown.text) : String(todayMinutes)}
+          label={running ? (config.mode === "stopwatch" && phase !== "break" ? countdown.elapsedText : countdown.text) : String(todayMinutes)}
           unit={running ? undefined : "m"}
           caption={
             running
@@ -711,45 +947,74 @@ export function FocusContent() {
         >
           <TimerIcon className="w-5 h-5" /> Start focus
         </button>
-      ) : (
-        // Both states stay mounted so pausing fades the two-button row in while
-        // the single Pause button fades out; resuming reverses the same motion.
-        <div className="relative h-12">
-          <button
-            type="button"
-            tabIndex={sessionControlsOpen ? -1 : 0}
-            onClick={() => { pause(); setSessionControlsOpen(true); }}
-            style={{
-              translate: sessionControlsOpen ? "0 -4px" : "0 0",
-              transition: "opacity 300ms ease-out, translate 300ms ease-out",
-            }}
-            className={`absolute inset-0 w-full h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer ${
-              sessionControlsOpen ? "opacity-0 pointer-events-none" : "opacity-100"
-            }`}
-          >
-            Pause focus
-          </button>
-          <div
-            inert={!sessionControlsOpen}
-            style={{
-              translate: sessionControlsOpen ? "0 0" : "0 4px",
-              transition: "opacity 300ms ease-out, translate 300ms ease-out",
-            }}
-            className={`absolute inset-0 flex gap-2 ${
-              sessionControlsOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          >
+      ) : isManualBreak && breakInfo ? (
+        // Manual break: the focus clock is frozen where it was left and the
+        // restrictions are lifted until the break ends. Resume ends the
+        // break early; Stop ends the whole session.
+        <div className="flex flex-col gap-2">
+          <div className="rounded-2xl bg-surface-container-low px-4 py-3 text-center">
+            <p className="text-sm font-semibold text-on-surface">
+              {config.mode === "stopwatch"
+                ? `Stopped at ${formatCountdown(breakInfo.stopwatchElapsedMs)}`
+                : `Focus left off with ${formatCountdown(breakInfo.resumeRemainingMs)} left in this block`}
+            </p>
+            <p className="text-xs text-on-surface-variant mt-0.5">
+              On a break. Focus restrictions lift until it ends.
+            </p>
+          </div>
+          <div className="flex gap-2">
             <button
               type="button"
-              onClick={startAt === null ? resume : pause}
+              onClick={resumeFromBreak}
               className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
             >
-              {startAt === null ? "Resume focus" : "Pause focus"}
+              Resume focus
             </button>
-            <button type="button" onClick={stop} className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer">
+            <button
+              type="button"
+              onClick={stop}
+              className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+            >
               Stop session
             </button>
           </div>
+        </div>
+      ) : startAt === null ? (
+        // Paused: clock frozen, restrictions still on (native session kept).
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={resume}
+            className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+          >
+            Resume focus
+          </button>
+          <button
+            type="button"
+            onClick={stop}
+            className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+          >
+            Stop session
+          </button>
+        </div>
+      ) : (
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={pause}
+            className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+          >
+            Pause focus
+          </button>
+          {canTakeBreak && (
+            <button
+              type="button"
+              onClick={takeBreak}
+              className="flex-1 h-12 rounded-lg bg-surface-container text-on-surface font-bold text-sm cursor-pointer"
+            >
+              Take a break
+            </button>
+          )}
         </div>
       )}
 

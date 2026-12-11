@@ -45,6 +45,8 @@ class OdysseyFocusTimerService : Service() {
         const val NOTIFICATION_ID = 5900
         const val ACTION_START = "com.odyssey.tracker.ACTION_FOCUS_START"
         const val ACTION_STOP = "com.odyssey.tracker.ACTION_FOCUS_STOP"
+        const val ACTION_PAUSE = "com.odyssey.tracker.ACTION_FOCUS_PAUSE"
+        const val ACTION_MANUAL_BREAK_RESUME = "com.odyssey.tracker.ACTION_FOCUS_MANUAL_BREAK_RESUME"
         const val EXTRA_END_AT = "endAt"
         const val EXTRA_DURATION_MS = "durationMs"
         const val EXTRA_MODE = "mode"
@@ -64,6 +66,13 @@ class OdysseyFocusTimerService : Service() {
         private const val KEY_PLANNED = "focus_session_planned_ms"
         private const val KEY_BANKED_THROUGH = "focus_banked_through"
         private const val KEY_BANKED_SEGMENT = "focus_banked_segment"
+        private const val KEY_PAUSED = "focus_session_paused"
+        private const val KEY_PAUSED_REMAINING_MS = "focus_session_paused_remaining_ms"
+        private const val KEY_PAUSED_ELAPSED_MS = "focus_session_paused_elapsed_ms"
+        private const val KEY_MANUAL_BREAK = "focus_session_manual_break"
+        private const val KEY_RESUME_REMAINING_MS = "focus_session_resume_remaining_ms"
+        private const val KEY_STOPWATCH_ELAPSED_MS = "focus_session_stopwatch_elapsed_ms"
+        private const val KEY_ORIGINAL_MODE = "focus_session_original_mode"
 
         fun ensureChannel(context: Context) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -102,6 +111,13 @@ class OdysseyFocusTimerService : Service() {
                 .remove(KEY_BREAK_MIN)
                 .remove(KEY_BREAK_COUNT)
                 .remove(KEY_PLANNED)
+                .remove(KEY_PAUSED)
+                .remove(KEY_PAUSED_REMAINING_MS)
+                .remove(KEY_PAUSED_ELAPSED_MS)
+                .remove(KEY_MANUAL_BREAK)
+                .remove(KEY_RESUME_REMAINING_MS)
+                .remove(KEY_STOPWATCH_ELAPSED_MS)
+                .remove(KEY_ORIGINAL_MODE)
                 .apply()
         }
 
@@ -129,6 +145,124 @@ class OdysseyFocusTimerService : Service() {
                 .putLong(KEY_BANKED_THROUGH, throughMs)
                 .putInt(KEY_BANKED_SEGMENT, segment)
                 .apply()
+        }
+
+        /**
+         * Pause freezes the running phase without giving up the session: the
+         * phase-end handler stops, but the stored phase stays as it was, so
+         * enforcement (which follows the stored phase) keeps focus
+         * restrictions in place. Resume restarts via [start] with the time
+         * that was left. Unlike a break, nothing is lifted while paused.
+         */
+        fun pause(context: Context): Boolean {
+            val p = prefs(context)
+            if (!p.getBoolean(KEY_RUNNING, false)) return false
+            if (p.getBoolean(KEY_MANUAL_BREAK, false)) return false
+            if (p.getBoolean(KEY_PAUSED, false)) return true
+            val now = System.currentTimeMillis()
+            val endAt = p.getLong(KEY_END_AT, 0L)
+            val startAt = p.getLong(KEY_START_AT, 0L)
+            val saved = p.edit()
+                .putBoolean(KEY_PAUSED, true)
+                .putLong(KEY_PAUSED_REMAINING_MS, if (endAt > 0) maxOf(0L, endAt - now) else 0L)
+                .putLong(KEY_PAUSED_ELAPSED_MS, if (startAt > 0) maxOf(0L, now - startAt) else 0L)
+                .commit()
+            if (!saved) return false
+            return try {
+                ContextCompat.startForegroundService(
+                    context,
+                    Intent(context, OdysseyFocusTimerService::class.java).setAction(ACTION_PAUSE)
+                )
+                true
+            } catch (e: Exception) {
+                Log.w(TAG, "pause could not reach service: ${e.message}")
+                false
+            }
+        }
+
+        /**
+         * Manual break: freeze the current focus phase and run a timed
+         * break phase instead. Enforcement follows the stored phase, so
+         * focus restrictions lift for the break and return when it ends;
+         * the focus phase then resumes with exactly the time that was left
+         * ([resumeRemainingMs], or the stopwatch elapsed in
+         * [stopwatchElapsedMs]). Banked-through markers are untouched.
+         */
+        fun startManualBreak(
+            context: Context,
+            breakMs: Long,
+            segmentIndex: Int,
+            focusMin: Int,
+            breakMin: Int,
+            breakCount: Int,
+            resumeRemainingMs: Long,
+            stopwatchElapsedMs: Long,
+            originalMode: String,
+        ): Boolean {
+            val p = prefs(context)
+            if (!p.getBoolean(KEY_RUNNING, false)) return false
+            if (p.getBoolean(KEY_PAUSED, false)) return false
+            if (p.getBoolean(KEY_MANUAL_BREAK, false)) return false
+            if (breakMs <= 0L) return false
+            val safeOriginal = if (originalMode == "stopwatch") "stopwatch" else "timer"
+            if (safeOriginal == "timer" && resumeRemainingMs <= 0L) return false
+            val now = System.currentTimeMillis()
+            ensureChannel(context)
+            val saved = p.edit()
+                .putBoolean(KEY_RUNNING, true)
+                .putLong(KEY_END_AT, now + breakMs)
+                .putLong(KEY_DURATION, breakMs)
+                .putLong(KEY_START_AT, now)
+                .putString(KEY_MODE, "timer")
+                .putString(KEY_ORIGINAL_MODE, safeOriginal)
+                .putString(KEY_PHASE, "break")
+                .putInt(KEY_SEGMENT, segmentIndex)
+                .putInt(KEY_FOCUS_MIN, focusMin)
+                .putInt(KEY_BREAK_MIN, breakMin)
+                .putInt(KEY_BREAK_COUNT, breakCount)
+                .putLong(KEY_PLANNED, breakMs)
+                .putBoolean(KEY_MANUAL_BREAK, true)
+                .putLong(KEY_RESUME_REMAINING_MS, resumeRemainingMs)
+                .putLong(KEY_STOPWATCH_ELAPSED_MS, stopwatchElapsedMs)
+                .putBoolean(KEY_PAUSED, false)
+                .putLong(KEY_PAUSED_REMAINING_MS, 0L)
+                .putLong(KEY_PAUSED_ELAPSED_MS, 0L)
+                .commit()
+            if (!saved) return false
+            return try {
+                ContextCompat.startForegroundService(
+                    context,
+                    Intent(context, OdysseyFocusTimerService::class.java).apply {
+                        action = ACTION_START
+                        putExtra(EXTRA_END_AT, now + breakMs)
+                        putExtra(EXTRA_DURATION_MS, breakMs)
+                        putExtra(EXTRA_MODE, "timer")
+                        putExtra(EXTRA_START_AT, now)
+                    }
+                )
+                OdysseyFallbackReelService.start(context)
+                true
+            } catch (e: Exception) {
+                Log.e(TAG, "Could not start manual break: ${e.message}", e)
+                false
+            }
+        }
+
+        /** Ends a manual break early: the service restores the frozen focus phase now. */
+        fun resumeManualBreak(context: Context): Boolean {
+            val p = prefs(context)
+            if (!p.getBoolean(KEY_MANUAL_BREAK, false)) return false
+            return try {
+                ContextCompat.startForegroundService(
+                    context,
+                    Intent(context, OdysseyFocusTimerService::class.java)
+                        .setAction(ACTION_MANUAL_BREAK_RESUME)
+                )
+                true
+            } catch (e: Exception) {
+                Log.w(TAG, "resumeManualBreak could not reach service: ${e.message}")
+                false
+            }
         }
 
         /** Timer-mode focus segment durations (minutes), mirroring the web split. */
@@ -235,6 +369,13 @@ class OdysseyFocusTimerService : Service() {
                 .putInt(KEY_BREAK_MIN, breakMin)
                 .putInt(KEY_BREAK_COUNT, breakCount)
                 .putLong(KEY_PLANNED, resolvedPlanned)
+                .putBoolean(KEY_PAUSED, false)
+                .putLong(KEY_PAUSED_REMAINING_MS, 0L)
+                .putLong(KEY_PAUSED_ELAPSED_MS, 0L)
+                .putBoolean(KEY_MANUAL_BREAK, false)
+                .putLong(KEY_RESUME_REMAINING_MS, 0L)
+                .putLong(KEY_STOPWATCH_ELAPSED_MS, 0L)
+                .putString(KEY_ORIGINAL_MODE, mode)
                 .putLong(KEY_BANKED_THROUGH, resolvedBankedThrough)
                 .putInt(KEY_BANKED_SEGMENT, resolvedBankedSegment)
                 .commit()
@@ -298,6 +439,37 @@ class OdysseyFocusTimerService : Service() {
             return START_NOT_STICKY
         }
 
+        if (intent?.action == ACTION_PAUSE) {
+            finishHandler.removeCallbacksAndMessages(null)
+            val p = prefs(this)
+            val mode = p.getString(KEY_MODE, "timer") ?: "timer"
+            val phase = p.getString(KEY_PHASE, "focus") ?: "focus"
+            val shown = goForeground(
+                buildNotification(
+                    p.getLong(KEY_START_AT, 0L),
+                    p.getLong(KEY_END_AT, 0L),
+                    mode,
+                    mode == "stopwatch",
+                    phase,
+                    paused = true,
+                )
+            )
+            if (!shown) {
+                stopSelf()
+                return START_NOT_STICKY
+            }
+            OdysseyFallbackReelService.start(this)
+            return START_STICKY
+        }
+
+        if (intent?.action == ACTION_MANUAL_BREAK_RESUME) {
+            finishHandler.removeCallbacksAndMessages(null)
+            if (applyManualBreakEnd(System.currentTimeMillis()) == 1) {
+                foregroundRestoredFocus()
+            }
+            return START_STICKY
+        }
+
         // System restart after process death (START_STICKY): rebuild from prefs.
         if (intent?.action != ACTION_START) {
             return if (resumeFromPrefs()) START_STICKY else START_NOT_STICKY
@@ -356,8 +528,29 @@ class OdysseyFocusTimerService : Service() {
             stopSelf()
             return false
         }
-        val mode = p.getString(KEY_MODE, "timer") ?: "timer"
+        var mode = p.getString(KEY_MODE, "timer") ?: "timer"
         val startAtStored = p.getLong(KEY_START_AT, 0L)
+        if (p.getBoolean(KEY_PAUSED, false)) {
+            // Paused: the phase clock is frozen, so nothing advances while
+            // dead either. Restrictions stay because the phase is unchanged.
+            val pausedPhase = p.getString(KEY_PHASE, "focus") ?: "focus"
+            val shown = goForeground(
+                buildNotification(
+                    startAtStored,
+                    p.getLong(KEY_END_AT, 0L),
+                    mode,
+                    mode == "stopwatch",
+                    pausedPhase,
+                    paused = true,
+                )
+            )
+            if (!shown) {
+                stopSelf()
+                return true
+            }
+            OdysseyFallbackReelService.start(this)
+            return true
+        }
         if (mode == "stopwatch") {
             if (!goForeground(buildNotification(startAtStored, 0L, mode, true, "focus"))) {
                 stopSelf()
@@ -379,6 +572,30 @@ class OdysseyFocusTimerService : Service() {
 
         var guard = 0
         while (endAt > 0 && endAt <= now && guard < 1000) {
+            if (p.getBoolean(KEY_MANUAL_BREAK, false)) {
+                when (applyManualBreakEnd(endAt)) {
+                    2 -> return true
+                    1 -> {
+                        mode = p.getString(KEY_MODE, "timer") ?: "timer"
+                        phase = p.getString(KEY_PHASE, "focus") ?: "focus"
+                        segment = p.getInt(KEY_SEGMENT, 0)
+                        planned = p.getLong(KEY_PLANNED, 0L)
+                        phaseStart = p.getLong(KEY_START_AT, 0L)
+                        endAt = p.getLong(KEY_END_AT, 0L)
+                        if (mode == "stopwatch") {
+                            if (!goForeground(buildNotification(phaseStart, 0L, mode, true, phase))) {
+                                stopSelf()
+                                return true
+                            }
+                            OdysseyFallbackReelService.start(this)
+                            return true
+                        }
+                        guard++
+                        continue
+                    }
+                    else -> break
+                }
+            }
             val next = nextPhase(mode, phase, segment, focusMin, breakMin, breakCount)
             if (next == null) {
                 sessionEnded()
@@ -417,10 +634,84 @@ class OdysseyFocusTimerService : Service() {
         return true
     }
 
+    /**
+     * Manual-break transition shared by on-time expiry, early resume, and
+     * dead-process catch-up: restores the frozen focus phase with exactly
+     * the time that was left when the break was taken (or the stopwatch
+     * with its pre-break elapsed). Returns 0 when no manual break is
+     * active, 1 when a focus phase was restored (caller refreshes the
+     * notification/handler from prefs), 2 when the session ended instead.
+     */
+    private fun applyManualBreakEnd(breakEndAt: Long): Int {
+        val p = prefs(this)
+        if (!p.getBoolean(KEY_MANUAL_BREAK, false)) return 0
+        val originalMode = p.getString(KEY_ORIGINAL_MODE, "timer") ?: "timer"
+        val segment = p.getInt(KEY_SEGMENT, 0)
+        val editor = p.edit()
+            .putBoolean(KEY_MANUAL_BREAK, false)
+            .putLong(KEY_RESUME_REMAINING_MS, 0L)
+            .putLong(KEY_STOPWATCH_ELAPSED_MS, 0L)
+        if (originalMode == "stopwatch") {
+            val elapsed = p.getLong(KEY_STOPWATCH_ELAPSED_MS, 0L)
+            editor.putString(KEY_MODE, "stopwatch")
+                .putString(KEY_ORIGINAL_MODE, "stopwatch")
+                .putString(KEY_PHASE, "focus")
+                .putInt(KEY_SEGMENT, 0)
+                .putLong(KEY_START_AT, maxOf(1L, breakEndAt - elapsed))
+                .putLong(KEY_END_AT, 0L)
+                .putLong(KEY_DURATION, 0L)
+                .putLong(KEY_PLANNED, 0L)
+                .commit()
+            return 1
+        }
+        val remaining = p.getLong(KEY_RESUME_REMAINING_MS, 0L)
+        if (remaining <= 0L) {
+            editor.commit()
+            sessionEnded()
+            return 2
+        }
+        editor.putString(KEY_MODE, "timer")
+            .putString(KEY_ORIGINAL_MODE, "timer")
+            .putString(KEY_PHASE, "focus")
+            .putInt(KEY_SEGMENT, segment)
+            .putLong(KEY_START_AT, breakEndAt)
+            .putLong(KEY_END_AT, breakEndAt + remaining)
+            .putLong(KEY_DURATION, remaining)
+            .putLong(KEY_PLANNED, remaining)
+            .commit()
+        return 1
+    }
+
+    /** Foregrounds the restored focus phase after a manual-break transition and re-arms its end. */
+    private fun foregroundRestoredFocus(): Boolean {
+        val p = prefs(this)
+        val mode = p.getString(KEY_MODE, "timer") ?: "timer"
+        val openEnded = mode == "stopwatch"
+        val startAt = p.getLong(KEY_START_AT, 0L)
+        val endAt = p.getLong(KEY_END_AT, 0L)
+        if (!goForeground(buildNotification(startAt, endAt, mode, openEnded, "focus"))) {
+            if (!openEnded) clear(this)
+            stopSelf()
+            return false
+        }
+        OdysseyFallbackReelService.start(this)
+        finishHandler.removeCallbacksAndMessages(null)
+        if (!openEnded) {
+            finishHandler.postDelayed({ onPhaseEnd() }, maxOf(0L, endAt - System.currentTimeMillis()))
+        }
+        return true
+    }
+
     /** One phase elapsed on schedule: advance natively, enforcement follows the new phase. */
     private fun onPhaseEnd() {
         val p = prefs(this)
         if (!p.getBoolean(KEY_RUNNING, false)) return
+        if (p.getBoolean(KEY_PAUSED, false)) return
+        if (p.getBoolean(KEY_MANUAL_BREAK, false)) {
+            val breakEnd = p.getLong(KEY_END_AT, 0L).takeIf { it > 0 } ?: System.currentTimeMillis()
+            if (applyManualBreakEnd(breakEnd) == 1) foregroundRestoredFocus()
+            return
+        }
         val mode = p.getString(KEY_MODE, "timer") ?: "timer"
         val phase = p.getString(KEY_PHASE, "focus") ?: "focus"
         val segment = p.getInt(KEY_SEGMENT, 0)
@@ -470,6 +761,7 @@ class OdysseyFocusTimerService : Service() {
         mode: String,
         openEnded: Boolean,
         phase: String = "focus",
+        paused: Boolean = false,
     ): Notification {
         ensureChannel(this)
         val open = Intent(this, MainActivity::class.java).apply {
@@ -491,6 +783,7 @@ class OdysseyFocusTimerService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val title = when {
+            paused -> "Focus paused"
             mode == "pomodoro" && phase == "break" -> "Pomodoro break running"
             mode == "pomodoro" -> "Pomodoro focus running"
             phase == "break" -> "Timer break running"
@@ -507,9 +800,9 @@ class OdysseyFocusTimerService : Service() {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(openPending)
             .addAction(0, "Stop", stopPending)
-            .setWhen(if (openEnded) startAt else endAt)
-            .setUsesChronometer(true)
-        if (!openEnded && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            .setWhen(if (paused) System.currentTimeMillis() else if (openEnded) startAt else endAt)
+            .setUsesChronometer(!paused)
+        if (!openEnded && !paused && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             builder.setChronometerCountDown(true)
         }
         return builder.build()
