@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-10 — Schedule form is now an overlay sheet with dial labels (P8F-17)
+>
+> Add schedule opens a Start-focus-style sheet over the page instead of expanding inline and pushing content down. Every mode labels the start dials "Select starting time"; Pomodoro also labels its dials "Focus length" / "Break length". Form extracted to `focus-schedule-form.tsx` (start-time defaults now compute when the sheet opens, not at page mount). Verify green. Not visually verified (no browser/emulator this round).
+>
 > ### 2026-12-10 — Dependency security updates (Dependabot: 48 alerts)
 >
 > odyssey audit 20→0: next + eslint-config-next 16.3.5→16.5.1, vitest + @vitest/coverage-v8 3.2.7→5.1.2, @types/node ^20→^22 (vitest 5 peer), transitive audit fix. `npm run verify` green on the new majors. .mcp-servers: rea-agents 6.5.0→7.1.0, shadcn 4.23.0→4.24.1, @magicuidesign/mcp removed (unused anywhere; its zod ^3.25 had no fix). Remaining 3 moderate minimatch inside rea-agents' bundled frida tree (ships in its tarball; overrides/direct pins do not move it — no consumer fix). rea ≥6.8 needs Node ^24.22.1+; this machine runs 24.12.0, so the rea handshake fails until Node updates (rea is not wired in the current config and never called).
@@ -1429,6 +1433,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Screen-time alerts (2026-12-10):** app-switch notification shows app today + total today from UsageStats (no Accessibility); piggybacks Reclaim toggle. Built. Silent + persistent in shade, clears on leave.
 - **Planned (2026-12-10, owner):** P8F-17 Block Schedule shipped + tap-to-start redesign (below), P8F-18 Block Notifications, P8F-19 anti-bypass (NOT APPROVED), P8F-20 limits+borrowing restore; POL-2 guided setup (Phase 6); XL12 widgets expanded (Phase 5). Focus music declined.
 - **Block Schedule tap-to-start (2026-12-10):** at schedule time a silent notification asks instead of auto-starting; form pre-selects Timer/Pomodoro/Stopwatch + settings; tap prompt or its Start session action to run that session. Focus page adopts externally started sessions on foreground return. Emulator-verified all three modes; Oppo shade check pending.
+- **Schedule form sheet (2026-12-10):** Add schedule opens an overlay sheet with "Select starting time" (+ Pomodoro "Focus length"/"Break length") dial labels; no inline expansion.
 - **Survival parity (2026-12-10):** battery-exemption + exact-alarm restart prompts (Focus strip + Profile); onTaskRemoved schedules alarm restart. Built; owner Oppo test.
 - **Friction hardening (2026-12-09):** transient windows don't reset delays.
 - **Friction reopen fix (2026-12-09):** HOME visibility fix.
