@@ -543,7 +543,8 @@ class OdysseyWallpaperBridge(
                 if (startAt <= 0L) return "{\"running\":false}"
                 val paused = prefs.getBoolean("focus_session_paused", false)
                 val pausedElapsedMs = prefs.getLong("focus_session_paused_elapsed_ms", 0L)
-                return "{\"running\":true,\"endAt\":0,\"durationMs\":0,\"startAt\":$startAt,\"mode\":\"stopwatch\",\"paused\":$paused,\"pausedRemainingMs\":0,\"pausedElapsedMs\":$pausedElapsedMs,\"manualBreak\":false,\"resumeRemainingMs\":0,\"stopwatchElapsedMs\":0}"
+                val manualBreaksTaken = prefs.getInt("focus_session_manual_breaks_taken", 0)
+                return "{\"running\":true,\"endAt\":0,\"durationMs\":0,\"startAt\":$startAt,\"mode\":\"stopwatch\",\"paused\":$paused,\"pausedRemainingMs\":0,\"pausedElapsedMs\":$pausedElapsedMs,\"manualBreak\":false,\"resumeRemainingMs\":0,\"stopwatchElapsedMs\":0,\"manualBreaksTaken\":$manualBreaksTaken}"
             }
             val endAt = prefs.getLong("focus_session_end_at", 0L)
             val durationMs = prefs.getLong("focus_session_duration_ms", 0L)
@@ -565,12 +566,13 @@ class OdysseyWallpaperBridge(
             val manualBreak = prefs.getBoolean("focus_session_manual_break", false)
             val resumeRemainingMs = prefs.getLong("focus_session_resume_remaining_ms", 0L)
             val stopwatchElapsedMs = prefs.getLong("focus_session_stopwatch_elapsed_ms", 0L)
+            val manualBreaksTaken = prefs.getInt("focus_session_manual_breaks_taken", 0)
             val displayMode = if (manualBreak) {
                 prefs.getString("focus_session_original_mode", mode) ?: mode
             } else {
                 mode
             }
-            "{\"running\":true,\"endAt\":$endAt,\"durationMs\":$durationMs,\"startAt\":$resolvedStart,\"mode\":\"$displayMode\",\"phase\":\"$phase\",\"segmentIndex\":$segment,\"plannedMs\":$plannedMs,\"bankedThrough\":$bankedThrough,\"bankedSegment\":$bankedSegment,\"focusMin\":$focusMin,\"breakMin\":$breakMin,\"breakCount\":$breakCount,\"paused\":$paused,\"pausedRemainingMs\":$pausedRemainingMs,\"pausedElapsedMs\":$pausedElapsedMs,\"manualBreak\":$manualBreak,\"resumeRemainingMs\":$resumeRemainingMs,\"stopwatchElapsedMs\":$stopwatchElapsedMs}"
+            "{\"running\":true,\"endAt\":$endAt,\"durationMs\":$durationMs,\"startAt\":$resolvedStart,\"mode\":\"$displayMode\",\"phase\":\"$phase\",\"segmentIndex\":$segment,\"plannedMs\":$plannedMs,\"bankedThrough\":$bankedThrough,\"bankedSegment\":$bankedSegment,\"focusMin\":$focusMin,\"breakMin\":$breakMin,\"breakCount\":$breakCount,\"paused\":$paused,\"pausedRemainingMs\":$pausedRemainingMs,\"pausedElapsedMs\":$pausedElapsedMs,\"manualBreak\":$manualBreak,\"resumeRemainingMs\":$resumeRemainingMs,\"stopwatchElapsedMs\":$stopwatchElapsedMs,\"manualBreaksTaken\":$manualBreaksTaken}"
         } catch (e: Exception) {
             Log.w("OdysseyBridge", "readFocusSession failed: ${e.message}")
             "{\"running\":false}"

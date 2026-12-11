@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-11 — Timer counts full length; breaks are manual only (P8F-2 fix)
+>
+> Bug: selecting 25 min with breaks started the countdown at 8:00. Cause: the old design auto-split Timer focus into `breakCount + 1` segments (25 with 2 breaks = 8+8+9) with automatic breaks between them. The owner model is one full-length countdown with manually taken breaks inside it, so segmentation is removed on both sides: web `plannedPhaseMs`/`nextPhaseAfterComplete` and native `plannedFor`/`nextPhase` (Timer focus = full `focusMin`, completion ends the session); `timerFocusSegments`/`timerSegments` deleted and the schedule starter's first-segment math fixed. Manual break count is now enforced: native persists breaks taken and refuses beyond the selected count; Take a break hides at the limit. Verify green + `assembleDebug`; APK refreshed in Downloads. Not device-tested.
+>
 > ### 2026-12-11 — Manual breaks + restriction-keeping Pause (P8F-2)
 >
 > Timer/Stopwatch sessions with breaks selected (default now 0) get a **Take a break** button during focus. Break freezes the focus clock at its left-off point, lifts restrictions for the break length (native-owned break phase, survives app closure), then restores the frozen remainder; the break screen shows the left-off point with Resume focus / Stop session. **Pause** now freezes the native clock too but keeps the session, so restrictions stay on (previously pause stopped the native session and restrictions lifted). Native: paused/manual-break prefs + transitions in `OdysseyFocusTimerService`, paused checks in Enforcement + schedule running check, bridge pause/manual-break/resume + extended session read. Verify green + `assembleDebug`; APK refreshed in Downloads. Not device-tested: take break, resume-early, stop during break, pause-keeps-restrictions are the owner phone checks.
@@ -1439,6 +1443,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Block Schedule tap-to-start (2026-12-10):** at schedule time a silent notification asks instead of auto-starting; form pre-selects Timer/Pomodoro/Stopwatch + settings; tap prompt or its Start session action to run that session. Focus page adopts externally started sessions on foreground return. Emulator-verified all three modes; Oppo shade check pending.
 - **Schedule form sheet (2026-12-10):** Add schedule opens an overlay sheet with "Select starting time" (+ Pomodoro "Focus length"/"Break length") dial labels; no inline expansion.
 - **Manual breaks + Pause (2026-12-11):** Take a break freezes focus at left-off point, lifts restrictions for break length, then resumes remainder; break screen shows left-off point + Resume/Stop. Pause freezes clock but keeps restrictions. Default breaks 0. Built + APK in Downloads; owner phone check pending.
+- **Timer full-length fix (2026-12-11):** 25 selected now counts 25:00 (auto-segment split removed web + native); manual break count enforced natively (button hides at the selected count).
 - **Survival parity (2026-12-10):** battery-exemption + exact-alarm restart prompts (Focus strip + Profile); onTaskRemoved schedules alarm restart. Built; owner Oppo test.
 - **Friction hardening (2026-12-09):** transient windows don't reset delays.
 - **Friction reopen fix (2026-12-09):** HOME visibility fix.

@@ -48,6 +48,8 @@ export interface NativeFocusSession {
   resumeRemainingMs: number;
   /** Stopwatch elapsed frozen when a manual break began a stopwatch session. */
   stopwatchElapsedMs: number;
+  /** Manual breaks already taken in this session (the selected break count is the limit). */
+  manualBreaksTaken: number;
 }
 
 export const NO_NATIVE_FOCUS_SESSION: NativeFocusSession = {
@@ -70,6 +72,7 @@ export const NO_NATIVE_FOCUS_SESSION: NativeFocusSession = {
   manualBreak: false,
   resumeRemainingMs: 0,
   stopwatchElapsedMs: 0,
+  manualBreaksTaken: 0,
 };
 
 /** Tolerates a missing bridge, an empty string and a malformed payload. */
@@ -100,6 +103,7 @@ export function parseNativeFocusSession(raw: string | undefined | null): NativeF
         manualBreak: value.manualBreak === true,
         resumeRemainingMs: Math.max(0, Number(value.resumeRemainingMs) || 0),
         stopwatchElapsedMs: Math.max(0, Number(value.stopwatchElapsedMs) || 0),
+        manualBreaksTaken: Math.floor(Math.max(0, Number(value.manualBreaksTaken) || 0)),
       };
     }
     const endAt = Number(value.endAt);
@@ -133,6 +137,7 @@ export function parseNativeFocusSession(raw: string | undefined | null): NativeF
       manualBreak: value.manualBreak === true,
       resumeRemainingMs: Math.max(0, numOr(value.resumeRemainingMs, 0)),
       stopwatchElapsedMs: Math.max(0, numOr(value.stopwatchElapsedMs, 0)),
+      manualBreaksTaken: Math.floor(Math.max(0, numOr(value.manualBreaksTaken, 0))),
     };
   } catch {
     return NO_NATIVE_FOCUS_SESSION;

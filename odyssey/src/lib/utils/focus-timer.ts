@@ -42,36 +42,23 @@ export function isValidFocusConfig(config: FocusConfig): boolean {
 
 export type FocusPhase = "focus" | "break";
 
-/**
- * Split `focusMin` into `breakCount + 1` positive focus segments (remainder
- * placed on the final segment). If `focusMin <= breakCount`, caps segments so
- * every focus block is at least 1 minute.
- */
-export function timerFocusSegments(focusMin: number, breakCount: number): number[] {
-  const safeMin = Math.max(1, Math.floor(focusMin));
-  const maxBreaks = Math.min(Math.max(0, Math.floor(breakCount)), safeMin - 1);
-  const count = maxBreaks + 1;
-  const base = Math.floor(safeMin / count);
-  const rem = safeMin % count;
-  return Array.from({ length: count }, (_, idx) => (idx === count - 1 ? base + rem : base));
-}
-
 /** Planned duration (ms) for the active focus or break phase. */
 export function plannedPhaseMs(config: FocusConfig, phase: FocusPhase, segmentIndex: number): number {
   // A break is timed even inside a stopwatch session (manual break), so the
   // break length wins over the stopwatch's open-ended focus phase.
   if (phase === "break") return Math.max(1, config.breakMin) * 60_000;
   if (config.mode === "stopwatch") return Number.MAX_SAFE_INTEGER;
-  if (config.mode === "pomodoro") return Math.max(1, config.focusMin) * 60_000;
-  const segments = timerFocusSegments(config.focusMin, config.breakCount);
-  const segMin = segments[Math.min(segmentIndex, segments.length - 1)] ?? config.focusMin;
-  return segMin * 60_000;
+  // Timer and Pomodoro both count down the full focus length. Breaks in a
+  // Timer session are taken manually inside it, never by splitting the
+  // countdown into segments.
+  return Math.max(1, config.focusMin) * 60_000;
 }
 
 /**
  * Next phase after a countdown phase completes, or null when the session is
  * finished. Pomodoro alternates focus <-> break until stopped by the user;
- * Timer runs breaks between segments and ends after the final focus segment.
+ * Timer is one full-length focus countdown (breaks are manual, taken inside
+ * it), so a completed focus phase ends the session.
  */
 export function nextPhaseAfterComplete(
   config: FocusConfig,
@@ -85,11 +72,8 @@ export function nextPhaseAfterComplete(
     }
     return { phase: "focus", segmentIndex: segmentIndex + 1 };
   }
-  const segments = timerFocusSegments(config.focusMin, config.breakCount);
-  if (phase === "focus") {
-    return segmentIndex < segments.length - 1 ? { phase: "break", segmentIndex } : null;
-  }
-  return { phase: "focus", segmentIndex: segmentIndex + 1 };
+  if (phase === "focus") return null;
+  return { phase: "focus", segmentIndex };
 }
 
 /** Focus minutes that count toward the daily total. Breaks never count. */

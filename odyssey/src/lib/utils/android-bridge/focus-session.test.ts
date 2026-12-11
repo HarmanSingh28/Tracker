@@ -43,6 +43,7 @@ describe("native focus session mirror (P8F-9)", () => {
       manualBreak: false,
       resumeRemainingMs: 0,
       stopwatchElapsedMs: 0,
+      manualBreaksTaken: 0,
     });
     expect(parseNativeFocusSession('{"running":true,"endAt":9000,"durationMs":3000,"startAt":6000,"mode":"timer"}')).toEqual({
       running: true,
@@ -64,6 +65,7 @@ describe("native focus session mirror (P8F-9)", () => {
       manualBreak: false,
       resumeRemainingMs: 0,
       stopwatchElapsedMs: 0,
+      manualBreaksTaken: 0,
     });
     // Scheduled payload (native owns cycling): break phase reads through.
     expect(parseNativeFocusSession(
@@ -88,6 +90,7 @@ describe("native focus session mirror (P8F-9)", () => {
       manualBreak: false,
       resumeRemainingMs: 0,
       stopwatchElapsedMs: 0,
+      manualBreaksTaken: 0,
     });
   });
 
@@ -112,6 +115,7 @@ describe("native focus session mirror (P8F-9)", () => {
       manualBreak: false,
       resumeRemainingMs: 0,
       stopwatchElapsedMs: 0,
+      manualBreaksTaken: 0,
     });
     expect(parseNativeFocusSession('{"running":true,"endAt":0,"durationMs":0,"mode":"stopwatch"}')).toEqual(
       NO_NATIVE_FOCUS_SESSION

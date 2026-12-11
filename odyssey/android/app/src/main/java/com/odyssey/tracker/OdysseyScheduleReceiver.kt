@@ -76,10 +76,7 @@ class OdysseyScheduleReceiver : BroadcastReceiver() {
                 )
             }
             else -> {
-                val segments = OdysseyFocusTimerService.timerSegments(
-                    schedule.focusMin, schedule.breakCount
-                )
-                val planned = segments.firstOrNull()?.toLong()?.times(60_000L) ?: 60_000L
+                val planned = schedule.focusMin.coerceAtLeast(1) * 60_000L
                 OdysseyFocusTimerService.start(
                     context, now + planned, planned, "timer", now,
                     phase = "focus", segmentIndex = 0,

@@ -211,6 +211,9 @@ export function FocusContent() {
     plannedOverrideRef.current = next;
     setPlannedOverrideState(next);
   };
+  const [breaksTaken, setBreaksTaken] = useState(() =>
+    restored ? sessionAtMount.manualBreaksTaken : 0
+  );
   const [sessionBankedMin, setSessionBankedMin] = useState(0);
   const sessionBaseTotalRef = useRef<number | null>(null);
   const [complete, setComplete] = useState<{ from: number; to: number; minutes: number } | null>(null);
@@ -336,6 +339,7 @@ export function FocusContent() {
             : null
         );
         updatePlannedOverride(plannedOverrideForNative(native));
+        setBreaksTaken(native.manualBreaksTaken);
         setSessionBankedMin(0);
         sessionBaseTotalRef.current = null;
         setComplete(null);
@@ -737,6 +741,7 @@ export function FocusContent() {
     setConfig(next);
     writeLastFocusConfig(next);
     setSetupOpen(false);
+    setBreaksTaken(0);
     setBankedMs(0);
     setPhase("focus");
     setSegmentIndex(0);
@@ -797,17 +802,26 @@ export function FocusContent() {
     startAt !== null &&
     phase === "focus" &&
     config.mode !== "pomodoro" &&
-    config.breakCount > 0;
+    config.breakCount > 0 &&
+    breaksTaken < config.breakCount;
   const isManualBreak = phase === "break" && breakInfo !== null;
 
   const takeBreak = () => {
     if (!canTakeBreak || startAt === null) return;
     const now = Date.now();
-    const elapsedInPhase = bankedMs + Math.max(0, now - startAt);
     const isStopwatch = config.mode === "stopwatch";
+    const fullPlannedMs = plannedPhaseMs(config, "focus", segmentIndex);
+    // After an earlier break, this stint runs on a shortened planned length;
+    // the deficit is focus time already spent before that break.
+    const deficitMs =
+      !isStopwatch && plannedOverride?.segmentIndex === segmentIndex
+        ? Math.max(0, fullPlannedMs - plannedOverride.plannedMs)
+        : 0;
+    const elapsedInPhase =
+      bankedMs + Math.max(0, now - startAt) + deficitMs;
     const resumeRemainingMs = isStopwatch
       ? 0
-      : Math.max(0, plannedPhaseMs(config, "focus", segmentIndex) - elapsedInPhase);
+      : Math.max(0, fullPlannedMs - elapsedInPhase);
     if (!isStopwatch && resumeRemainingMs <= 0) return;
     const breakMs = Math.max(1, config.breakMin) * 60_000;
     if (hasNativeFocusSession()) {
@@ -827,6 +841,7 @@ export function FocusContent() {
       if (!started) return;
       nativeRunning.current = true;
     }
+    setBreaksTaken(breaksTaken + 1);
     updateBreakInfo({
       segmentIndex,
       resumeRemainingMs,

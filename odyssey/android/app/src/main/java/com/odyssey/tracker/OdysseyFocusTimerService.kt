@@ -73,6 +73,7 @@ class OdysseyFocusTimerService : Service() {
         private const val KEY_RESUME_REMAINING_MS = "focus_session_resume_remaining_ms"
         private const val KEY_STOPWATCH_ELAPSED_MS = "focus_session_stopwatch_elapsed_ms"
         private const val KEY_ORIGINAL_MODE = "focus_session_original_mode"
+        private const val KEY_MANUAL_BREAKS_TAKEN = "focus_session_manual_breaks_taken"
 
         fun ensureChannel(context: Context) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -118,6 +119,7 @@ class OdysseyFocusTimerService : Service() {
                 .remove(KEY_RESUME_REMAINING_MS)
                 .remove(KEY_STOPWATCH_ELAPSED_MS)
                 .remove(KEY_ORIGINAL_MODE)
+                .remove(KEY_MANUAL_BREAKS_TAKEN)
                 .apply()
         }
 
@@ -204,6 +206,8 @@ class OdysseyFocusTimerService : Service() {
             if (p.getBoolean(KEY_PAUSED, false)) return false
             if (p.getBoolean(KEY_MANUAL_BREAK, false)) return false
             if (breakMs <= 0L) return false
+            val taken = p.getInt(KEY_MANUAL_BREAKS_TAKEN, 0)
+            if (breakCount > 0 && taken >= breakCount) return false
             val safeOriginal = if (originalMode == "stopwatch") "stopwatch" else "timer"
             if (safeOriginal == "timer" && resumeRemainingMs <= 0L) return false
             val now = System.currentTimeMillis()
@@ -222,6 +226,7 @@ class OdysseyFocusTimerService : Service() {
                 .putInt(KEY_BREAK_COUNT, breakCount)
                 .putLong(KEY_PLANNED, breakMs)
                 .putBoolean(KEY_MANUAL_BREAK, true)
+                .putInt(KEY_MANUAL_BREAKS_TAKEN, taken + 1)
                 .putLong(KEY_RESUME_REMAINING_MS, resumeRemainingMs)
                 .putLong(KEY_STOPWATCH_ELAPSED_MS, stopwatchElapsedMs)
                 .putBoolean(KEY_PAUSED, false)
@@ -265,16 +270,6 @@ class OdysseyFocusTimerService : Service() {
             }
         }
 
-        /** Timer-mode focus segment durations (minutes), mirroring the web split. */
-        internal fun timerSegments(focusMin: Int, breakCount: Int): List<Int> {
-            val safeMin = maxOf(1, focusMin)
-            val maxBreaks = minOf(maxOf(0, breakCount), safeMin - 1)
-            val count = maxBreaks + 1
-            val base = safeMin / count
-            val rem = safeMin % count
-            return List(count) { idx -> if (idx == count - 1) base + rem else base }
-        }
-
         /** Next (phase, segment) after a completed phase, or null when the session is done. */
         internal fun nextPhase(
             mode: String,
@@ -289,14 +284,9 @@ class OdysseyFocusTimerService : Service() {
             } else {
                 "focus" to (segment + 1)
             }
-            "timer" -> {
-                val segments = timerSegments(focusMin, breakCount)
-                if (phase == "focus") {
-                    if (segment < segments.lastIndex) "break" to segment else null
-                } else {
-                    "focus" to (segment + 1)
-                }
-            }
+            // Timer is one full-length countdown; breaks are manual (handled
+            // by the manual-break transition), never auto-inserted segments.
+            "timer" -> if (phase == "focus") null else "focus" to segment
             else -> null
         }
 
@@ -310,10 +300,7 @@ class OdysseyFocusTimerService : Service() {
         ): Long = when {
             mode == "pomodoro" && phase == "focus" -> maxOf(1, focusMin) * 60_000L
             mode == "pomodoro" -> maxOf(1, breakMin) * 60_000L
-            mode == "timer" && phase == "focus" -> {
-                val segments = timerSegments(focusMin, breakCount)
-                segments[segment.coerceIn(0, segments.lastIndex)] * 60_000L
-            }
+            mode == "timer" && phase == "focus" -> maxOf(1, focusMin) * 60_000L
             mode == "timer" -> maxOf(1, breakMin) * 60_000L
             else -> 0L
         }
@@ -376,6 +363,7 @@ class OdysseyFocusTimerService : Service() {
                 .putLong(KEY_RESUME_REMAINING_MS, 0L)
                 .putLong(KEY_STOPWATCH_ELAPSED_MS, 0L)
                 .putString(KEY_ORIGINAL_MODE, mode)
+                .putInt(KEY_MANUAL_BREAKS_TAKEN, 0)
                 .putLong(KEY_BANKED_THROUGH, resolvedBankedThrough)
                 .putInt(KEY_BANKED_SEGMENT, resolvedBankedSegment)
                 .commit()
