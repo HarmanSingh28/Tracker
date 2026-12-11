@@ -1450,6 +1450,6 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot).
 - **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **Planner Deep Focus nudge removed (2026-12-10, owner):** Focus Guard card gone from /planner; Deep Focus block category + icon-tap-to-focus remain.
-- **HEAD:** 1.5.34/50 published (666e370f) + local commits since, incl. P8F-17 tap-to-start; owner pushes.
+- **HEAD:** 1.5.35/51 built 2026-12-11 (version.json bumped + changelog, APK rebuilt and copied to Downloads + public/downloads; aapt confirms 51/1.5.35), not yet pushed; owner pushes.
 - **Servers:** local :3100 left running for emulator testing; port 3000 untouched. Emulator running (owner testing).
 - **Next feature:** owner phone/emulator testing first. Website blocking parked (D6).
