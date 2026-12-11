@@ -973,9 +973,6 @@ export function FocusContent() {
                 ? `Stopped at ${formatCountdown(breakInfo.stopwatchElapsedMs)}`
                 : `Focus left off with ${formatCountdown(breakInfo.resumeRemainingMs)} left in this block`}
             </p>
-            <p className="text-xs text-on-surface-variant mt-0.5">
-              On a break. Focus restrictions lift until it ends.
-            </p>
           </div>
           <div className="flex gap-2">
             <button
