@@ -207,10 +207,18 @@ class OdysseyFallbackReelService : Service() {
             service = this,
             handler = mainHandler,
             onCloseApp = { goHome() },
-            // Limits/borrow are not enforced in the focus-only tier; the
-            // controller keeps the modes for a later always-on limits feature.
             onUrgent = { },
-            onBorrow = { },
+            // P8F-20: tapping Borrow grants the remaining borrowable minutes
+            // for today and lets the user straight into the app (the raised
+            // effective limit is what the next tick checks).
+            onBorrow = { pkg ->
+                val app = EnforcementStore.load(this).apps[pkg]
+                if (app != null) {
+                    EnforcementStore.grantBorrow(this, pkg, app)
+                    blockOverlay.hideOverlay()
+                    delayPassedPkgF = pkg
+                }
+            },
             onDelayPassed = { pkg ->
                 delayPassedPkgF = pkg
             },
@@ -605,6 +613,27 @@ class OdysseyFallbackReelService : Service() {
                 if (enforcementFgPkg != pkg) {
                     enforcementFgPkg = pkg
                     delayPassedPkgF = null
+                }
+                // P8F-20 daily limit gate (outside focus only; 0 = no limit):
+                // at the effective limit, offer borrowing from tomorrow, or
+                // hard-lock once the borrow cap is used up. Checked before
+                // the wait card so crossing the limit mid-use also stops.
+                if (app.limitMinutes > 0) {
+                    val usedMs = EnforcementStore.todayUsedMs(this, pkg)
+                    EnforcementStore.recordBorrowUsed(this, pkg, app, usedMs)
+                    if (usedMs >= EnforcementStore.effectiveLimitMs(this, pkg, app)) {
+                        val borrowLeft = EnforcementStore.borrowRemainingMinutes(this, pkg, app)
+                        if (borrowLeft > 0) {
+                            blockOverlay.showBorrowOffer(pkg, label, borrowLeft)
+                        } else {
+                            blockOverlay.showHardLock(
+                                pkg,
+                                label,
+                                "Daily limit reached. It resets at midnight.",
+                            )
+                        }
+                        return
+                    }
                 }
                 if (delayPassedPkgF != pkg) {
                     blockOverlay.showDelay(pkg, label, app.allowSkipDelay)

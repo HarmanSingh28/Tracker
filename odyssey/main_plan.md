@@ -369,7 +369,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 24 lines, 3 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 24 lines, 2 open |
 
 ### phase-1
 
@@ -815,7 +815,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **P8F-17** -- Block Schedule (auto-start focus sessions). `SHIPPED` · spec: `plans/phase-8.md L138`
 - [ ] **P8F-18** -- Block Notifications during focus. `SHIPPED` · spec: `plans/phase-8.md L140`
 - [ ] **P8F-19** -- Anti-bypass protections. `NOT APPROVED` · spec: `plans/phase-8.md L142`
-- [ ] **P8F-20** -- Daily app limits + borrowing (restore). `NOT BUILT` · spec: `plans/phase-8.md L144`
+- [ ] **P8F-20** -- Daily app limits + borrowing (restore). `SHIPPED` · spec: `plans/phase-8.md L144`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->

@@ -98,7 +98,10 @@ object EnforcementStore {
                 val a = appsObj.optJSONObject(key) ?: continue
                 map[key] = AppEnforcement(
                     category = a.optString("category", "Useful"),
-                    limitMinutes = a.optInt("limit", 30).coerceIn(5, 300),
+                    // 0 means no daily limit (P8F-20 picker); otherwise 5..300.
+                    limitMinutes = a.optInt("limit", 30).let {
+                        if (it <= 0) 0 else it.coerceIn(5, 300)
+                    },
                     allowSkipDelay = a.optBoolean("allowSkipDelay", false),
                     productiveCheck = a.optBoolean("productiveCheck", false),
                     milestoneNudges = a.optBoolean("milestoneNudges", false),
@@ -298,6 +301,7 @@ object EnforcementStore {
 
     /** Base daily limit for today after deducting yesterday's borrowed minutes. */
     fun effectiveBaseMinutes(context: Context, pkg: String, app: AppEnforcement): Int {
+        if (app.limitMinutes <= 0) return 0
         val deducted = prefsOf(context).getInt(borrowKey(pkg, dateString(-1)), 0)
         return max(5, app.limitMinutes - deducted)
     }
@@ -388,8 +392,8 @@ object EnforcementStore {
 /**
  * Full-screen enforcement cards drawn by the focus watcher (no Accessibility
  * service involved): focus-session block and launch delay are the modes the
- * focus-only tier uses; limit/borrow/cooldown modes belong to the parked
- * always-on tier and are kept for when that returns. One card at a time.
+ * focus tier uses; limit/borrow modes run outside focus for Distracting
+ * apps with a daily limit (P8F-20). One card at a time.
  */
 class BlockOverlayController(
     private val service: Service,
@@ -624,6 +628,7 @@ class BlockOverlayController(
     }
 
     fun showBorrowOffer(packageName: String, label: String, capMinutes: Int) {
+        if (mode == Mode.BORROW_OFFER && pkg == packageName && rootView != null) return
         mode = Mode.BORROW_OFFER
         pkg = packageName
         countdownEndAt = 0L

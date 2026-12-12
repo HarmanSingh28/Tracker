@@ -50,6 +50,17 @@ const categoryColor = (category: Category) =>
 const chipLabel = (category: Category) =>
   category === "Useful" ? "Productive" : category;
 
+/** P8F-20: per-day limits offered for Distracting apps (0 = no limit). */
+const LIMIT_OPTIONS = [0, 10, 15, 30, 45, 60, 90, 120, 180, 240, 300];
+
+function limitLabel(min: number): string {
+  if (min <= 0) return "No daily limit";
+  if (min < 60) return `${min} min per day`;
+  const hours = Math.floor(min / 60);
+  const rem = min % 60;
+  return rem > 0 ? `${hours}h ${rem}m per day` : `${hours}h per day`;
+}
+
 /**
  * Every installed app, used or not, so an app can be categorized before its
  * first use. Tapping a row opens the same manage page (UsageDetail) as the
@@ -278,6 +289,7 @@ function UsageDetail({
   selectedDayIndex?: number | null;
 }) {
   const [showCategories, setShowCategories] = useState(false);
+  const [showLimits, setShowLimits] = useState(false);
   const isNeedFriction = setting.category === "Need Friction";
   const isDistracting = setting.category === "Distracting";
   const showNudgeToggles = isNeedFriction || isDistracting;
@@ -312,8 +324,37 @@ function UsageDetail({
         </div>
         {isDistracting && (
           <p className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 text-xs text-on-surface-variant">
-            Blocked during focus (unless allowed for that session); 10-second wait outside focus.
+            Blocked during focus (unless allowed for that session); 10-second wait outside focus. Daily limit applies outside focus.
           </p>
+        )}
+        {isDistracting && (
+          <div className="mt-2 space-y-2">
+            <div className="relative">
+              <button type="button" onClick={() => setShowLimits((open) => !open)} aria-expanded={showLimits} aria-label={`Daily limit for ${app.label}, currently ${limitLabel(setting.limit)}`} className="w-full flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3 cursor-pointer">
+                <span className="text-sm text-on-surface">{limitLabel(setting.limit)}</span>
+                <ChevronDown className={`w-4 h-4 text-on-surface-variant transition-transform ${showLimits ? "rotate-180" : ""}`} />
+              </button>
+              {showLimits && (
+                <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-2xl bg-surface-container-high p-1 shadow-xl" role="listbox" aria-label="Daily limits">
+                  {LIMIT_OPTIONS.map((min) => (
+                    <button
+                      key={min}
+                      type="button"
+                      role="option"
+                      aria-selected={setting.limit === min}
+                      onClick={() => { onSetting({ limit: min }); setShowLimits(false); }}
+                      className="w-full rounded-xl px-3 py-2.5 text-left text-sm text-on-surface hover:bg-surface-container-highest cursor-pointer"
+                    >
+                      {limitLabel(min)}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <p className="text-xs text-on-surface-variant">
+              At the limit you can borrow up to half of tomorrow&apos;s limit for today.
+            </p>
+          </div>
         )}
         {isNeedFriction && (
           <div className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 space-y-3">

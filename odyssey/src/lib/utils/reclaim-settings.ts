@@ -52,7 +52,11 @@ export function loadReclaimSettings(apps: InstalledApp[]): Record<string, Reclai
       if (RECLAIM_CATEGORIES.includes(entry.category as ReclaimCategory)) {
         defaults[id].category = entry.category as ReclaimCategory;
       }
-      if (typeof entry.limit === "number" && entry.limit >= 5 && entry.limit <= 300) {
+      // 0 is a stored choice too: it means no daily limit for this app.
+      if (
+        typeof entry.limit === "number" &&
+        (entry.limit === 0 || (entry.limit >= 5 && entry.limit <= 300))
+      ) {
         defaults[id].limit = entry.limit;
       }
       if (typeof entry.allowSkipDelay === "boolean") defaults[id].allowSkipDelay = entry.allowSkipDelay;
