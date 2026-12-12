@@ -42,3 +42,6 @@ UI_GUIDE.md
 verify/
 fleet/
 node_modules/
+
+# BrainPal decompile scratch (jadx output) - local analysis only, never commit
+brainpal_analysis/
