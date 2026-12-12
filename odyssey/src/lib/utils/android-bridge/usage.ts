@@ -112,6 +112,19 @@ export function openUsageAccessSettings(): void {
 }
 
 /**
+ * P8F-18: true when the user granted notification access. Without it the
+ * notification listener is never bound and blocking stays off.
+ */
+export function isNotificationAccessGranted(): boolean {
+  return callNative<boolean>("isNotificationAccessGranted") === true;
+}
+
+/** Open Android notification-access settings so the user can grant it. */
+export function openNotificationAccessSettings(): void {
+  callNative<void>("openNotificationAccessSettings");
+}
+
+/**
  * Survival parity (Regain): true when battery optimization already ignores
  * this app. A missing bridge counts as already ignored (never prompt).
  */

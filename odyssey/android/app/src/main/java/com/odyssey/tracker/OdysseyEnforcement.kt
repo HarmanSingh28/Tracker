@@ -62,6 +62,10 @@ object EnforcementStore {
         val present: Boolean,
         /** Reclaim master toggle from the web layer (default on). */
         val enabled: Boolean,
+        /** P8F-18: silence categorized app notifications during focus phases. */
+        val blockNotificationsEnabled: Boolean = false,
+        /** P8F-18: also silence Need Friction apps, not only Distracting ones. */
+        val blockNotificationsIncludeFriction: Boolean = false,
     )
 
     @Volatile
@@ -108,7 +112,14 @@ object EnforcementStore {
                     arr.optString(i).takeIf { it.isNotEmpty() }?.let { focusAllowed.add(it) }
                 }
             }
-            Settings(map, focusAllowed, true, obj.optBoolean("enabled", true))
+            Settings(
+                map,
+                focusAllowed,
+                true,
+                obj.optBoolean("enabled", true),
+                obj.optBoolean("blockNotificationsEnabled", false),
+                obj.optBoolean("blockNotificationsIncludeFriction", false),
+            )
         } catch (_: Exception) {
             Settings(emptyMap(), emptySet(), false, false)
         }

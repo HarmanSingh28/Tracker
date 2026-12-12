@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-12 — Block Notifications during focus (P8F-18)
+>
+> Owner-approved via swarm playbook run that FAILED to launch workers (fleet spawns `opencode` extensionless; only npm shims exist on this machine, so members produced empty checkpoints and the verifier never ran; integration verdict "complete" was an empty merge and was rejected by inspecting the worktrees). Coordinator took handover and implemented directly under the same briefs. Native: `OdysseyNotificationListenerService` cancels categorized notifications during focus phases only (Distracting, plus Need Friction when toggled), contents never read/logged/stored; Settings gains `blockNotificationsEnabled`/`blockNotificationsIncludeFriction`; bridge `isNotificationAccessGranted`/`openNotificationAccessSettings`. Web: storage keys + sync payload fields, Profile rows (Notification access + two switches). Verify green + `assembleDebug` (listener confirmed in APK manifest); APK refreshed in Downloads. Not device-tested: grant flow, silencing in focus, restore on break/end, revoked-access inertness are owner phone checks.
+>
 > ### 2026-12-11 — Timer counts full length; breaks are manual only (P8F-2 fix)
 >
 > Bug: selecting 25 min with breaks started the countdown at 8:00. Cause: the old design auto-split Timer focus into `breakCount + 1` segments (25 with 2 breaks = 8+8+9) with automatic breaks between them. The owner model is one full-length countdown with manually taken breaks inside it, so segmentation is removed on both sides: web `plannedPhaseMs`/`nextPhaseAfterComplete` and native `plannedFor`/`nextPhase` (Timer focus = full `focusMin`, completion ends the session); `timerFocusSegments`/`timerSegments` deleted and the schedule starter's first-segment math fixed. Manual break count is now enforced: native persists breaks taken and refuses beyond the selected count; Take a break hides at the limit. Verify green + `assembleDebug`; APK refreshed in Downloads. Not device-tested.
@@ -1450,6 +1454,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot).
 - **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **Planner Deep Focus nudge removed (2026-12-10, owner):** Focus Guard card gone from /planner; Deep Focus block category + icon-tap-to-focus remain.
-- **HEAD:** 1.5.35/51 built 2026-12-11 (version.json bumped + changelog, APK rebuilt and copied to Downloads + public/downloads; aapt confirms 51/1.5.35), not yet pushed; owner pushes.
+- **HEAD:** 1.5.35/51 published; P8F-18 Block Notifications committed locally on top (APK refreshed in Downloads, version bump deferred to next release); owner pushes.
+- **Fleet swarm blocker (2026-12-12):** fleet workers cannot spawn `opencode` on this machine (npm shims only, no .exe); verify pass also fails to launch. Coordinator handover is the working path until a real opencode.exe is on PATH.
 - **Servers:** local :3100 left running for emulator testing; port 3000 untouched. Emulator running (owner testing).
 - **Next feature:** owner phone/emulator testing first. Website blocking parked (D6).

@@ -1,6 +1,10 @@
 import { readString, writeString } from "@/lib/utils/logger";
 import type { InstalledApp } from "@/lib/utils/android-bridge";
-import { syncReclaimEnforcement } from "./android-bridge/enforcement";
+import {
+  syncReclaimEnforcement,
+  BLOCK_NOTIFICATIONS_ENABLED_KEY,
+  BLOCK_NOTIFICATIONS_INCLUDE_FRICTION_KEY,
+} from "./android-bridge/enforcement";
 
 export type ReclaimCategory = "Distracting" | "Need Friction" | "Useful";
 
@@ -64,5 +68,25 @@ export function loadReclaimSettings(apps: InstalledApp[]): Record<string, Reclai
 
 export function saveReclaimSettings(next: Record<string, ReclaimAppSetting>): void {
   writeString(RECLAIM_SETTINGS_KEY, JSON.stringify(next));
+  syncReclaimEnforcement();
+}
+
+/** P8F-18: silence categorized app notifications while a focus phase runs. */
+export function isBlockNotificationsEnabled(): boolean {
+  return readString(BLOCK_NOTIFICATIONS_ENABLED_KEY, "0") === "1";
+}
+
+export function setBlockNotificationsEnabled(value: boolean): void {
+  writeString(BLOCK_NOTIFICATIONS_ENABLED_KEY, value ? "1" : "0");
+  syncReclaimEnforcement();
+}
+
+/** P8F-18: also silence Need Friction apps, not only Distracting ones. */
+export function isBlockNotificationsIncludeFriction(): boolean {
+  return readString(BLOCK_NOTIFICATIONS_INCLUDE_FRICTION_KEY, "0") === "1";
+}
+
+export function setBlockNotificationsIncludeFriction(value: boolean): void {
+  writeString(BLOCK_NOTIFICATIONS_INCLUDE_FRICTION_KEY, value ? "1" : "0");
   syncReclaimEnforcement();
 }

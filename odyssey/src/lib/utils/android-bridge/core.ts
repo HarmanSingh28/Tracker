@@ -82,6 +82,10 @@ export interface OdysseyBridge {
   openUsageAccessSettings?: () => void;
   /** INT-1: returns true if Usage Access is granted for this app. */
   isUsageAccessGranted?: () => boolean;
+  /** P8F-18: returns true if notification access is granted for this app. */
+  isNotificationAccessGranted?: () => boolean;
+  /** P8F-18: opens Android notification-access settings. */
+  openNotificationAccessSettings?: () => void;
   /** P8F-8: returns true if overlay permission (SYSTEM_ALERT_WINDOW) is granted. */
   isOverlayPermissionGranted?: () => boolean;
   /** P8F-8: opens the overlay permission settings screen. */

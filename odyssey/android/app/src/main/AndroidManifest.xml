@@ -98,6 +98,19 @@
                 android:value="Blocks distracting apps while a Focus session is running" />
         </service>
 
+        <!-- P8F-18 Block Notifications: silences categorized app notifications
+             during focus phases. Bound by the system only after the user
+             grants notification access. Contents are never read or stored. -->
+        <service
+            android:name=".OdysseyNotificationListenerService"
+            android:label="Odyssey notification silencer"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <!-- Exact-alarm wake-up that restarts watcher/timer after task removal. -->
         <!-- Block Schedule (P8F-17): exact-alarm wake-up receiver. -->
         <receiver

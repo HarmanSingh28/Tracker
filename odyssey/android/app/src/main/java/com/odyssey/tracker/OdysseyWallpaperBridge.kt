@@ -728,6 +728,28 @@ class OdysseyWallpaperBridge(
         return mode == AppOpsManager.MODE_ALLOWED
     }
 
+    /** P8F-18: true when the user granted notification access to Odyssey. */
+    @JavascriptInterface
+    fun isNotificationAccessGranted(): Boolean {
+        val flat = android.provider.Settings.Secure.getString(
+            context.contentResolver,
+            "enabled_notification_listeners",
+        ) ?: return false
+        return flat.split(':').any { it.substringBefore('/') == context.packageName }
+    }
+
+    /** P8F-18: open Android notification-access settings so the user can grant it. */
+    @JavascriptInterface
+    fun openNotificationAccessSettings() {
+        try {
+            val intent = Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            Log.e("OdysseyBridge", "openNotificationAccessSettings failed: ${e.message}")
+        }
+    }
+
     /** Check whether the app has the overlay permission (SYSTEM_ALERT_WINDOW) for the floating bubble. */
     @JavascriptInterface
     fun isOverlayPermissionGranted(): Boolean {

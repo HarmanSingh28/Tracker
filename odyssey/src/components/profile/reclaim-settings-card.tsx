@@ -13,15 +13,23 @@
  */
 
 import { useEffect, useState } from "react";
-import { AlarmClock, BatteryMedium, Eye, Layers, Shield } from "lucide-react";
+import { AlarmClock, BatteryMedium, Bell, Eye, Layers, Shield } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { readString, writeString } from "@/lib/utils/logger";
 import {
+  isBlockNotificationsEnabled,
+  isBlockNotificationsIncludeFriction,
+  setBlockNotificationsEnabled,
+  setBlockNotificationsIncludeFriction,
+} from "@/lib/utils/reclaim-settings";
+import {
   canScheduleExactAlarms,
   isBatteryOptimizationIgnored,
+  isNotificationAccessGranted,
   isOverlayPermissionGranted,
   isUsageAccessGranted,
   openExactAlarmSettings,
+  openNotificationAccessSettings,
   openOverlayPermissionSettings,
   openUsageAccessSettings,
   requestIgnoreBatteryOptimizations,
@@ -70,6 +78,11 @@ export function ReclaimSettingsCard() {
   const [overlayGranted, setOverlayGranted] = useState(() => isOverlayPermissionGranted());
   const [batteryGranted, setBatteryGranted] = useState(() => isBatteryOptimizationIgnored());
   const [exactGranted, setExactGranted] = useState(() => canScheduleExactAlarms());
+  const [notifGranted, setNotifGranted] = useState(() => isNotificationAccessGranted());
+  const [blockNotif, setBlockNotif] = useState(() => isBlockNotificationsEnabled());
+  const [includeFriction, setIncludeFriction] = useState(() =>
+    isBlockNotificationsIncludeFriction()
+  );
 
   useEffect(() => {
     const refresh = () => {
@@ -77,6 +90,7 @@ export function ReclaimSettingsCard() {
       setOverlayGranted(isOverlayPermissionGranted());
       setBatteryGranted(isBatteryOptimizationIgnored());
       setExactGranted(canScheduleExactAlarms());
+      setNotifGranted(isNotificationAccessGranted());
     };
     const onVisibility = () => {
       if (document.visibilityState === "visible") refresh();
@@ -84,6 +98,17 @@ export function ReclaimSettingsCard() {
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
+
+  const toggleBlockNotif = (checked: boolean) => {
+    setBlockNotif(checked);
+    setBlockNotificationsEnabled(checked);
+    if (checked && !notifGranted) openNotificationAccessSettings();
+  };
+
+  const toggleIncludeFriction = (checked: boolean) => {
+    setIncludeFriction(checked);
+    setBlockNotificationsIncludeFriction(checked);
+  };
 
   const toggle = (checked: boolean) => {
     setEnabled(checked);
@@ -136,6 +161,33 @@ export function ReclaimSettingsCard() {
             granted={exactGranted}
             onOpen={() => openExactAlarmSettings()}
           />
+          <PermissionRow
+            icon={Bell}
+            label="Notification access"
+            granted={notifGranted}
+            onOpen={() => openNotificationAccessSettings()}
+          />
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-surface-container-high/60 px-3 py-2">
+            <span className="text-[11px] font-mono text-on-surface-variant">
+              Silence app notifications during focus
+            </span>
+            <Switch
+              checked={blockNotif}
+              onCheckedChange={toggleBlockNotif}
+              aria-label="Silence app notifications during focus"
+            />
+          </div>
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-surface-container-high/60 px-3 py-2">
+            <span className="text-[11px] font-mono text-on-surface-variant">
+              Also silence Need Friction apps
+            </span>
+            <Switch
+              checked={includeFriction}
+              onCheckedChange={toggleIncludeFriction}
+              disabled={!blockNotif}
+              aria-label="Also silence Need Friction apps"
+            />
+          </div>
         </div>
       )}
     </section>

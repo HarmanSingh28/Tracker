@@ -4,6 +4,11 @@ import { readString } from "../logger";
 const SETTINGS_KEY = "odyssey_reclaim_app_settings";
 const ENABLED_KEY = "odyssey_reclaim_enabled";
 
+/** P8F-18: Block Notifications choices (owned here, read by reclaim-settings). */
+export const BLOCK_NOTIFICATIONS_ENABLED_KEY = "odyssey_block_notifications_enabled";
+export const BLOCK_NOTIFICATIONS_INCLUDE_FRICTION_KEY =
+  "odyssey_block_notifications_include_friction";
+
 /**
  * D10: mirror the Reclaim choices (stored by the web layer) into native prefs
  * so the focus watcher can block Distracting apps and add launch friction to
@@ -24,5 +29,15 @@ export function syncReclaimEnforcement(): void {
     /* malformed stored settings sync as empty; enforcement stays inert */
   }
   const enabled = readString(ENABLED_KEY, "1") !== "0";
-  callNative<boolean>("syncReclaimEnforcement", JSON.stringify({ apps, focusAllowed: [], enabled }));
+  callNative<boolean>(
+    "syncReclaimEnforcement",
+    JSON.stringify({
+      apps,
+      focusAllowed: [],
+      enabled,
+      blockNotificationsEnabled: readString(BLOCK_NOTIFICATIONS_ENABLED_KEY, "0") === "1",
+      blockNotificationsIncludeFriction:
+        readString(BLOCK_NOTIFICATIONS_INCLUDE_FRICTION_KEY, "0") === "1",
+    })
+  );
 }

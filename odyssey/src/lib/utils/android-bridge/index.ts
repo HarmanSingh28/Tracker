@@ -94,6 +94,8 @@ export {
   opensByCategory,
   isUsageAccessGranted,
   openUsageAccessSettings,
+  isNotificationAccessGranted,
+  openNotificationAccessSettings,
   isBatteryOptimizationIgnored,
   requestIgnoreBatteryOptimizations,
   canScheduleExactAlarms,
