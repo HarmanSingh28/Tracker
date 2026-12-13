@@ -27,15 +27,12 @@ import {
   Gift,
   Flame,
   ChevronDown,
-  ChevronRight,
   ChevronUp,
   Sparkles,
-  Target,
   Zap,
   Clock,
   CircleDot,
 } from "lucide-react";
-import { GoalsContent } from "@/components/goals/goals-content";
 
 export function JourneyContent() {
   const router = useRouter();
@@ -43,7 +40,6 @@ export function JourneyContent() {
   const containerRef = useRef<HTMLDivElement>(null);
   const todayRef = useRef<HTMLDivElement>(null);
   const [isTodayInView, setIsTodayInView] = useState(true);
-  const [showGoals, setShowGoals] = useState(false);
   // Blocks arrive after the profile id resolves (the query is keyed to the
   // journey start), so this mounts empty and fills in. The screen renders its
   // shell from `user` immediately.
@@ -289,10 +285,6 @@ export function JourneyContent() {
     }
   };
 
-  if (showGoals) {
-    return <GoalsContent onBack={() => setShowGoals(false)} />;
-  }
-
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-6">
       {/* Odyssey Progress Summary Banner */}
@@ -357,24 +349,6 @@ export function JourneyContent() {
           </div>
         </div>
       </div>
-
-      {/* E8 Goals entry: opens the weekly/monthly/yearly goals page. */}
-      <button
-        type="button"
-        onClick={() => setShowGoals(true)}
-        className="w-full flex items-center gap-3 rounded-2xl bg-surface-container-low px-4 py-3 border border-outline/15 text-left shadow-sm cursor-pointer"
-      >
-        <span className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-          <Target className="w-4 h-4" />
-        </span>
-        <span className="flex-1 min-w-0">
-          <span className="block text-sm font-semibold text-on-surface">Goals</span>
-          <span className="block text-xs text-on-surface-variant">
-            Weekly, monthly and yearly goals
-          </span>
-        </span>
-        <ChevronRight className="w-4 h-4 text-on-surface-variant shrink-0" />
-      </button>
 
       {/* Gamified Winding Journey Road Canvas */}
       <div ref={containerRef} className="relative w-full flex flex-col items-center py-3">

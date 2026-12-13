@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { StatsContent } from "./stats-content";
 import { ReclaimContent } from "./reclaim-content";
+import { GoalsContent } from "@/components/goals/goals-content";
 
-type StatsTab = "analytics" | "reclaim";
-const TABS: StatsTab[] = ["analytics", "reclaim"];
+type StatsTab = "analytics" | "reclaim" | "goals";
+const TABS: StatsTab[] = ["analytics", "reclaim", "goals"];
 
 export function StatsTabs() {
   const [tab, setTab] = useState<StatsTab>("analytics");
@@ -66,7 +67,9 @@ export function StatsTabs() {
     const dx = point.clientX - start.x;
     const dy = point.clientY - start.y;
     if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return;
-    switchTab(dx < 0 ? "reclaim" : "analytics");
+    const idx = TABS.indexOf(tab);
+    const nextIdx = dx < 0 ? Math.min(TABS.length - 1, idx + 1) : Math.max(0, idx - 1);
+    switchTab(TABS[nextIdx]);
   };
 
   const panelClass = (id: StatsTab) => {
@@ -115,7 +118,7 @@ export function StatsTabs() {
                   tab === id ? "bg-surface-container-high text-primary" : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
-                {id === "analytics" ? "Analytics" : "Reclaim"}
+                {id === "analytics" ? "Analytics" : id === "reclaim" ? "Reclaim" : "Goals"}
               </button>
             ))}
           </div>
@@ -127,6 +130,9 @@ export function StatsTabs() {
         </div>
         <div className={panelClass("reclaim")} aria-hidden={tab !== "reclaim"}>
           <ReclaimContent selected={detailApp} phase={detailPhase} onSelect={openApp} />
+        </div>
+        <div className={panelClass("goals")} aria-hidden={tab !== "goals"}>
+          <GoalsContent />
         </div>
       </div>
     </div>

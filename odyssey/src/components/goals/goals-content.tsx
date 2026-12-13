@@ -1,15 +1,15 @@
 "use client";
 
 /**
- * E8 Goals: weekly, monthly, and yearly goal checklists, opened from the
- * Journey page. Each horizon tab stacks one card per period (this week
+ * E8 Goals: weekly, monthly, and yearly goal checklists, shown as the
+ * third Stats tab beside Analytics and Reclaim. Each horizon tab stacks one card per period (this week
  * first, then next week, and so on). Weekly goals tick by hand; monthly
  * and yearly goals complete by upward inheritance from connected goals.
  * Goals are completely separate from habits.
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { useUserStore } from "@/lib/stores/user-store";
 import type { Goal } from "@/lib/db";
 import { localDateStr } from "@/lib/utils/shared-clock";
@@ -51,7 +51,7 @@ const PERIOD_NOUN: Record<GoalHorizon, string> = {
 
 type FormState = { periodKey: string; goal?: Goal };
 
-export function GoalsContent({ onBack }: { onBack: () => void }) {
+export function GoalsContent() {
   const user = useUserStore((state) => state.user);
   const fetchUser = useUserStore((state) => state.fetchUser);
   const userId = user?.id ?? "";
@@ -152,17 +152,7 @@ export function GoalsContent({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-4">
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onBack}
-          aria-label="Back to Journey"
-          className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer shrink-0"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-        <h2 className="text-xl font-bold tracking-tight text-on-surface">Goals</h2>
-      </div>
+      <h2 className="text-xl font-bold tracking-tight text-on-surface">Goals</h2>
 
       <div
         role="tablist"
@@ -198,7 +188,7 @@ export function GoalsContent({ onBack }: { onBack: () => void }) {
               className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline/20 hover:border-primary/50 text-xs font-mono font-semibold text-on-surface hover:text-primary shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
             >
               <ChevronUp className="w-4 h-4" />
-              <span>Earlier {PERIOD_NOUN[horizon]} (+{preset.step})</span>
+              <span>Earlier {PERIOD_NOUN[horizon]}</span>
             </button>
           </div>
           {periodKeys.map((key) => (
@@ -229,7 +219,7 @@ export function GoalsContent({ onBack }: { onBack: () => void }) {
               className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline/20 hover:border-primary/50 text-xs font-mono font-semibold text-on-surface hover:text-primary shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
             >
               <ChevronDown className="w-4 h-4" />
-              <span>More {PERIOD_NOUN[horizon]} (+{preset.step})</span>
+              <span>More {PERIOD_NOUN[horizon]}</span>
             </button>
           </div>
         </>

@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-13 — Goals moved to Stats tab; plain expanders; card-corner Add (E8 refinement)
+>
+> Owner refinement: Goals left Journey and is now the third Stats tab beside Analytics and Reclaim (same swipe/panel treatment). Expander buttons read plain Earlier/More weeks/months/years with no (+N) counts, and Add goal moved from the card bottom to a + button at each period card's top-right. Journey entry/state fully reverted. Verify green. Not visually tested.
+>
 > ### 2026-12-13 — Goals period window loads like Journey days (E8 refinement)
 >
 > Goal period cards now load in a preset window (1 past, 12 future weeks/months, 5 years) with Earlier/More expanders at top and bottom, mirroring the Journey day list instead of showing every period with goals. Verify green. Not visually tested.
@@ -1471,7 +1475,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **Planner Deep Focus nudge removed (2026-12-10, owner):** Focus Guard card gone from /planner; Deep Focus block category + icon-tap-to-focus remain.
 - **HEAD:** 1.5.35/51 published; P8F-18 + P8F-20 (daily limits/borrowing) committed locally on top (test APK in Downloads only, version bump deferred); owner pushes.
-- **Goals page (2026-12-13, E8 redesign):** Journey → Goals with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Connect picker now tabbed (Monthly/Weekly) and period-filtered, straddling weeks appear in both periods. Periods load in a Journey-style preset window (1 past, 5 future periods on every horizon) with Earlier/More expanders. Owner phone check pending.
+- **Goals page (2026-12-13, E8 redesign):** Stats third tab (beside Analytics/Reclaim; moved from Journey same day) with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Connect picker tabbed (Monthly/Weekly) and period-filtered, straddling weeks in both periods. Periods load Journey-style (1 past, 5 future, plain Earlier/More expanders); Add sits at each card's top-right. Owner phone check pending.
 - **Plan moves (2026-12-13, owner):** P8F-19 + BP-1 moved Phase 8 to Phase 6 §8.3; XL16 widget tally moved Phase 8 to Phase 5 §7.4 beside XL12. INT-2 (multi-category tracking) DECLINED same day (owner: overcomplicates); the unrelated Phase 6 INT-2 (voice transitions) renumbered INT-3 to end the duplicate ID. Phase 8 now has no open items.
 - **Daily limits + borrowing (2026-12-12, P8F-20):** Manage App per-day limit picker restored for Distracting apps; outside focus at limit offers borrow (half of tomorrow), then hard-locks; borrowed minutes deducted tomorrow.
 - **Fleet swarm blocker (2026-12-12):** fleet workers cannot spawn `opencode` on this machine (npm shims only, no .exe); verify pass also fails to launch. Coordinator handover is the working path until a real opencode.exe is on PATH.

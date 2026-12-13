@@ -171,9 +171,19 @@ export function GoalPeriodCard({
             </span>
           )}
         </h3>
-        {countText && (
-          <span className="text-[11px] text-on-surface-variant shrink-0">{countText}</span>
-        )}
+        <span className="flex items-center gap-2 shrink-0">
+          {countText && (
+            <span className="text-[11px] text-on-surface-variant">{countText}</span>
+          )}
+          <button
+            type="button"
+            onClick={onAdd}
+            aria-label={`Add goal to ${label}`}
+            className="w-8 h-8 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center cursor-pointer shrink-0"
+          >
+            <Plus className="w-4 h-4" />
+          </button>
+        </span>
       </div>
 
       {goals.length === 0 ? (
@@ -196,13 +206,6 @@ export function GoalPeriodCard({
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={onAdd}
-        className="w-full flex items-center justify-center gap-1.5 rounded-xl bg-surface-container-lowest px-3 py-2.5 text-xs font-semibold text-primary cursor-pointer"
-      >
-        <Plus className="w-3.5 h-3.5" /> Add goal
-      </button>
     </section>
   );
 }
