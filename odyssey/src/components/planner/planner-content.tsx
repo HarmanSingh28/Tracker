@@ -1336,14 +1336,14 @@ export function PlannerContent() {
               <button
                 type="button"
                 onClick={() => setMarkDonePrompt(null)}
-                className="px-4 py-2.5 rounded-full bg-surface-container-high text-on-surface text-xs font-bold cursor-pointer active:scale-95 transition-transform"
+                className="px-4 py-2.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-bold cursor-pointer active:scale-95 transition-transform"
               >
                 Not now
               </button>
               <button
                 type="button"
                 onClick={handleMarkFocusDone}
-                className="px-5 py-2.5 rounded-full bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
+                className="px-5 py-2.5 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform"
               >
                 Mark done
               </button>
@@ -1356,7 +1356,7 @@ export function PlannerContent() {
       {saveToast && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 animate-in fade-in slide-in-from-top-4">
           <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-surface-container-low/95 border border-primary/50 text-on-surface shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
-            <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0 animate-pulse">
+            <div className="w-5 h-5 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 animate-pulse">
               <Sparkles className="w-3.5 h-3.5" />
             </div>
             <div className="text-xs font-mono">
@@ -1371,7 +1371,7 @@ export function PlannerContent() {
       {/* Past Hour Tap & Hold Hint Toast */}
       {hintToast && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 animate-in fade-in slide-in-from-bottom-2">
-          <div className="px-4 py-2 rounded-full bg-surface-container-highest/95 border border-outline/25 text-on-surface text-xs font-mono font-medium shadow-xl flex items-center gap-2">
+          <div className="px-4 py-2 rounded-lg bg-surface-container-highest/95 border border-outline/25 text-on-surface text-xs font-mono font-medium shadow-xl flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-primary" />
             <span>{hintToast}</span>
           </div>
@@ -1391,7 +1391,7 @@ export function PlannerContent() {
             <button
               type="button"
               onClick={handleUndoDelete}
-              className="rounded-full bg-error/15 px-3 py-1 text-[11px] font-mono font-bold text-error transition-colors hover:bg-error/25"
+              className="rounded-lg bg-error/15 px-3 py-1 text-[11px] font-mono font-bold text-error transition-colors hover:bg-error/25"
             >
               Undo
             </button>

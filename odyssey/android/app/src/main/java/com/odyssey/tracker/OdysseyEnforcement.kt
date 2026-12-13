@@ -474,7 +474,7 @@ class BlockOverlayController(
         return root
     }
 
-    private fun pillBackground(color: Int, radiusDp: Int): GradientDrawable =
+    private fun roundedBackground(color: Int, radiusDp: Int): GradientDrawable =
         GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = radiusDp * density()
@@ -497,10 +497,10 @@ class BlockOverlayController(
             setTypeface(typeface, android.graphics.Typeface.BOLD)
             if (primary) {
                 setTextColor(Color.WHITE)
-                background = pillBackground(0xFF6C00FF.toInt(), 24)
+                background = roundedBackground(0xFF6C00FF.toInt(), 8)
             } else {
                 setTextColor(0xFFB9A8E8.toInt())
-                background = pillBackground(Color.TRANSPARENT, 24)
+                background = roundedBackground(Color.TRANSPARENT, 8)
             }
             setPadding(dp(24), dp(10), dp(24), dp(10))
             setOnClickListener { action() }
@@ -532,7 +532,8 @@ class BlockOverlayController(
 
         val dot = View(service).apply {
             background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = dp(8).toFloat()
                 setColor(0xFF6C00FF.toInt())
             }
         }
@@ -667,7 +668,7 @@ class BlockOverlayController(
         ensureWindowManager()
         val card = LinearLayout(service).apply {
             orientation = LinearLayout.HORIZONTAL
-            background = pillBackground(0xFF241A3E.toInt(), 16)
+            background = roundedBackground(0xFF241A3E.toInt(), 8)
             setPadding(dp(18), dp(10), dp(18), dp(10))
             val tv = TextView(service).apply {
                 this.text = text

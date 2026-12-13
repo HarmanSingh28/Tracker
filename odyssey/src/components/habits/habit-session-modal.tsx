@@ -458,7 +458,7 @@ export function HabitSessionModal({
           }))}
           className="flex flex-col items-center -mb-1 touch-none select-none"
         >
-          <div className="w-12 h-1.5 rounded-full bg-outline/20 mb-3" />
+          <div className="w-12 h-1.5 rounded-lg bg-outline/20 mb-3" />
 
           <div className="w-full flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -494,7 +494,7 @@ export function HabitSessionModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
                 title="Close"
               >
                 <X className="w-5 h-5" />

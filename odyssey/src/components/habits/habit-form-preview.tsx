@@ -71,7 +71,7 @@ export function HabitFormPreview({
           <div className="flex items-center gap-1.5">
             <p className="text-sm font-bold text-on-surface truncate leading-tight">{displayName}</p>
             <span
-              className={`shrink-0 px-1.5 py-0.5 rounded-full text-[9px] font-mono font-bold border ${PRIORITY_STYLE[priority] ?? PRIORITY_STYLE.Focus}`}
+              className={`shrink-0 px-1.5 py-0.5 rounded-lg text-[9px] font-mono font-bold border ${PRIORITY_STYLE[priority] ?? PRIORITY_STYLE.Focus}`}
             >
               {priority}
             </span>

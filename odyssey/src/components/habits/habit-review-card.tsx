@@ -58,7 +58,7 @@ export function HabitReviewCard({
           onClick={onDismissAll}
           title="Keep all for now"
           aria-label="Dismiss review  -  keep all listed habits"
-          className="w-6 h-6 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors cursor-pointer"
+          className="w-6 h-6 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors cursor-pointer"
         >
           <X className="w-3.5 h-3.5" />
         </button>

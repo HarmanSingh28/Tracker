@@ -127,7 +127,7 @@ export function AppUpdateModal() {
           {!updateInfo.mandatory && (
             <button
               onClick={handleDismiss}
-              className="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"
+              className="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"
             >
               <X className="w-5 h-5" />
             </button>

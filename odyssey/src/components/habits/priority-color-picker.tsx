@@ -53,7 +53,7 @@ export function ColorPicker({
             key={c}
             type="button"
             onClick={() => onChange(value === c ? "" : c)}
-            className={`w-8 h-8 rounded-full border-2 transition-all ${value === c ? "border-on-surface scale-110" : "border-transparent"}`}
+            className={`w-8 h-8 rounded-lg border-2 transition-all ${value === c ? "border-on-surface scale-110" : "border-transparent"}`}
             style={{ backgroundColor: c }}
             title={c}
           />

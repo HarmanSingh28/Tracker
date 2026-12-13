@@ -83,6 +83,12 @@ Odyssey component → Astryx subpath (gated by `DS-2`) → hand-written.
 `browser` group is not connected here (2026-12-01); when it is absent, run
 `npm run verify` and say **"not visually verified"**.
 
+**Shape rule (owner 2026-12-13):** no semicircular/pill ends anywhere — buttons,
+chips, icon buttons, toggles, cards, native overlay controls all use straight
+sides with slightly curved corners (`rounded-lg`/`rounded-xl`, native 8dp).
+Only functional circles stay round (focus progress ring + ripples, tiny status
+dots, switch thumbs). Full text in `odyssey/AGENTS.md`.
+
 **Report** in this order: Changed / Verified / Unverified or assumed / Next.
 No "should work".
 

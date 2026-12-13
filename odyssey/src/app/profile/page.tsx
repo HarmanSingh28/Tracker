@@ -131,8 +131,8 @@ export default function ProfilePage() {
         {/* 1. Identity Hero Banner */}
         <section className="item-enter rounded-2xl bg-surface-container border border-outline/15 p-4 sm:p-5 shadow-lg relative overflow-hidden space-y-4">
           {/* Subtle ambient glow behind avatar */}
-          <div className="absolute -top-12 -left-12 w-44 h-44 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-12 -right-12 w-44 h-44 rounded-full bg-secondary/10 blur-3xl pointer-events-none" />
+          <div className="absolute -top-12 -left-12 w-44 h-44 rounded-lg bg-primary/10 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-12 -right-12 w-44 h-44 rounded-lg bg-secondary/10 blur-3xl pointer-events-none" />
 
           <div className="flex items-center gap-3.5 sm:gap-4 relative z-10">
             {/* Rank Badge Avatar */}
@@ -176,9 +176,9 @@ export default function ProfilePage() {
                 {daysComplied} / {nextRankTarget} days {nextRank && `(${progressPct}%)`}
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden p-0.5">
+            <div className="w-full h-2 rounded-lg bg-surface-container-highest overflow-hidden p-0.5">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-500 shadow-sm shadow-primary/30"
+                className="h-full rounded-lg bg-gradient-to-r from-primary to-secondary transition-all duration-500 shadow-sm shadow-primary/30"
                 style={{ width: `${progressPct}%` }}
               />
             </div>

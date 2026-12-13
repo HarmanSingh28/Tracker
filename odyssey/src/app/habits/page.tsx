@@ -1452,7 +1452,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
                 <button
                   type="button"
                   onClick={closeValueInput}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"
                 >
                   <span className="font-mono text-lg">×</span>
                 </button>

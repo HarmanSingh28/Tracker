@@ -289,8 +289,8 @@ export function JourneyContent() {
     <div className="flex-1 flex flex-col w-full max-w-xl mx-auto px-4 pb-20 pt-2 space-y-6">
       {/* Odyssey Progress Summary Banner */}
       <div className="item-enter relative overflow-hidden rounded-2xl bg-surface-container p-5 border border-outline/10 shadow-xl space-y-4">
-        <div className="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-        <div className="absolute -left-12 -bottom-12 w-40 h-40 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none" />
+        <div className="absolute -right-12 -top-12 w-40 h-40 rounded-lg bg-primary/10 blur-3xl pointer-events-none" />
+        <div className="absolute -left-12 -bottom-12 w-40 h-40 rounded-lg bg-secondary-container/20 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 space-y-3">
           <div className="flex items-center justify-between">
@@ -323,7 +323,7 @@ export function JourneyContent() {
                 </span>
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden border border-outline/10">
+            <div className="w-full h-2.5 rounded-lg bg-surface-container-high overflow-hidden border border-outline/10">
               {/* Solid `primary`, and a RECESSIVE track  -  both reversed from
                   what was here, because the old bar read backwards.
 
@@ -342,7 +342,7 @@ export function JourneyContent() {
                   what you have actually earned. `p-0.5` went too  -  it inset
                   the fill 2px and left a sliver of track between fill and edge. */}
               <div
-                className="h-full rounded-full bg-primary shadow-sm shadow-primary/30 transition-all duration-700"
+                className="h-full rounded-lg bg-primary shadow-sm shadow-primary/30 transition-all duration-700"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -427,13 +427,13 @@ export function JourneyContent() {
                 >
                   {/* Today's Radiant Pulsing Beacon */}
                   <div className="relative flex items-center justify-center">
-                    <div className="absolute w-16 h-16 rounded-full bg-primary/20 animate-ping" />
-                    <div className="absolute w-14 h-14 rounded-full bg-primary/30 blur-md" />
+                    <div className="absolute w-16 h-16 rounded-lg bg-primary/20 animate-ping" />
+                    <div className="absolute w-14 h-14 rounded-lg bg-primary/30 blur-md" />
                     <button
                       data-journey-node={node.day}
                       type="button"
                       onClick={() => handleOpenDaySchedule(node.day)}
-                      className="relative w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-primary-container text-on-primary flex items-center justify-center shadow-lg shadow-primary/40 hover:scale-110 active:scale-95 transition-all cursor-pointer group"
+                      className="relative w-12 h-12 rounded-lg bg-gradient-to-tr from-primary to-primary-container text-on-primary flex items-center justify-center shadow-lg shadow-primary/40 hover:scale-110 active:scale-95 transition-all cursor-pointer group"
                       title={`Open Today's Schedule (Day ${node.day})`}
                     >
                       <Bolt className="w-6 h-6 fill-current group-hover:scale-110 transition-transform" />
@@ -459,7 +459,7 @@ export function JourneyContent() {
                     type="button"
                     data-journey-node={node.day}
                     onClick={() => handleOpenDaySchedule(node.day)}
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer group hover:ring-2 ${
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer group hover:ring-2 ${
                       dayStat.status === "fully_completed"
                         ? "font-black border-2 shadow-emerald-500/30 hover:ring-primary/40"
                         : dayStat.status === "planned_unreviewed"
@@ -525,7 +525,7 @@ export function JourneyContent() {
                   type="button"
                   data-journey-node={node.day}
                   onClick={() => handleOpenDaySchedule(node.day)}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center border-2 hover:scale-110 active:scale-95 transition-all cursor-pointer group hover:ring-2 hover:ring-primary/40 ${
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center border-2 hover:scale-110 active:scale-95 transition-all cursor-pointer group hover:ring-2 hover:ring-primary/40 ${
                     node.isMilestone
                       ? "bg-secondary text-on-secondary border-secondary-container shadow-md hover:bg-secondary/90"
                       : "bg-surface-container-high border-outline/30 text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface"
@@ -580,7 +580,7 @@ export function JourneyContent() {
           title="Scroll to Today"
         >
           <div className="relative flex items-center justify-center">
-            <span className="w-2.5 h-2.5 rounded-full bg-primary/40 animate-ping absolute" />
+            <span className="w-2.5 h-2.5 rounded-lg bg-primary/40 animate-ping absolute" />
             <Zap className="w-4 h-4 fill-primary shrink-0" />
           </div>
           <span className="tracking-wide">Go to Today</span>

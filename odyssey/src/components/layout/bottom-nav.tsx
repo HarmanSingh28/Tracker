@@ -42,7 +42,7 @@ export function BottomNav() {
                   }`}
                 />
                 {isActive && (
-                  <span className="absolute -inset-1 rounded-full bg-primary/20 blur-xs -z-10 animate-in fade-in zoom-in duration-300" />
+                  <span className="absolute -inset-1 rounded-lg bg-primary/20 blur-xs -z-10 animate-in fade-in zoom-in duration-300" />
                 )}
               </div>
               <span

@@ -1693,7 +1693,7 @@ export function DayScheduleContent() {
 
           {/* Daily Allocation bar  -  24 one-hour slices, left to right = 00:00 →
               23:00, so the strip reads as the day instead of five buckets with
-              the order thrown away. `rounded-full overflow-hidden` is what makes
+              the order thrown away. `rounded-lg overflow-hidden` is what makes
               the bar a capsule and, because slice 0 starts at 0% and slice 23
               ends at 100%, what makes both rounded ends fully covered rather
               than notched. Slices are absolutely positioned (not flex children)
@@ -1702,7 +1702,7 @@ export function DayScheduleContent() {
               the legend directly below says the same thing in words. */}
           <div
             aria-hidden="true"
-            className="relative h-2.5 w-full bg-surface-container-highest rounded-full overflow-hidden"
+            className="relative h-2.5 w-full bg-surface-container-highest rounded-lg overflow-hidden"
           >
             {allocationSlices.map((slice) => {
               if (!slice.filled) return null;
@@ -1750,7 +1750,7 @@ export function DayScheduleContent() {
           // in place instead of the page growing from a short spinner block.
           <DayScheduleRailSkeleton />
         ) : (
-          <div className="relative flex flex-col space-y-1 pl-2 sm:pl-3 before:content-[''] before:absolute before:left-[35px] sm:before:left-[39px] before:top-4 before:bottom-4 before:w-[2px] before:bg-surface-container-low before:rounded-full">
+          <div className="relative flex flex-col space-y-1 pl-2 sm:pl-3 before:content-[''] before:absolute before:left-[35px] sm:before:left-[39px] before:top-4 before:bottom-4 before:w-[2px] before:bg-surface-container-low before:rounded-lg">
             {/* Drag spotlight: while a border-drag runs, the rest of the day
                 steps back (dim + slight blur) and only the dragged card stays
                 lit (raised z-50). Purely visual  -  pointer-events-none so it can

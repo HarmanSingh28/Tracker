@@ -178,7 +178,7 @@ export const HabitListCard = memo(function HabitListCard({
               <div className="mt-1.5 w-1/2 max-w-[180px]">
                 {/* Water-fill progress bar */}
                 <div
-                  className="relative w-full h-3 rounded-full bg-surface-container-high overflow-hidden cursor-pointer select-none"
+                  className="relative w-full h-3 rounded-lg bg-surface-container-high overflow-hidden cursor-pointer select-none"
                   onMouseDown={(e) => {
                     e.stopPropagation();
                     if (isFutureSelectedDate) return;
@@ -215,7 +215,7 @@ export const HabitListCard = memo(function HabitListCard({
                   }}
                 >
                   <div
-                    className="absolute inset-y-0 left-0 rounded-full transition-all duration-150 ease-out"
+                    className="absolute inset-y-0 left-0 rounded-lg transition-all duration-150 ease-out"
                     style={{
                       width: `${Math.min(100, Math.max(0, (typeof log?.value === "number" ? log.value : 0) / (habit.targetValue ?? 1) * 100))}%`,
                       backgroundColor: habitColor,
@@ -305,7 +305,7 @@ export const HabitListCard = memo(function HabitListCard({
                   ? "Rest Day (tap to register)"
                   : "Tap to complete"
               }
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
+              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-200 ${
                 isFutureSelectedDate ? "opacity-40 cursor-not-allowed" : "cursor-pointer"
               } ${
                 isCompleted

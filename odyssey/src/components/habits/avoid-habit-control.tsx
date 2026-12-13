@@ -30,7 +30,7 @@ export function AvoidHabitControl({
 }: AvoidHabitControlProps) {
   const stop = (e: React.SyntheticEvent) => e.stopPropagation();
   const base =
-    "w-7 h-7 rounded-full flex items-center justify-center border-2 transition-all duration-200";
+    "w-7 h-7 rounded-lg flex items-center justify-center border-2 transition-all duration-200";
   const state = disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:scale-105";
 
   return (

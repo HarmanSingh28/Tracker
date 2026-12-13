@@ -163,7 +163,7 @@ export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
           }))}
           className="shrink-0 touch-none select-none space-y-2"
         >
-          <div className="mx-auto h-1.5 w-12 rounded-full bg-on-surface-variant/30" aria-hidden="true" />
+          <div className="mx-auto h-1.5 w-12 rounded-lg bg-on-surface-variant/30" aria-hidden="true" />
           <div className="flex items-start justify-between gap-3 pt-1">
             <div className="min-w-0">
               <span className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider block">
@@ -177,7 +177,7 @@ export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
               type="button"
               onClick={onClose}
               aria-label="Close weekly review"
-              className="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>

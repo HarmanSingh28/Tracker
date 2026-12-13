@@ -86,7 +86,7 @@ export function LoadingIndicator({
         {DOT_CLASS.map((cls, i) => (
           <span
             key={cls}
-            className={`absolute rounded-full ${cls} odyssey-load-dot`}
+            className={`absolute rounded-lg ${cls} odyssey-load-dot`}
             style={{
               width: dot,
               height: dot,

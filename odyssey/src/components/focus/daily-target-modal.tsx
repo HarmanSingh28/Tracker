@@ -36,12 +36,12 @@ function FocusGoalDialog({ value, onSave, onClose }: FocusGoalProps) {
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-surface-container-lowest/80 p-4 animate-in fade-in duration-200">
       <div role="dialog" aria-modal="true" aria-label="Daily focus goal" className="relative w-full max-w-sm rounded-2xl bg-surface-container-lowest border border-outline/10 p-6 shadow-2xl flex flex-col items-center">
-        <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant cursor-pointer">
+        <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant cursor-pointer">
           <X className="w-4 h-4" />
         </button>
-        <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-3">
-          <div className="w-6 h-6 rounded-full border-2 border-primary flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-primary" />
+        <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+          <div className="w-6 h-6 rounded-lg border-2 border-primary flex items-center justify-center">
+            <div className="w-2 h-2 rounded-lg bg-primary" />
           </div>
         </div>
         <h2 className="text-lg font-bold text-on-surface text-center mb-3">Daily focus goal</h2>
@@ -52,7 +52,7 @@ function FocusGoalDialog({ value, onSave, onClose }: FocusGoalProps) {
           type="button"
           disabled={!picked}
           onClick={() => onSave(draft)}
-          className="mt-5 w-full h-11 rounded-full bg-primary text-on-primary font-bold text-sm disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+          className="mt-5 w-full h-11 rounded-lg bg-primary text-on-primary font-bold text-sm disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
         >
           Select
         </button>

@@ -120,7 +120,7 @@ export function CompletionFractionHeader({
         {[0, 1].map((i) => (
           <span
             key={i}
-            className={`h-1 w-1 rounded-full transition-colors ${
+            className={`h-1 w-1 rounded-lg transition-colors ${
               i === index ? "bg-primary" : "bg-on-surface-variant/30"
             }`}
           />

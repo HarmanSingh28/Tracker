@@ -44,7 +44,7 @@ export function FocusCompleteModal({
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-surface-container-lowest/80 p-4 animate-in fade-in duration-200">
       <div role="dialog" aria-modal="true" aria-label="Focus session complete" className="relative w-full max-w-sm rounded-[28px] bg-surface-container-lowest border border-outline/10 p-6 shadow-2xl flex flex-col items-center">
-        <button type="button" onClick={onClose} aria-label="Close" className="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant cursor-pointer">
+        <button type="button" onClick={onClose} aria-label="Close" className="absolute top-5 right-5 w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant cursor-pointer">
           <X className="w-4 h-4" />
         </button>
         <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-3">

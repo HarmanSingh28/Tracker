@@ -159,12 +159,12 @@ export function EveningReminderModal() {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-300">
       <div className="relative w-full max-w-md bg-surface-container-high border border-amber-400/30 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 text-left overflow-hidden">
         {/* Ambient Background Glow */}
-        <div className="absolute -top-12 -right-12 w-36 h-36 bg-amber-500/15 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-primary/15 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -top-12 -right-12 w-36 h-36 bg-amber-500/15 rounded-lg blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-primary/15 rounded-lg blur-2xl pointer-events-none" />
 
         {/* Header Badge & Close Button */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 font-mono text-xs font-bold">
+          <div className="flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-400/10 border border-amber-400/30 text-amber-400 font-mono text-xs font-bold">
             <Moon className="w-3.5 h-3.5" />
             <span>20:00 Evening Plan</span>
           </div>
@@ -201,9 +201,9 @@ export function EveningReminderModal() {
             <span className="text-on-surface-variant font-medium">Tomorrow&apos;s Schedule</span>
             <span className="text-amber-400 font-bold">{plannedHours} / 24 hrs</span>
           </div>
-          <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+          <div className="w-full h-2 rounded-lg bg-surface-container-highest overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-400 to-primary transition-all duration-500"
+              className="h-full rounded-lg bg-gradient-to-r from-amber-400 to-primary transition-all duration-500"
               style={{ width: `${Math.round((plannedHours / 24) * 100)}%` }}
             />
           </div>

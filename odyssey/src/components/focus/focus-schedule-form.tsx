@@ -93,7 +93,7 @@ export function FocusScheduleForm({
         aria-label="Add schedule"
         className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 modal-sheet-in"
       >
-        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-full mx-auto mb-4" />
+        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-lg mx-auto mb-4" />
         <div className="flex items-start justify-between mb-4">
           <div>
             <h2 className="text-lg font-bold tracking-tight text-on-surface">Add schedule</h2>
@@ -105,7 +105,7 @@ export function FocusScheduleForm({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -196,7 +196,7 @@ export function FocusScheduleForm({
                       aria-label="Decrease breaks"
                       disabled={timerBreakCount <= 0}
                       onClick={() => setTimerBreakCount(Math.max(0, timerBreakCount - 1))}
-                      className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
                     >
                       −
                     </button>
@@ -206,7 +206,7 @@ export function FocusScheduleForm({
                       aria-label="Increase breaks"
                       disabled={timerBreakCount >= 8}
                       onClick={() => setTimerBreakCount(Math.min(8, timerBreakCount + 1))}
-                      className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
                     >
                       +
                     </button>
@@ -245,14 +245,14 @@ export function FocusScheduleForm({
               type="button"
               onClick={save}
               disabled={days.length === 0}
-              className="flex-1 h-11 rounded-full bg-primary text-on-primary text-sm font-bold cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+              className="flex-1 h-11 rounded-lg bg-primary text-on-primary text-sm font-bold cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
             >
               Save schedule
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="px-5 h-11 rounded-full bg-surface-container-low text-sm font-bold text-on-surface cursor-pointer"
+              className="px-5 h-11 rounded-lg bg-surface-container-low text-sm font-bold text-on-surface cursor-pointer"
             >
               Cancel
             </button>

@@ -119,7 +119,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
       >
         {/* Top Drag Handle & Title */}
         <div className="flex flex-col items-center">
-          <div className="w-12 h-1.5 rounded-full bg-outline/20 mb-3" />
+          <div className="w-12 h-1.5 rounded-lg bg-outline/20 mb-3" />
           <div className="w-full flex items-center justify-between">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-on-surface">Profile & Settings</h2>
@@ -127,7 +127,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
             </div>
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"
+              className="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -138,11 +138,11 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
         <div className="relative overflow-hidden rounded-2xl bg-surface-container-low p-4 border border-outline/10">
           <div className="flex items-center gap-3.5">
             <div className="relative">
-              <div className="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-primary via-primary-container to-secondary shadow-lg shadow-primary/20">
+              <div className="w-16 h-16 rounded-lg p-0.5 bg-gradient-to-tr from-primary via-primary-container to-secondary shadow-lg shadow-primary/20">
                 <img
                   src="/logo.png"
                   alt="Avatar"
-                  className="w-full h-full object-cover rounded-full bg-surface-container-lowest"
+                  className="w-full h-full object-cover rounded-lg bg-surface-container-lowest"
                 />
               </div>
               <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-surface-container-lowest text-primary border border-primary/30 shadow">
@@ -171,9 +171,9 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
                 {daysComplied} / {nextRankTarget} days {nextRank && `(${progressPct}%)`}
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+            <div className="w-full h-2 rounded-lg bg-surface-container-high overflow-hidden">
               <div
-                className="h-full bg-primary rounded-full transition-all duration-500 shadow-sm shadow-primary/30"
+                className="h-full bg-primary rounded-lg transition-all duration-500 shadow-sm shadow-primary/30"
                 style={{ width: `${progressPct}%` }}
               />
             </div>

@@ -20,7 +20,7 @@
  *    widths that already summed to 100%, so flexbox silently shrank all 24 to
  *    make room , 23 gaps ate roughly 15% of every slice.
  * 2. The FIRST and LAST slice reach both rounded ends. The track is
- *    `rounded-full overflow-hidden`, so slice 0 (0 → 4.167%) fills the left
+ *    `rounded-lg overflow-hidden`, so slice 0 (0 → 4.167%) fills the left
  *    semicircular cap and slice 23 (95.833% → 100%) fills the right one.
  *    Nothing notches the caps.
  */

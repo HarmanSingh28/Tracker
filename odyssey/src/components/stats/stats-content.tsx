@@ -448,7 +448,7 @@ export function StatsContent() {
 
       {/* Hero Rank Card - Akiflow Obsidian Glassmorphism */}
       <div className="item-enter relative overflow-hidden rounded-2xl bg-surface-container-low/95 p-4 sm:p-5 border border-outline/[0.08] shadow-lg space-y-3.5">
-        <div className="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
+        <div className="absolute -right-10 -top-10 w-36 h-36 rounded-lg bg-primary/10 blur-2xl pointer-events-none" />
         <div className="flex items-start justify-between gap-3 relative z-10">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-12 h-12 rounded-2xl bg-surface-container-high text-primary flex items-center justify-center text-2xl shadow-inner border border-primary/25 shrink-0">
@@ -479,9 +479,9 @@ export function StatsContent() {
               {divisionProgress.current} / {divisionProgress.target} days
             </span>
           </div>
-          <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+          <div className="w-full h-2 rounded-lg bg-surface-container-highest overflow-hidden">
             <div
-              className="h-full bg-primary rounded-full transition-all duration-700 shadow-sm shadow-primary/40"
+              className="h-full bg-primary rounded-lg transition-all duration-700 shadow-sm shadow-primary/40"
               style={{ width: `${divisionProgress.pct}%` }}
             />
           </div>
@@ -653,7 +653,7 @@ export function StatsContent() {
                 type="button"
                 onClick={() => setPopupDate(null)}
                 aria-label="Close Overview"
-                className="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -775,9 +775,9 @@ export function StatsContent() {
                     : "0%"}
                 </span>
               </div>
-              <div className="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div className="w-full h-1.5 rounded-lg bg-surface-container-highest overflow-hidden">
                 <div
-                  className="h-full bg-journey-completed rounded-full transition-all duration-500 shadow-[0_0_8px_var(--journey-completed)]/50"
+                  className="h-full bg-journey-completed rounded-lg transition-all duration-500 shadow-[0_0_8px_var(--journey-completed)]/50"
                   style={{
                     width: `${
                       popupDayStats.plannedHours > 0

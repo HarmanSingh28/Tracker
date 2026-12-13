@@ -140,7 +140,7 @@ function TickCard({ habit }: { habit?: BasicsHabit }) {
     >
       <div className="px-3 pb-3">
         <div className="flex items-center gap-2.5 h-11 px-2.5 rounded-lg bg-surface-container border border-outline/[0.06]">
-          <span className="w-7 h-7 rounded-full bg-surface-container-high border border-outline/10 shrink-0 flex items-center justify-center">
+          <span className="w-7 h-7 rounded-lg bg-surface-container-high border border-outline/10 shrink-0 flex items-center justify-center">
             {habit ? (
               <HabitIcon
                 icon={habit.icon}
@@ -163,7 +163,7 @@ function TickCard({ habit }: { habit?: BasicsHabit }) {
               delay: reduced ? 0 : 0.75,
               ease: "backOut",
             }}
-            className="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"
+            className="w-6 h-6 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0"
           >
             <Check className="w-3.5 h-3.5" strokeWidth={3} />
           </motion.span>

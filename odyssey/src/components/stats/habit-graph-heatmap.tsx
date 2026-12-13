@@ -141,10 +141,10 @@ export function HabitGraphHeatmap({
   const atNewest = windowStart === windowMaxStart;
   const pager = windowMaxStart > 0;
   const headerLeft = pager ? (
-    <button type="button" onClick={() => pageWindow(-1)} disabled={atOldest} aria-label="Earlier weeks" className={`w-6 h-6 rounded-full flex items-center justify-center ${atOldest ? "text-on-surface-variant/25" : "text-on-surface-variant hover:bg-surface-container-highest cursor-pointer"}`}><ChevronLeft className="w-4 h-4" /></button>
+    <button type="button" onClick={() => pageWindow(-1)} disabled={atOldest} aria-label="Earlier weeks" className={`w-6 h-6 rounded-lg flex items-center justify-center ${atOldest ? "text-on-surface-variant/25" : "text-on-surface-variant hover:bg-surface-container-highest cursor-pointer"}`}><ChevronLeft className="w-4 h-4" /></button>
   ) : null;
   const headerRight = pager ? (
-    <button type="button" onClick={() => pageWindow(1)} disabled={atNewest} aria-label="Later weeks" className={`w-6 h-6 rounded-full flex items-center justify-center ${atNewest ? "text-on-surface-variant/25" : "text-on-surface-variant hover:bg-surface-container-highest cursor-pointer"}`}><ChevronRight className="w-4 h-4" /></button>
+    <button type="button" onClick={() => pageWindow(1)} disabled={atNewest} aria-label="Later weeks" className={`w-6 h-6 rounded-lg flex items-center justify-center ${atNewest ? "text-on-surface-variant/25" : "text-on-surface-variant hover:bg-surface-container-highest cursor-pointer"}`}><ChevronRight className="w-4 h-4" /></button>
   ) : null;
 
   const onClick = useCallback((e: React.MouseEvent) => {

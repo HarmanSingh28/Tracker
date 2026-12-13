@@ -56,7 +56,7 @@ export function StepYourHabits({ habits, onRemove, onAddMore }: StepYourHabitsPr
           <button
             type="button"
             onClick={onAddMore}
-            className="mt-1 py-2.5 px-5 rounded-full bg-surface-container text-on-surface text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:bg-surface-container-high transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="mt-1 py-2.5 px-5 rounded-lg bg-surface-container text-on-surface text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:bg-surface-container-high transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add one now</span>
@@ -90,7 +90,7 @@ export function StepYourHabits({ habits, onRemove, onAddMore }: StepYourHabitsPr
                   type="button"
                   onClick={() => onRemove(h.id)}
                   aria-label={`Remove ${h.name}`}
-                  className="w-9 h-9 shrink-0 flex items-center justify-center rounded-full text-on-surface-variant hover:text-error hover:bg-error/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="w-9 h-9 shrink-0 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-error hover:bg-error/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

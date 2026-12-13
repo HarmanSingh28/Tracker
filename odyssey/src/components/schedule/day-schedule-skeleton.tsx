@@ -40,7 +40,7 @@ const ROW_HEIGHT = calculateBlockHeight(60);
 
 /** The real list wrapper's classes. Keep in sync with `day-schedule/page.tsx`. */
 const RAIL_CLASS =
-  "relative flex flex-col space-y-1 pl-2 sm:pl-3 before:content-[''] before:absolute before:left-[35px] sm:before:left-[39px] before:top-4 before:bottom-4 before:w-[2px] before:bg-surface-container-low before:rounded-full";
+  "relative flex flex-col space-y-1 pl-2 sm:pl-3 before:content-[''] before:absolute before:left-[35px] sm:before:left-[39px] before:top-4 before:bottom-4 before:w-[2px] before:bg-surface-container-low before:rounded-lg";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 
@@ -63,8 +63,8 @@ export function DayScheduleRailSkeleton() {
           </div>
           <div className="w-9 h-9 rounded-xl shrink-0 bg-surface-container-highest/70" />
           <div className="flex-1 min-w-0 space-y-1.5 animate-pulse">
-            <div className="h-3 w-2/3 rounded-full bg-surface-container-highest/80" />
-            <div className="h-2.5 w-1/4 rounded-full bg-surface-container-highest/60" />
+            <div className="h-3 w-2/3 rounded-lg bg-surface-container-highest/80" />
+            <div className="h-2.5 w-1/4 rounded-lg bg-surface-container-highest/60" />
           </div>
         </div>
       ))}
@@ -98,9 +98,9 @@ export function DayScheduleSkeleton() {
         <section className="p-3.5 rounded-2xl bg-surface-container-low border border-outline/10 space-y-2.5 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="h-3.5 w-28 rounded bg-surface-container-highest/70" />
-            <div className="h-6 w-28 rounded-full bg-surface-container-highest/50" />
+            <div className="h-6 w-28 rounded-lg bg-surface-container-highest/50" />
           </div>
-          <div className="h-2.5 w-full rounded-full bg-surface-container-highest" />
+          <div className="h-2.5 w-full rounded-lg bg-surface-container-highest" />
           <div className="h-3 w-40 rounded bg-surface-container-highest/50" />
         </section>
 

@@ -1038,7 +1038,7 @@ export function FocusContent() {
           onClick={() => setConnectOpen(true)}
           className="w-full bg-surface-container-lowest rounded-lg px-4 py-2.5 shadow-sm flex items-center justify-between gap-3 text-left cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
             <Link2 className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">

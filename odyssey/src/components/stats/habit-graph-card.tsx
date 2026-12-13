@@ -60,7 +60,7 @@ export function HabitGraphCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
+            <span className="w-2.5 h-2.5 rounded-lg shrink-0" style={{ backgroundColor: color }} />
             <h3 className="text-sm font-bold text-on-surface truncate">{habit.icon ? `${habit.icon} ` : ""}{habit.name}</h3>
           </div>
           <p className="text-[11px] font-mono text-on-surface-variant mt-0.5">

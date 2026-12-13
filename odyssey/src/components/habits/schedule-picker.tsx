@@ -58,7 +58,7 @@ export function SchedulePicker({ selectedDays, onToggleDay, onApplyPreset }: Sch
                 key={dName}
                 type="button"
                 onClick={() => onToggleDay(dayNum)}
-                className={`w-9 h-9 rounded-full text-xs font-mono font-bold flex items-center justify-center transition-transform active:scale-90 ${
+                className={`w-9 h-9 rounded-lg text-xs font-mono font-bold flex items-center justify-center transition-transform active:scale-90 ${
                   isSelected
                     ? "bg-primary text-on-primary shadow-sm shadow-primary/30"
                     : "bg-surface-container text-on-surface-variant hover:bg-surface-container-high"

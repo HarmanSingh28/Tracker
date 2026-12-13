@@ -240,7 +240,7 @@ export function StepProtocol({ onCommit, onSkip }: StepProtocolProps) {
           <button
             type="button"
             onClick={onSkip}
-            className="px-4 py-2 rounded-full text-[11px] font-mono font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="px-4 py-2 rounded-lg text-[11px] font-mono font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Skip for now
           </button>

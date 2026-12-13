@@ -51,11 +51,11 @@ export function OnboardingShell({
           and must never intercept a hold or a tap. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed top-1/3 -right-40 w-96 h-96 bg-sky-500/10 rounded-full blur-[140px]"
+        className="pointer-events-none fixed top-1/3 -right-40 w-96 h-96 bg-sky-500/10 rounded-lg blur-[140px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed -bottom-40 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[140px]"
+        className="pointer-events-none fixed -bottom-40 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-lg blur-[140px]"
       />
 
       <header className="sticky top-0 z-40 bg-background border-b border-outline/[0.08] px-4 py-3">
@@ -87,7 +87,7 @@ export function OnboardingShell({
           {Array.from({ length: total }, (_, i) => (
             <span
               key={i}
-              className={`h-1 rounded-full transition-all duration-300 ${
+              className={`h-1 rounded-lg transition-all duration-300 ${
                 i + 1 === n
                   ? "w-6 bg-primary"
                   : i + 1 < n

@@ -85,7 +85,7 @@ export function HabitChallengeHeatmap({
             } ${isSelected ? "ring-2 ring-on-surface" : ""}`}
             style={done ? { backgroundColor: color } : undefined}
           >
-            {done && <div className="w-1 h-1 rounded-full bg-white/90" />}
+            {done && <div className="w-1 h-1 rounded-lg bg-white/90" />}
           </button>
         );
       })}

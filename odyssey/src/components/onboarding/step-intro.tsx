@@ -17,7 +17,7 @@ export function StepIntro({ onBegin, addedCount }: StepIntroProps) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-container-high/90 border border-primary/35 text-primary text-xs font-mono font-bold"
+        className="inline-flex items-center gap-2 px-3.5 py-1 rounded-lg bg-surface-container-high/90 border border-primary/35 text-primary text-xs font-mono font-bold"
       >
         <Sparkles className="w-3.5 h-3.5" />
         <span>SCHEDULE · HABITS</span>

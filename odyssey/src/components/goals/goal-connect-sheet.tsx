@@ -66,7 +66,7 @@ export function GoalConnectSheet({
         aria-label="Connect goals"
         className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 modal-sheet-in"
       >
-        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-full mx-auto mb-4" />
+        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-lg mx-auto mb-4" />
         <div className="flex items-start justify-between mb-4">
           <div>
             <h2 className="text-lg font-bold tracking-tight text-on-surface">Connect goals</h2>
@@ -78,7 +78,7 @@ export function GoalConnectSheet({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

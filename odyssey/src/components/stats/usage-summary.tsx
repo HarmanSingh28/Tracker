@@ -226,7 +226,7 @@ function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset, onDayChan
             onClick={() => onWeekChange(weekOffset - 1)}
             disabled={weekOffset <= 0}
             aria-label="Previous week"
-            className="absolute left-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
+            className="absolute left-0 top-1/2 -translate-y-1/2 p-2 rounded-lg bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -235,7 +235,7 @@ function UsageChart({ breakdown, days, tall, onWeekChange, weekOffset, onDayChan
             onClick={() => onWeekChange(weekOffset + 1)}
             disabled={weekOffset >= 3}
             aria-label="Next week"
-            className="absolute right-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
+            className="absolute right-0 top-1/2 -translate-y-1/2 p-2 rounded-lg bg-surface-container-low/90 text-on-surface hover:bg-surface-container-high cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -358,7 +358,7 @@ function CategoryChip({
         <span className="text-xs font-bold tabular-nums text-on-surface">
           {formatUsageDuration(total)}
         </span>
-        <span className={`w-3 h-3 rounded-full ${CATEGORY_COLORS[category]}`} />
+        <span className={`w-3 h-3 rounded-lg ${CATEGORY_COLORS[category]}`} />
       </div>
       <span className="text-[10px] text-on-surface-variant">
         {displayName}

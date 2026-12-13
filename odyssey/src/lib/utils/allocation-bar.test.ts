@@ -65,7 +65,7 @@ describe("buildAllocationSlices", () => {
 
   it("reaches both rounded ends, so the semicircular caps are covered", () => {
     const slices = buildAllocationSlices([]);
-    // The track is `rounded-full overflow-hidden`; slice 0 has to start at the
+    // The track is `rounded-lg overflow-hidden`; slice 0 has to start at the
     // very left and slice 23 has to run to the very right, or the caps get a
     // notch cut out of them.
     expect(pct(slices[0].style.left)).toBe(0);

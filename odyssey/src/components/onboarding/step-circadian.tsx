@@ -144,7 +144,7 @@ export function StepCircadian() {
           <span className="text-[11px] font-mono font-bold text-on-surface">
             {active.timeStr}
           </span>
-          <div className="w-14 h-2.5 rounded-full bg-black/50 border border-outline/[0.1]" />
+          <div className="w-14 h-2.5 rounded-lg bg-black/50 border border-outline/[0.1]" />
           <span className="text-[11px] font-mono font-bold text-primary flex items-center gap-0.5">
             <span>94%</span>
             <Zap className="w-3 h-3" />

@@ -76,9 +76,9 @@ export function HabitMilestoneList({ earned, daysDone, accentColor }: Props) {
       </button>
 
       {next && (
-        <div className="h-1 rounded-full bg-surface-container-highest overflow-hidden">
+        <div className="h-1 rounded-lg bg-surface-container-highest overflow-hidden">
           <div
-            className="h-full rounded-full transition-all"
+            className="h-full rounded-lg transition-all"
             style={{
               width: `${Math.max(2, Math.round((daysDone / next.threshold) * 100))}%`,
               backgroundColor: accentColor,

@@ -73,7 +73,7 @@ export function CommitHoldButton({
       onKeyUp={onKeyUp}
       onContextMenu={(e) => e.preventDefault()}
       aria-label="Hold to commit to your first day"
-      className="relative w-28 h-28 rounded-full bg-surface-container border-2 border-primary/30 flex items-center justify-center select-none cursor-pointer touch-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      className="relative w-28 h-28 rounded-lg bg-surface-container border-2 border-primary/30 flex items-center justify-center select-none cursor-pointer touch-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
       <span className="flex flex-col items-center justify-center text-center pointer-events-none">
         <Flame

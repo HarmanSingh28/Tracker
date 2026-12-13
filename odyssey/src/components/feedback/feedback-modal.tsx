@@ -58,14 +58,14 @@ export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Background Ambient Glow */}
-        <div className="absolute -top-16 -right-16 w-40 h-40 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-40 h-40 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-16 -right-16 w-40 h-40 bg-emerald-500/15 rounded-lg blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-16 -left-16 w-40 h-40 bg-primary/10 rounded-lg blur-3xl pointer-events-none" />
 
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-full bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface border border-outline/10 transition-all cursor-pointer"
+          className="absolute top-4 right-4 p-1.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface border border-outline/10 transition-all cursor-pointer"
           title="Close modal"
         >
           <X className="w-4 h-4" />
@@ -73,7 +73,7 @@ export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
 
         {/* Header with WhatsApp Branding */}
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-bold">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-bold">
             <MessageCircle className="w-3.5 h-3.5 fill-emerald-400/20" />
             <span>DIRECT CREATOR FEEDBACK</span>
           </div>
@@ -97,7 +97,7 @@ export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
               <span>WhatsApp Mobile Number</span>
             </span>
             <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-lg bg-emerald-400 animate-pulse" />
               Available
             </span>
           </div>
@@ -186,9 +186,9 @@ export function FeedbackBannerButton({ className = "" }: { className?: string })
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline/15 shadow-sm text-xs font-mono font-bold transition-all cursor-pointer active:scale-95 hover:border-emerald-500/40 group"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline/15 shadow-sm text-xs font-mono font-bold transition-all cursor-pointer active:scale-95 hover:border-emerald-500/40 group"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="w-2 h-2 rounded-lg bg-emerald-400 animate-pulse" />
           <MessageCircle className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
           <span>Give Feedback / Reviews</span>
           <span className="text-on-surface-variant/70 font-normal">
@@ -217,7 +217,7 @@ export function FloatingFeedbackButton() {
         title="Give Feedback or Reviews on WhatsApp"
         aria-label="Feedback"
       >
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="w-2 h-2 rounded-lg bg-emerald-400 animate-pulse" />
         <MessageCircle className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
         <span className="hidden xs:inline sm:inline text-[11px]">Feedback</span>
       </button>

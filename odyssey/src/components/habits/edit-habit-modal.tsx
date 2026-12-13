@@ -300,7 +300,7 @@ export function EditHabitModal({
         <div className="flex flex-col items-center">
           <div
             onClick={onClose}
-            className="w-12 h-1.5 rounded-full bg-outline/20 hover:bg-outline/50 transition-colors mb-3 cursor-pointer"
+            className="w-12 h-1.5 rounded-lg bg-outline/20 hover:bg-outline/50 transition-colors mb-3 cursor-pointer"
             title="Click to dismiss"
           />
           <div className="w-full flex items-center justify-between">
@@ -314,7 +314,7 @@ export function EditHabitModal({
             </div>
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -443,7 +443,7 @@ export function EditHabitModal({
                           <span>{formatted}</span>
                           {isToday && (
                             <span
-                              className="px-1.5 py-0.2 text-[9px] font-bold rounded-full"
+                              className="px-1.5 py-0.2 text-[9px] font-bold rounded-lg"
                               style={{
                                 backgroundColor: `${habitColor}25`,
                                 color: habitColor,

@@ -47,7 +47,7 @@ function GoalRow({
           onClick={() => onToggleDone(goal)}
           aria-label={goal.done ? `Mark ${goal.title} not done` : `Mark ${goal.title} done`}
           aria-pressed={goal.done}
-          className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+          className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
             goal.done
               ? "bg-primary border-primary text-on-primary"
               : "border-outline text-transparent"
@@ -58,7 +58,7 @@ function GoalRow({
       ) : (
         <span
           aria-hidden="true"
-          className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
+          className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${
             complete
               ? "bg-primary border-primary text-on-primary"
               : "border-outline text-transparent"
@@ -86,7 +86,7 @@ function GoalRow({
         onClick={onToggleMenu}
         aria-label={`Options for ${goal.title}`}
         aria-expanded={menuOpen}
-        className="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer shrink-0"
+        className="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer shrink-0"
       >
         <MoreVertical className="w-4 h-4" />
       </button>
@@ -179,7 +179,7 @@ export function GoalPeriodCard({
             type="button"
             onClick={onAdd}
             aria-label={`Add goal to ${label}`}
-            className="w-8 h-8 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
           </button>

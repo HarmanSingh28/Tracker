@@ -64,7 +64,7 @@ export function ThemeSwitcher({ className = "" }: { className?: string }) {
                 </div>
 
                 {isSelected && (
-                  <div className="w-4 h-4 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xs">
+                  <div className="w-4 h-4 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-xs">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </div>
                 )}

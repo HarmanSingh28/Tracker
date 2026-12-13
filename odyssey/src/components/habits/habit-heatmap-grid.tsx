@@ -191,7 +191,7 @@ function cellFragment(day: HeatmapDay, habitColor: string): React.ReactNode {
       style={cellVisual(day, habitColor)}
     >
       {!day.isScheduled && day.isCompleted && (
-        <div className="w-1 h-1 rounded-full bg-white shadow-xs" />
+        <div className="w-1 h-1 rounded-lg bg-white shadow-xs" />
       )}
     </button>
   );

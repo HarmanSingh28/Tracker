@@ -109,7 +109,7 @@ export function FocusSchedulesSection() {
           type="button"
           onClick={() => setShowForm(true)}
           aria-label="Add a schedule"
-          className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface cursor-pointer"
+          className="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface cursor-pointer"
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -149,7 +149,7 @@ export function FocusSchedulesSection() {
               type="button"
               onClick={() => persist(schedules.filter((s) => s.id !== schedule.id))}
               aria-label="Delete schedule"
-              className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant cursor-pointer shrink-0"
             >
               <Trash2 className="w-4 h-4" />
             </button>

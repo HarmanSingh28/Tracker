@@ -291,7 +291,7 @@ export function HabitGitHubHeatmap({
         onClick={() => pageWindow(-1)}
         disabled={atOldest}
         aria-label="4 weeks earlier"
-        className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+        className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
           atOldest
             ? "text-on-surface-variant/25"
             : "text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface cursor-pointer"
@@ -309,7 +309,7 @@ export function HabitGitHubHeatmap({
         onClick={() => pageWindow(1)}
         disabled={atNewest}
         aria-label="4 weeks later"
-        className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+        className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
           atNewest
             ? "text-on-surface-variant/25"
             : "text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface cursor-pointer"

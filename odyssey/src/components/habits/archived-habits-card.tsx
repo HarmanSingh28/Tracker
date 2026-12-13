@@ -101,7 +101,7 @@ export function ArchivedHabitsCard() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-surface-container-highest text-on-surface text-[11px] font-mono font-bold shadow-md border border-outline/15"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-lg bg-surface-container-highest text-on-surface text-[11px] font-mono font-bold shadow-md border border-outline/15"
         >
           {toastMsg}
         </div>

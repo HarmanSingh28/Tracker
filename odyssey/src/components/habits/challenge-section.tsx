@@ -54,7 +54,7 @@ function ChallengeCard({
           {challenge.durationDays} days
         </span>
         <span
-          className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full border ${
+          className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-lg border ${
             joined
               ? "text-primary border-primary/30 bg-primary/10"
               : "text-on-surface-variant border-outline/20"
@@ -139,7 +139,7 @@ export function ChallengeSection({
               type="button"
               onClick={() => setOpenId(null)}
               aria-label="Close challenge preview"
-              className="w-7 h-7 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
+              className="w-7 h-7 shrink-0 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>

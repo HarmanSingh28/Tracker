@@ -94,7 +94,7 @@ export function StatsTabs() {
             type="button"
             onClick={closeApp}
             aria-label="Back to usage list"
-            className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5 text-on-surface" />
           </button>

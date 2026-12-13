@@ -72,7 +72,7 @@ export function PauseLengthPicker({
             type="button"
             onClick={onCancel}
             aria-label="Cancel pause"
-            className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors cursor-pointer"
+            className="shrink-0 w-6 h-6 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors cursor-pointer"
           >
             ✕
           </button>

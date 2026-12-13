@@ -83,7 +83,7 @@ export function FocusSetupSheet({
             : "modal-sheet-in"
         }`}
       >
-        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-full mx-auto mb-4" />
+        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-lg mx-auto mb-4" />
         <div className="flex items-start justify-between mb-4">
           <div>
             <h2 className="text-lg font-bold tracking-tight text-on-surface">Start focus</h2>
@@ -93,7 +93,7 @@ export function FocusSetupSheet({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -189,7 +189,7 @@ export function FocusSetupSheet({
                   aria-label="Decrease intervals"
                   disabled={draft.breakCount <= 0}
                   onClick={() => setDraft({ ...draft, breakCount: Math.max(0, draft.breakCount - 1) })}
-                  className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
                 >
                   −
                 </button>
@@ -199,7 +199,7 @@ export function FocusSetupSheet({
                   aria-label="Increase intervals"
                   disabled={draft.breakCount >= 8}
                   onClick={() => setDraft({ ...draft, breakCount: Math.min(8, draft.breakCount + 1) })}
-                  className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary disabled:opacity-40 cursor-pointer"
                 >
                   +
                 </button>
@@ -229,7 +229,7 @@ export function FocusSetupSheet({
           type="button"
           disabled={!isValidFocusConfig(draft)}
           onClick={() => onStart(draft)}
-          className="w-full h-12 rounded-full bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+          className="w-full h-12 rounded-lg bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
         >
           Start session
         </button>

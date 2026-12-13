@@ -43,7 +43,7 @@ const NumberStepper = ({ label, value, onChange, min }: NumberStepperProps) => {
         <button
           type="button"
           onClick={() => adjust(value, -STEP, onChange)}
-          className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-lg font-bold text-on-surface cursor-pointer active:scale-95 transition-transform"
+          className="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-lg font-bold text-on-surface cursor-pointer active:scale-95 transition-transform"
           aria-label={`Decrease ${label}`}
         >
           −
@@ -54,7 +54,7 @@ const NumberStepper = ({ label, value, onChange, min }: NumberStepperProps) => {
         <button
           type="button"
           onClick={() => adjust(value, STEP, onChange)}
-          className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-lg font-bold text-on-surface cursor-pointer active:scale-95 transition-transform"
+          className="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-lg font-bold text-on-surface cursor-pointer active:scale-95 transition-transform"
           aria-label={`Increase ${label}`}
         >
           +
@@ -94,7 +94,7 @@ export function PomodoroSettingsModal({ settings, onSave, onClose }: PomodoroSet
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-4 h-4" />

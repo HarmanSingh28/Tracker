@@ -506,9 +506,9 @@ export function InfiniteDateStrip({
                   // Unknown yet. A neutral bar of the same height as the
                   // counter pill keeps the row from collapsing and shifting
                   // the strip when the real numbers arrive.
-                  <span className="w-8 h-[14px] rounded-full bg-surface-container-highest animate-pulse" />
+                  <span className="w-8 h-[14px] rounded-lg bg-surface-container-highest animate-pulse" />
                 ) : eligibleHabits.length === 0 ? (
-                  <span className="w-1.5 h-1.5 rounded-full bg-outline/20" title="Rest Day (No habits scheduled)" />
+                  <span className="w-1.5 h-1.5 rounded-lg bg-outline/20" title="Rest Day (No habits scheduled)" />
                 ) : eligibleHabits.length <= 5 ? (
                   eligibleHabits.map((h) => {
                     const isDone = item.dateStr === todayStr
@@ -527,7 +527,7 @@ export function InfiniteDateStrip({
                               : "Unscheduled Completed (!)"
                             : "Pending"
                         }`}
-                        className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-200 shrink-0 ${
+                        className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-lg transition-all duration-200 shrink-0 ${
                           isDone
                             ? "scale-105"
                             : "bg-transparent"
@@ -586,7 +586,7 @@ export function InfiniteDateStrip({
             <span className="text-sm font-bold font-mono leading-none">
               {todayDayNum}
             </span>
-            <span className="w-1 h-1 rounded-full bg-primary" />
+            <span className="w-1 h-1 rounded-lg bg-primary" />
           </button>
         </div>
       )}
@@ -615,7 +615,7 @@ export function InfiniteDateStrip({
             <span className="text-sm font-bold font-mono leading-none">
               {todayDayNum}
             </span>
-            <span className="w-1 h-1 rounded-full bg-primary" />
+            <span className="w-1 h-1 rounded-lg bg-primary" />
           </button>
         </div>
       )}

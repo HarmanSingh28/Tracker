@@ -65,7 +65,7 @@ export function HabitSessionConnectSheet({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-5 h-5" />

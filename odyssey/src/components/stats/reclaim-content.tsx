@@ -101,7 +101,7 @@ function AllAppsList({
           type="button"
           onClick={onBack}
           aria-label="Back to used apps"
-          className="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0 cursor-pointer"
+          className="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface shrink-0 cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -123,12 +123,12 @@ function AllAppsList({
           return (
             <button key={app.id} type="button" onClick={() => onSelect(app.id)} className="w-full flex items-center justify-between gap-3 rounded-lg bg-surface-container-low p-3 cursor-pointer text-left">
               <span className="flex items-center gap-3 min-w-0">
-                <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
+                <span className="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span>
                   {value && (
                     <span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}>
-                      <span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />
+                      <span className={`w-1.5 h-1.5 rounded-lg ${dotColor(value.category)}`} />
                       {chipLabel(value.category)}
                     </span>
                   )}
@@ -243,8 +243,8 @@ function UsageList({
           return (
             <button key={app.id} type="button" onClick={() => onSelect(app.id)} className="w-full flex items-center justify-between gap-3 rounded-lg bg-surface-container-low p-3 cursor-pointer text-left">
               <span className="flex items-center gap-3 min-w-0">
-                <span className="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
-                <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}><span className={`w-1.5 h-1.5 rounded-full ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
+                <span className="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"><Icon className="w-4 h-4" /></span>
+                <span className="min-w-0"><span className="block text-sm font-semibold text-on-surface truncate">{app.label}</span><span className={`flex items-center gap-1.5 text-[10px] ${categoryColor(value.category)}`}><span className={`w-1.5 h-1.5 rounded-lg ${dotColor(value.category)}`} />{chipLabel(value.category)}</span></span>
               </span>
               <span className="flex items-center gap-2 shrink-0"><span className="text-xs font-mono text-on-surface">{formatUsageDuration(report ? appMsForDisplay(app.id) : null)}</span><span className="text-[10px] text-on-surface-variant">{report ? appOpensForDisplay(app.id) : 0} opens</span><ChevronRight className="w-4 h-4 text-on-surface-variant" /></span>
             </button>
@@ -262,7 +262,7 @@ function UsageList({
         aria-label="Show all apps on this device"
         className="w-full flex items-center gap-3 rounded-2xl bg-surface-container-low border border-outline/10 p-4 cursor-pointer text-left"
       >
-        <span className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+        <span className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
           <LayoutGrid className="w-5 h-5" />
         </span>
         <span className="flex-1 min-w-0">
@@ -301,7 +301,7 @@ function UsageDetail({
         <h3 className="text-sm font-bold text-on-surface">Usage category</h3>
         <div className="relative">
           <button type="button" onClick={() => setShowCategories((open) => !open)} aria-expanded={showCategories} aria-label={`Category for ${app.label}, currently ${setting.category}`} className="w-full flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3 cursor-pointer">
-            <span className={`flex items-center gap-3 text-sm ${categoryColor(setting.category)}`}><span className={`w-2 h-2 rounded-full ${dotColor(setting.category)}`} />{setting.category}</span>
+            <span className={`flex items-center gap-3 text-sm ${categoryColor(setting.category)}`}><span className={`w-2 h-2 rounded-lg ${dotColor(setting.category)}`} />{setting.category}</span>
             <ChevronDown className={`w-4 h-4 text-on-surface-variant transition-transform ${showCategories ? "rotate-180" : ""}`} />
           </button>
           {showCategories && (
@@ -315,7 +315,7 @@ function UsageDetail({
                   onClick={() => { onCategory(category); setShowCategories(false); }}
                   className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-on-surface hover:bg-surface-container-highest cursor-pointer"
                 >
-                  <span className={`w-2.5 h-2.5 rounded-full ${dotColor(category)}`} />
+                  <span className={`w-2.5 h-2.5 rounded-lg ${dotColor(category)}`} />
                   <span className={categoryColor(category)}>{category}</span>
                 </button>
               ))}

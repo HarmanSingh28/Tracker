@@ -122,7 +122,7 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
             return (
               <span
                 key={`notch-${i}`}
-                className="absolute left-0 top-0 h-px w-[18px] rounded-full bg-primary"
+                className="absolute left-0 top-0 h-px w-[18px] rounded-lg bg-primary"
                 style={{
                   opacity: Math.max(0.08, 0.7 - distance * 0.22),
                   transform: `translateY(${rowTop(index, i) + ROW_HEIGHT / 2}px) scaleX(${wheelScale(distance)})`,

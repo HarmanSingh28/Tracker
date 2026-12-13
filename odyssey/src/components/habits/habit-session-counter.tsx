@@ -163,7 +163,7 @@ export function HabitSessionCounter({
           onPointerUp={stopRepeat}
           onPointerLeave={stopRepeat}
           onPointerCancel={stopRepeat}
-          className={`w-16 h-16 rounded-full flex items-center justify-center text-2xl font-black border border-outline/15 bg-surface-container-high text-on-surface cursor-pointer active:scale-95 transition-all disabled:cursor-not-allowed disabled:opacity-40 select-none`}
+          className={`w-16 h-16 rounded-lg flex items-center justify-center text-2xl font-black border border-outline/15 bg-surface-container-high text-on-surface cursor-pointer active:scale-95 transition-all disabled:cursor-not-allowed disabled:opacity-40 select-none`}
         >
           <Minus className="w-6 h-6" />
         </button>
@@ -175,7 +175,7 @@ export function HabitSessionCounter({
           onPointerUp={stopRepeat}
           onPointerLeave={stopRepeat}
           onPointerCancel={stopRepeat}
-          className="w-20 h-20 rounded-full flex items-center justify-center text-on-primary shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform select-none"
+          className="w-20 h-20 rounded-lg flex items-center justify-center text-on-primary shadow-lg shadow-primary/30 cursor-pointer active:scale-95 transition-transform select-none"
           style={{ backgroundColor: habitColor }}
         >
           <Plus className="w-8 h-8" />
@@ -187,7 +187,7 @@ export function HabitSessionCounter({
           type="button"
           disabled={disabled}
           onClick={() => onSetValue(target)}
-          className="px-4 py-2 rounded-full bg-surface-container-high border border-outline/15 text-on-surface text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform disabled:cursor-not-allowed disabled:opacity-40"
+          className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline/15 text-on-surface text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Target className="w-3.5 h-3.5" />
           Set to target ({target} {unit})

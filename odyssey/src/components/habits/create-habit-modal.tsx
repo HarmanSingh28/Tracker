@@ -211,7 +211,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
           className="flex flex-col items-center pt-0.5 pb-1 cursor-pointer group"
           title={isExpanded ? "Click to close" : "Click to expand to full screen"}
         >
-          <div className="w-10 h-1 rounded-full bg-outline/25 group-hover:bg-outline/50 transition-colors" />
+          <div className="w-10 h-1 rounded-lg bg-outline/25 group-hover:bg-outline/50 transition-colors" />
         </div>
 
         {/* Modal Header Bar */}
@@ -221,7 +221,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
               <button
                 type="button"
                 onClick={() => setView("browse")}
-                className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
                 title="Back to Templates"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -239,7 +239,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
           <button
             type="button"
             onClick={handleClose}
-            className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

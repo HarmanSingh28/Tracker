@@ -99,7 +99,7 @@ export function StepWelcomeHabits({ onOpenCreate, addedCount }: StepWelcomeHabit
               type="button"
               title={tag.blurb}
               onClick={() => onOpenCreate(tag)}
-              className="px-2.5 py-1.5 rounded-full text-[11px] font-semibold font-mono bg-surface-container-high border border-outline/15 text-on-surface hover:border-primary/50 hover:bg-primary-container/40 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold font-mono bg-surface-container-high border border-outline/15 text-on-surface hover:border-primary/50 hover:bg-primary-container/40 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span aria-hidden="true" className="mr-1">
                 {tag.suggestion.icon}
@@ -112,7 +112,7 @@ export function StepWelcomeHabits({ onOpenCreate, addedCount }: StepWelcomeHabit
         <button
           type="button"
           onClick={() => onOpenCreate()}
-          className="w-full py-3 px-5 rounded-full bg-primary text-on-primary text-sm font-bold transition-opacity hover:opacity-90 active:opacity-80 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary flex items-center justify-center gap-2"
+          className="w-full py-3 px-5 rounded-lg bg-primary text-on-primary text-sm font-bold transition-opacity hover:opacity-90 active:opacity-80 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary flex items-center justify-center gap-2"
         >
           <Plus className="w-4 h-4" />
           <span>{addedCount > 0 ? "Add another habit" : "Add your first habit"}</span>

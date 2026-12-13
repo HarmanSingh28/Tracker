@@ -33,7 +33,7 @@ export function FocusHoursBarChart({ points }: FocusHoursBarChartProps) {
   };
 
   const arrow =
-    "w-7 h-7 shrink-0 rounded-full flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "w-7 h-7 shrink-0 rounded-lg flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
     <div className="space-y-2">

@@ -35,7 +35,7 @@ export function FocusHoursSheet({ points, onClose }: FocusHoursSheetProps) {
             type="button"
             onClick={onClose}
             aria-label="Close focus history"
-            className="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

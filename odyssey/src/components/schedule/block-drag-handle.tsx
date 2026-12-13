@@ -174,7 +174,7 @@ export function BlockDragHandle({
       className="absolute inset-x-0 bottom-0 z-30 h-6 cursor-ns-resize touch-pan-y flex items-end justify-center group/drag"
     >
       <span
-        className={`mb-1 h-0.5 w-12 rounded-full transition-colors drag-handle-grip ${
+        className={`mb-1 h-0.5 w-12 rounded-lg transition-colors drag-handle-grip ${
           armed
             ? "bg-primary"
             : pressed

@@ -242,7 +242,7 @@ export function AnimatedBlockGroup({
             disabled={!canReview}
             onClick={handleStatusClick}
             title="Completed (tap to mark missed)"
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-emerald-500 transition-all dark:text-emerald-400 ${canReview ? "hover:bg-emerald-500/15 active:scale-95 cursor-pointer" : "opacity-40 cursor-not-allowed"}`}
+            className={`w-8 h-8 rounded-lg flex items-center justify-center text-emerald-500 transition-all dark:text-emerald-400 ${canReview ? "hover:bg-emerald-500/15 active:scale-95 cursor-pointer" : "opacity-40 cursor-not-allowed"}`}
           >
             <CheckCircle2 className="w-5 h-5 shadow-[0_0_12px_rgba(52,211,153,0.4)]" />
           </button>
@@ -252,7 +252,7 @@ export function AnimatedBlockGroup({
               disabled={!canReview}
               onClick={handleStatusClick}
               title="Missed (tap to reset)"
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-rose-500 transition-all dark:text-rose-400 ${canReview ? "hover:bg-rose-500/15 active:scale-95 cursor-pointer" : "opacity-40 cursor-not-allowed"}`}
+              className={`w-8 h-8 rounded-lg flex items-center justify-center text-rose-500 transition-all dark:text-rose-400 ${canReview ? "hover:bg-rose-500/15 active:scale-95 cursor-pointer" : "opacity-40 cursor-not-allowed"}`}
           >
             <XCircle className="w-5 h-5 shadow-[0_0_12px_rgba(244,63,94,0.4)]" />
           </button>
@@ -262,7 +262,7 @@ export function AnimatedBlockGroup({
               disabled
               onClick={handleStatusClick}
               title="Block cannot be reviewed until its end time"
-            className="w-7 h-7 rounded-full border border-outline/[0.08] text-on-surface-variant/20 flex items-center justify-center opacity-30 cursor-not-allowed"
+            className="w-7 h-7 rounded-lg border border-outline/[0.08] text-on-surface-variant/20 flex items-center justify-center opacity-30 cursor-not-allowed"
           >
             <Circle className="w-3.5 h-3.5" />
           </button>
@@ -271,7 +271,7 @@ export function AnimatedBlockGroup({
             type="button"
             onClick={handleStatusClick}
             title="Unreviewed (tap to mark completed)"
-            className="w-7 h-7 rounded-full border border-outline/25 hover:border-emerald-500 hover:text-emerald-600 text-on-surface-variant/50 flex items-center justify-center transition-colors cursor-pointer dark:border-outline/20 dark:hover:border-emerald-400 dark:hover:text-emerald-400 dark:text-on-surface-variant/40"
+            className="w-7 h-7 rounded-lg border border-outline/25 hover:border-emerald-500 hover:text-emerald-600 text-on-surface-variant/50 flex items-center justify-center transition-colors cursor-pointer dark:border-outline/20 dark:hover:border-emerald-400 dark:hover:text-emerald-400 dark:text-on-surface-variant/40"
           >
             <Circle className="w-3.5 h-3.5" />
           </button>

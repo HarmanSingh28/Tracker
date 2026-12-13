@@ -412,6 +412,12 @@ coss class or token name into source, and never copy a raw palette class
 - **Verification** is `npm run verify` plus a light/dark visual check. If no
   browser renderer is attached (none is in this environment as of 2026-12-01),
   say **"not visually verified"** rather than claiming the UI works.
+- **Shape rule (owner 2026-12-13):** never use semicircular/pill ends. Buttons,
+  chips, icon buttons, toggles, cards, and native overlay controls use straight
+  sides with slightly curved corners (`rounded-lg`/`rounded-xl` on web, 8dp
+  radii natively). The only round shapes allowed are functional circles: the
+  focus progress ring and its ripple rings, tiny status dots, and switch thumbs
+  at sizes where the radius already reads round.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

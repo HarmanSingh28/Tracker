@@ -95,14 +95,14 @@ export function Header() {
                 setProfileHasOpened(true);
                 setIsProfileOpen(true);
               }}
-              className="w-7 h-7 rounded-full p-0.5 bg-gradient-to-tr from-primary to-secondary flex items-center justify-center shrink-0 transition-transform active:scale-95 shadow-sm"
+              className="w-7 h-7 rounded-lg p-0.5 bg-gradient-to-tr from-primary to-secondary flex items-center justify-center shrink-0 transition-transform active:scale-95 shadow-sm"
               title="Profile & Settings"
               aria-label="Profile and Settings"
             >
               <img
                 src="/logo.png"
                 alt="Avatar"
-                className="w-full h-full object-cover rounded-full bg-surface-container-lowest"
+                className="w-full h-full object-cover rounded-lg bg-surface-container-lowest"
               />
             </button>
           </div>
