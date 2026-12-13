@@ -367,7 +367,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 24 lines, 10 open |
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
-| [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 37 open |
+| [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 36 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
 | [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 24 lines, 2 open |
 
@@ -749,7 +749,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **SCI-6** -- Weekly Mind Sweep capture into inbox. `NOT BUILT` · spec: `plans/phase-6.md L67`
 - [ ] **SCI-7** -- Habit recommendation engine (curated mappings first). `NOT BUILT` · spec: `plans/phase-6.md L68`
 - [ ] **SCI-8** -- Mood logging (exploratory, lower confidence, no diagnosis). `NOT BUILT` · spec: `plans/phase-6.md L69`
-- [ ] **POL-2** -- Guided permission setup. `NOT BUILT` · spec: `plans/phase-6.md L71`
+- [ ] **POL-2** -- Guided permission setup. `DEFERRED` · spec: `plans/phase-6.md L71`
 
 ### phase-7
 
