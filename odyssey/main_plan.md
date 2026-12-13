@@ -366,10 +366,10 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 24 lines, 10 open |
-| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 27 lines, 14 open |
-| [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 39 lines, 36 open |
+| [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 28 lines, 15 open |
+| [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 41 lines, 36 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 24 lines, 2 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 21 lines, 1 open |
 
 ### phase-1
 
@@ -698,12 +698,13 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **FD19** -- Ghost schedule overlay. `DECLINED` · spec: `plans/phase-5.md L75`
 **7.4 Widgets & ambient surfaces**
 - [ ] **XL12** -- Android Glance home-screen widgets (2×2 and 4×1). `NOT BUILT` · spec: `plans/phase-5.md L82`
-- [ ] **XL13** -- Persistent notification-shade progress HUD. `NOT BUILT` · spec: `plans/phase-5.md L83`
-- [ ] **XL15** -- Daily schedule replay video generator. `NOT BUILT` · spec: `plans/phase-5.md L84`
-- [ ] **HD28** -- Shareable timetable image exporter. `NOT BUILT` · spec: `plans/phase-5.md L85`
+- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `NOT BUILT` · spec: `plans/phase-5.md L83`
+- [ ] **XL13** -- Persistent notification-shade progress HUD. `NOT BUILT` · spec: `plans/phase-5.md L84`
+- [ ] **XL15** -- Daily schedule replay video generator. `NOT BUILT` · spec: `plans/phase-5.md L85`
+- [ ] **HD28** -- Shareable timetable image exporter. `NOT BUILT` · spec: `plans/phase-5.md L86`
 **7.5 Wallpaper items relocated from Phases 1–2**
-- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `DECLINED` · spec: `plans/phase-5.md L98`
-- [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L100`
+- [ ] **M10** -- Wallpaper completion gauge: render the completion percentage and fraction directly on the wallpaper. `DECLINED` · spec: `plans/phase-5.md L99`
+- [ ] **E12** -- Schedule replay + cue latency. `NOT BUILT` · spec: `plans/phase-5.md L101`
 
 ### phase-6
 
@@ -740,16 +741,18 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **FD14** -- Decision Fatigue Triage mode (collapse to one active task). `NOT BUILT` · spec: `plans/phase-6.md L56`
 - [x] **XL14** -- Interactive landing & onboarding. `BUILT` · spec: `plans/phase-6.md L57`
 - [x] **POL-1** -- Battery/render hardening: default-off background features, render cost. `BUILT` · spec: `plans/phase-6.md L58`
+- [x] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `ON HOLD` · spec: `plans/phase-6.md L59`
+- [ ] **P8F-19** -- Anti-bypass protections. `NOT APPROVED` · spec: `plans/phase-6.md L60`
 **8.4 Habit-science extras — `§12 L637–644`**
-- [ ] **SCI-1** -- Personal affirmations (1–3 saved, optional display). `NOT BUILT` · spec: `plans/phase-6.md L62`
-- [ ] **SCI-2** -- Visualization prompt (what a good day looks like). `NOT BUILT` · spec: `plans/phase-6.md L63`
-- [ ] **SCI-3** -- Intentional "not doing" list (private, distinct from anti-habits). `NOT BUILT` · spec: `plans/phase-6.md L64`
-- [ ] **SCI-4** -- Pay-yourself-first scheduling. `NOT BUILT` · spec: `plans/phase-6.md L65`
-- [ ] **SCI-5** -- Soft active-habit limit suggestion (never a hard cap). `NOT BUILT` · spec: `plans/phase-6.md L66`
-- [ ] **SCI-6** -- Weekly Mind Sweep capture into inbox. `NOT BUILT` · spec: `plans/phase-6.md L67`
-- [ ] **SCI-7** -- Habit recommendation engine (curated mappings first). `NOT BUILT` · spec: `plans/phase-6.md L68`
-- [ ] **SCI-8** -- Mood logging (exploratory, lower confidence, no diagnosis). `NOT BUILT` · spec: `plans/phase-6.md L69`
-- [ ] **POL-2** -- Guided permission setup. `DEFERRED` · spec: `plans/phase-6.md L71`
+- [ ] **SCI-1** -- Personal affirmations (1–3 saved, optional display). `NOT BUILT` · spec: `plans/phase-6.md L64`
+- [ ] **SCI-2** -- Visualization prompt (what a good day looks like). `NOT BUILT` · spec: `plans/phase-6.md L65`
+- [ ] **SCI-3** -- Intentional "not doing" list (private, distinct from anti-habits). `NOT BUILT` · spec: `plans/phase-6.md L66`
+- [ ] **SCI-4** -- Pay-yourself-first scheduling. `NOT BUILT` · spec: `plans/phase-6.md L67`
+- [ ] **SCI-5** -- Soft active-habit limit suggestion (never a hard cap). `NOT BUILT` · spec: `plans/phase-6.md L68`
+- [ ] **SCI-6** -- Weekly Mind Sweep capture into inbox. `NOT BUILT` · spec: `plans/phase-6.md L69`
+- [ ] **SCI-7** -- Habit recommendation engine (curated mappings first). `NOT BUILT` · spec: `plans/phase-6.md L70`
+- [ ] **SCI-8** -- Mood logging (exploratory, lower confidence, no diagnosis). `NOT BUILT` · spec: `plans/phase-6.md L71`
+- [ ] **POL-2** -- Guided permission setup. `DEFERRED` · spec: `plans/phase-6.md L73`
 
 ### phase-7
 
@@ -794,28 +797,25 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **P8F-4** -- Shorts/Reels count state on the focus page. `SHIPPED` · spec: `plans/phase-8.md L56`
 - [x] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `SHIPPED` · spec: `plans/phase-8.md L58`
 **10.2 Counting features moved into this phase**
-- [x] **BP-1** -- Short-form reels & Shorts counter, live across other apps. `ON HOLD` · spec: `plans/phase-8.md L65`
-- [ ] **XL16** -- Reels/Shorts tally on the home-screen widget — today's count from `BP-1`, drawn by `XL12`. `NOT BUILT` · spec: `plans/phase-8.md L67`
-- [x] **INT-1** -- Screen-time dashboard & app-open counter (`UsageStatsManager`). `SHIPPED` · spec: `plans/phase-8.md L69`
-- [ ] **INT-2** -- Multi-category app tracking (`UsageStatsManager` session-level breakdown). `NOT BUILT` · spec: `plans/phase-8.md L71`
+- [x] **INT-1** -- Screen-time dashboard & app-open counter (`UsageStatsManager`). `SHIPPED` · spec: `plans/phase-8.md L67`
+- [ ] **INT-2** -- Multi-category app tracking (`UsageStatsManager` session-level breakdown). `NOT BUILT` · spec: `plans/phase-8.md L69`
 **10.4 Behaviour features on the focus page (BrainPal-derived, in scope)**
-- [x] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `SHIPPED` · spec: `plans/phase-8.md L112`
-- [x] **P8F-7** -- Counting-health banner with a one-tap fix path. `SHIPPED` · spec: `plans/phase-8.md L114`
-- [x] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `SHIPPED` · spec: `plans/phase-8.md L116`
+- [x] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `SHIPPED` · spec: `plans/phase-8.md L110`
+- [x] **P8F-7** -- Counting-health banner with a one-tap fix path. `SHIPPED` · spec: `plans/phase-8.md L112`
+- [x] **P8F-8** -- Floating live-count bubble over other apps (opt-in). `SHIPPED` · spec: `plans/phase-8.md L114`
 **10.4b Background running (second commit of the timer, owner decision 2026-11-23)**
-- [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L120`
-- [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L122`
-- [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L124`
-- [x] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `SHIPPED` · spec: `plans/phase-8.md L126`
-- [x] **P8F-13** -- Installed-app list for Reclaim. `SHIPPED` · spec: `plans/phase-8.md L128`
+- [x] **P8F-9** -- Background focus timer: native foreground service + quiet notification. `SHIPPED` · spec: `plans/phase-8.md L118`
+- [x] **P8F-10** -- Midnight rollover during an active focus session. `SHIPPED` · spec: `plans/phase-8.md L120`
+- [x] **P8F-11** -- Reclaim tab on Stats. `SHIPPED` · spec: `plans/phase-8.md L122`
+- [x] **P8F-12** -- App categorization (Distracting, Need Friction, Useful) on the Stats Reclaim tab. `SHIPPED` · spec: `plans/phase-8.md L124`
+- [x] **P8F-13** -- Installed-app list for Reclaim. `SHIPPED` · spec: `plans/phase-8.md L126`
 **10.4c Reclaim friction copy, usage nudges & focus-session blocking (owner decisions 2026-11-25)**
-- [x] **P8F-14** -- Calm 30s delay copy, 10-min productive break, and usage-milestone messages. `SHIPPED` · spec: `plans/phase-8.md L132`
-- [x] **P8F-15** -- Next-day limit deduction for over-limit usage on `Distracting` apps (50% cap). `SHIPPED` · spec: `plans/phase-8.md L134`
-- [x] **P8F-16** -- Focus-session app blocking & Manage App allow-list toggle. `SHIPPED` · spec: `plans/phase-8.md L136`
-- [x] **P8F-17** -- Block Schedule (auto-start focus sessions). `SHIPPED` · spec: `plans/phase-8.md L138`
-- [ ] **P8F-18** -- Block Notifications during focus. `SHIPPED` · spec: `plans/phase-8.md L140`
-- [ ] **P8F-19** -- Anti-bypass protections. `NOT APPROVED` · spec: `plans/phase-8.md L142`
-- [ ] **P8F-20** -- Daily app limits + borrowing (restore). `SHIPPED` · spec: `plans/phase-8.md L144`
+- [x] **P8F-14** -- Calm 30s delay copy, 10-min productive break, and usage-milestone messages. `SHIPPED` · spec: `plans/phase-8.md L130`
+- [x] **P8F-15** -- Next-day limit deduction for over-limit usage on `Distracting` apps (50% cap). `SHIPPED` · spec: `plans/phase-8.md L132`
+- [x] **P8F-16** -- Focus-session app blocking & Manage App allow-list toggle. `SHIPPED` · spec: `plans/phase-8.md L134`
+- [x] **P8F-17** -- Block Schedule (auto-start focus sessions). `SHIPPED` · spec: `plans/phase-8.md L136`
+- [ ] **P8F-18** -- Block Notifications during focus. `SHIPPED` · spec: `plans/phase-8.md L138`
+- [ ] **P8F-20** -- Daily app limits + borrowing (restore). `SHIPPED` · spec: `plans/phase-8.md L141`
 
 _Legend and status semantics: section 0.2 above. `next` command: `node scripts/plan.js next`._
 <!-- PHASE-INDEX:END -->
