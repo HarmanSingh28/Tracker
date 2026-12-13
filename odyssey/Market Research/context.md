@@ -740,9 +740,13 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-13 — Goals page in Journey: week/month/year checklists (E8 redesign)
+>
+> Owner redesign of E8 (habit linking removed entirely; habits and goals completely separate): Journey gains a Goals page (Stats-Reclaim pattern) with Week/Month/Year tabs. Each tab stacks period cards (this week, next week, and so on; same for months and years). Weekly goals tick manually; monthly/yearly goals complete by upward inheritance from connected goals via their 3-dot Connect picker (parent completes when every connected child completes, recursively; unconnected monthly/yearly goals never complete). Additive Dexie v6 goals table; monthly/yearly completion derived at read time, never stored. Verify green. Not visually/device tested: period cards, ticking, connect picker, inheritance badges are the owner checks.
+>
 > ### 2026-12-12 — Daily limits + borrowing restored (P8F-20)
 >
-> Owner asked where the time-limit setting was: it was not built (UI removed in 1.5.33, watcher not enforcing). Now restored: Manage App gains a per-day limit picker for Distracting apps (No limit / 10m to 5h). Outside focus, at the effective limit the watcher offers borrowing up to half of tomorrow's allowance (borrow tap grants it and opens the app; beyond-base use is recorded and deducted tomorrow at midnight against a 5-minute floor), then hard-locks once the cap is used. During focus Distracting stays blocked as before. Kotlin parse now keeps 0 as no-limit; existing borrow overlay/modes rewired (`onBorrow` grants + passes the wait). No version bump and website APK untouched per owner instruction; test APK refreshed in Downloads only. Verify green + `assembleDebug`. Not device-tested: picker visibility, limit gate on open and mid-use crossing, borrow grant + tomorrow deduction, hard lock.
+> Restored after owner found it missing: Manage App per-day limit picker for Distracting apps (No limit to 5h); outside focus at the effective limit the watcher offers borrowing (half of tomorrow, deducted at midnight), then hard-locks. No version bump per owner instruction. Verify green. Full entry in git history.
 >
 > ### 2026-12-12 — Block Notifications during focus (P8F-18)
 >
@@ -1459,6 +1463,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **Planner Deep Focus nudge removed (2026-12-10, owner):** Focus Guard card gone from /planner; Deep Focus block category + icon-tap-to-focus remain.
 - **HEAD:** 1.5.35/51 published; P8F-18 + P8F-20 (daily limits/borrowing) committed locally on top (test APK in Downloads only, version bump deferred); owner pushes.
+- **Goals page (2026-12-13, E8 redesign):** Journey → Goals with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Owner phone check pending.
 - **Plan moves (2026-12-13, owner):** P8F-19 + BP-1 moved Phase 8 to Phase 6 §8.3; XL16 widget tally moved Phase 8 to Phase 5 §7.4 beside XL12. INT-2 (multi-category tracking) DECLINED same day (owner: overcomplicates); the unrelated Phase 6 INT-2 (voice transitions) renumbered INT-3 to end the duplicate ID. Phase 8 now has no open items.
 - **Daily limits + borrowing (2026-12-12, P8F-20):** Manage App per-day limit picker restored for Distracting apps; outside focus at limit offers borrow (half of tomorrow), then hard-locks; borrowed minutes deducted tomorrow.
 - **Fleet swarm blocker (2026-12-12):** fleet workers cannot spawn `opencode` on this machine (npm shims only, no .exe); verify pass also fails to launch. Coordinator handover is the working path until a real opencode.exe is on PATH.

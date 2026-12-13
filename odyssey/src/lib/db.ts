@@ -452,6 +452,26 @@ export interface WeeklyReport {
   createdAt: string;
 }
 
+/**
+ * E8 Goals: standalone checklist goals per week/month/year period, kept
+ * completely separate from habits (owner 2026-12-13). Weekly goals are
+ * ticked by hand; monthly/yearly goals complete by upward inheritance
+ * from connected lower-horizon goals (see goals.ts). Their stored `done`
+ * stays false; completion is derived at read time.
+ */
+export interface Goal {
+  id: string;
+  userId: string;
+  title: string;
+  horizon: 'week' | 'month' | 'year';
+  /** week: Monday YYYY-MM-DD; month: YYYY-MM; year: YYYY */
+  periodKey: string;
+  /** Upward connection: weekly -> monthly/yearly, monthly -> yearly. */
+  parentId: string | null;
+  done: boolean;
+  createdAt: string;
+}
+
 export interface InboxItem {
   id: string;
   userId: string;
@@ -474,6 +494,7 @@ class OdysseyDB extends Dexie {
   // destroyed by removing a reader, and a future capture surface may reuse it.
   inboxItems!: Table<InboxItem>;
   focusLogs!: Table<FocusLog>;
+  goals!: Table<Goal>;
 
   constructor() {
     super('OdysseyDB');
@@ -528,6 +549,11 @@ class OdysseyDB extends Dexie {
     // table or row is modified, so there is nothing to migrate back.
     this.version(5).stores({
       focusLogs: 'id, userId, date, [userId+date]',
+    });
+
+    // E8 Goals (2026-12-13): additive table only, same rule as v5.
+    this.version(6).stores({
+      goals: 'id, userId, horizon, periodKey, [userId+horizon], [userId+periodKey]',
     });
   }
 }

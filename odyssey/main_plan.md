@@ -362,7 +362,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | Phase file | Features |
 |---|---|
 | [`phase-1.md`](plans/phase-1.md) -- read the full spec here before coding | 94 lines, 0 open |
-| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 26 open |
+| [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 25 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
 | [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 24 lines, 10 open |
@@ -537,7 +537,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **E5** -- Time/day performance by period and weekday. `NOT BUILT` · spec: `plans/phase-2.md L85`
 - [ ] **E6** -- Optional 1–5 morning energy log. `NOT BUILT` · spec: `plans/phase-2.md L86`
 - [x] **E7** -- Measured focus hours on Stats (owner-adjusted 2026-11-20; no target, no category split). `SHIPPED` · spec: `plans/phase-2.md L87`
-- [ ] **E8** -- Goals/habit linking (week/month/year). `NOT BUILT` · spec: `plans/phase-2.md L88`
+- [ ] **E8** -- Goals/habit linking (week/month/year). `SHIPPED` · spec: `plans/phase-2.md L88`
 - [ ] **E9** -- Identity + compound effect projection. `NOT BUILT` · spec: `plans/phase-2.md L89`
 - [ ] **E10** -- Parallel Self weekly actual-vs-perfect. `NOT BUILT` · spec: `plans/phase-2.md L90`
 - [ ] **E11** -- Habit Weather forecast with reasons + uncertainty. `NOT BUILT` · spec: `plans/phase-2.md L91`
