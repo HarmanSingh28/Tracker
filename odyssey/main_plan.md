@@ -369,7 +369,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 28 lines, 15 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 41 lines, 36 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
-| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 21 lines, 1 open |
+| [`phase-8.md`](plans/phase-8.md) -- read the full spec here before coding | 21 lines, 0 open |
 
 ### phase-1
 
@@ -722,7 +722,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [ ] **D6** -- App/site blocking + Study Mode. `NOT BUILT` · spec: `plans/phase-6.md L29`
 - [ ] **XL5** -- App & website blocker integration. `NOT BUILT` · spec: `plans/phase-6.md L30`
 - [ ] **XL6** -- Task-unlock gate (complete habit to open blocked app). `NOT BUILT` · spec: `plans/phase-6.md L31`
-- [ ] **INT-2** -- Routine voice transitions for timer-guided stacks. `NOT BUILT` · spec: `plans/phase-6.md L33`
+- [ ] **INT-3** -- Routine voice transitions for timer-guided stacks. `NOT BUILT` · spec: `plans/phase-6.md L33`
 - [ ] **SC7** -- Cosmetic marketplace (needs moderation, ownership, fraud, economy rules). `NOT BUILT` · spec: `plans/phase-6.md L34`
 **8.3 Polish, hardening & behavioural systems**
 - [ ] **FD1** -- 24-badge achievement system. `NOT BUILT` · spec: `plans/phase-6.md L43`
@@ -798,7 +798,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 - [x] **P8F-5** -- Accessibility policy decision and ADR for short-form counting. `SHIPPED` · spec: `plans/phase-8.md L58`
 **10.2 Counting features moved into this phase**
 - [x] **INT-1** -- Screen-time dashboard & app-open counter (`UsageStatsManager`). `SHIPPED` · spec: `plans/phase-8.md L67`
-- [ ] **INT-2** -- Multi-category app tracking (`UsageStatsManager` session-level breakdown). `NOT BUILT` · spec: `plans/phase-8.md L69`
+- [ ] **INT-2** -- Multi-category app tracking (`UsageStatsManager` session-level breakdown). `DECLINED` · spec: `plans/phase-8.md L69`
 **10.4 Behaviour features on the focus page (BrainPal-derived, in scope)**
 - [x] **P8F-6** -- Daily reel limit with next-day effect and one soft nudge. `SHIPPED` · spec: `plans/phase-8.md L110`
 - [x] **P8F-7** -- Counting-health banner with a one-tap fix path. `SHIPPED` · spec: `plans/phase-8.md L112`

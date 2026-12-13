@@ -30,7 +30,7 @@ graphs stay free.
 - [ ] **XL5** — App & website blocker integration. `NOT BUILT` · `GATED` — see **C4**
 - [ ] **XL6** — Task-unlock gate (complete habit to open blocked app). `NOT BUILT` · `GATED` · also: `D7`
 `INT-1` (screen-time dashboard / `UsageStatsManager` usage + app-open counts) moved to **Phase 8 §10.2** by owner decision 2026-11-25.
-- [ ] **INT-2** — Routine voice transitions for timer-guided stacks. `NOT BUILT` · src: `§12 L657`
+- [ ] **INT-3** — Routine voice transitions for timer-guided stacks. `NOT BUILT` · src: `§12 L657` · status 2026-12-13: NOT BUILT -- renumbered INT-2 to INT-3 on 2026-12-13: the INT-2 id collided with Phase 8 multi-category tracking
 - [ ] **SC7** — Cosmetic marketplace (needs moderation, ownership, fraud, economy rules). `NOT BUILT` · `GATED` · also: `F9`
 Keyboard shortcuts (C10) were pulled forward from this phase and shipped in Phase 2 on
 2026-11-18; the old duplicate checkbox stood here and was removed so the feature has a single
