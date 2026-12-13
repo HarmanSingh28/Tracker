@@ -6,12 +6,13 @@
  * itself once every connected goal is complete (see goals.ts).
  */
 
+import { useState } from "react";
 import { Check, X } from "lucide-react";
 import { useEscapeDismiss } from "@/lib/hooks/use-escape-dismiss";
 import type { Goal } from "@/lib/db";
 import { periodLabel, type GoalHorizon } from "@/lib/utils/goals";
 
-const SECTION_LABEL: Record<GoalHorizon, string> = {
+const TAB_LABEL: Record<GoalHorizon, string> = {
   week: "Weekly goals",
   month: "Monthly goals",
   year: "Yearly goals",
@@ -30,12 +31,28 @@ export function GoalConnectSheet({
 }) {
   useEscapeDismiss(true, onClose);
 
-  const sections = (Object.keys(SECTION_LABEL) as GoalHorizon[])
-    .map((horizon) => ({
-      horizon,
-      items: candidates.filter((g) => g.horizon === horizon),
-    }))
-    .filter((section) => section.items.length > 0);
+  // A yearly parent connects from two tabs (its months, its weeks); a
+  // monthly parent only connects weeklies. Candidates arrive pre-filtered
+  // to the parent's period by connectCandidates (straddling weeks appear
+  // for every month/year they touch).
+  const tabs: GoalHorizon[] = parent.horizon === "year" ? ["month", "week"] : ["week"];
+  const [activeTab, setActiveTab] = useState<GoalHorizon>(tabs[0]);
+  const tabItems = candidates.filter((g) => g.horizon === activeTab);
+
+  // Group the active tab's goals by their period, in candidate order.
+  const groups: Array<{ periodKey: string; items: Goal[] }> = [];
+  for (const goal of tabItems) {
+    const group = groups.find((gr) => gr.periodKey === goal.periodKey);
+    if (group) group.items.push(goal);
+    else groups.push({ periodKey: goal.periodKey, items: [goal] });
+  }
+
+  const emptyText =
+    parent.horizon === "month"
+      ? "No weekly goals in this month to connect."
+      : activeTab === "month"
+        ? "No monthly goals in this year to connect."
+        : "No weekly goals in this year to connect.";
 
   return (
     <div
@@ -67,19 +84,42 @@ export function GoalConnectSheet({
           </button>
         </div>
 
-        {sections.length === 0 ? (
-          <p className="text-sm text-on-surface-variant">
-            No unconnected goals to connect yet. Create goals on the weekly or monthly page first.
-          </p>
+        {tabs.length > 1 && (
+          <div
+            role="tablist"
+            aria-label="Goal type to connect"
+            className="p-1 bg-surface-container-low rounded-xl flex items-center gap-1 mb-4"
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                onClick={() => setActiveTab(tab)}
+                className={`flex-1 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  activeTab === tab
+                    ? "bg-surface-container-lowest text-primary shadow-sm"
+                    : "text-on-surface-variant hover:text-on-surface"
+                }`}
+              >
+                {TAB_LABEL[tab]}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {tabItems.length === 0 ? (
+          <p className="text-sm text-on-surface-variant">{emptyText}</p>
         ) : (
           <div className="space-y-4">
-            {sections.map((section) => (
-              <div key={section.horizon} className="space-y-2">
+            {groups.map((group) => (
+              <div key={group.periodKey} className="space-y-2">
                 <h3 className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
-                  {SECTION_LABEL[section.horizon]}
+                  {periodLabel(activeTab, group.periodKey)}
                 </h3>
                 <div className="space-y-1">
-                  {section.items.map((goal) => {
+                  {group.items.map((goal) => {
                     const connected = goal.parentId === parent.id;
                     return (
                       <button
@@ -103,9 +143,6 @@ export function GoalConnectSheet({
                         <span className="flex-1 min-w-0">
                           <span className="block text-sm font-semibold text-on-surface truncate">
                             {goal.title}
-                          </span>
-                          <span className="block text-[11px] text-on-surface-variant">
-                            {periodLabel(goal.horizon, goal.periodKey)}
                           </span>
                         </span>
                       </button>

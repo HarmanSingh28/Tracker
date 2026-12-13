@@ -4,6 +4,7 @@ import {
   childProgress,
   connectCandidates,
   isGoalComplete,
+  monthInYear,
   monthKeyFor,
   nextPeriodKey,
   orderedPeriodKeys,
@@ -11,6 +12,8 @@ import {
   periodLabel,
   prevPeriodKey,
   weekKeyFor,
+  weekOverlapsMonth,
+  weekOverlapsYear,
   yearKeyFor,
 } from "./goals";
 
@@ -101,6 +104,33 @@ describe("goal completion by upward inheritance", () => {
       g.id === "w2" ? { ...g, done: true } : g
     );
     expect(isGoalComplete(y1, allDone)).toBe(true);
+  });
+
+  it("a week straddling two months or years overlaps both periods", () => {
+    // Week of Mon 2026-12-28 runs to Sun 2027-01-03: in Dec 2026 and Jan 2027.
+    expect(weekOverlapsMonth("2026-12-28", "2026-12")).toBe(true);
+    expect(weekOverlapsMonth("2026-12-28", "2027-01")).toBe(true);
+    expect(weekOverlapsMonth("2026-12-28", "2026-11")).toBe(false);
+    expect(weekOverlapsYear("2026-12-28", "2026")).toBe(true);
+    expect(weekOverlapsYear("2026-12-28", "2027")).toBe(true);
+    expect(weekOverlapsYear("2026-12-28", "2025")).toBe(false);
+    expect(monthInYear("2026-12", "2026")).toBe(true);
+    expect(monthInYear("2026-12", "2027")).toBe(false);
+  });
+
+  it("connect candidates are filtered to the parent period", () => {
+    const decWeek = mkGoal({ id: "wd", horizon: "week", periodKey: "2026-12-07" });
+    const straddleWeek = mkGoal({ id: "ws", horizon: "week", periodKey: "2026-12-28" });
+    const janWeek = mkGoal({ id: "wj", horizon: "week", periodKey: "2027-01-04" });
+    const decMonth = mkGoal({ id: "md", horizon: "month", periodKey: "2026-12" });
+    const janMonth = mkGoal({ id: "mj", horizon: "month", periodKey: "2027-01" });
+    const pool = [decWeek, straddleWeek, janWeek, decMonth, janMonth, y1];
+    // December month picker: December weeks plus the straddling week, no January week.
+    expect(connectCandidates(decMonth, pool).map((g) => g.id)).toEqual(["wd", "ws"]);
+    // January month picker: the straddling week reappears here too.
+    expect(connectCandidates(janMonth, pool).map((g) => g.id)).toEqual(["ws", "wj"]);
+    // Year picker: only that year's months and weeks (straddle counts for 2026 too).
+    expect(connectCandidates(y1, pool).map((g) => g.id)).toEqual(["md", "wd", "ws"]);
   });
 
   it("offers only unconnected lower goals (or this parent's own) for connecting", () => {

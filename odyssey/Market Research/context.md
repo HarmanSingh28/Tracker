@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-13 — Connect picker: horizon tabs + period-overlap candidates (E8 refinement)
+>
+> Owner refinement: the Connect sheet now has Monthly/Weekly tabs (yearly parents) and groups goals by period. Candidates are filtered to the parent's period: a month picker shows only weeks overlapping that month, a year picker only its months and overlapping weeks; a week straddling two months or two years appears for both (`weekOverlapsMonth`/`weekOverlapsYear` in goals.ts, candidates still require unconnected-or-own). Verify green (12 goals tests). Not visually tested.
+>
 > ### 2026-12-13 — Goals page in Journey: week/month/year checklists (E8 redesign)
 >
 > Owner redesign of E8 (habit linking removed entirely; habits and goals completely separate): Journey gains a Goals page (Stats-Reclaim pattern) with Week/Month/Year tabs. Each tab stacks period cards (this week, next week, and so on; same for months and years). Weekly goals tick manually; monthly/yearly goals complete by upward inheritance from connected goals via their 3-dot Connect picker (parent completes when every connected child completes, recursively; unconnected monthly/yearly goals never complete). Additive Dexie v6 goals table; monthly/yearly completion derived at read time, never stored. Verify green. Not visually/device tested: period cards, ticking, connect picker, inheritance badges are the owner checks.
@@ -762,7 +766,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > ### 2026-12-10 — Schedule form is now an overlay sheet with dial labels (P8F-17)
 >
-> Add schedule opens a Start-focus-style sheet over the page instead of expanding inline and pushing content down. Every mode labels the start dials "Select starting time"; Pomodoro also labels its dials "Focus length" / "Break length". Form extracted to `focus-schedule-form.tsx` (start-time defaults now compute when the sheet opens, not at page mount). Verify green. Not visually verified (no browser/emulator this round).
+> Add schedule is now an overlay sheet (like Start focus) with "Select starting time" dial labels (+ Pomodoro focus/break length labels); form extracted, defaults compute at open. Verify green; not visually verified.
 >
 > ### 2026-12-10 — Dependency security updates (Dependabot: 48 alerts)
 >
@@ -782,7 +786,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > ### 2026-12-08 — Bubble only on Shorts/Reels, never long-form YouTube (BP-1)
 >
-> Owner: bubble appeared over long-form watch pages. Cause: reel_* nodes stay composed in the watch-page tree (off-screen/behind the player) and probe + event-source paths latched on any sighting. Fix in `OdysseyReelCounterService.kt`: visible `watch_player`/`next_gen_watch_layout` now vetoes all short-form evidence (`Screen.LONG_FORM` clears latch + bubble immediately), positive evidence requires the node center on screen, event-source confirms are probe-vetoed, and fresh probes refresh the throttle cache. APK 1.5.31/47. Gates: verify green, assembleDebug successful, aapt 47. Not emulator-tested (owner did not ask this round); real-phone watch-page check pending.
+> Bubble appeared over long-form watch pages because reel nodes stay composed off-screen. Fix: visible watch player vetoes short-form evidence and clears the latch; evidence must be on-screen. APK 1.5.31/47, verify green.
 >
 > ### 2026-12-08 — Exact-only reel counting; payment restore on any app (BP-1)
 >
@@ -1463,7 +1467,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **Planner Deep Focus nudge removed (2026-12-10, owner):** Focus Guard card gone from /planner; Deep Focus block category + icon-tap-to-focus remain.
 - **HEAD:** 1.5.35/51 published; P8F-18 + P8F-20 (daily limits/borrowing) committed locally on top (test APK in Downloads only, version bump deferred); owner pushes.
-- **Goals page (2026-12-13, E8 redesign):** Journey → Goals with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Owner phone check pending.
+- **Goals page (2026-12-13, E8 redesign):** Journey → Goals with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Connect picker now tabbed (Monthly/Weekly) and period-filtered, straddling weeks appear in both periods. Owner phone check pending.
 - **Plan moves (2026-12-13, owner):** P8F-19 + BP-1 moved Phase 8 to Phase 6 §8.3; XL16 widget tally moved Phase 8 to Phase 5 §7.4 beside XL12. INT-2 (multi-category tracking) DECLINED same day (owner: overcomplicates); the unrelated Phase 6 INT-2 (voice transitions) renumbered INT-3 to end the duplicate ID. Phase 8 now has no open items.
 - **Daily limits + borrowing (2026-12-12, P8F-20):** Manage App per-day limit picker restored for Distracting apps; outside focus at limit offers borrow (half of tomorrow), then hard-locks; borrowed minutes deducted tomorrow.
 - **Fleet swarm blocker (2026-12-12):** fleet workers cannot spawn `opencode` on this machine (npm shims only, no .exe); verify pass also fails to launch. Coordinator handover is the working path until a real opencode.exe is on PATH.

@@ -160,14 +160,52 @@ export function childProgress(
 }
 
 /**
- * Goals a parent may connect from its picker: lower horizon, and either
- * unconnected or already connected to this parent (so it can be unticked).
+ * Whether a week (keyed by its Monday) touches the given month. A week
+ * straddling two months overlaps both, so its goals can be connected
+ * from either month's picker.
+ */
+export function weekOverlapsMonth(weekKey: string, monthKey: string): boolean {
+  const [y, m] = monthKey.split("-").map(Number);
+  const monthStart = `${monthKey}-01`;
+  const monthEnd = addDays(monthStart, new Date(y, m, 0).getDate() - 1);
+  const weekEnd = addDays(weekKey, 6);
+  return weekKey <= monthEnd && weekEnd >= monthStart;
+}
+
+/** Whether a week (keyed by its Monday) touches the given year, straddles included. */
+export function weekOverlapsYear(weekKey: string, yearKey: string): boolean {
+  const yearStart = `${yearKey}-01-01`;
+  const yearEnd = `${yearKey}-12-31`;
+  return weekKey <= yearEnd && addDays(weekKey, 6) >= yearStart;
+}
+
+/** Whether a month periodKey falls inside the given year. */
+export function monthInYear(monthKey: string, yearKey: string): boolean {
+  return monthKey.slice(0, 4) === yearKey;
+}
+
+/**
+ * Goals a parent may connect from its picker: lower horizon, period
+ * overlapping the parent's period (a straddling week appears for every
+ * month/year it touches), and either unconnected or already connected
+ * to this parent (so it can be unticked).
  */
 export function connectCandidates(parent: Goal, goals: Goal[]): Goal[] {
+  const inParentPeriod = (g: Goal): boolean => {
+    if (parent.horizon === "month") {
+      return g.horizon === "week" && weekOverlapsMonth(g.periodKey, parent.periodKey);
+    }
+    if (parent.horizon === "year") {
+      if (g.horizon === "month") return monthInYear(g.periodKey, parent.periodKey);
+      if (g.horizon === "week") return weekOverlapsYear(g.periodKey, parent.periodKey);
+    }
+    return false;
+  };
   return goals
     .filter(
       (g) =>
         HORIZON_RANK[g.horizon] < HORIZON_RANK[parent.horizon] &&
+        inParentPeriod(g) &&
         (g.parentId === null || g.parentId === parent.id)
     )
     .sort((a, b) => a.periodKey.localeCompare(b.periodKey) || a.createdAt.localeCompare(b.createdAt));
