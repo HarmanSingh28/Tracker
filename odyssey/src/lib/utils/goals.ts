@@ -97,8 +97,8 @@ export const GOAL_WINDOW_PRESETS: Record<
   GoalHorizon,
   { past: number; future: number; step: number }
 > = {
-  week: { past: 1, future: 12, step: 12 },
-  month: { past: 1, future: 12, step: 12 },
+  week: { past: 1, future: 5, step: 5 },
+  month: { past: 1, future: 5, step: 5 },
   year: { past: 1, future: 5, step: 5 },
 };
 
