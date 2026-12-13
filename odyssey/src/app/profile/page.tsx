@@ -176,7 +176,7 @@ export default function ProfilePage() {
                 {daysComplied} / {nextRankTarget} days {nextRank && `(${progressPct}%)`}
               </span>
             </div>
-            <div className="w-full h-2 rounded-lg bg-surface-container-highest overflow-hidden p-0.5">
+            <div className="w-full h-2 rounded-[3px] bg-surface-container-highest overflow-hidden p-0.5">
               <div
                 className="h-full rounded-lg bg-gradient-to-r from-primary to-secondary transition-all duration-500 shadow-sm shadow-primary/30"
                 style={{ width: `${progressPct}%` }}

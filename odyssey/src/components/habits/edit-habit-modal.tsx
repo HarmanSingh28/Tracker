@@ -300,7 +300,7 @@ export function EditHabitModal({
         <div className="flex flex-col items-center">
           <div
             onClick={onClose}
-            className="w-12 h-1.5 rounded-lg bg-outline/20 hover:bg-outline/50 transition-colors mb-3 cursor-pointer"
+            className="w-12 h-1.5 rounded-[3px] bg-outline/20 hover:bg-outline/50 transition-colors mb-3 cursor-pointer"
             title="Click to dismiss"
           />
           <div className="w-full flex items-center justify-between">

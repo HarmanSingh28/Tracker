@@ -458,7 +458,7 @@ export function HabitSessionModal({
           }))}
           className="flex flex-col items-center -mb-1 touch-none select-none"
         >
-          <div className="w-12 h-1.5 rounded-lg bg-outline/20 mb-3" />
+          <div className="w-12 h-1.5 rounded-[3px] bg-outline/20 mb-3" />
 
           <div className="w-full flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">

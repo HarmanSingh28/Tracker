@@ -1702,7 +1702,7 @@ export function DayScheduleContent() {
               the legend directly below says the same thing in words. */}
           <div
             aria-hidden="true"
-            className="relative h-2.5 w-full bg-surface-container-highest rounded-lg overflow-hidden"
+            className="relative h-2.5 w-full bg-surface-container-highest rounded-[3px] overflow-hidden"
           >
             {allocationSlices.map((slice) => {
               if (!slice.filled) return null;

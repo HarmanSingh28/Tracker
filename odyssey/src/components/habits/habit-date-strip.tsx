@@ -169,7 +169,7 @@ function DatePill({
         {isLoading ? (
           <span className="w-8 h-[14px] rounded-lg bg-surface-container-highest animate-pulse" />
         ) : eligibleHabits.length === 0 ? (
-          <span className="w-1.5 h-1.5 rounded-lg bg-outline/20" title="Rest Day (No habits scheduled)" />
+          <span className="w-1.5 h-1.5 rounded-[3px] bg-outline/20" title="Rest Day (No habits scheduled)" />
         ) : eligibleHabits.length <= 5 ? (
           eligibleHabits.map((h) => {
             const isDone = Boolean(dateLogs[h.id]?.completed || historyLogs[h.id]?.[item.dateStr]);
@@ -186,7 +186,7 @@ function DatePill({
                       : "Unscheduled Completed (!)"
                     : "Pending"
                 }`}
-                className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-lg transition-all duration-200 shrink-0 ${
+                className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-[3px] transition-all duration-200 shrink-0 ${
                   isDone
                     ? "scale-105"
                     : "bg-transparent"
@@ -687,7 +687,7 @@ export function HabitDateStrip({
               <span className="text-sm font-bold font-mono leading-none">
                 {todayDayNum}
               </span>
-              <span className="w-1.5 h-1.5 rounded-lg bg-primary" />
+              <span className="w-1.5 h-1.5 rounded-[3px] bg-primary" />
             </button>
           </div>
         )}
@@ -711,7 +711,7 @@ export function HabitDateStrip({
               <span className="text-sm font-bold font-mono leading-none">
                 {todayDayNum}
               </span>
-              <span className="w-1.5 h-1.5 rounded-lg bg-primary" />
+              <span className="w-1.5 h-1.5 rounded-[3px] bg-primary" />
             </button>
           </div>
         )}

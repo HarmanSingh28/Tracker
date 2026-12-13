@@ -479,7 +479,7 @@ export function StatsContent() {
               {divisionProgress.current} / {divisionProgress.target} days
             </span>
           </div>
-          <div className="w-full h-2 rounded-lg bg-surface-container-highest overflow-hidden">
+          <div className="w-full h-2 rounded-[3px] bg-surface-container-highest overflow-hidden">
             <div
               className="h-full bg-primary rounded-lg transition-all duration-700 shadow-sm shadow-primary/40"
               style={{ width: `${divisionProgress.pct}%` }}
@@ -775,7 +775,7 @@ export function StatsContent() {
                     : "0%"}
                 </span>
               </div>
-              <div className="w-full h-1.5 rounded-lg bg-surface-container-highest overflow-hidden">
+              <div className="w-full h-1.5 rounded-[3px] bg-surface-container-highest overflow-hidden">
                 <div
                   className="h-full bg-journey-completed rounded-lg transition-all duration-500 shadow-[0_0_8px_var(--journey-completed)]/50"
                   style={{

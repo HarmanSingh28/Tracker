@@ -201,7 +201,7 @@ export function EveningReminderModal() {
             <span className="text-on-surface-variant font-medium">Tomorrow&apos;s Schedule</span>
             <span className="text-amber-400 font-bold">{plannedHours} / 24 hrs</span>
           </div>
-          <div className="w-full h-2 rounded-lg bg-surface-container-highest overflow-hidden">
+          <div className="w-full h-2 rounded-[3px] bg-surface-container-highest overflow-hidden">
             <div
               className="h-full rounded-lg bg-gradient-to-r from-amber-400 to-primary transition-all duration-500"
               style={{ width: `${Math.round((plannedHours / 24) * 100)}%` }}

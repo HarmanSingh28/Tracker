@@ -182,7 +182,7 @@ export function DistributionModal({
       >
         {/* Top Drag Handle & Title Bar (Matching Profile & Settings Sheet) */}
         <div className="flex flex-col items-center">
-          <div className="w-12 h-1.5 rounded-lg bg-outline/20 mb-3" />
+          <div className="w-12 h-1.5 rounded-[3px] bg-outline/20 mb-3" />
           <div className="w-full flex items-center justify-between">
             <div>
               <div className="flex items-center gap-1.5 text-xs text-primary font-mono font-semibold mb-0.5">
@@ -210,7 +210,7 @@ export function DistributionModal({
           {/* Color Breakdown Strip  -  segments abut with no gap: the day is a
               continuous run of hours, and the gaps used to read as unscheduled
               time ON the day rather than as separation between segments. */}
-          <div className="h-2.5 w-full bg-surface-container-highest rounded-lg overflow-hidden flex">
+          <div className="h-2.5 w-full bg-surface-container-highest rounded-[3px] overflow-hidden flex">
             {categoryStats.plannedTotal > 0 ? (
               <>
                 <div style={{ width: `${(categoryStats.focusH / 24) * 100}%` }} className="bg-primary h-full transition-all duration-300" title="Focus" />
@@ -257,7 +257,7 @@ export function DistributionModal({
                       {/* Share-of-day bar fills the space the removed subtitle
                           left: one line of numbers, one visual measure of the
                           same thing. */}
-                      <div className="h-1.5 w-full mt-1.5 rounded-lg bg-surface-container-highest/50 overflow-hidden">
+                      <div className="h-1.5 w-full mt-1.5 rounded-[3px] bg-surface-container-highest/50 overflow-hidden">
                         <div
                           style={{ width: `${item.pct}%` }}
                           className={`h-full rounded-lg ${item.bar}`}

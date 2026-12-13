@@ -64,7 +64,7 @@ export function DayScheduleRailSkeleton() {
           <div className="w-9 h-9 rounded-xl shrink-0 bg-surface-container-highest/70" />
           <div className="flex-1 min-w-0 space-y-1.5 animate-pulse">
             <div className="h-3 w-2/3 rounded-lg bg-surface-container-highest/80" />
-            <div className="h-2.5 w-1/4 rounded-lg bg-surface-container-highest/60" />
+            <div className="h-2.5 w-1/4 rounded-[3px] bg-surface-container-highest/60" />
           </div>
         </div>
       ))}
@@ -100,7 +100,7 @@ export function DayScheduleSkeleton() {
             <div className="h-3.5 w-28 rounded bg-surface-container-highest/70" />
             <div className="h-6 w-28 rounded-lg bg-surface-container-highest/50" />
           </div>
-          <div className="h-2.5 w-full rounded-lg bg-surface-container-highest" />
+          <div className="h-2.5 w-full rounded-[3px] bg-surface-container-highest" />
           <div className="h-3 w-40 rounded bg-surface-container-highest/50" />
         </section>
 

@@ -119,7 +119,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
       >
         {/* Top Drag Handle & Title */}
         <div className="flex flex-col items-center">
-          <div className="w-12 h-1.5 rounded-lg bg-outline/20 mb-3" />
+          <div className="w-12 h-1.5 rounded-[3px] bg-outline/20 mb-3" />
           <div className="w-full flex items-center justify-between">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-on-surface">Profile & Settings</h2>
@@ -171,7 +171,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
                 {daysComplied} / {nextRankTarget} days {nextRank && `(${progressPct}%)`}
               </span>
             </div>
-            <div className="w-full h-2 rounded-lg bg-surface-container-high overflow-hidden">
+            <div className="w-full h-2 rounded-[3px] bg-surface-container-high overflow-hidden">
               <div
                 className="h-full bg-primary rounded-lg transition-all duration-500 shadow-sm shadow-primary/30"
                 style={{ width: `${progressPct}%` }}

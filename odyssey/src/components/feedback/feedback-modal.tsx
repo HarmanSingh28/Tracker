@@ -97,7 +97,7 @@ export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
               <span>WhatsApp Mobile Number</span>
             </span>
             <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-lg bg-emerald-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-[3px] bg-emerald-400 animate-pulse" />
               Available
             </span>
           </div>
@@ -188,7 +188,7 @@ export function FeedbackBannerButton({ className = "" }: { className?: string })
           onClick={() => setIsOpen(true)}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface border border-outline/15 shadow-sm text-xs font-mono font-bold transition-all cursor-pointer active:scale-95 hover:border-emerald-500/40 group"
         >
-          <span className="w-2 h-2 rounded-lg bg-emerald-400 animate-pulse" />
+          <span className="w-2 h-2 rounded-[3px] bg-emerald-400 animate-pulse" />
           <MessageCircle className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
           <span>Give Feedback / Reviews</span>
           <span className="text-on-surface-variant/70 font-normal">
@@ -217,7 +217,7 @@ export function FloatingFeedbackButton() {
         title="Give Feedback or Reviews on WhatsApp"
         aria-label="Feedback"
       >
-        <span className="w-2 h-2 rounded-lg bg-emerald-400 animate-pulse" />
+        <span className="w-2 h-2 rounded-[3px] bg-emerald-400 animate-pulse" />
         <MessageCircle className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
         <span className="hidden xs:inline sm:inline text-[11px]">Feedback</span>
       </button>

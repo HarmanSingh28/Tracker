@@ -323,7 +323,7 @@ export function JourneyContent() {
                 </span>
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-lg bg-surface-container-high overflow-hidden border border-outline/10">
+            <div className="w-full h-2.5 rounded-[3px] bg-surface-container-high overflow-hidden border border-outline/10">
               {/* Solid `primary`, and a RECESSIVE track  -  both reversed from
                   what was here, because the old bar read backwards.
 
@@ -580,7 +580,7 @@ export function JourneyContent() {
           title="Scroll to Today"
         >
           <div className="relative flex items-center justify-center">
-            <span className="w-2.5 h-2.5 rounded-lg bg-primary/40 animate-ping absolute" />
+            <span className="w-2.5 h-2.5 rounded-[3px] bg-primary/40 animate-ping absolute" />
             <Zap className="w-4 h-4 fill-primary shrink-0" />
           </div>
           <span className="tracking-wide">Go to Today</span>

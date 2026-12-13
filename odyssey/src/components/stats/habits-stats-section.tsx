@@ -94,7 +94,7 @@ export function HabitsStatsSection({ habits, logsByHabitDate, todayStr, weekComp
             {today.due === 0 ? "No habits due" : `${today.done}/${today.due} done`}
           </span>
         </div>
-        <div className="h-1.5 rounded-lg bg-surface-container-highest overflow-hidden">
+        <div className="h-1.5 rounded-[3px] bg-surface-container-highest overflow-hidden">
           <div className="h-full bg-primary rounded-lg transition-all" style={{ width: `${todayPct ?? 0}%` }} />
         </div>
       </div>

@@ -41,7 +41,7 @@ function FocusGoalDialog({ value, onSave, onClose }: FocusGoalProps) {
         </button>
         <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
           <div className="w-6 h-6 rounded-lg border-2 border-primary flex items-center justify-center">
-            <div className="w-2 h-2 rounded-lg bg-primary" />
+            <div className="w-2 h-2 rounded-[3px] bg-primary" />
           </div>
         </div>
         <h2 className="text-lg font-bold text-on-surface text-center mb-3">Daily focus goal</h2>

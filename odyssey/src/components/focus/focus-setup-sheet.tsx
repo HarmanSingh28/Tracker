@@ -83,7 +83,7 @@ export function FocusSetupSheet({
             : "modal-sheet-in"
         }`}
       >
-        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-lg mx-auto mb-4" />
+        <div className="w-10 h-1.5 bg-outline-variant/60 rounded-[3px] mx-auto mb-4" />
         <div className="flex items-start justify-between mb-4">
           <div>
             <h2 className="text-lg font-bold tracking-tight text-on-surface">Start focus</h2>
