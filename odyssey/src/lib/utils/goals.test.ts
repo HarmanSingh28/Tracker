@@ -7,13 +7,13 @@ import {
   monthInYear,
   monthKeyFor,
   nextPeriodKey,
-  orderedPeriodKeys,
   periodKeyFor,
   periodLabel,
   prevPeriodKey,
   weekKeyFor,
   weekOverlapsMonth,
   weekOverlapsYear,
+  windowedPeriodKeys,
   yearKeyFor,
 } from "./goals";
 
@@ -57,16 +57,15 @@ describe("goal period keys", () => {
     expect(prevPeriodKey("year", "2026")).toBe("2025");
   });
 
-  it("orders cards current, next, future with goals, then past newest first", () => {
-    const existing = new Set(["2026-11-30", "2026-12-21"]);
-    expect(orderedPeriodKeys("week", existing, "2026-12-13")).toEqual([
+  it("windows cards current, future ascending, then past newest first", () => {
+    expect(windowedPeriodKeys("week", "2026-12-13", 1, 2)).toEqual([
       "2026-12-07",
       "2026-12-14",
       "2026-12-21",
       "2026-11-30",
     ]);
-    // The next period always shows even when empty; empty past periods do not.
-    expect(orderedPeriodKeys("month", new Set(), "2026-12-13")).toEqual(["2026-12", "2027-01"]);
+    expect(windowedPeriodKeys("month", "2026-12-13", 0, 1)).toEqual(["2026-12", "2027-01"]);
+    expect(windowedPeriodKeys("year", "2026-12-13", 2, 0)).toEqual(["2026", "2025", "2024"]);
   });
 });
 

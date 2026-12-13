@@ -9,7 +9,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronUp } from "lucide-react";
 import { useUserStore } from "@/lib/stores/user-store";
 import type { Goal } from "@/lib/db";
 import { localDateStr } from "@/lib/utils/shared-clock";
@@ -17,13 +17,14 @@ import {
   connectCandidates,
   createGoal,
   deleteGoal,
+  GOAL_WINDOW_PRESETS,
   loadGoals,
-  orderedPeriodKeys,
   periodKeyFor,
   periodLabel,
   renameGoal,
   setGoalDone,
   setGoalParent,
+  windowedPeriodKeys,
   type GoalHorizon,
 } from "@/lib/utils/goals";
 import { GoalPeriodCard } from "./goal-period-card";
@@ -42,6 +43,12 @@ const CURRENT_LABEL: Record<GoalHorizon, string> = {
   year: "This year",
 };
 
+const PERIOD_NOUN: Record<GoalHorizon, string> = {
+  week: "weeks",
+  month: "months",
+  year: "years",
+};
+
 type FormState = { periodKey: string; goal?: Goal };
 
 export function GoalsContent({ onBack }: { onBack: () => void }) {
@@ -53,6 +60,15 @@ export function GoalsContent({ onBack }: { onBack: () => void }) {
   const [horizon, setHorizon] = useState<GoalHorizon>("week");
   const [goals, setGoals] = useState<Goal[]>([]);
   const [loaded, setLoaded] = useState(false);
+  // Loaded period window per horizon, like the Journey day list: a preset
+  // (little past, much future) expanded on demand in either direction.
+  const [windows, setWindows] = useState<
+    Record<GoalHorizon, { past: number; future: number }>
+  >(() => ({
+    week: { past: GOAL_WINDOW_PRESETS.week.past, future: GOAL_WINDOW_PRESETS.week.future },
+    month: { past: GOAL_WINDOW_PRESETS.month.past, future: GOAL_WINDOW_PRESETS.month.future },
+    year: { past: GOAL_WINDOW_PRESETS.year.past, future: GOAL_WINDOW_PRESETS.year.future },
+  }));
   const [formState, setFormState] = useState<FormState | null>(null);
   const [connectParent, setConnectParent] = useState<Goal | null>(null);
 
@@ -88,12 +104,24 @@ export function GoalsContent({ onBack }: { onBack: () => void }) {
   }, [userId]);
 
   const horizonGoals = goals.filter((g) => g.horizon === horizon);
-  const periodKeys = orderedPeriodKeys(
+  const preset = GOAL_WINDOW_PRESETS[horizon];
+  const periodKeys = windowedPeriodKeys(
     horizon,
-    new Set(horizonGoals.map((g) => g.periodKey)),
-    todayStr
+    todayStr,
+    windows[horizon].past,
+    windows[horizon].future
   );
   const currentKey = periodKeyFor(horizon, todayStr);
+
+  const expandWindow = (direction: "past" | "future") => {
+    setWindows((prev) => ({
+      ...prev,
+      [horizon]: {
+        ...prev[horizon],
+        [direction]: prev[horizon][direction] + preset.step,
+      },
+    }));
+  };
 
   const handleToggleDone = (goal: Goal) => {
     void setGoalDone(goal.id, !goal.done).then(reload);
@@ -162,7 +190,18 @@ export function GoalsContent({ onBack }: { onBack: () => void }) {
       {!loaded ? (
         <p className="text-sm text-on-surface-variant">Loading goals…</p>
       ) : (
-        periodKeys.map((key) => (
+        <>
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => expandWindow("past")}
+              className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline/20 hover:border-primary/50 text-xs font-mono font-semibold text-on-surface hover:text-primary shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+            >
+              <ChevronUp className="w-4 h-4" />
+              <span>Earlier {PERIOD_NOUN[horizon]} (+{preset.step})</span>
+            </button>
+          </div>
+          {periodKeys.map((key) => (
           <GoalPeriodCard
             key={key}
             horizon={horizon}
@@ -182,7 +221,18 @@ export function GoalsContent({ onBack }: { onBack: () => void }) {
             onDelete={handleDelete}
             onConnect={setConnectParent}
           />
-        ))
+          ))}
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => expandWindow("future")}
+              className="px-4 py-2 rounded-lg bg-surface-container-high border border-outline/20 hover:border-primary/50 text-xs font-mono font-semibold text-on-surface hover:text-primary shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+            >
+              <ChevronDown className="w-4 h-4" />
+              <span>More {PERIOD_NOUN[horizon]} (+{preset.step})</span>
+            </button>
+          </div>
+        </>
       )}
 
       {formState && (

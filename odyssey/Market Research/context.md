@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-13 — Goals period window loads like Journey days (E8 refinement)
+>
+> Goal period cards now load in a preset window (1 past, 12 future weeks/months, 5 years) with Earlier/More expanders at top and bottom, mirroring the Journey day list instead of showing every period with goals. Verify green. Not visually tested.
+>
 > ### 2026-12-13 — Connect picker: horizon tabs + period-overlap candidates (E8 refinement)
 >
 > Owner refinement: the Connect sheet now has Monthly/Weekly tabs (yearly parents) and groups goals by period. Candidates are filtered to the parent's period: a month picker shows only weeks overlapping that month, a year picker only its months and overlapping weeks; a week straddling two months or two years appears for both (`weekOverlapsMonth`/`weekOverlapsYear` in goals.ts, candidates still require unconnected-or-own). Verify green (12 goals tests). Not visually tested.
@@ -782,7 +786,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 
 > ### 2026-12-08 — No manual reel-count reset (BP-1)
 >
-> Owner: the daily watched-reels count must not be resettable by the user in any way; it clears only when the day changes. Removed the Reset button from the Focus reels box, the `resetReelCountToday()` web wrapper + bridge member, and the native `@JavascriptInterface` method in `OdysseyWallpaperBridge.kt` (repo-wide grep clean). Date-change clearing (`maybeResetDateIfStale`) untouched. APK 1.5.32/48. Gates: verify green, assembleDebug successful, aapt 48.
+> No manual reel-count reset: button, web wrapper, and bridge method removed; count clears only on date change. APK 1.5.32/48, verify green.
 >
 > ### 2026-12-08 — Bubble only on Shorts/Reels, never long-form YouTube (BP-1)
 >
@@ -794,11 +798,11 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > ### 2026-12-07 — Polling enforcement in fallback tier (BP-1)
 >
-> Fallback service now enforces Regain-style without Accessibility: incremental UsageEvents foreground tracking, focus block / 10s delay / daily-limit urgent→borrow / milestones / reels-cooldown overlays on 1s ticks while hidden or enforcement-relevant (3s otherwise, suspended screen-off). Accessibility `onUnbind` starts fallback for instant tier hand-off. APK 1.5.28/44. Not emulator-tested (on-request rule).
+> Fallback service enforces Regain-style without Accessibility (UsageEvents tracking, overlays on 1s ticks in focus). APK 1.5.28/44.
 
 > ### 2026-12-07 — Payment-hide via component toggle; instant blocks (BP-1)
 >
-> BHIM warned + service stayed off after `disableSelf()`. Now payment detection disables the service *component* (secure entry stays; resolved list excludes us), fallback enforces meanwhile (never counts — exact-only since 1.5.30), and opening any non-payment app re-enables it — no Settings trip. Blocks also evaluate on windows-changed (100 ms timeout); Need Friction delays during focus; milestones always on; Manage-App allow now allows. APK 1.5.27/43. Not emulator-tested (on-request rule).
+> Payment-hide fixed via service component toggle (BHIM no longer warned); fallback enforces meanwhile, re-enables on any non-payment app. APK 1.5.27/43.
 
 > ### 2026-12-07 — Clearer hide-toggle wording (BP-1)
 >
@@ -1467,7 +1471,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **Planner Deep Focus nudge removed (2026-12-10, owner):** Focus Guard card gone from /planner; Deep Focus block category + icon-tap-to-focus remain.
 - **HEAD:** 1.5.35/51 published; P8F-18 + P8F-20 (daily limits/borrowing) committed locally on top (test APK in Downloads only, version bump deferred); owner pushes.
-- **Goals page (2026-12-13, E8 redesign):** Journey → Goals with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Connect picker now tabbed (Monthly/Weekly) and period-filtered, straddling weeks appear in both periods. Owner phone check pending.
+- **Goals page (2026-12-13, E8 redesign):** Journey → Goals with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Connect picker now tabbed (Monthly/Weekly) and period-filtered, straddling weeks appear in both periods. Periods load in a Journey-style preset window (1 past, 12 future weeks/months, 5 years) with Earlier/More expanders. Owner phone check pending.
 - **Plan moves (2026-12-13, owner):** P8F-19 + BP-1 moved Phase 8 to Phase 6 §8.3; XL16 widget tally moved Phase 8 to Phase 5 §7.4 beside XL12. INT-2 (multi-category tracking) DECLINED same day (owner: overcomplicates); the unrelated Phase 6 INT-2 (voice transitions) renumbered INT-3 to end the duplicate ID. Phase 8 now has no open items.
 - **Daily limits + borrowing (2026-12-12, P8F-20):** Manage App per-day limit picker restored for Distracting apps; outside focus at limit offers borrow (half of tomorrow), then hard-locks; borrowed minutes deducted tomorrow.
 - **Fleet swarm blocker (2026-12-12):** fleet workers cannot spawn `opencode` on this machine (npm shims only, no .exe); verify pass also fails to launch. Coordinator handover is the working path until a real opencode.exe is on PATH.

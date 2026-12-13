@@ -92,29 +92,40 @@ export function periodLabel(horizon: GoalHorizon, periodKey: string): string {
   return `${start.d} ${MONTH_SHORT[start.m - 1]} – ${end.d} ${MONTH_SHORT[end.m - 1]}`;
 }
 
+/** Default window per horizon, like the Journey day list: little past, much future. */
+export const GOAL_WINDOW_PRESETS: Record<
+  GoalHorizon,
+  { past: number; future: number; step: number }
+> = {
+  week: { past: 1, future: 12, step: 12 },
+  month: { past: 1, future: 12, step: 12 },
+  year: { past: 1, future: 5, step: 5 },
+};
+
 /**
- * Period cards to show, in display order: the current period first, then
- * the next period (always shown, ready for goals), then later periods
- * that already have goals, then past periods with goals newest first.
+ * Period cards inside the loaded window, in display order: the current
+ * period first, then future periods ascending, then past periods newest
+ * first. The window mirrors the Journey day list: a preset (little past,
+ * much future) that the user expands in either direction.
  */
-export function orderedPeriodKeys(
+export function windowedPeriodKeys(
   horizon: GoalHorizon,
-  existingKeys: ReadonlySet<string>,
-  todayStr: string
+  todayStr: string,
+  pastCount: number,
+  futureCount: number
 ): string[] {
   const current = periodKeyFor(horizon, todayStr);
   const ordered: string[] = [current];
-  const next = nextPeriodKey(horizon, current);
-  ordered.push(next);
-  const future = [...existingKeys]
-    .filter((k) => k > next)
-    .sort();
-  ordered.push(...future);
-  const past = [...existingKeys]
-    .filter((k) => k < current)
-    .sort()
-    .reverse();
-  ordered.push(...past);
+  let cursor = current;
+  for (let i = 0; i < futureCount; i++) {
+    cursor = nextPeriodKey(horizon, cursor);
+    ordered.push(cursor);
+  }
+  cursor = current;
+  for (let i = 0; i < pastCount; i++) {
+    cursor = prevPeriodKey(horizon, cursor);
+    ordered.push(cursor);
+  }
   return ordered;
 }
 
