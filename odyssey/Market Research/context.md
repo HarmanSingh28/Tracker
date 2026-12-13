@@ -740,6 +740,10 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-13 — Radius cap: no corner over 12px anywhere (shape rule follow-up)
+>
+> Owner screenshots showed pill-ended elements surviving the rounded-full sweep via large radii (rounded-2xl/3xl/arbitrary 24-40px on short buttons and rows). Capped every web radius at rounded-xl (12px); native overlay already 8dp. Only the focus ripple rings in globals.css keep 9999px (functional circles around the round clock). Verify green. Not visually tested.
+>
 > ### 2026-12-13 — Shape rule: no pill ends anywhere (owner)
 >
 > Global sweep: all 193 `rounded-full` uses in src replaced with `rounded-lg`; native overlay radii 24/16dp to 8dp, 54dp OVAL dot to rounded rectangle, `pillBackground` renamed. Rule recorded in both AGENTS.md files. Kept round only functional circles (focus ring + ripples, tiny dots). Not visually verified.
@@ -766,7 +770,7 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 >
 > ### 2026-12-12 — Block Notifications during focus (P8F-18)
 >
-> Owner-approved via swarm playbook run that FAILED to launch workers (fleet spawns `opencode` extensionless; only npm shims exist on this machine, so members produced empty checkpoints and the verifier never ran; integration verdict "complete" was an empty merge and was rejected by inspecting the worktrees). Coordinator took handover and implemented directly under the same briefs. Native: `OdysseyNotificationListenerService` cancels categorized notifications during focus phases only (Distracting, plus Need Friction when toggled), contents never read/logged/stored; Settings gains `blockNotificationsEnabled`/`blockNotificationsIncludeFriction`; bridge `isNotificationAccessGranted`/`openNotificationAccessSettings`. Web: storage keys + sync payload fields, Profile rows (Notification access + two switches). Verify green + `assembleDebug` (listener confirmed in APK manifest); APK refreshed in Downloads. Not device-tested: grant flow, silencing in focus, restore on break/end, revoked-access inertness are owner phone checks.
+> Shipped via coordinator handover (fleet swarm could not spawn workers on this machine; its empty-merge verdict was rejected on inspection). NotificationListenerService cancels Distracting (optionally Need Friction) notifications during focus phases only; contents never read/stored/logged. Verify green + assembleDebug. Full entry in git history.
 >
 > ### 2026-12-11 — Timer counts full length; breaks are manual only (P8F-2 fix)
 >
@@ -1479,7 +1483,7 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **Planner Deep Focus nudge removed (2026-12-10, owner):** Focus Guard card gone from /planner; Deep Focus block category + icon-tap-to-focus remain.
 - **HEAD:** 1.5.35/51 published; P8F-18 + P8F-20 (daily limits/borrowing) committed locally on top (test APK in Downloads only, version bump deferred); owner pushes.
-- **Shape rule (2026-12-13):** no pill/semicircular ends anywhere (web sweep done, native overlay radii 8dp); rule in both AGENTS.md files. Functional circles only (focus ring/ripples, tiny dots).
+- **Shape rule (2026-12-13):** no pill/semicircular ends anywhere (web sweep done, native overlay radii 8dp); rule in both AGENTS.md files. Functional circles only (focus ring/ripples, tiny dots). Large web radii capped at 12px same day after owner screenshots.
 - **Goals page (2026-12-13, E8 redesign):** Stats third tab (beside Analytics/Reclaim; moved from Journey same day) with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Connect picker tabbed (Monthly/Weekly) and period-filtered, straddling weeks in both periods. Periods load Journey-style (1 past, 5 future, plain Earlier/More expanders); Add sits at each card's top-right. Owner phone check pending.
 - **Plan moves (2026-12-13, owner):** P8F-19 + BP-1 moved Phase 8 to Phase 6 §8.3; XL16 widget tally moved Phase 8 to Phase 5 §7.4 beside XL12. INT-2 (multi-category tracking) DECLINED same day (owner: overcomplicates); the unrelated Phase 6 INT-2 (voice transitions) renumbered INT-3 to end the duplicate ID. Phase 8 now has no open items.
 - **Daily limits + borrowing (2026-12-12, P8F-20):** Manage App per-day limit picker restored for Distracting apps; outside focus at limit offers borrow (half of tomorrow), then hard-locks; borrowed minutes deducted tomorrow.

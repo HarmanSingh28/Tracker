@@ -101,7 +101,7 @@ export function HabitSessionTimer({
            not stop at the target on its own. */
         <div
           role="status"
-          className="w-full rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 flex items-center gap-2.5 animate-in fade-in zoom-in-95 duration-300"
+          className="w-full rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 flex items-center gap-2.5 animate-in fade-in zoom-in-95 duration-300"
         >
           <Check className="w-5 h-5 text-primary shrink-0" />
           <p className="text-xs text-on-surface">
@@ -121,7 +121,7 @@ export function HabitSessionTimer({
         <button
           type="button"
           onClick={onRestart}
-          className="px-4 py-3 rounded-2xl bg-surface-container-high text-on-surface text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+          className="px-4 py-3 rounded-xl bg-surface-container-high text-on-surface text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
           title="Reset the timer to zero (a target already reached stays done)"
         >
           <RotateCcw className="w-4 h-4" />
@@ -130,7 +130,7 @@ export function HabitSessionTimer({
         <button
           type="button"
           onClick={onToggle}
-          className={`px-8 py-3 rounded-2xl text-sm font-bold shadow-lg flex items-center gap-2 cursor-pointer active:scale-95 transition-all ${
+          className={`px-8 py-3 rounded-xl text-sm font-bold shadow-lg flex items-center gap-2 cursor-pointer active:scale-95 transition-all ${
             running
               ? "bg-surface-container-high/80 text-on-surface shadow-none border border-outline/20"
               : "bg-primary text-on-primary shadow-primary/30"

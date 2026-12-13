@@ -15,7 +15,7 @@ export function HabitsSkeleton() {
       {[0, 1, 2, 3].map((i) => (
         <div
           key={i}
-          className="h-[104px] rounded-2xl bg-surface-container border border-outline/10 animate-pulse"
+          className="h-[104px] rounded-xl bg-surface-container border border-outline/10 animate-pulse"
           style={{ animationDelay: `${i * 120}ms` }}
         />
       ))}

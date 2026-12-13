@@ -931,7 +931,7 @@ export function FocusContent() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed left-1/2 top-20 z-[80] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-primary/40 bg-surface-container-lowest px-4 py-3 text-center text-xs font-semibold text-on-surface shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200"
+          className="fixed left-1/2 top-20 z-[80] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-xl border border-primary/40 bg-surface-container-lowest px-4 py-3 text-center text-xs font-semibold text-on-surface shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200"
         >
           {rolloverMessage}
         </div>
@@ -967,7 +967,7 @@ export function FocusContent() {
         // restrictions are lifted until the break ends. Resume ends the
         // break early; Stop ends the whole session.
         <div className="flex flex-col gap-2">
-          <div className="rounded-2xl bg-surface-container-low px-4 py-3 text-center">
+          <div className="rounded-xl bg-surface-container-low px-4 py-3 text-center">
             <p className="text-sm font-semibold text-on-surface">
               {config.mode === "stopwatch"
                 ? `Stopped at ${formatCountdown(breakInfo.stopwatchElapsedMs)}`

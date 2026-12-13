@@ -35,7 +35,7 @@ function FocusGoalDialog({ value, onSave, onClose }: FocusGoalProps) {
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-surface-container-lowest/80 p-4 animate-in fade-in duration-200">
-      <div role="dialog" aria-modal="true" aria-label="Daily focus goal" className="relative w-full max-w-sm rounded-2xl bg-surface-container-lowest border border-outline/10 p-6 shadow-2xl flex flex-col items-center">
+      <div role="dialog" aria-modal="true" aria-label="Daily focus goal" className="relative w-full max-w-sm rounded-xl bg-surface-container-lowest border border-outline/10 p-6 shadow-2xl flex flex-col items-center">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant cursor-pointer">
           <X className="w-4 h-4" />
         </button>
@@ -45,7 +45,7 @@ function FocusGoalDialog({ value, onSave, onClose }: FocusGoalProps) {
           </div>
         </div>
         <h2 className="text-lg font-bold text-on-surface text-center mb-3">Daily focus goal</h2>
-        <div className="w-full relative rounded-2xl bg-surface-container-low py-2 px-3 border border-outline/10 flex items-center justify-center">
+        <div className="w-full relative rounded-xl bg-surface-container-low py-2 px-3 border border-outline/10 flex items-center justify-center">
           <DrumWheel label="Goal" values={options} value={draft} onChange={pick} compact formatValue={formatGoalOption} />
         </div>
         <button

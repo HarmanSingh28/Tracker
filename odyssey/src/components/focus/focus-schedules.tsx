@@ -125,7 +125,7 @@ export function FocusSchedulesSection() {
         {schedules.map((schedule) => (
           <div
             key={schedule.id}
-            className="flex items-center gap-3 rounded-2xl bg-surface-container-low px-4 py-3"
+            className="flex items-center gap-3 rounded-xl bg-surface-container-low px-4 py-3"
           >
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold tabular-nums text-on-surface">

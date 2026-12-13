@@ -65,7 +65,7 @@ export function MilestoneDialog({ entry, onClose }: MilestoneDialogProps) {
         <p className="break-words text-sm font-semibold text-on-surface">{habitName}</p>
         <div
           aria-hidden="true"
-          className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-primary-container text-4xl"
+          className="mx-auto flex h-20 w-20 items-center justify-center rounded-xl bg-primary-container text-4xl"
         >
           🏆
         </div>

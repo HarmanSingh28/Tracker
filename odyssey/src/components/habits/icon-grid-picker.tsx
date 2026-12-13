@@ -18,7 +18,7 @@ export function IconGridPicker({ value, onChange }: IconGridPickerProps) {
   return (
     <div className="space-y-1.5">
       <FormLabel>Pick an icon</FormLabel>
-      <div className="grid grid-cols-5 gap-2 p-2 bg-surface-container-low rounded-2xl border border-outline/10">
+      <div className="grid grid-cols-5 gap-2 p-2 bg-surface-container-low rounded-xl border border-outline/10">
         {EMOJIS.map((item) => (
           <button
             key={item.emoji}

@@ -91,7 +91,7 @@ export function FocusScheduleForm({
         role="dialog"
         aria-modal="true"
         aria-label="Add schedule"
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 modal-sheet-in"
+        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-xl sm:rounded-xl border border-outline/10 shadow-2xl px-6 pt-3 pb-8 modal-sheet-in"
       >
         <div className="w-10 h-1.5 bg-outline-variant/60 rounded-lg mx-auto mb-4" />
         <div className="flex items-start justify-between mb-4">
@@ -153,7 +153,7 @@ export function FocusScheduleForm({
             })}
           </div>
 
-          <div className="relative bg-surface-container-low rounded-2xl p-4 border border-outline/10 overflow-hidden">
+          <div className="relative bg-surface-container-low rounded-xl p-4 border border-outline/10 overflow-hidden">
             <p className={`${SECTION_HEADING} text-center pb-1 border-b border-outline/10 mb-1`}>
               Select starting time
             </p>
@@ -164,7 +164,7 @@ export function FocusScheduleForm({
           </div>
 
           {mode === "pomodoro" && (
-            <div className="relative bg-surface-container-low rounded-2xl p-4 border border-outline/10 overflow-hidden">
+            <div className="relative bg-surface-container-low rounded-xl p-4 border border-outline/10 overflow-hidden">
               <div className="grid grid-cols-2 gap-3 pb-1 border-b border-outline/10 text-center mb-1">
                 <span className={SECTION_HEADING}>Focus length</span>
                 <span className={SECTION_HEADING}>Break length</span>
@@ -178,13 +178,13 @@ export function FocusScheduleForm({
 
           {mode === "timer" && (
             <div className="space-y-3">
-              <div className="relative bg-surface-container-low rounded-2xl p-4 border border-outline/10 overflow-hidden">
+              <div className="relative bg-surface-container-low rounded-xl p-4 border border-outline/10 overflow-hidden">
                 <p className={`${SECTION_HEADING} text-center pb-1 border-b border-outline/10 mb-1`}>
                   Total focus (minutes)
                 </p>
                 <DrumWheel label="Total focus minutes" values={TIMER_TOTALS} value={timerFocusMin} showLabel={false} onChange={setTimerFocusMin} />
               </div>
-              <div className="bg-surface-container-low rounded-2xl p-4 border border-outline/10 flex flex-col gap-3">
+              <div className="bg-surface-container-low rounded-xl p-4 border border-outline/10 flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-semibold text-on-surface">Breaks</p>

@@ -18,7 +18,7 @@ export function ReelsPermissionGuide({ onOpenSettings, onDismiss }: ReelsPermiss
   return (
     <section
       aria-labelledby="reels-guide-title"
-      className="rounded-2xl bg-surface-container-low p-4 space-y-3"
+      className="rounded-xl bg-surface-container-low p-4 space-y-3"
     >
       <h3 id="reels-guide-title" className="text-sm font-bold text-on-surface">
         Allow reel counting

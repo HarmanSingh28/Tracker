@@ -157,7 +157,7 @@ export function EveningReminderModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-300">
-      <div className="relative w-full max-w-md bg-surface-container-high border border-amber-400/30 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 text-left overflow-hidden">
+      <div className="relative w-full max-w-md bg-surface-container-high border border-amber-400/30 rounded-xl p-5 sm:p-6 shadow-2xl space-y-4 text-left overflow-hidden">
         {/* Ambient Background Glow */}
         <div className="absolute -top-12 -right-12 w-36 h-36 bg-amber-500/15 rounded-lg blur-2xl pointer-events-none" />
         <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-primary/15 rounded-lg blur-2xl pointer-events-none" />
@@ -196,7 +196,7 @@ export function EveningReminderModal() {
         </div>
 
         {/* Quick Status Bar */}
-        <div className="p-3 rounded-2xl bg-surface-container border border-outline/15 space-y-1.5">
+        <div className="p-3 rounded-xl bg-surface-container border border-outline/15 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-on-surface-variant font-medium">Tomorrow&apos;s Schedule</span>
             <span className="text-amber-400 font-bold">{plannedHours} / 24 hrs</span>

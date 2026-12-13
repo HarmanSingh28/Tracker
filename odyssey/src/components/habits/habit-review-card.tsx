@@ -47,7 +47,7 @@ export function HabitReviewCard({
       exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
       transition={spring}
       aria-label="Habits gone quiet  -  what should happen to each?"
-      className="rounded-2xl bg-surface-container-high/70 border border-outline/15 p-3 space-y-1.5"
+      className="rounded-xl bg-surface-container-high/70 border border-outline/15 p-3 space-y-1.5"
     >
       <div className="flex items-center justify-between gap-2 pb-1">
         <p className="text-[11px] font-mono font-bold text-on-surface-variant uppercase tracking-wider">

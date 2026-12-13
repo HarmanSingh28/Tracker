@@ -458,7 +458,7 @@ export function HabitTemplateLibrary({
         <button
           type="button"
           onClick={onCreateCustom}
-          className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-primary/15 via-primary/10 to-surface-container-high border border-primary/25 hover:border-primary/50 text-left flex items-center justify-between group transition-all duration-200 shadow-xs active:scale-[0.99] cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-primary/15 via-primary/10 to-surface-container-high border border-primary/25 hover:border-primary/50 text-left flex items-center justify-between group transition-all duration-200 shadow-xs active:scale-[0.99] cursor-pointer"
         >
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm shadow-primary/30 group-hover:scale-105 transition-transform">
@@ -488,7 +488,7 @@ export function HabitTemplateLibrary({
           <button
             type="button"
             onClick={onCreateQuit}
-            className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-error/15 via-error/10 to-surface-container-high border border-error/25 hover:border-error/50 text-left flex items-center justify-between group transition-all duration-200 shadow-xs active:scale-[0.99] cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-error/15 via-error/10 to-surface-container-high border border-error/25 hover:border-error/50 text-left flex items-center justify-between group transition-all duration-200 shadow-xs active:scale-[0.99] cursor-pointer"
           >
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-xl bg-error text-on-error flex items-center justify-center shadow-sm shadow-error/30 group-hover:scale-105 transition-transform">
@@ -644,8 +644,8 @@ export function HabitTemplateLibrary({
       {/* 3. Templates List: Passes under the sticky filter list with smooth upward reflow on add */}
       <div className="space-y-2.5 pt-2 pb-1 min-h-[280px]">
         {unaddedTemplates.length === 0 ? (
-          <div className="min-h-[260px] flex flex-col items-center justify-center text-center p-6 space-y-2.5 bg-surface-container-low/50 rounded-2xl border border-outline/10">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-2xl">
+          <div className="min-h-[260px] flex flex-col items-center justify-center text-center p-6 space-y-2.5 bg-surface-container-low/50 rounded-xl border border-outline/10">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-2xl">
               ✨
             </div>
             <h4 className="text-sm font-bold text-on-surface">All Templates Added!</h4>
@@ -654,7 +654,7 @@ export function HabitTemplateLibrary({
             </p>
           </div>
         ) : filteredTemplates.length === 0 ? (
-          <div className="min-h-[260px] flex flex-col items-center justify-center text-center p-6 space-y-2 bg-surface-container-low/50 rounded-2xl border border-outline/10">
+          <div className="min-h-[260px] flex flex-col items-center justify-center text-center p-6 space-y-2 bg-surface-container-low/50 rounded-xl border border-outline/10">
             <span className="text-3xl">🔍</span>
             <h4 className="text-xs font-bold text-on-surface">No matching templates found</h4>
             <p className="text-[11px] font-mono text-on-surface-variant">
@@ -692,7 +692,7 @@ export function HabitTemplateLibrary({
                   borderWidth: isExiting ? "0px" : undefined,
                   pointerEvents: isExiting ? "none" : "auto",
                 }}
-                className="group p-3.5 rounded-2xl bg-surface-container-high/60 hover:bg-surface-container-high border border-outline/10 hover:border-primary/40 transition-all duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] cursor-pointer space-y-2 shadow-xs overflow-hidden"
+                className="group p-3.5 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-high border border-outline/10 hover:border-primary/40 transition-all duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] cursor-pointer space-y-2 shadow-xs overflow-hidden"
               >
                 {/* Header Row */}
                 <div className="flex items-center justify-between gap-2.5">

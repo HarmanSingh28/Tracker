@@ -56,7 +56,7 @@ export function HabitGraphCard({
   );
 
   return (
-    <section className="rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-3.5 sm:p-4 space-y-3">
+    <section className="rounded-xl bg-surface-container-low/95 border border-outline/[0.08] p-3.5 sm:p-4 space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">

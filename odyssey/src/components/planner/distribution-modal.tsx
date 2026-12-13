@@ -176,7 +176,7 @@ export function DistributionModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container rounded-t-[32px] sm:rounded-[32px] border border-outline/15 shadow-2xl p-5 space-y-4 cursor-default ${
+        className={`w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container rounded-t-xl sm:rounded-xl border border-outline/15 shadow-2xl p-5 space-y-4 cursor-default ${
           isClosing ? "modal-sheet-out" : "modal-sheet-in"
         }`}
       >
@@ -206,7 +206,7 @@ export function DistributionModal({
             it (labels, "% Planned" pill, planned/free row, and now the clock
             icon + count) was removed on owner instruction  -  the strip is the
             information; every other element restated it. */}
-        <div className="relative overflow-hidden rounded-2xl bg-surface-container-low p-4 border border-outline/10">
+        <div className="relative overflow-hidden rounded-xl bg-surface-container-low p-4 border border-outline/10">
           {/* Color Breakdown Strip  -  segments abut with no gap: the day is a
               continuous run of hours, and the gaps used to read as unscheduled
               time ON the day rather than as separation between segments. */}
@@ -235,7 +235,7 @@ export function DistributionModal({
               return (
                 <div
                   key={item.id}
-                  className={`p-3 rounded-2xl border transition-all flex flex-col justify-between ${
+                  className={`p-3 rounded-xl border transition-all flex flex-col justify-between ${
                     isLastOdd ? "col-span-2" : "col-span-1"
                   } ${item.cardBg}`}
                 >
@@ -291,7 +291,7 @@ export function DistributionModal({
             })}
           </div>
         ) : (
-          <div className="p-6 rounded-2xl bg-surface-container-low border border-outline/10 text-center space-y-1">
+          <div className="p-6 rounded-xl bg-surface-container-low border border-outline/10 text-center space-y-1">
             <p className="text-xs font-semibold text-on-surface">No hours planned</p>
             <p className="text-[11px] text-on-surface-variant">Tap hours on the schedule to plan your day</p>
           </div>

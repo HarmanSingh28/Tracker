@@ -129,14 +129,14 @@ export default function ProfilePage() {
         </div>
 
         {/* 1. Identity Hero Banner */}
-        <section className="item-enter rounded-2xl bg-surface-container border border-outline/15 p-4 sm:p-5 shadow-lg relative overflow-hidden space-y-4">
+        <section className="item-enter rounded-xl bg-surface-container border border-outline/15 p-4 sm:p-5 shadow-lg relative overflow-hidden space-y-4">
           {/* Subtle ambient glow behind avatar */}
           <div className="absolute -top-12 -left-12 w-44 h-44 rounded-lg bg-primary/10 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-12 -right-12 w-44 h-44 rounded-lg bg-secondary/10 blur-3xl pointer-events-none" />
 
           <div className="flex items-center gap-3.5 sm:gap-4 relative z-10">
             {/* Rank Badge Avatar */}
-            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-gradient-to-br from-primary/20 via-surface-container-high to-surface-container border-2 border-primary/30 shadow-md flex items-center justify-center text-3xl sm:text-4xl shrink-0">
+            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-gradient-to-br from-primary/20 via-surface-container-high to-surface-container border-2 border-primary/30 shadow-md flex items-center justify-center text-3xl sm:text-4xl shrink-0">
               <span>{rankInfo.badge}</span>
             </div>
 
@@ -186,7 +186,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 2. Appearance & Theme Selection */}
-        <section className="item-enter rounded-2xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "40ms" }}>
+        <section className="item-enter rounded-xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "40ms" }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-primary font-bold text-sm">
               <Palette className="w-4 h-4" />
@@ -204,7 +204,7 @@ export default function ProfilePage() {
         <ReclaimSettingsCard />
 
         {/* 3. Personal Details (Editable) */}
-        <section className="item-enter rounded-2xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3.5" style={{ animationDelay: "80ms" }}>
+        <section className="item-enter rounded-xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3.5" style={{ animationDelay: "80ms" }}>
           <div className="flex items-center gap-2 text-primary font-bold text-sm">
             <User className="w-4 h-4" />
             <span>Personal Information</span>
@@ -302,7 +302,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 4. Concrete Milestones & Stats */}
-        <section className="item-enter rounded-2xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "120ms" }}>
+        <section className="item-enter rounded-xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "120ms" }}>
           <div className="flex items-center gap-2 text-primary font-bold text-sm">
             <Target className="w-4 h-4" />
             <span>Journey Performance</span>
@@ -310,7 +310,7 @@ export default function ProfilePage() {
 
           <div className="grid grid-cols-2 gap-2.5">
             {/* Days done */}
-            <div className="p-3 rounded-2xl bg-surface-container-high/70 border border-outline/10 text-center space-y-0.5">
+            <div className="p-3 rounded-xl bg-surface-container-high/70 border border-outline/10 text-center space-y-0.5">
               <span className="text-[10.5px] font-mono text-on-surface-variant block">Days Done</span>
               <div className="flex items-center justify-center gap-1 text-amber-400 font-mono font-bold text-lg">
                 <Flame className="w-4 h-4" />
@@ -319,7 +319,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Active Streak */}
-            <div className="p-3 rounded-2xl bg-surface-container-high/70 border border-outline/10 text-center space-y-0.5">
+            <div className="p-3 rounded-xl bg-surface-container-high/70 border border-outline/10 text-center space-y-0.5">
               <span className="text-[10.5px] font-mono text-on-surface-variant block">Active Streak</span>
               <div className="flex items-center justify-center gap-1 text-primary font-mono font-bold text-lg">
                 <Zap className="w-4 h-4" />
@@ -330,7 +330,7 @@ export default function ProfilePage() {
         </section>
 
         {/* 5. Unlocked Badges */}
-        <section className="item-enter rounded-2xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "160ms" }}>
+        <section className="item-enter rounded-xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "160ms" }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-primary font-bold text-sm">
               <Award className="w-4 h-4" />
@@ -388,7 +388,7 @@ export default function ProfilePage() {
       <ArchivedHabitsCard />
 
       {/* 6. Account & Data Actions */}
-        <section className="item-enter rounded-2xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "240ms" }}>
+        <section className="item-enter rounded-xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3" style={{ animationDelay: "240ms" }}>
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
               <span className="text-xs font-bold text-on-surface">Data &amp; Progress Reset</span>

@@ -423,7 +423,7 @@ export function UsageSummary({
           <p className="text-xs text-on-surface-variant">{date}</p>
           {accessLine}
         </div>
-        <section className="rounded-2xl bg-surface-container-low p-4">
+        <section className="rounded-xl bg-surface-container-low p-4">
           <UsageChart
             breakdown={breakdown}
             days={days}
@@ -445,7 +445,7 @@ export function UsageSummary({
   }
 
   return (
-    <section className="rounded-2xl bg-surface-container-low p-4 space-y-2">
+    <section className="rounded-xl bg-surface-container-low p-4 space-y-2">
       <div className="flex items-center justify-center">
         <p className="text-3xl font-extrabold tabular-nums text-on-surface">{total}</p>
       </div>

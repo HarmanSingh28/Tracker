@@ -27,7 +27,7 @@ export function HabitsStatsSection({ habits, logsByHabitDate, todayStr, weekComp
 
   if (active.length === 0) {
     return (
-      <div className="rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-4 text-center">
+      <div className="rounded-xl bg-surface-container-low/95 border border-outline/[0.08] p-4 text-center">
         <p className="text-sm text-on-surface">No habits yet</p>
         <p className="text-[11px] font-mono text-on-surface-variant mt-1">Add a habit to see your habit stats here.</p>
       </div>
@@ -51,7 +51,7 @@ export function HabitsStatsSection({ habits, logsByHabitDate, todayStr, weekComp
   return (
     <Link
       href="/stats/habits"
-      className="block rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-3.5 sm:p-4 hover:border-primary/30 transition-colors space-y-3"
+      className="block rounded-xl bg-surface-container-low/95 border border-outline/[0.08] p-3.5 sm:p-4 hover:border-primary/30 transition-colors space-y-3"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">

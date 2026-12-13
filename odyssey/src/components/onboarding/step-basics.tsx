@@ -53,7 +53,7 @@ interface BasicsCardProps {
 
 function BasicsCard({ icon, title, caption, children }: BasicsCardProps) {
   return (
-    <div className="rounded-2xl border border-outline/10 bg-surface-container-low overflow-hidden">
+    <div className="rounded-xl border border-outline/10 bg-surface-container-low overflow-hidden">
       <div className="flex items-start gap-2.5 px-4 pt-3.5 pb-2.5">
         <span className="mt-0.5 text-primary shrink-0">{icon}</span>
         <div className="min-w-0">

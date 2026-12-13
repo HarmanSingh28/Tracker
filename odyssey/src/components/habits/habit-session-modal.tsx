@@ -444,7 +444,7 @@ export function HabitSessionModal({
       <div
         onClick={(e) => e.stopPropagation()}
         style={sheetDrag.style}
-        className={`w-full max-w-lg bg-surface-container rounded-t-[32px] sm:rounded-[32px] border border-outline/15 shadow-2xl p-5 space-y-4 cursor-default ${
+        className={`w-full max-w-lg bg-surface-container rounded-t-xl sm:rounded-xl border border-outline/15 shadow-2xl p-5 space-y-4 cursor-default ${
           sheetDrag.dragging
             ? "select-none"
             : "animate-in slide-in-from-bottom-6 duration-300"
@@ -509,7 +509,7 @@ export function HabitSessionModal({
           <button
             type="button"
             onClick={onOpenConnect}
-            className="w-full rounded-2xl border border-outline/15 bg-surface-container-low px-4 py-2.5 flex items-center gap-2.5 text-left cursor-pointer hover:bg-surface-container-high transition-colors"
+            className="w-full rounded-xl border border-outline/15 bg-surface-container-low px-4 py-2.5 flex items-center gap-2.5 text-left cursor-pointer hover:bg-surface-container-high transition-colors"
             title={isFree ? "Link a habit so this focus time counts toward it" : "Link this block to a different habit"}
           >
             <Link2 className="w-4 h-4 text-primary shrink-0" />

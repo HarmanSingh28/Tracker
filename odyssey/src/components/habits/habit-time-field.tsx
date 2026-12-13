@@ -33,7 +33,7 @@ export function HabitTimeField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={ariaLabel}
-        className="w-full bg-surface-container-lowest text-on-surface rounded-2xl py-3.5 px-4 border border-outline/15 focus:border-primary focus:ring-1 focus:ring-primary shadow-sm text-sm font-semibold transition-all"
+        className="w-full bg-surface-container-lowest text-on-surface rounded-xl py-3.5 px-4 border border-outline/15 focus:border-primary focus:ring-1 focus:ring-primary shadow-sm text-sm font-semibold transition-all"
       />
       {hint ? <p className="text-[11px] text-on-surface-variant/70 px-1">{hint}</p> : null}
     </div>

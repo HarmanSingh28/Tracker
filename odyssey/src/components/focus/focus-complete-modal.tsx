@@ -43,11 +43,11 @@ export function FocusCompleteModal({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-surface-container-lowest/80 p-4 animate-in fade-in duration-200">
-      <div role="dialog" aria-modal="true" aria-label="Focus session complete" className="relative w-full max-w-sm rounded-[28px] bg-surface-container-lowest border border-outline/10 p-6 shadow-2xl flex flex-col items-center">
+      <div role="dialog" aria-modal="true" aria-label="Focus session complete" className="relative w-full max-w-sm rounded-xl bg-surface-container-lowest border border-outline/10 p-6 shadow-2xl flex flex-col items-center">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute top-5 right-5 w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant cursor-pointer">
           <X className="w-4 h-4" />
         </button>
-        <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-3">
+        <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
           <Sparkles className="w-7 h-7 text-primary" />
         </div>
         <h2 className="text-lg font-bold text-on-surface text-center mb-4">Focus session complete!</h2>
@@ -62,7 +62,7 @@ export function FocusCompleteModal({
             </span>
           </FocusRing>
         </div>
-        <div className="w-full rounded-2xl bg-surface-container-low p-4 text-sm text-on-surface-variant text-center">
+        <div className="w-full rounded-xl bg-surface-container-low p-4 text-sm text-on-surface-variant text-center">
           <span className="font-bold text-on-surface">{minutes}m</span> of focused time added to your day.
         </div>
         <button type="button" onClick={onClose} className="mt-5 w-full h-11 rounded-lg bg-primary text-on-primary font-bold text-sm cursor-pointer">

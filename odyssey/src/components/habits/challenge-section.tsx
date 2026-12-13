@@ -47,7 +47,7 @@ function ChallengeCard({
       type="button"
       onClick={onOpen}
       aria-label={`${challenge.title}  -  ${statusLabel}`}
-      className="shrink-0 w-[220px] text-left p-3 rounded-2xl bg-surface-container-low border border-outline/10 hover:border-primary/40 transition-colors active:scale-[0.99] cursor-pointer"
+      className="shrink-0 w-[220px] text-left p-3 rounded-xl bg-surface-container-low border border-outline/10 hover:border-primary/40 transition-colors active:scale-[0.99] cursor-pointer"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-mono font-bold text-primary">
@@ -129,7 +129,7 @@ export function ChallengeSection({
       </div>
 
       {open && plan && (
-        <div className="p-3.5 rounded-2xl bg-surface-container-high border border-primary/25 space-y-2.5">
+        <div className="p-3.5 rounded-xl bg-surface-container-high border border-primary/25 space-y-2.5">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-sm font-bold text-on-surface">{open.title}</p>

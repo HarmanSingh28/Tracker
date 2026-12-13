@@ -64,7 +64,7 @@ export function GoalConnectSheet({
         role="dialog"
         aria-modal="true"
         aria-label="Connect goals"
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 modal-sheet-in"
+        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-xl sm:rounded-xl border border-outline/10 shadow-2xl px-6 pt-3 pb-8 modal-sheet-in"
       >
         <div className="w-10 h-1.5 bg-outline-variant/60 rounded-lg mx-auto mb-4" />
         <div className="flex items-start justify-between mb-4">

@@ -10,7 +10,7 @@ export function ReclaimNudgeToggles({
   onAllowFocusSession: (value: boolean) => void;
 }) {
   return (
-    <section className="space-y-4 rounded-2xl bg-surface-container-low p-4">
+    <section className="space-y-4 rounded-xl bg-surface-container-low p-4">
       <h3 className="text-sm font-bold text-on-surface">Focus settings</h3>
       <div className="flex items-center justify-between gap-3">
         <div>

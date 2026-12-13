@@ -265,18 +265,18 @@ export default function HabitGraphsPage() {
       </div>
 
       {showLoading ? (
-        <div className="rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-4 text-sm text-on-surface-variant font-mono">
+        <div className="rounded-xl bg-surface-container-low/95 border border-outline/[0.08] p-4 text-sm text-on-surface-variant font-mono">
           Loading habits…
         </div>
       ) : activeHabits.length === 0 && archivedHabits.length === 0 ? (
-        <div className="rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-5 text-center space-y-1">
+        <div className="rounded-xl bg-surface-container-low/95 border border-outline/[0.08] p-5 text-center space-y-1">
           <p className="text-sm font-semibold text-on-surface">No habits yet</p>
           <p className="text-[11px] font-mono text-on-surface-variant">Create a habit to see its heatmap or progress chart here.</p>
         </div>
       ) : (
         <>
           {activeHabits.length === 0 ? (
-            <div className="rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-5 text-center space-y-1">
+            <div className="rounded-xl bg-surface-container-low/95 border border-outline/[0.08] p-5 text-center space-y-1">
               <p className="text-sm font-semibold text-on-surface">No active habits</p>
               <p className="text-[11px] font-mono text-on-surface-variant">Create a habit to see its heatmap or progress chart here.</p>
             </div>
@@ -314,7 +314,7 @@ export default function HabitGraphsPage() {
 
               {archivedOpen && (
                 archivedLoading || !archivedLoaded ? (
-                  <div className="rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] p-4 text-sm text-on-surface-variant font-mono">
+                  <div className="rounded-xl bg-surface-container-low/95 border border-outline/[0.08] p-4 text-sm text-on-surface-variant font-mono">
                     Loading archived habits…
                   </div>
                 ) : (

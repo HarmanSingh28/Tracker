@@ -53,7 +53,7 @@ export function FlyingToCorner({ block, flight }: FlyingToCornerProps) {
         } as React.CSSProperties
       }
     >
-      <div className="flex h-full w-full items-center gap-2 rounded-2xl border border-primary/30 bg-surface-container-low px-3 shadow-lg">
+      <div className="flex h-full w-full items-center gap-2 rounded-xl border border-primary/30 bg-surface-container-low px-3 shadow-lg">
         <div
           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${cat.badgeBg}`}
         >

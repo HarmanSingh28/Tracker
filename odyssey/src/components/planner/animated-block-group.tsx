@@ -144,7 +144,7 @@ export function AnimatedBlockGroup({
     <div
       data-hour={group.startHour}
       onClick={handleClick}
-      className={`merge-in relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${cat.cardBg} my-1 shadow-sm ${
+      className={`merge-in relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${cat.cardBg} my-1 shadow-sm ${
         isRecentlySaved
           ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)]"
           : isCurrent
@@ -161,7 +161,7 @@ export function AnimatedBlockGroup({
       {/* Light sweep while the save/move highlight is up (also covers a save
           that merged neighbours: that path always sets recentlySaved). */}
       {isRecentlySaved && (
-        <div className="merge-flash absolute inset-0 rounded-2xl pointer-events-none z-10" />
+        <div className="merge-flash absolute inset-0 rounded-xl pointer-events-none z-10" />
       )}
 
       {/* Time range (far left column) */}
@@ -181,7 +181,7 @@ export function AnimatedBlockGroup({
       {/* Structured left rail: category icon pinned and vertically stretched across duration */}
       <div className="relative shrink-0 self-stretch flex items-center">
         {isCurrent && (
-          <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
+          <span className="absolute -inset-1 rounded-xl bg-primary/20 animate-pulse pointer-events-none" />
         )}
         {cat.key === "work" && group.primaryBlock && onOpenFocus ? (
           <button

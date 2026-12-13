@@ -56,7 +56,7 @@ export function StepIntro({ onBegin, addedCount }: StepIntroProps) {
         <button
           type="button"
           onClick={onBegin}
-          className="w-full sm:w-auto py-3.5 px-7 rounded-2xl bg-primary hover:bg-primary/95 text-on-primary font-bold text-sm sm:text-base shadow-[0_0_24px_rgba(108,0,255,0.35)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer font-mono focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="w-full sm:w-auto py-3.5 px-7 rounded-xl bg-primary hover:bg-primary/95 text-on-primary font-bold text-sm sm:text-base shadow-[0_0_24px_rgba(108,0,255,0.35)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer font-mono focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <span>Begin Your Odyssey</span>
           <ArrowRight className="w-4 h-4" />

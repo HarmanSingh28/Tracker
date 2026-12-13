@@ -31,7 +31,7 @@ export function HabitCompletionCard({ comparison }: HabitCompletionCardProps) {
     deltaPp === 0 ? "No change" : `${deltaPp > 0 ? "+" : ""}${deltaPp} pts`;
 
   return (
-    <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-2.5">
+    <div className="p-3.5 sm:p-4 rounded-xl bg-surface-container-low/95 border border-outline/[0.08] space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
           <TrendingUp className="w-4 h-4 shrink-0" />

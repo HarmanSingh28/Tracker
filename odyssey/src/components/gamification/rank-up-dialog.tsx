@@ -111,7 +111,7 @@ export function RankUpDialog({ daysDone }: RankUpDialogProps) {
             </p>
             <div
               aria-hidden="true"
-              className="mx-auto my-3 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary-container text-4xl"
+              className="mx-auto my-3 flex h-20 w-20 items-center justify-center rounded-xl bg-primary-container text-4xl"
             >
               {celebration.rank.badge}
             </div>

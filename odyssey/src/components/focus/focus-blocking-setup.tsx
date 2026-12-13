@@ -50,7 +50,7 @@ export function FocusBlockingSetup() {
   if (!grants || (grants.usage && grants.overlay && grants.battery && grants.exact)) return null;
 
   return (
-    <section className="rounded-2xl border border-[var(--category-friction)]/40 bg-[var(--category-friction)]/10 px-4 py-3 space-y-2">
+    <section className="rounded-xl border border-[var(--category-friction)]/40 bg-[var(--category-friction)]/10 px-4 py-3 space-y-2">
       <div className="flex items-center gap-2">
         <ShieldAlert className="w-4 h-4 text-[var(--category-friction)]" />
         <p className="text-xs font-semibold text-on-surface">

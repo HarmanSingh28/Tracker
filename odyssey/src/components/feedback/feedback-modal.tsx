@@ -54,7 +54,7 @@ export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-md rounded-2xl bg-surface-container-high border border-outline/10 shadow-2xl p-5 sm:p-6 space-y-4 overflow-hidden animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-md rounded-xl bg-surface-container-high border border-outline/10 shadow-2xl p-5 sm:p-6 space-y-4 overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Background Ambient Glow */}
@@ -90,7 +90,7 @@ export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
         </div>
 
         {/* WhatsApp Contact Highlight Card */}
-        <div className="p-3.5 rounded-2xl bg-surface-container border border-emerald-500/20 space-y-2.5 shadow-sm">
+        <div className="p-3.5 rounded-xl bg-surface-container border border-emerald-500/20 space-y-2.5 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase tracking-wider text-on-surface-variant font-medium flex items-center gap-1.5">
               <Phone className="w-3.5 h-3.5 text-emerald-400" />

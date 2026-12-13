@@ -56,7 +56,7 @@ export function HabitFormPreview({
     <div>
       <p className="text-xs font-medium text-on-surface-variant mb-1.5">How it will look</p>
       <div
-        className={`rounded-2xl border bg-surface-container px-3.5 py-3 flex items-start gap-2.5 select-none ${
+        className={`rounded-xl border bg-surface-container px-3.5 py-3 flex items-start gap-2.5 select-none ${
           quit ? "border-error/30" : ""
         }`}
         style={!quit ? { borderColor: `${accent}50` } : undefined}

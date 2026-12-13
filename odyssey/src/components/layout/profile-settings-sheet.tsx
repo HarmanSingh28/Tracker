@@ -115,7 +115,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-surface-container-lowest/85 animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container rounded-t-[32px] sm:rounded-[32px] border border-outline/15 shadow-2xl p-5 space-y-5 animate-in slide-in-from-bottom-6 duration-300"
+        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container rounded-t-xl sm:rounded-xl border border-outline/15 shadow-2xl p-5 space-y-5 animate-in slide-in-from-bottom-6 duration-300"
       >
         {/* Top Drag Handle & Title */}
         <div className="flex flex-col items-center">
@@ -135,7 +135,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
         </div>
 
         {/* Profile Card with Days Done & Rank */}
-        <div className="relative overflow-hidden rounded-2xl bg-surface-container-low p-4 border border-outline/10">
+        <div className="relative overflow-hidden rounded-xl bg-surface-container-low p-4 border border-outline/10">
           <div className="flex items-center gap-3.5">
             <div className="relative">
               <div className="w-16 h-16 rounded-lg p-0.5 bg-gradient-to-tr from-primary via-primary-container to-secondary shadow-lg shadow-primary/20">
@@ -181,7 +181,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
         </div>
 
         {/* Appearance & Theme System */}
-        <div className="rounded-2xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
+        <div className="rounded-xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -204,7 +204,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
 
 
         {/* Circadian Sleep & Rhythm Boundaries */}
-        <div className="rounded-2xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
+        <div className="rounded-xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary shrink-0">
               <Moon className="w-5 h-5" />
@@ -241,7 +241,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
         </div>
 
         {/* Local Data & Storage */}
-        <div className="rounded-2xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
+        <div className="rounded-xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
@@ -279,7 +279,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
         </div>
 
         {/* App Version & APK Updates */}
-        <div className="rounded-2xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
+        <div className="rounded-xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -344,7 +344,7 @@ export function ProfileSettingsSheet({ isOpen, onClose }: ProfileSettingsSheetPr
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="w-full py-3.5 rounded-2xl bg-primary text-on-primary font-bold text-sm shadow-lg shadow-primary/20 hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+          className="w-full py-3.5 rounded-xl bg-primary text-on-primary font-bold text-sm shadow-lg shadow-primary/20 hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
         >
           <CheckCircle className="w-4 h-4" />
           <span>Save & Close</span>

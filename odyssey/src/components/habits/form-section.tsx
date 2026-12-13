@@ -25,7 +25,7 @@ interface FormSectionProps {
 
 export function FormSection({ title, hint, open, onToggle, children }: FormSectionProps) {
   return (
-    <div className="rounded-2xl border border-outline/10 bg-surface-container-low overflow-hidden">
+    <div className="rounded-xl border border-outline/10 bg-surface-container-low overflow-hidden">
       <button
         type="button"
         onClick={onToggle}

@@ -47,7 +47,7 @@ export function PlannerEmptyState({ isPastDay, isLoading, onClick }: PlannerEmpt
       tabIndex={onClick ? 0 : undefined}
       onClick={onClick}
       onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") e.preventDefault(); } : undefined}
-      className={`flex flex-col items-center text-center gap-4 rounded-2xl border border-outline/10 bg-surface-container-low px-6 py-8 sm:py-10${
+      className={`flex flex-col items-center text-center gap-4 rounded-xl border border-outline/10 bg-surface-container-low px-6 py-8 sm:py-10${
         onClick ? " cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all" : ""
       }`}
     >

@@ -141,7 +141,7 @@ export function HabitSessionPomodoro({
                 setEditing(false);
               }
             }}
-            className="w-28 text-4xl font-black font-mono text-on-surface text-center bg-surface-container-low border border-primary/40 rounded-2xl py-2 tabular-nums focus:ring-2 focus:ring-primary/40 outline-none"
+            className="w-28 text-4xl font-black font-mono text-on-surface text-center bg-surface-container-low border border-primary/40 rounded-xl py-2 tabular-nums focus:ring-2 focus:ring-primary/40 outline-none"
           />
         ) : (
           <span className="text-4xl font-black font-mono text-on-surface tabular-nums tracking-tight pointer-events-none select-none">
@@ -163,7 +163,7 @@ export function HabitSessionPomodoro({
       {phase === "relax" && bankedMinutes > 0 && (
         <div
           role="status"
-          className="w-full rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 flex items-center gap-2.5 animate-in fade-in zoom-in-95 duration-300"
+          className="w-full rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 flex items-center gap-2.5 animate-in fade-in zoom-in-95 duration-300"
         >
           <Check className="w-5 h-5 text-primary shrink-0" />
           <p className="text-xs text-on-surface">
@@ -187,7 +187,7 @@ export function HabitSessionPomodoro({
         <button
           type="button"
           onClick={onRestart}
-          className="px-4 py-3 rounded-2xl bg-surface-container-high text-on-surface text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+          className="px-4 py-3 rounded-xl bg-surface-container-high text-on-surface text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
           title="Reset the session to the beginning"
         >
           <RotateCcw className="w-4 h-4" />
@@ -196,7 +196,7 @@ export function HabitSessionPomodoro({
         <button
           type="button"
           onClick={onToggle}
-          className={`px-8 py-3 rounded-2xl text-sm font-bold shadow-lg flex items-center gap-2 cursor-pointer active:scale-95 transition-all ${
+          className={`px-8 py-3 rounded-xl text-sm font-bold shadow-lg flex items-center gap-2 cursor-pointer active:scale-95 transition-all ${
             running
               ? "bg-surface-container-high/80 text-on-surface shadow-none border border-outline/20"
               : "bg-primary text-on-primary shadow-primary/30"

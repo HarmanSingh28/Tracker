@@ -416,7 +416,7 @@ export function TimelineHourSlot({
           setIsDragging(false);
           setDragTarget(null);
         }}
-        className={`item-enter group relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${isDragging ? "opacity-50 scale-95" : ""} ${cat.cardBg} my-1 shadow-sm ${
+        className={`item-enter group relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${isDragging ? "opacity-50 scale-95" : ""} ${cat.cardBg} my-1 shadow-sm ${
           isRecentlySaved
             ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)] scale-[1.01] bg-surface-container-low relative z-20"
             : isCurrent
@@ -447,7 +447,7 @@ export function TimelineHourSlot({
         {/* Structured left rail: category icon pinned and vertically stretched across duration */}
         <div className="relative shrink-0 self-stretch flex items-center">
           {isCurrent && (
-            <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
+            <span className="absolute -inset-1 rounded-xl bg-primary/20 animate-pulse pointer-events-none" />
           )}
           {slot.block && cat.key === "work" && onOpenFocus ? (
             <button
@@ -559,7 +559,7 @@ export function TimelineHourSlot({
       data-hour={slot.hour}
       onClick={handleSlotClick}
       onContextMenu={(e) => e.preventDefault()}
-      className={`item-enter group relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${cat.cardBg} my-0.5 ${
+      className={`item-enter group relative flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl cursor-pointer select-none touch-pan-y [-webkit-touch-callout:none] transition-all duration-200 active:scale-[0.99] border border-l-4 ${cat.leftBorder} ${cat.cardBorder} ${cat.cardBg} my-0.5 ${
         isRecentlySaved
           ? "ring-2 ring-primary border-primary shadow-[0_0_24px_rgba(108,0,255,0.35)] scale-[1.01] bg-surface-container-low relative z-20"
           : isCurrent

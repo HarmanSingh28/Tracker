@@ -110,7 +110,7 @@ export function OnboardingShell({
             <button
               type="button"
               onClick={onBack}
-              className="py-3 px-5 rounded-2xl bg-surface-container/90 hover:bg-surface-container-high text-on-surface border border-outline/12 text-sm font-semibold transition-all active:scale-[0.98] flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="py-3 px-5 rounded-xl bg-surface-container/90 hover:bg-surface-container-high text-on-surface border border-outline/12 text-sm font-semibold transition-all active:scale-[0.98] flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -124,7 +124,7 @@ export function OnboardingShell({
               type="button"
               onClick={onNext}
               disabled={!canGoNext}
-              className="py-3 px-6 rounded-2xl bg-primary hover:bg-primary/95 text-on-primary font-bold text-sm shadow-[0_0_24px_rgba(108,0,255,0.28)] active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none"
+              className="py-3 px-6 rounded-xl bg-primary hover:bg-primary/95 text-on-primary font-bold text-sm shadow-[0_0_24px_rgba(108,0,255,0.28)] active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none"
             >
               <span>{nextLabel}</span>
               <ArrowRight className="w-4 h-4" />

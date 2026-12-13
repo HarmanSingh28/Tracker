@@ -133,7 +133,7 @@ export function WeeklyReviewSheet({ review, onClose }: WeeklyReviewSheetProps) {
         aria-labelledby="weekly-review-sheet-title"
         onClick={(e) => e.stopPropagation()}
         style={{ height: `${vh}vh` }}
-        className={`relative flex w-full max-w-lg flex-col overflow-hidden rounded-t-[32px] bg-surface-container border border-outline/15 shadow-2xl p-5 ${
+        className={`relative flex w-full max-w-lg flex-col overflow-hidden rounded-t-xl bg-surface-container border border-outline/15 shadow-2xl p-5 ${
           drag.dragging ? "select-none" : settling ? "transition-[height] duration-200 ease-out" : ""
         }`}
       >

@@ -1368,7 +1368,7 @@ export function DayScheduleContent() {
           minHeight: cardMinHeight,
           animationDelay: `${Math.min(index, 10) * 30}ms`,
         }}
-        className={`${rowsAnimate ? "item-enter " : ""}group relative flex items-center gap-3 p-3 rounded-2xl border border-l-4 ${cat.leftBorder} select-none ${
+        className={`${rowsAnimate ? "item-enter " : ""}group relative flex items-center gap-3 p-3 rounded-xl border border-l-4 ${cat.leftBorder} select-none ${
           cat.cardBg
         } ${cat.cardBorder} backdrop-blur-xl my-1 shadow-sm ${stackClass} ${
           isDragging
@@ -1409,7 +1409,7 @@ export function DayScheduleContent() {
         {/* Category Icon & Interactive Type Switcher Pill */}
         <div className="relative shrink-0">
           {isCurrent && (
-            <span className="absolute -inset-1 rounded-2xl bg-primary/20 animate-pulse pointer-events-none" />
+            <span className="absolute -inset-1 rounded-xl bg-primary/20 animate-pulse pointer-events-none" />
           )}
           <button
             type="button"
@@ -1440,7 +1440,7 @@ export function DayScheduleContent() {
               screen, as it always was meant to. */}
           {isCategoryPickerOpen && (
             <div
-              className="absolute left-0 top-full mt-1.5 z-50 w-52 p-1.5 rounded-2xl bg-surface-container border border-outline/25 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150"
+              className="absolute left-0 top-full mt-1.5 z-50 w-52 p-1.5 rounded-xl bg-surface-container border border-outline/25 shadow-2xl space-y-1 animate-in fade-in zoom-in-95 duration-150"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-2.5 py-1 text-[10px] font-mono text-on-surface-variant font-bold uppercase tracking-wider">
@@ -1673,7 +1673,7 @@ export function DayScheduleContent() {
             Above the day-title input: the allocation is the read-at-a-glance
             summary of the day, while the title is a note the user writes about
             it. Reading order now leads with the day's shape. */}
-        <section className="item-enter p-3.5 rounded-2xl bg-surface-container-low border border-outline/10 space-y-2.5 shadow-sm">
+        <section className="item-enter p-3.5 rounded-xl bg-surface-container-low border border-outline/10 space-y-2.5 shadow-sm">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-on-surface flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-primary" />
@@ -1784,7 +1784,7 @@ export function DayScheduleContent() {
                 that removed whole blocks (their content lived in real tasks the
                 drag covered entire). Runs for 8s; Undo puts every row back. */}
             {undoPayload && (
-              <div className="flex items-center justify-between gap-3 px-3 py-2.5 my-1 rounded-2xl bg-error/10 border border-error/25">
+              <div className="flex items-center justify-between gap-3 px-3 py-2.5 my-1 rounded-xl bg-error/10 border border-error/25">
                 <span className="text-xs text-on-surface-variant font-medium">
                   {undoPayload.absorbed.length > 0
                     ? `Absorbed ${undoPayload.absorbed.length} block${undoPayload.absorbed.length > 1 ? "s" : ""} into the drag`

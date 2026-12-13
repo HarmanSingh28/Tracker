@@ -45,7 +45,7 @@ export function ThemeSwitcher({ className = "" }: { className?: string }) {
               key={opt.mode}
               type="button"
               onClick={() => setTheme(opt.mode)}
-              className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition-all duration-200 cursor-pointer relative overflow-hidden select-none active:scale-[0.98] ${
+              className={`p-3 rounded-xl border text-left flex flex-col justify-between transition-all duration-200 cursor-pointer relative overflow-hidden select-none active:scale-[0.98] ${
                 isSelected
                   ? "bg-primary/15 border-primary shadow-sm text-on-surface ring-1 ring-primary/40"
                   : "bg-surface-container-high/60 hover:bg-surface-container-high border-outline/15 text-on-surface-variant hover:text-on-surface"

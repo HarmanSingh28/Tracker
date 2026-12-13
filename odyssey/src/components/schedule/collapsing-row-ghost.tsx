@@ -31,7 +31,7 @@ export function CollapsingRowGhost({ ghost, onGone }: CollapsingRowGhostProps) {
   return (
     <div
       aria-hidden
-      className={`row-collapse pointer-events-none relative rounded-2xl border border-l-4 ${cat.leftBorder} ${cat.cardBg} my-1 p-3`}
+      className={`row-collapse pointer-events-none relative rounded-xl border border-l-4 ${cat.leftBorder} ${cat.cardBg} my-1 p-3`}
       style={{ minHeight: calculateBlockHeight(ghost.endMin - ghost.startMin) }}
       onAnimationEnd={() => onGone(ghost.key)}
     />

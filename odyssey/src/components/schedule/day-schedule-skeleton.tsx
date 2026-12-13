@@ -51,7 +51,7 @@ export function DayScheduleRailSkeleton() {
         <div
           key={hour}
           style={{ minHeight: ROW_HEIGHT }}
-          className="relative flex items-center gap-3 p-3 rounded-2xl border border-l-4 border-outline/10 bg-surface-container-low/60 my-1"
+          className="relative flex items-center gap-3 p-3 rounded-xl border border-l-4 border-outline/10 bg-surface-container-low/60 my-1"
         >
           <div className="flex flex-col items-center justify-center shrink-0 w-14 text-center">
             <span className="text-xs font-mono font-bold leading-tight text-on-surface-variant/40">
@@ -95,7 +95,7 @@ export function DayScheduleSkeleton() {
       </header>
 
       <main className="max-w-xl mx-auto px-4 pt-3 space-y-4">
-        <section className="p-3.5 rounded-2xl bg-surface-container-low border border-outline/10 space-y-2.5 shadow-sm">
+        <section className="p-3.5 rounded-xl bg-surface-container-low border border-outline/10 space-y-2.5 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="h-3.5 w-28 rounded bg-surface-container-highest/70" />
             <div className="h-6 w-28 rounded-lg bg-surface-container-highest/50" />

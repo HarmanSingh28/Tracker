@@ -1444,7 +1444,7 @@ AnimatePresence, which suppresses the enter transition and leaves the
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", stiffness: 350, damping: 28 }}
-              className="w-full max-w-sm bg-surface-container rounded-2xl border border-outline/15 shadow-2xl p-5"
+              className="w-full max-w-sm bg-surface-container rounded-xl border border-outline/15 shadow-2xl p-5"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-4">

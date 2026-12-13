@@ -76,7 +76,7 @@ export function ArchivedHabitsCard() {
 
   return (
     <section
-      className="rounded-2xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3"
+      className="rounded-xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3"
       aria-label="Archived habits"
     >
       <div className="flex items-center justify-between gap-2">

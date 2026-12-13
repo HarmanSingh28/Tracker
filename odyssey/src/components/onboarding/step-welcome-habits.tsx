@@ -58,7 +58,7 @@ export function StepWelcomeHabits({ onOpenCreate, addedCount }: StepWelcomeHabit
         {PILLARS.map(({ Icon, title, body }) => (
           <li
             key={title}
-            className="flex items-start gap-3 p-3 rounded-2xl bg-surface-container-low border border-outline/10"
+            className="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low border border-outline/10"
           >
             <span
               aria-hidden="true"
@@ -76,7 +76,7 @@ export function StepWelcomeHabits({ onOpenCreate, addedCount }: StepWelcomeHabit
 
       <LocalDataTrustBadge variant="inline" />
 
-      <div className="p-4 rounded-2xl bg-primary-container/50 border border-primary/25 space-y-3">
+      <div className="p-4 rounded-xl bg-primary-container/50 border border-primary/25 space-y-3">
         <div className="space-y-1">
           <h2 className="text-sm font-bold text-on-surface">Add your first habit</h2>
           <p className="text-xs leading-relaxed text-on-surface-variant">

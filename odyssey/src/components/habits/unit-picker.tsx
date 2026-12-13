@@ -52,7 +52,7 @@ export function UnitPicker({ unit, targetValue, onUnitChange, onTargetChange }: 
     <div className="space-y-1.5">
       <FormLabel>Daily target &amp; type</FormLabel>
 
-      <div className="flex gap-1.5 p-1 bg-surface-container-low rounded-2xl border border-outline/10">
+      <div className="flex gap-1.5 p-1 bg-surface-container-low rounded-xl border border-outline/10">
         {UNIT_PRESETS.map((p) => (
           <button
             key={p.id}

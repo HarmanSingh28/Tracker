@@ -189,7 +189,7 @@ export default function OnboardingPage() {
   if (isChecking) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-3 text-on-surface">
-        <div className="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/40 flex items-center justify-center text-primary">
+        <div className="w-12 h-12 rounded-xl bg-primary/15 border border-primary/40 flex items-center justify-center text-primary">
           <Compass className="w-6 h-6 animate-spin-slow" />
         </div>
         <span className="text-sm font-mono font-bold tracking-tight">ODYSSEY</span>

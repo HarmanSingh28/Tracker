@@ -113,7 +113,7 @@ export function DrumWheel({ label, values, value, onChange, suffix, compact, sho
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        <div className="absolute inset-x-1 top-1/2 -translate-y-1/2 h-12 rounded-2xl border border-primary/50 bg-transparent pointer-events-none z-20" />
+        <div className="absolute inset-x-1 top-1/2 -translate-y-1/2 h-12 rounded-xl border border-primary/50 bg-transparent pointer-events-none z-20" />
         {/* One notch per listed value, riding the same column as the numbers:
             as a value nears the lens centre its mark grows, then shrinks away. */}
         <div className="absolute left-1 top-0 bottom-0 w-5 pointer-events-none z-20" aria-hidden="true" style={{ maskImage: DIAL_FADE, WebkitMaskImage: DIAL_FADE }}>

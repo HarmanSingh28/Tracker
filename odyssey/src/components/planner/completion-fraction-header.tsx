@@ -65,7 +65,7 @@ export function CompletionFractionHeader({
     return (
       <div
         aria-hidden="true"
-        className="h-10 rounded-2xl bg-surface-container-highest animate-pulse"
+        className="h-10 rounded-xl bg-surface-container-highest animate-pulse"
       />
     );
   }
@@ -73,7 +73,7 @@ export function CompletionFractionHeader({
   const { completedCount, denominator, hasHabits } = progress;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-outline/10 bg-surface-container-low">
+    <div className="relative overflow-hidden rounded-xl border border-outline/10 bg-surface-container-low">
       <div
         ref={scrollerRef}
         className="flex w-full overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

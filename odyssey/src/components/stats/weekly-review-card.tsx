@@ -41,7 +41,7 @@ export function WeeklyReviewCard({ review, onOpen }: WeeklyReviewCardProps) {
       type="button"
       onClick={onOpen}
       aria-label={`${detailLabel}, open weekly review`}
-      className="w-full text-left p-3.5 sm:p-4 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 hover:border-primary/30 transition-colors cursor-pointer item-enter"
+      className="w-full text-left p-3.5 sm:p-4 rounded-xl bg-surface-container-low/95 border border-outline/[0.08] space-y-1.5 hover:border-primary/30 transition-colors cursor-pointer item-enter"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">

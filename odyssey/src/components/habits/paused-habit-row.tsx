@@ -27,7 +27,7 @@ export function PausedHabitRow({ habit, todayStr, onResume, onOpen }: PausedHabi
 
   return (
     <div
-      className="p-3 rounded-2xl bg-surface-container/60 border border-dashed border-outline/20 opacity-90 flex items-center gap-2.5 select-none"
+      className="p-3 rounded-xl bg-surface-container/60 border border-dashed border-outline/20 opacity-90 flex items-center gap-2.5 select-none"
       onClick={() => onOpen(habit)}
     >
       <div

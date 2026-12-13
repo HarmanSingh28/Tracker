@@ -92,7 +92,7 @@ function GoalRow({
       </button>
 
       {menuOpen && (
-        <div className="absolute right-0 top-full z-30 mt-1 w-48 rounded-2xl bg-surface-container-high p-1 shadow-xl">
+        <div className="absolute right-0 top-full z-30 mt-1 w-48 rounded-xl bg-surface-container-high p-1 shadow-xl">
           {!isWeekly && (
             <button
               type="button"
@@ -161,7 +161,7 @@ export function GoalPeriodCard({
   };
 
   return (
-    <section className="rounded-2xl bg-surface-container-low border border-outline/10 p-4 space-y-3">
+    <section className="rounded-xl bg-surface-container-low border border-outline/10 p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-bold text-on-surface flex items-center gap-2 min-w-0">
           <span className="truncate">{label}</span>

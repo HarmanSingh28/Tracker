@@ -112,7 +112,7 @@ export function StepCircadian() {
       </div>
 
       {/* Time pills */}
-      <div className="flex items-center justify-center flex-wrap gap-2 p-1.5 rounded-2xl bg-surface-container-low/90 border border-outline/[0.08] max-w-xl mx-auto">
+      <div className="flex items-center justify-center flex-wrap gap-2 p-1.5 rounded-xl bg-surface-container-low/90 border border-outline/[0.08] max-w-xl mx-auto">
         {TIME_SLICES.map((slice, idx) => {
           const isSelected = selected === idx;
           const IconComp = slice.icon;
@@ -139,7 +139,7 @@ export function StepCircadian() {
       </div>
 
       {/* Phone mockup */}
-      <div className="relative w-full max-w-[300px] mx-auto rounded-[40px] p-3 bg-surface-container border-[3px] border-outline/[0.15] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+      <div className="relative w-full max-w-[300px] mx-auto rounded-xl p-3 bg-surface-container border-[3px] border-outline/[0.15] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
         <div className="flex items-center justify-between px-5 pt-1 pb-2">
           <span className="text-[11px] font-mono font-bold text-on-surface">
             {active.timeStr}
@@ -158,9 +158,9 @@ export function StepCircadian() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.3 }}
-            className={`rounded-[28px] bg-gradient-to-b ${active.bgClass} border border-outline/[0.08] p-3.5 space-y-2.5 overflow-hidden select-none`}
+            className={`rounded-xl bg-gradient-to-b ${active.bgClass} border border-outline/[0.08] p-3.5 space-y-2.5 overflow-hidden select-none`}
           >
-            <div className="p-2.5 rounded-2xl bg-surface-container-low/90 border border-outline/[0.08] space-y-1.5">
+            <div className="p-2.5 rounded-xl bg-surface-container-low/90 border border-outline/[0.08] space-y-1.5">
               <span className="block font-bold text-[10px] font-mono text-on-surface uppercase tracking-wider">
                 {active.name}
               </span>
@@ -169,7 +169,7 @@ export function StepCircadian() {
               </span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-surface-container-low/80 border border-outline/[0.08] space-y-1.5">
+            <div className="p-3 rounded-xl bg-surface-container-low/80 border border-outline/[0.08] space-y-1.5">
               <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-on-surface-variant">
                 Current focus
               </span>

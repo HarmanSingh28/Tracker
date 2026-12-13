@@ -260,7 +260,7 @@ function UsageList({
         type="button"
         onClick={() => setShowAllApps(true)}
         aria-label="Show all apps on this device"
-        className="w-full flex items-center gap-3 rounded-2xl bg-surface-container-low border border-outline/10 p-4 cursor-pointer text-left"
+        className="w-full flex items-center gap-3 rounded-xl bg-surface-container-low border border-outline/10 p-4 cursor-pointer text-left"
       >
         <span className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
           <LayoutGrid className="w-5 h-5" />
@@ -300,12 +300,12 @@ function UsageDetail({
       <section className="space-y-2">
         <h3 className="text-sm font-bold text-on-surface">Usage category</h3>
         <div className="relative">
-          <button type="button" onClick={() => setShowCategories((open) => !open)} aria-expanded={showCategories} aria-label={`Category for ${app.label}, currently ${setting.category}`} className="w-full flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3 cursor-pointer">
+          <button type="button" onClick={() => setShowCategories((open) => !open)} aria-expanded={showCategories} aria-label={`Category for ${app.label}, currently ${setting.category}`} className="w-full flex items-center justify-between rounded-xl bg-surface-container-low px-4 py-3 cursor-pointer">
             <span className={`flex items-center gap-3 text-sm ${categoryColor(setting.category)}`}><span className={`w-2 h-2 rounded-lg ${dotColor(setting.category)}`} />{setting.category}</span>
             <ChevronDown className={`w-4 h-4 text-on-surface-variant transition-transform ${showCategories ? "rotate-180" : ""}`} />
           </button>
           {showCategories && (
-            <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-2xl bg-surface-container-high p-1 shadow-xl" role="listbox" aria-label="App categories">
+            <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl bg-surface-container-high p-1 shadow-xl" role="listbox" aria-label="App categories">
               {CATEGORIES.map((category) => (
                 <button
                   key={category}
@@ -323,19 +323,19 @@ function UsageDetail({
           )}
         </div>
         {isDistracting && (
-          <p className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 text-xs text-on-surface-variant">
+          <p className="mt-2 rounded-xl bg-surface-container-low px-4 py-3 text-xs text-on-surface-variant">
             Blocked during focus (unless allowed for that session); 10-second wait outside focus. Daily limit applies outside focus.
           </p>
         )}
         {isDistracting && (
           <div className="mt-2 space-y-2">
             <div className="relative">
-              <button type="button" onClick={() => setShowLimits((open) => !open)} aria-expanded={showLimits} aria-label={`Daily limit for ${app.label}, currently ${limitLabel(setting.limit)}`} className="w-full flex items-center justify-between rounded-2xl bg-surface-container-low px-4 py-3 cursor-pointer">
+              <button type="button" onClick={() => setShowLimits((open) => !open)} aria-expanded={showLimits} aria-label={`Daily limit for ${app.label}, currently ${limitLabel(setting.limit)}`} className="w-full flex items-center justify-between rounded-xl bg-surface-container-low px-4 py-3 cursor-pointer">
                 <span className="text-sm text-on-surface">{limitLabel(setting.limit)}</span>
                 <ChevronDown className={`w-4 h-4 text-on-surface-variant transition-transform ${showLimits ? "rotate-180" : ""}`} />
               </button>
               {showLimits && (
-                <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-2xl bg-surface-container-high p-1 shadow-xl" role="listbox" aria-label="Daily limits">
+                <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl bg-surface-container-high p-1 shadow-xl" role="listbox" aria-label="Daily limits">
                   {LIMIT_OPTIONS.map((min) => (
                     <button
                       key={min}
@@ -357,7 +357,7 @@ function UsageDetail({
           </div>
         )}
         {isNeedFriction && (
-          <div className="mt-2 rounded-2xl bg-surface-container-low px-4 py-3 space-y-3">
+          <div className="mt-2 rounded-xl bg-surface-container-low px-4 py-3 space-y-3">
             <div className="space-y-1">
               <p className="text-xs text-on-surface-variant">10 second wait during focus sessions</p>
               <p className="text-xs italic text-on-surface-variant/70">

@@ -61,7 +61,7 @@ export function TemplateDetailPreview({
         </button>
       )}
 
-      <div className="p-4 rounded-2xl bg-surface-container-high/60 border border-outline/10 shadow-xs space-y-3">
+      <div className="p-4 rounded-xl bg-surface-container-high/60 border border-outline/10 shadow-xs space-y-3">
         <div className="flex items-start gap-3">
           <div className="w-12 h-12 rounded-xl bg-surface-container-highest border border-outline/15 flex items-center justify-center text-2xl shrink-0 shadow-xs">
             <span>{icon}</span>

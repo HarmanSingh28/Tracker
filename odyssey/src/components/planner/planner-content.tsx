@@ -1258,7 +1258,7 @@ export function PlannerContent() {
             }}
             placeholder="How would you make tomorrow better?"
             rows={3}
-            className="w-full resize-none rounded-2xl border border-outline/30 bg-surface-container-low p-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full resize-none rounded-xl border border-outline/30 bg-surface-container-low p-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
       )}
@@ -1319,7 +1319,7 @@ export function PlannerContent() {
       {/* D1/ADR 0009  -  the once-only "mark done?" prompt after a session. */}
       {markDonePrompt && (
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-4 bg-surface-container-lowest/85 animate-in fade-in duration-200">
-          <div className="w-full max-w-sm bg-surface-container rounded-[24px] border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300">
+          <div className="w-full max-w-sm bg-surface-container rounded-xl border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300">
             <div>
               <h3 className="text-base font-bold tracking-tight text-on-surface">
                 Focus session closed
@@ -1355,7 +1355,7 @@ export function PlannerContent() {
       {/* Scheduled Confirmation Toast Feedback */}
       {saveToast && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 animate-in fade-in slide-in-from-top-4">
-          <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-surface-container-low/95 border border-primary/50 text-on-surface shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
+          <div className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-surface-container-low/95 border border-primary/50 text-on-surface shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
             <div className="w-5 h-5 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 animate-pulse">
               <Sparkles className="w-3.5 h-3.5" />
             </div>
@@ -1383,7 +1383,7 @@ export function PlannerContent() {
           above the cross so a drag started while it is up cannot cover it. */}
       {removedToast && (
         <div className="fixed bottom-44 left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 animate-in fade-in slide-in-from-bottom-2">
-          <div className="flex items-center gap-3 rounded-2xl border border-error/40 bg-surface-container-low/95 px-4 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center gap-3 rounded-xl border border-error/40 bg-surface-container-low/95 px-4 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
             <span className="text-xs font-mono">
               <span className="font-semibold text-on-surface">{removedToast.title}</span>
               <span className="ml-1.5 text-[11px] text-on-surface-variant/80">removed</span>

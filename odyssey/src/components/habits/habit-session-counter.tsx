@@ -106,7 +106,7 @@ export function HabitSessionCounter({
       {complete && (
         <div
           role="status"
-          className="w-full rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 flex items-center gap-2.5 animate-in fade-in zoom-in-95 duration-300"
+          className="w-full rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 flex items-center gap-2.5 animate-in fade-in zoom-in-95 duration-300"
         >
           <Check className="w-5 h-5 text-primary shrink-0" />
           <p className="text-xs text-on-surface">
@@ -134,7 +134,7 @@ export function HabitSessionCounter({
                 setDraft("");
               }
             }}
-            className="w-40 text-4xl font-black font-mono text-on-surface text-center bg-surface-container-low border border-primary/40 rounded-2xl py-2 tabular-nums focus:ring-2 focus:ring-primary/40 outline-none"
+            className="w-40 text-4xl font-black font-mono text-on-surface text-center bg-surface-container-low border border-primary/40 rounded-xl py-2 tabular-nums focus:ring-2 focus:ring-primary/40 outline-none"
           />
         </div>
       ) : (

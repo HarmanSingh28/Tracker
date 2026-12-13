@@ -51,7 +51,7 @@ export function FocusProgress({
   }, [logs, dates]);
 
   return (
-    <section className="bg-surface-container-lowest rounded-2xl border border-outline/10 p-4 shadow-sm space-y-4">
+    <section className="bg-surface-container-lowest rounded-xl border border-outline/10 p-4 shadow-sm space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-bold text-on-surface">Focus progress</h2>

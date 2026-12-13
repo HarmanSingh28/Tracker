@@ -184,7 +184,7 @@ export function EditHourModal({
       <div
         onClick={(e) => e.stopPropagation()}
         onContextMenu={(e) => e.preventDefault()}
-        className={`w-full max-w-lg bg-surface-container rounded-t-[28px] sm:rounded-[28px] border border-outline/15 shadow-2xl p-4 sm:p-5 space-y-3.5 cursor-default select-none ${
+        className={`w-full max-w-lg bg-surface-container rounded-t-xl sm:rounded-xl border border-outline/15 shadow-2xl p-4 sm:p-5 space-y-3.5 cursor-default select-none ${
           isClosing ? "modal-sheet-out" : "modal-sheet-in"
         }`}
       >

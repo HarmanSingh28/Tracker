@@ -28,7 +28,7 @@ export function SchedulePicker({ selectedDays, onToggleDay, onApplyPreset }: Sch
   return (
     <div className="space-y-1.5">
       <FormLabel>Which days each week?</FormLabel>
-      <div className="p-3.5 rounded-2xl bg-surface-container-low border border-outline/10 space-y-3">
+      <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline/10 space-y-3">
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold text-on-surface">Target schedule</span>
           <span className="font-mono text-primary font-bold">{selectedDays.length} days / week</span>

@@ -118,7 +118,7 @@ const [enabled, setEnabled] = useState<boolean>(() => {
   };
 
   return (
-    <div className="rounded-2xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
+    <div className="rounded-xl bg-surface-container-low p-4 border border-outline/10 space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">

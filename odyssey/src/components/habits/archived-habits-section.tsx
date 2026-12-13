@@ -96,7 +96,7 @@ export function ArchivedHabitsSection({
       layout
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="rounded-2xl bg-surface-container/50 border border-outline/10 p-2.5 space-y-1.5"
+      className="rounded-xl bg-surface-container/50 border border-outline/10 p-2.5 space-y-1.5"
       aria-label="Archived habits"
     >
       <button

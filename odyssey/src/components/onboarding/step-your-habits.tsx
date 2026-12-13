@@ -47,7 +47,7 @@ export function StepYourHabits({ habits, onRemove, onAddMore }: StepYourHabitsPr
         // Honest empty state, and deliberately not a dead end. The user is
         // allowed to look around before committing to a routine, so Next stays
         // enabled and this says plainly that they can add habits later.
-        <div className="p-6 rounded-2xl border border-outline/10 bg-surface-container-low space-y-3 text-center">
+        <div className="p-6 rounded-xl border border-outline/10 bg-surface-container-low space-y-3 text-center">
           <p className="text-sm font-semibold text-on-surface">No habits yet</p>
           <p className="text-xs leading-relaxed text-on-surface-variant">
             That&apos;s fine  -  you can add them whenever you like, and the Habits tab
@@ -69,7 +69,7 @@ export function StepYourHabits({ habits, onRemove, onAddMore }: StepYourHabitsPr
             return (
               <li
                 key={h.id}
-                className="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low border border-outline/10"
+                className="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low border border-outline/10"
               >
                 <HabitIcon icon={h.icon} className="w-9 h-9 shrink-0" />
 
@@ -104,7 +104,7 @@ export function StepYourHabits({ habits, onRemove, onAddMore }: StepYourHabitsPr
         <button
           type="button"
           onClick={onAddMore}
-          className="w-full py-2.5 rounded-2xl border border-dashed border-outline/25 text-xs font-semibold text-on-surface-variant hover:text-on-surface hover:border-outline/40 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="w-full py-2.5 rounded-xl border border-dashed border-outline/25 text-xs font-semibold text-on-surface-variant hover:text-on-surface hover:border-outline/40 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           + Add another
         </button>

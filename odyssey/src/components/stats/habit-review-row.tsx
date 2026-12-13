@@ -22,7 +22,7 @@ function TrendIcon({ trend }: { trend: HabitReview["trend"] }) {
 /** One habit: line one is the numbers, line two is what to do about them. */
 export function HabitReviewRow({ review }: { review: HabitReview }) {
   return (
-    <li className="p-3 rounded-2xl bg-surface-container border border-outline/[0.06] space-y-1">
+    <li className="p-3 rounded-xl bg-surface-container border border-outline/[0.06] space-y-1">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-semibold text-on-surface truncate">{review.name}</span>
         <span

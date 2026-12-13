@@ -51,7 +51,7 @@ export function HabitSessionConnectSheet({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg max-h-[70vh] overflow-y-auto bg-surface-container rounded-t-[32px] sm:rounded-[32px] border border-outline/15 shadow-2xl p-5 space-y-3 animate-in slide-in-from-bottom-6 duration-300 cursor-default"
+        className="w-full max-w-lg max-h-[70vh] overflow-y-auto bg-surface-container rounded-t-xl sm:rounded-xl border border-outline/15 shadow-2xl p-5 space-y-3 animate-in slide-in-from-bottom-6 duration-300 cursor-default"
       >
         <div className="flex items-center justify-between">
           <div>
@@ -73,7 +73,7 @@ export function HabitSessionConnectSheet({
         </div>
 
         {connectable.length === 0 ? (
-          <div className="rounded-2xl bg-surface-container-low border border-outline/[0.08] p-5 text-center space-y-1">
+          <div className="rounded-xl bg-surface-container-low border border-outline/[0.08] p-5 text-center space-y-1">
             <p className="text-sm font-semibold text-on-surface">No counted habits yet</p>
             <p className="text-[11px] font-mono text-on-surface-variant">
               Create a habit with a unit and target on the Habits screen, then connect it here.
@@ -90,7 +90,7 @@ export function HabitSessionConnectSheet({
                 key={habit.id}
                 type="button"
                 onClick={() => onPick(habit.id)}
-                className={`w-full rounded-2xl border px-4 py-3 flex items-center gap-3 text-left cursor-pointer transition-colors ${
+                className={`w-full rounded-xl border px-4 py-3 flex items-center gap-3 text-left cursor-pointer transition-colors ${
                   isLinked
                     ? "border-primary/40 bg-primary/10"
                     : "border-outline/[0.08] bg-surface-container-low hover:bg-surface-container-high"

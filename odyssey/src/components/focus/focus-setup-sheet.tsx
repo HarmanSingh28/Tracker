@@ -77,7 +77,7 @@ export function FocusSetupSheet({
         role="dialog"
         aria-modal="true"
         aria-label="Start focus"
-        className={`w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-[32px] sm:rounded-[32px] border border-outline/10 shadow-2xl px-6 pt-3 pb-8 ${
+        className={`w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container-lowest rounded-t-xl sm:rounded-xl border border-outline/10 shadow-2xl px-6 pt-3 pb-8 ${
           phase === "closing"
             ? "modal-sheet-out pointer-events-none"
             : "modal-sheet-in"
@@ -120,7 +120,7 @@ export function FocusSetupSheet({
 
         {draft.mode === "pomodoro" ? (
           <section className="mb-5">
-            <div className="relative bg-surface-container-low rounded-2xl p-4 border border-outline/10 overflow-hidden">
+            <div className="relative bg-surface-container-low rounded-xl p-4 border border-outline/10 overflow-hidden">
               <div className="grid grid-cols-2 gap-3 pb-1 border-b border-outline/10 text-center mb-1">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Focus</span>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Break</span>
@@ -145,7 +145,7 @@ export function FocusSetupSheet({
           </section>
         ) : draft.mode === "timer" ? (
           <section className="mb-5">
-            <div className="relative bg-surface-container-low rounded-2xl p-4 border border-outline/10 overflow-hidden">
+            <div className="relative bg-surface-container-low rounded-xl p-4 border border-outline/10 overflow-hidden">
               <div className="grid grid-cols-2 gap-3 pb-1 border-b border-outline/10 text-center mb-1">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Hours</span>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Minutes</span>
@@ -177,7 +177,7 @@ export function FocusSetupSheet({
 
         {draft.mode !== "pomodoro" ? (
         <section className="mb-6">
-          <div className="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-3">
+          <div className="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-semibold text-on-surface">Breaks</p>

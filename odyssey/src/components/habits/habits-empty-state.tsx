@@ -19,7 +19,7 @@ interface HabitsEmptyStateProps {
  */
 export function HabitsEmptyState({ onAddFirst }: HabitsEmptyStateProps) {
   return (
-    <div className="flex flex-col items-center text-center gap-4 rounded-2xl border border-outline/10 bg-surface-container-low px-6 py-10 sm:py-12">
+    <div className="flex flex-col items-center text-center gap-4 rounded-xl border border-outline/10 bg-surface-container-low px-6 py-10 sm:py-12">
       <div className="relative flex items-center justify-center" aria-hidden="true">
         {/* Anchor block: the wider base under a narrower cap, drawn with
             tokens so it re-themes with light/dark like everything else. */}

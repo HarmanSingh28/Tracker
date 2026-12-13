@@ -196,7 +196,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-lg flex flex-col bg-surface-container rounded-t-[32px] sm:rounded-[32px] border border-outline/15 shadow-2xl p-4 sm:p-5 pt-2 sm:pt-3 space-y-2.5 animate-in slide-in-from-bottom-6 duration-300 cursor-default transition-all duration-300 ease-out overflow-hidden ${
+        className={`w-full max-w-lg flex flex-col bg-surface-container rounded-t-xl sm:rounded-xl border border-outline/15 shadow-2xl p-4 sm:p-5 pt-2 sm:pt-3 space-y-2.5 animate-in slide-in-from-bottom-6 duration-300 cursor-default transition-all duration-300 ease-out overflow-hidden ${
           view === "custom" || isExpanded
             ? "h-[94vh] max-h-[94vh]"
             : "h-[83.33vh] max-h-[83.33vh]"
@@ -289,7 +289,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                  placeholder={type === "avoid" ? "e.g. Quit Doom Scrolling" : "e.g. Read 20 pages"}
-                className="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline-variant rounded-2xl py-3.5 px-4 border border-outline/15 focus:border-primary focus:ring-1 focus:ring-primary shadow-sm text-sm font-semibold transition-all"
+                className="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline-variant rounded-xl py-3.5 px-4 border border-outline/15 focus:border-primary focus:ring-1 focus:ring-primary shadow-sm text-sm font-semibold transition-all"
                 autoFocus
               />
             </div>
@@ -423,7 +423,7 @@ export function CreateHabitModal({ isOpen, onClose, onSave, existingHabitNames =
             {/* Submit Button */}
             <button
               type="submit"
-              className={`w-full py-4 px-6 rounded-2xl font-bold text-sm shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`w-full py-4 px-6 rounded-xl font-bold text-sm shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 type === "avoid"
                   ? "bg-error text-on-error shadow-error/25 hover:opacity-95"
                   : "bg-primary text-on-primary shadow-primary/25 hover:opacity-95"

@@ -294,7 +294,7 @@ export function EditHabitModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container rounded-t-[32px] sm:rounded-[32px] border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300 cursor-default"
+        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface-container rounded-t-xl sm:rounded-xl border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300 cursor-default"
       >
         {/* Header Bar */}
         <div className="flex flex-col items-center">
@@ -322,7 +322,7 @@ export function EditHabitModal({
         </div>
 
         {/* 2-Segmented Tab Switcher */}
-        <div className="grid grid-cols-2 p-1 bg-surface-container-low rounded-2xl border border-outline/10">
+        <div className="grid grid-cols-2 p-1 bg-surface-container-low rounded-xl border border-outline/10">
           <button
             type="button"
             onClick={() => setActiveTab("history")}
@@ -354,7 +354,7 @@ export function EditHabitModal({
           <div className="space-y-4 animate-in fade-in duration-200">
             {/* Quick Metrics Grid */}
             <div className="grid grid-cols-2 gap-2">
-              <div className="p-3 rounded-2xl bg-surface-container-low border border-outline/10 flex flex-col items-center justify-center text-center">
+              <div className="p-3 rounded-xl bg-surface-container-low border border-outline/10 flex flex-col items-center justify-center text-center">
                 <span className="text-amber-400 font-bold font-mono text-base flex items-center gap-1">
                   <Flame className="w-4 h-4" />
                   {daysDoneByHabit[habit.id] ?? 0}d
@@ -364,7 +364,7 @@ export function EditHabitModal({
                 </span>
               </div>
 
-              <div className="p-3 rounded-2xl bg-surface-container-low border border-outline/10 flex flex-col items-center justify-center text-center">
+              <div className="p-3 rounded-xl bg-surface-container-low border border-outline/10 flex flex-col items-center justify-center text-center">
                 <span className="font-bold font-mono text-base flex items-center gap-1" style={{ color: habitColor }}>
                   <Sparkles className="w-4 h-4" />
                   {habit.totalCompletions || 0}
@@ -376,7 +376,7 @@ export function EditHabitModal({
             </div>
 
             {/* 52-Week GitHub Continuous Heatmap */}
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-container-low border border-outline/10 space-y-3">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-surface-container-low border border-outline/10 space-y-3">
               {habit.challengeId ? (
                 <HabitChallengeView
                   habit={habit}
@@ -413,7 +413,7 @@ export function EditHabitModal({
             </div>
 
             {/* Recent Completed Log List */}
-            <div className="p-3.5 rounded-2xl bg-surface-container-low border border-outline/10 space-y-2.5">
+            <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline/10 space-y-2.5">
               <span className="text-xs font-bold text-on-surface block">
                 Completion Log ({completedLogDates.length} total)
               </span>
@@ -476,7 +476,7 @@ export function EditHabitModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                  placeholder={type === "avoid" ? "e.g. Quit Doom Scrolling" : "e.g. Read 20 pages"}
-                className="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline-variant rounded-2xl py-3.5 px-4 border border-outline/15 focus:border-primary focus:ring-1 focus:ring-primary shadow-sm text-sm font-semibold transition-all"
+                className="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline-variant rounded-xl py-3.5 px-4 border border-outline/15 focus:border-primary focus:ring-1 focus:ring-primary shadow-sm text-sm font-semibold transition-all"
               />
             </div>
 
@@ -621,7 +621,7 @@ export function EditHabitModal({
             {(onPause || onResume) && (
               <div className="space-y-2">
                 {isPausedHere ? (
-                  <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-surface-container-low border border-outline/10">
+                  <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-surface-container-low border border-outline/10">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-on-surface-variant">
                       <PauseCircle className="w-4 h-4" />
                       On pause · {pausedDaysLeft} {pausedDaysLeft === 1 ? "day" : "days"} left
@@ -642,7 +642,7 @@ export function EditHabitModal({
                   <button
                     type="button"
                     onClick={() => setShowPausePicker((v) => !v)}
-                    className="w-full py-3 px-4 rounded-2xl text-xs font-bold bg-surface-container-high/60 text-on-surface-variant hover:text-on-surface border border-outline/15 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 px-4 rounded-xl text-xs font-bold bg-surface-container-high/60 text-on-surface-variant hover:text-on-surface border border-outline/15 transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <PauseCircle className="w-4 h-4" />
                     <span>Take a break (pause)</span>
@@ -665,7 +665,7 @@ export function EditHabitModal({
             <button
               type="button"
               onClick={() => void handleShareClick()}
-              className="w-full py-3 px-4 rounded-2xl text-xs font-bold bg-surface-container-high/60 text-on-surface hover:text-primary border border-outline/15 hover:border-primary/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl text-xs font-bold bg-surface-container-high/60 text-on-surface hover:text-primary border border-outline/15 hover:border-primary/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
               <span>{shareLink ? "Link copied" : "Share this habit as a link"}</span>
@@ -694,7 +694,7 @@ export function EditHabitModal({
             <div className="pt-2 space-y-2">
               <button
                 type="submit"
-                className="w-full py-4 px-6 rounded-2xl bg-primary text-on-primary font-bold text-sm shadow-lg shadow-primary/25 hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-4 px-6 rounded-xl bg-primary text-on-primary font-bold text-sm shadow-lg shadow-primary/25 hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Changes</span>
@@ -703,7 +703,7 @@ export function EditHabitModal({
               <button
                 type="button"
                 onClick={handleDeleteClick}
-                className={`w-full py-3 px-4 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`w-full py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   isConfirmingDelete
                     ? "bg-error text-on-error border border-error shadow-md animate-pulse"
                     : "bg-surface-container-high/60 text-error/80 hover:text-error hover:bg-error/10 border border-error/20"

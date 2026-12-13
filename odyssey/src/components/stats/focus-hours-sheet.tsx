@@ -22,7 +22,7 @@ export function FocusHoursSheet({ points, onClose }: FocusHoursSheetProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm rounded-2xl bg-surface-container-low border border-outline/15 p-5 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-sm rounded-xl bg-surface-container-low border border-outline/15 p-5 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

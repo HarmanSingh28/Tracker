@@ -447,11 +447,11 @@ export function StatsContent() {
       </div>
 
       {/* Hero Rank Card - Akiflow Obsidian Glassmorphism */}
-      <div className="item-enter relative overflow-hidden rounded-2xl bg-surface-container-low/95 p-4 sm:p-5 border border-outline/[0.08] shadow-lg space-y-3.5">
+      <div className="item-enter relative overflow-hidden rounded-xl bg-surface-container-low/95 p-4 sm:p-5 border border-outline/[0.08] shadow-lg space-y-3.5">
         <div className="absolute -right-10 -top-10 w-36 h-36 rounded-lg bg-primary/10 blur-2xl pointer-events-none" />
         <div className="flex items-start justify-between gap-3 relative z-10">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-surface-container-high text-primary flex items-center justify-center text-2xl shadow-inner border border-primary/25 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-surface-container-high text-primary flex items-center justify-center text-2xl shadow-inner border border-primary/25 shrink-0">
               {rankInfo.badge}
             </div>
             <div className="min-w-0">
@@ -499,7 +499,7 @@ export function StatsContent() {
       )}
 
       {/* MONTHLY HEATMAP CALENDAR (Akiflow Dark Glassmorphism) */}
-      <div className="item-enter p-4 sm:p-5 rounded-2xl bg-surface-container-low/95 border border-outline/[0.08] space-y-4 shadow-sm" style={{ animationDelay: "40ms" }}>
+      <div className="item-enter p-4 sm:p-5 rounded-xl bg-surface-container-low/95 border border-outline/[0.08] space-y-4 shadow-sm" style={{ animationDelay: "40ms" }}>
         {/* Month Navigation Header */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -637,7 +637,7 @@ export function StatsContent() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm rounded-2xl bg-surface-container-low border border-outline/15 p-5 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-sm rounded-xl bg-surface-container-low border border-outline/15 p-5 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-3">
@@ -683,7 +683,7 @@ export function StatsContent() {
             </div>
 
             {/* 4 Rows x 6 Columns Hourly Heatmap */}
-            <div className="space-y-2 p-3.5 rounded-2xl bg-surface-container-low/80 border border-outline/[0.08]">
+            <div className="space-y-2 p-3.5 rounded-xl bg-surface-container-low/80 border border-outline/[0.08]">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono font-bold text-on-surface flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-primary" />
@@ -751,15 +751,15 @@ export function StatsContent() {
 
             {/* Metrics Breakdown */}
             <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono">
-              <div className="p-2.5 rounded-2xl bg-surface-container-low border border-outline/[0.06]">
+              <div className="p-2.5 rounded-xl bg-surface-container-low border border-outline/[0.06]">
                 <span className="text-[10px] text-on-surface-variant block mb-0.5">Planned</span>
                 <span className="font-bold text-primary text-sm">{popupDayStats.plannedHours}h</span>
               </div>
-              <div className="p-2.5 rounded-2xl bg-surface-container-low border border-outline/[0.06]">
+              <div className="p-2.5 rounded-xl bg-surface-container-low border border-outline/[0.06]">
                 <span className="text-[10px] text-on-surface-variant block mb-0.5">Reviewed</span>
                 <span className="font-bold text-journey-completed text-sm">{popupDayStats.reviewedHours}h</span>
               </div>
-              <div className="p-2.5 rounded-2xl bg-surface-container-low border border-outline/[0.06]">
+              <div className="p-2.5 rounded-xl bg-surface-container-low border border-outline/[0.06]">
                 <span className="text-[10px] text-on-surface-variant block mb-0.5">Unreviewed</span>
                 <span className="font-bold text-on-surface-variant text-sm">{popupDayStats.pendingHours}h</span>
               </div>
@@ -801,7 +801,7 @@ export function StatsContent() {
                 } catch (e) { logWarn("page", "could not write to storage", e); }
                 router.push(`/planner?date=${targetDate}&day=${targetDay}`);
               }}
-              className="w-full py-2.5 px-4 rounded-2xl bg-primary hover:bg-primary/90 text-on-primary text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/25 transition-all cursor-pointer active:scale-95"
+              className="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-primary/90 text-on-primary text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/25 transition-all cursor-pointer active:scale-95"
             >
               <span>Open Day {popupDayStats.dayNumber} Schedule</span>
               <ArrowRight className="w-4 h-4" />

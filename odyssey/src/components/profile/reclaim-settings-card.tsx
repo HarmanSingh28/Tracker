@@ -121,7 +121,7 @@ export function ReclaimSettingsCard() {
 
   return (
     <section
-      className="item-enter rounded-2xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3"
+      className="item-enter rounded-xl bg-surface-container-low border border-outline/15 p-4 sm:p-5 shadow-sm space-y-3"
       style={{ animationDelay: "60ms" }}
     >
       <div className="flex items-center justify-between gap-3">

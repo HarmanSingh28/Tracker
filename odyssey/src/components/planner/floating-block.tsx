@@ -189,7 +189,7 @@ export function FloatingBlock({ block, onDrop, onDelete }: FloatingBlockProps) {
             at a glance while it is being dragged, and the hour it was taken from
             is not the hour it is going to. */}
         <div
-          className={`displaced-icon-in flex items-center gap-2 rounded-2xl border px-3 py-2 shadow-lg transition-all duration-150 ${
+          className={`displaced-icon-in flex items-center gap-2 rounded-xl border px-3 py-2 shadow-lg transition-all duration-150 ${
             crossArmed
               ? "border-error/70 bg-error/15 opacity-60"
               : "border-primary/30 bg-surface-container-low"

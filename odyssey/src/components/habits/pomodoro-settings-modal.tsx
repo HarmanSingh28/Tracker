@@ -86,7 +86,7 @@ export function PomodoroSettingsModal({ settings, onSave, onClose }: PomodoroSet
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm bg-surface-container rounded-t-[28px] sm:rounded-[28px] border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300 cursor-default"
+        className="w-full max-w-sm bg-surface-container rounded-t-xl sm:rounded-xl border border-outline/15 shadow-2xl p-5 space-y-4 animate-in slide-in-from-bottom-6 duration-300 cursor-default"
       >
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -135,7 +135,7 @@ export function PomodoroSettingsModal({ settings, onSave, onClose }: PomodoroSet
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-2xl bg-surface-container-high text-on-surface text-sm font-semibold cursor-pointer active:scale-95 transition-transform"
+            className="flex-1 py-2.5 rounded-xl bg-surface-container-high text-on-surface text-sm font-semibold cursor-pointer active:scale-95 transition-transform"
           >
             Cancel
           </button>
@@ -143,7 +143,7 @@ export function PomodoroSettingsModal({ settings, onSave, onClose }: PomodoroSet
             type="button"
             onClick={() => onSave({ focusMin, relaxMin })}
             disabled={!valid}
-            className="flex-1 py-2.5 rounded-2xl bg-primary text-on-primary text-sm font-bold shadow-primary/25 shadow-lg cursor-pointer active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
+            className="flex-1 py-2.5 rounded-xl bg-primary text-on-primary text-sm font-bold shadow-primary/25 shadow-lg cursor-pointer active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
           >
             Save
           </button>

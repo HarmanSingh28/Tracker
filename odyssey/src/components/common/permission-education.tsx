@@ -58,7 +58,7 @@ export function PermissionEducation({ onProceed, onDismiss }: PermissionEducatio
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="permission-panel-in w-full max-w-md rounded-2xl border border-outline/15 bg-surface-container p-5 space-y-4 shadow-2xl"
+        className="permission-panel-in w-full max-w-md rounded-xl border border-outline/15 bg-surface-container p-5 space-y-4 shadow-2xl"
       >
         <div className="flex items-start gap-3">
           <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/35 text-primary flex items-center justify-center shrink-0">
@@ -106,14 +106,14 @@ export function PermissionEducation({ onProceed, onDismiss }: PermissionEducatio
           <button
             type="button"
             onClick={onDismiss}
-            className="flex-1 py-3 px-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex-1 py-3 px-4 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Not now
           </button>
           <button
             type="button"
             onClick={onProceed}
-            className="flex-1 py-3 px-4 rounded-2xl bg-primary hover:bg-primary/95 text-on-primary text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primary/95 text-on-primary text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Show me
           </button>
