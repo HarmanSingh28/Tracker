@@ -44,6 +44,7 @@ android {
 }
 
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
     // 16a audit 2026-10-19: 'com.google.android.material' and 'androidx.work'
     // removed — zero references in every Kotlin source, resource XML and the
     // manifest (the theme is pure AppCompat). Verify before re-adding.

@@ -6,7 +6,7 @@ import { formatCountdown, remainingMs } from "@/lib/utils/focus-timer";
 /**
  * One wall-clock tick for the Focus page. The displayed value is recomputed
  * from Date.now() on every read, never accrued by the tick, so a hidden tab
- * returns the true remaining time. One interval, active only while running.
+ * returns the true remaining time. Only running, visible sessions schedule repaints.
  */
 export function useFocusCountdown({
   plannedMs,
@@ -48,15 +48,31 @@ export function useFocusCountdown({
         onCompleteRef.current();
       }
     };
-    const frame = () => { tick(); setTick((value) => value + 1); };
-    // The first read is already reflected by this render; tick() only handles
-    // completion. Starting setState here would cascade synchronously.
-    tick();
-    const id = window.setInterval(frame, 1000);
-    const onVisible = () => { if (document.visibilityState === "visible") frame(); };
+    const frame = () => {
+      if (document.visibilityState !== "visible") return;
+      tick();
+      setTick((value) => value + 1);
+    };
+    let id: number | undefined;
+    const stop = () => {
+      window.clearInterval(id);
+      id = undefined;
+    };
+    const onVisible = () => {
+      stop();
+      if (document.visibilityState !== "visible") return;
+      frame();
+      id = window.setInterval(frame, 1000);
+    };
+    // The initial render already read the clock. Resume from wall time,
+    // including completion while hidden, without accumulating skipped ticks.
+    if (document.visibilityState === "visible") {
+      tick();
+      id = window.setInterval(frame, 1000);
+    }
     document.addEventListener("visibilitychange", onVisible);
     return () => {
-      window.clearInterval(id);
+      stop();
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [startedAt, plannedMs, read]);

@@ -909,8 +909,7 @@ class OdysseyWallpaperBridge(
     @JavascriptInterface
     fun syncFocusSchedules(json: String): Boolean {
         return try {
-            prefs.edit().putString(OdysseyScheduleReceiver.KEY_SCHEDULES, json).apply()
-            OdysseyScheduleReceiver.scheduleAll(context)
+            OdysseyScheduleReceiver.replaceSchedules(context, json)
             true
         } catch (e: Exception) {
             Log.e("OdysseyBridge", "syncFocusSchedules failed: ${e.message}", e)

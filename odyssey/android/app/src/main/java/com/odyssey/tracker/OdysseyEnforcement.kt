@@ -181,7 +181,9 @@ object EnforcementStore {
      * the in-progress day, events can miss a close). Computed on demand
      * (app switches), never per tick.
      */
-    fun todayScreenTime(context: Context): TodayScreenTime {
+    internal fun todayScreenTime(
+        context: Context, ledger: UsageLedger, rows: DailyRows?,
+    ): TodayScreenTime {
         val usage = context.getSystemService(Context.USAGE_STATS_SERVICE)
             as? UsageStatsManager ?: return TodayScreenTime(emptyMap(), 0L)
         val calendar = Calendar.getInstance().apply {
@@ -192,56 +194,35 @@ object EnforcementStore {
         }
         val midnight = calendar.timeInMillis
         val now = System.currentTimeMillis()
-        val eventMs = HashMap<String, Long>()
-        try {
-            val events = usage.queryEvents(midnight, now)
-            if (events != null) {
-                val activeStart = HashMap<String, Long>()
+        val elapsed = android.os.SystemClock.elapsedRealtime()
+        val eventMs = try {
+            ledger.read(midnight, now, elapsed) { from, accept ->
+                val events = usage.eventsBetween(from, now,
+                    UsageEvents.Event.ACTIVITY_RESUMED, UsageEvents.Event.ACTIVITY_PAUSED,
+                    UsageEvents.Event.ACTIVITY_STOPPED, UsageEvents.Event.SCREEN_NON_INTERACTIVE,
+                    UsageEvents.Event.DEVICE_SHUTDOWN) ?: error("Missing usage events")
                 val event = UsageEvents.Event()
                 while (events.hasNextEvent()) {
                     events.getNextEvent(event)
-                    val who = event.packageName ?: continue
                     when (event.eventType) {
-                        UsageEvents.Event.ACTIVITY_RESUMED -> {
-                            val closing = activeStart.keys.filter { it != who }.toList()
-                            for (other in closing) {
-                                val started = activeStart.remove(other)
-                                if (started != null && event.timeStamp > started) {
-                                    eventMs[other] = (eventMs[other] ?: 0L) + (event.timeStamp - started)
-                                }
-                            }
-                            if (!activeStart.containsKey(who)) {
-                                activeStart[who] = maxOf(midnight, event.timeStamp)
-                            }
-                        }
-                        UsageEvents.Event.ACTIVITY_PAUSED,
-                        UsageEvents.Event.ACTIVITY_STOPPED -> {
-                            val started = activeStart.remove(who)
-                            if (started != null && event.timeStamp > started) {
-                                eventMs[who] = (eventMs[who] ?: 0L) + (event.timeStamp - started)
-                            }
-                        }
-                        UsageEvents.Event.SCREEN_NON_INTERACTIVE,
-                        UsageEvents.Event.DEVICE_SHUTDOWN -> {
-                            for ((pkg, started) in activeStart) {
-                                if (event.timeStamp > started) {
-                                    eventMs[pkg] = (eventMs[pkg] ?: 0L) + (event.timeStamp - started)
-                                }
-                            }
-                            activeStart.clear()
-                        }
+                        UsageEvents.Event.ACTIVITY_RESUMED ->
+                            accept(event.timeStamp, event.packageName ?: continue, true)
+                        UsageEvents.Event.ACTIVITY_PAUSED, UsageEvents.Event.ACTIVITY_STOPPED ->
+                            accept(event.timeStamp, event.packageName ?: continue, false)
+                        UsageEvents.Event.SCREEN_NON_INTERACTIVE, UsageEvents.Event.DEVICE_SHUTDOWN ->
+                            accept(event.timeStamp, null, false)
                     }
-                }
-                for ((pkg, started) in activeStart) {
-                    if (now > started) eventMs[pkg] = (eventMs[pkg] ?: 0L) + (now - started)
                 }
             }
         } catch (_: Exception) {
+            emptyMap()
         }
         val bucketMs = HashMap<String, Long>()
         try {
-            val tomorrow = midnight + 24 * 60 * 60 * 1000L
-            val buckets = usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, midnight, tomorrow)
+            calendar.add(Calendar.DAY_OF_MONTH, 1)
+            val tomorrow = calendar.timeInMillis
+            val buckets = rows?.takeIf { it.start == midnight }?.stats
+                ?: usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, midnight, tomorrow)
             for (entry in buckets.orEmpty()) {
                 val mid = (entry.firstTimeStamp + entry.lastTimeStamp) / 2L
                 if (mid in midnight until tomorrow) {
@@ -249,23 +230,24 @@ object EnforcementStore {
                 }
             }
         } catch (_: Exception) {
+            // Event totals remain usable if the daily aggregate is unavailable.
         }
         val perApp = (eventMs.keys + bucketMs.keys)
             .associateWith { maxOf(eventMs[it] ?: 0L, bucketMs[it] ?: 0L) }
         return TodayScreenTime(perApp, perApp.values.sum())
     }
 
-    private val usedCacheLock = Any()
-    private var cachedUsedPkg: String? = null
-    private var cachedUsedMs = 0L
-    private var cachedUsedAt = 0L
+    internal data class DailyRows(val start: Long, val stats: List<android.app.usage.UsageStats>)
 
-    /** Today's foreground minutes from the system daily bucket, 0 when unavailable. Cached briefly. */
-    fun todayUsedMs(context: Context, pkg: String): Long {
+    private val legacySample = LimitSample()
+
+    @Synchronized
+    internal fun todayUsedMs(
+        context: Context, pkg: String, sample: LimitSample = legacySample, baseMs: Long = 0L,
+        share: ((DailyRows) -> Unit)? = null,
+    ): Long {
         val now = System.currentTimeMillis()
-        synchronized(usedCacheLock) {
-            if (cachedUsedPkg == pkg && now - cachedUsedAt < 5000L) return cachedUsedMs
-        }
+        val elapsed = android.os.SystemClock.elapsedRealtime()
         val usage = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
             ?: return 0L
         val calendar = Calendar.getInstance().apply {
@@ -275,11 +257,13 @@ object EnforcementStore {
             set(Calendar.MILLISECOND, 0)
         }
         val start = calendar.timeInMillis
+        sample.reusable(pkg, start, now, elapsed, baseMs)?.let { return it }
         val stats = try {
             usage.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, start, now)
         } catch (_: Exception) {
             null
         } ?: return 0L
+        if (stats.isNotEmpty()) share?.invoke(DailyRows(start, stats))
         var best = 0L
         for (entry in stats) {
             if (entry.packageName != pkg) continue
@@ -288,11 +272,7 @@ object EnforcementStore {
                 best = max(best, entry.totalTimeInForeground)
             }
         }
-        synchronized(usedCacheLock) {
-            cachedUsedPkg = pkg
-            cachedUsedMs = best
-            cachedUsedAt = now
-        }
+        sample.update(pkg, start, now, elapsed, best)
         return best
     }
 

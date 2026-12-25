@@ -19,7 +19,7 @@ class OdysseyRestartReceiver : BroadcastReceiver() {
             Log.d(TAG, "restart alarm fired")
             OdysseyFocusTimerService.resumeIfRunning(appContext)
             val stored = EnforcementStore.load(appContext)
-            if (stored.present && stored.enabled) {
+            if (stored.present && stored.enabled && !OdysseyFallbackReelService.isRunning) {
                 OdysseyFallbackReelService.start(appContext)
             }
         } catch (e: Exception) {

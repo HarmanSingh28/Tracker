@@ -365,7 +365,7 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 | [`phase-2.md`](plans/phase-2.md) -- read the full spec here before coding | 94 lines, 25 open |
 | [`phase-3.md`](plans/phase-3.md) -- read the full spec here before coding | 23 lines, 17 open |
 | [`phase-4.md`](plans/phase-4.md) -- read the full spec here before coding | 26 lines, 26 open |
-| [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 34 lines, 19 open |
+| [`phase-performance.md`](plans/phase-performance.md) -- read the full spec here before coding | 34 lines, 12 open |
 | [`phase-5.md`](plans/phase-5.md) -- read the full spec here before coding | 28 lines, 15 open |
 | [`phase-6.md`](plans/phase-6.md) -- read the full spec here before coding | 41 lines, 36 open |
 | [`phase-7.md`](plans/phase-7.md) -- read the full spec here before coding | 27 lines, 27 open |
@@ -672,14 +672,14 @@ Reconciled against source at `6b42b74`. **This is the status seed — everything
 **6.5.3a Android battery efficiency (owner request)**
 - [ ] **BAT-01** -- Capture a repeatable Android battery baseline. `PARTIAL` · spec: `plans/phase-performance.md L167`
 - [ ] **BAT-02** -- Suspend app detection when starting or restarting with the screen off. `BUILT` · spec: `plans/phase-performance.md L168`
-- [ ] **BAT-07** -- Avoid redundant permission and label lookups. `NOT BUILT` · spec: `plans/phase-performance.md L169`
-- [ ] **BAT-03** -- Incrementally calculate screen time for switch notifications. `NOT BUILT` · spec: `plans/phase-performance.md L170`
-- [ ] **BAT-04** -- Track daily limits between system reconciliations. `NOT BUILT` · spec: `plans/phase-performance.md L171`
-- [ ] **BAT-05** -- Reduce work per foreground detection cycle. `NOT BUILT` · spec: `plans/phase-performance.md L172`
-- [ ] **BAT-06** -- Share compatible usage information across consumers. `NOT BUILT` · spec: `plans/phase-performance.md L173`
-- [ ] **BAT-08** -- Audit reminder alarms and service recovery. `NOT BUILT` · spec: `plans/phase-performance.md L174`
-- [ ] **BAT-09** -- Profile and reduce unnecessary focus rendering. `NOT BUILT` · spec: `plans/phase-performance.md L175`
-- [ ] **BAT-10** -- Repeat battery workloads and guard every existing capability. `NOT BUILT` · spec: `plans/phase-performance.md L176`
+- [ ] **BAT-07** -- Avoid redundant permission and label lookups. `BUILT` · spec: `plans/phase-performance.md L169`
+- [ ] **BAT-03** -- Incrementally calculate screen time for switch notifications. `BUILT` · spec: `plans/phase-performance.md L170`
+- [ ] **BAT-04** -- Track daily limits between system reconciliations. `BUILT` · spec: `plans/phase-performance.md L171`
+- [ ] **BAT-05** -- Reduce work per foreground detection cycle. `BUILT` · spec: `plans/phase-performance.md L172`
+- [ ] **BAT-06** -- Share compatible usage information across consumers. `BUILT` · spec: `plans/phase-performance.md L173`
+- [ ] **BAT-08** -- Audit reminder alarms and service recovery. `BUILT` · spec: `plans/phase-performance.md L174`
+- [ ] **BAT-09** -- Profile and reduce unnecessary focus rendering. `BUILT` · spec: `plans/phase-performance.md L175`
+- [ ] **BAT-10** -- Repeat battery workloads and guard every existing capability. `PARTIAL` · spec: `plans/phase-performance.md L176`
 
 ### phase-5
 

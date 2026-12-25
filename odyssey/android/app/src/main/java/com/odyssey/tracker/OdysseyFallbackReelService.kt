@@ -4,6 +4,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.app.AppOpsManager
+import android.os.SystemClock
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
@@ -192,20 +194,67 @@ class OdysseyFallbackReelService : Service() {
     private var notifiedFocusMode: String? = null
     private var unknownSinceMs = 0L
     private var lastFgPkg: String? = null
+    private val ledger = UsageLedger()
+    private val limit = LimitSample()
     private var lastQueryAt = 0L
 
     private val tickRunnable = Runnable { tick() }
 
+    private val ops by lazy { getSystemService(AppOpsManager::class.java) }
+    private var watchingOps = false
+    private var checkedAt = -1L
+    private var labelPkg: String? = null
+    private var labelText = ""
+    private val permissionsChanged = AppOpsManager.OnOpChangedListener { _, _ ->
+        mainHandler.post {
+            checkedAt = -1L
+            if (!destroyed) scheduleCheck()
+        }
+    }
+    private val packageChanges = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            labelPkg = null
+        }
+    }
+    private var watchingPackages = false
+
+    private fun watchChanges() {
+        try {
+            val manager = ops ?: return
+            for (op in listOf(AppOpsManager.OPSTR_GET_USAGE_STATS, AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW)) {
+                manager.startWatchingMode(op, packageName, permissionsChanged)
+            }
+            watchingOps = true
+        } catch (_: RuntimeException) {
+            // Keep per-tick validation if the OEM does not support watching.
+        }
+        try {
+            val changes = IntentFilter(Intent.ACTION_PACKAGE_CHANGED).apply {
+                addAction(Intent.ACTION_PACKAGE_REPLACED)
+                addAction(Intent.ACTION_PACKAGE_REMOVED)
+                addAction(Intent.ACTION_PACKAGE_ADDED)
+                addDataScheme("package")
+            }
+            ContextCompat.registerReceiver(this, packageChanges, changes, ContextCompat.RECEIVER_NOT_EXPORTED)
+            watchingPackages = true
+        } catch (_: RuntimeException) {
+            // Disable label caching when invalidation is unavailable.
+        }
+    }
+
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             when (intent?.action) {
+                Intent.ACTION_LOCALE_CHANGED -> labelPkg = null
                 Intent.ACTION_SCREEN_OFF -> {
                     mainHandler.removeCallbacks(tickRunnable)
+                    limit.invalidate()
                     suspended = true
                     Log.d(TAG, "Screen off — suspending")
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
                     if (!suspended) return
+                    checkedAt = -1L
                     suspended = false
                     Log.d(TAG, "Screen on — resuming")
                     scheduleCheck()
@@ -243,12 +292,14 @@ class OdysseyFallbackReelService : Service() {
         usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
         ensureChannel()
         registerScreenReceiver()
+        watchChanges()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForegroundCompat()
         isRunning = true
         // Still validate permissions and settings once on a locked restart.
+        checkedAt = -1L
         suspended = screenOff()
         scheduleCheck()
         Log.d(TAG, "Focus enforcement active")
@@ -276,6 +327,8 @@ class OdysseyFallbackReelService : Service() {
 
     override fun onDestroy() {
         destroyed = true
+        runCatching { ops?.stopWatchingMode(permissionsChanged) }
+        if (watchingPackages) unregisterReceiver(packageChanges)
         isRunning = false
         mainHandler.removeCallbacks(tickRunnable)
         if (receiverRegistered) {
@@ -384,6 +437,7 @@ class OdysseyFallbackReelService : Service() {
                 addAction(Intent.ACTION_SCREEN_ON)
                 addAction(Intent.ACTION_SCREEN_OFF)
                 addAction(Intent.ACTION_USER_PRESENT)
+                addAction(Intent.ACTION_LOCALE_CHANGED)
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(screenReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
@@ -409,15 +463,13 @@ class OdysseyFallbackReelService : Service() {
                 stopSelf()
                 return
             }
-            if (!isUsageAccessGranted(this)) {
-                Log.d(TAG, "usage access not granted — cannot enforce, stopping")
-                stopSelf()
-                return
-            }
-            if (!Settings.canDrawOverlays(this)) {
-                Log.d(TAG, "overlay permission missing — cannot enforce, stopping")
-                stopSelf()
-                return
+            val elapsed = SystemClock.elapsedRealtime()
+            if (!watchingOps || checkedAt < 0 || elapsed - checkedAt >= 30_000L) {
+                if (!isUsageAccessGranted(this) || !Settings.canDrawOverlays(this)) {
+                    stopSelf()
+                    return
+                }
+                checkedAt = elapsed
             }
             val inFocus = EnforcementStore.focusPhaseActive(this)
             if (!inFocus) nextDelayMs = OUTSIDE_TICK_MS
@@ -427,8 +479,15 @@ class OdysseyFallbackReelService : Service() {
             if (!suspended) {
                 val fg = refreshForegroundPackage()
                 if (fg != null) {
-                    evaluateEnforcement(fg, settings, inFocus)
-                    maybeNotifyScreenTime(fg, settings)
+                    if (fg != labelPkg) labelPkg = null
+                    val app = settings.apps[fg]
+                    val limited = !inFocus && app?.category == "Distracting" && app.limitMinutes > 0
+                    if (!limited || enforcementFgPkg != fg) limit.invalidate()
+                    // Enforce before doing any notification work. Only share
+                    // the raw system rows within this tick, never derived totals.
+                    var rows: EnforcementStore.DailyRows? = null
+                    evaluateEnforcement(fg, settings, inFocus) { rows = it }
+                    maybeNotifyScreenTime(fg, settings, rows)
                 }
             }
         } catch (e: Exception) {
@@ -451,7 +510,7 @@ class OdysseyFallbackReelService : Service() {
     private fun refreshForegroundPackage(): String? {
         val usm = usageStatsManager ?: return lastFgPkg
         val now = System.currentTimeMillis()
-        val firstScan = lastQueryAt == 0L
+        val firstScan = lastQueryAt == 0L || now < lastQueryAt
         val begin = if (firstScan) {
             now - FIRST_LOOKBACK_MS
         } else {
@@ -459,17 +518,19 @@ class OdysseyFallbackReelService : Service() {
         }
         var foundResume = false
         val events = try {
-            usm.queryEvents(begin, now)
+            usm.eventsBetween(begin, now, UsageEvents.Event.ACTIVITY_RESUMED)
         } catch (_: Exception) {
             null
+        }
+        if (events == null && !isUsageAccessGranted(this)) {
+            checkedAt = -1L
+            return null
         }
         if (events != null) {
             val event = UsageEvents.Event()
             while (events.hasNextEvent()) {
                 events.getNextEvent(event)
-                if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED ||
-                    event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
-                ) {
+                if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
                     event.packageName?.toString()?.let {
                         lastFgPkg = it
                         foundResume = true
@@ -490,7 +551,7 @@ class OdysseyFallbackReelService : Service() {
             } catch (_: Exception) {
             }
         }
-        lastQueryAt = now
+        if (events != null) lastQueryAt = now
         return lastFgPkg
     }
 
@@ -504,12 +565,16 @@ class OdysseyFallbackReelService : Service() {
         }
     }
 
-    private fun appLabel(pkg: String): String =
-        try {
+    private fun appLabel(pkg: String): String {
+        if (labelPkg == pkg) return labelText
+        labelText = try {
             packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
         } catch (_: Exception) {
-            pkg
+            return pkg
         }
+        if (watchingPackages && receiverRegistered) labelPkg = pkg
+        return labelText
+    }
 
     private val homePackage: String? by lazy {
         try {
@@ -550,7 +615,9 @@ class OdysseyFallbackReelService : Service() {
      * alert, entering another categorized app replaces it. Computed only
      * on the switch.
      */
-    private fun maybeNotifyScreenTime(fg: String, settings: EnforcementStore.Settings) {
+    private fun maybeNotifyScreenTime(
+        fg: String, settings: EnforcementStore.Settings, rows: EnforcementStore.DailyRows?,
+    ) {
         if (fg == lastNotifiedFgPkg) return
         val categorized = fg != packageName && settings.apps.containsKey(fg)
         val goneHome = fg == packageName || isHomePackage(fg)
@@ -567,7 +634,7 @@ class OdysseyFallbackReelService : Service() {
         }
         lastNotifiedFgPkg = fg
         try {
-            val today = EnforcementStore.todayScreenTime(this)
+            val today = EnforcementStore.todayScreenTime(this, ledger, rows)
             val appMs = today.perAppMs[fg] ?: 0L
             val openIntent = PendingIntent.getActivity(
                 this,
@@ -606,6 +673,7 @@ class OdysseyFallbackReelService : Service() {
         pkg: String,
         settings: EnforcementStore.Settings,
         inFocus: Boolean,
+        share: (EnforcementStore.DailyRows) -> Unit,
     ) {
         val app = settings.apps[pkg]
         // Unknown packages are usually transient system windows (permission
@@ -642,7 +710,8 @@ class OdysseyFallbackReelService : Service() {
                 // hard-lock once the borrow cap is used up. Checked before
                 // the wait card so crossing the limit mid-use also stops.
                 if (app.limitMinutes > 0) {
-                    val usedMs = EnforcementStore.todayUsedMs(this, pkg)
+                    val usedMs = EnforcementStore.todayUsedMs(this, pkg, limit,
+                        EnforcementStore.effectiveBaseMinutes(this, pkg, app) * 60_000L, share)
                     EnforcementStore.recordBorrowUsed(this, pkg, app, usedMs)
                     if (usedMs >= EnforcementStore.effectiveLimitMs(this, pkg, app)) {
                         val borrowLeft = EnforcementStore.borrowRemainingMinutes(this, pkg, app)

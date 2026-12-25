@@ -229,6 +229,21 @@ class OdysseyScheduleReceiver : BroadcastReceiver() {
             return null
         }
 
+        @Synchronized
+        fun replaceSchedules(context: Context, json: String) {
+            val incoming = JSONArray(json)
+            val ids = (0 until incoming.length()).map { incoming.getJSONObject(it).getString("id") }.toSet()
+            val removed = loadSchedules(context).filter { it.id !in ids }
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().putString(KEY_SCHEDULES, json).apply()
+            val alarms = context.getSystemService(AlarmManager::class.java)
+            for (old in removed) {
+                alarms?.cancel(pendingIntentFor(context, old.id))
+            }
+            scheduleAll(context)
+        }
+
+        @Synchronized
         fun scheduleAll(context: Context) {
             try {
                 val alarmManager = context.getSystemService(Context.ALARM_SERVICE)
@@ -240,7 +255,11 @@ class OdysseyScheduleReceiver : BroadcastReceiver() {
                         alarmManager.cancel(pendingIntent)
                         continue
                     }
-                    val trigger = nextTriggerMs(sched, now) ?: continue
+                    val trigger = nextTriggerMs(sched, now)
+                    if (trigger == null) {
+                        alarmManager.cancel(pendingIntent)
+                        continue
+                    }
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
                         !alarmManager.canScheduleExactAlarms()
                     ) {
