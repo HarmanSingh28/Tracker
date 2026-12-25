@@ -1,12 +1,12 @@
 {
-  "versionCode": 51,
-  "versionName": "1.5.35",
-  "releaseDate": "2026-12-11",
+  "versionCode": 52,
+  "versionName": "1.5.36",
+  "releaseDate": "2026-12-25",
   "mandatory": false,
   "changelog": [
-    "Scheduled focus: pick a time and session type, and Odyssey asks with a notification before starting it. Tap to begin.",
-    "Manual breaks in Timer and Stopwatch sessions: the focus clock pauses where you left it, restrictions lift for the break, then everything resumes. Pausing keeps restrictions on.",
-    "Timer sessions now count down the full time you selected.",
-    "Planner is tidier: the Deep Focus nudge card has been removed."
+    "Reclaim pauses app-usage checks while the screen is off and resumes when it wakes.",
+    "Screen-time alerts and daily limits reuse usage data to reduce repeat checks.",
+    "Deleting a scheduled focus session cancels its pending reminder.",
+    "The Focus countdown pauses visual updates while hidden and catches up when you return."
   ]
 }
