@@ -29,3 +29,9 @@ Subtract ending charge from starting charge in microamp-hours and divide by 1000
 Record each run with build pair, scenario, duration, device charge change, CPU delta, alarm delta, wake duration, latency, anomalies and feature outcomes. Do not claim savings inside run variability or accept a missed restriction, inaccurate total or late reminder. Retain the original build for comparison.
 
 Run the offline parser checks with `node --test scripts/battery-snapshot.test.mjs`.
+
+## USB investigation
+
+For a one-off look at existing Android estimates, run `node scripts/battery-snapshot.mjs "$env:TEMP/odyssey-history.json" --history` with a fresh filename. This mode accepts a charging phone or debug build and labels the result historical. Do not use it for an unplugged comparison. Compare device radio and UID estimates only against the same Android power model. A running service duration does not measure CPU or wake time.
+
+Some builds return multiple UIDs even for package-filtered requests. The collector resolves the exact package UID and reads its own counters. Discard snapshots produced before this isolation fix. Empty counters do not establish zero wakeups. The alarm service has a separate accounting window.
