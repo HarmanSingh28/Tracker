@@ -16,6 +16,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -167,7 +168,22 @@ class OdysseyFallbackReelService : Service() {
     @Volatile
     private var destroyed = false
 
+    private val power by lazy { getSystemService(PowerManager::class.java) }
     private var suspended = false
+
+    // Service creation can follow SCREEN_OFF by hours. A failed read must
+    // never leave the user without blocking while the screen is interactive.
+    private fun screenOff(): Boolean = try {
+        power?.isInteractive == false
+    } catch (e: RuntimeException) {
+        Log.w(TAG, "Screen state unavailable", e)
+        false
+    }
+
+    private fun scheduleCheck() {
+        mainHandler.removeCallbacks(tickRunnable)
+        if (!destroyed) mainHandler.post(tickRunnable)
+    }
 
     private lateinit var blockOverlay: BlockOverlayController
     private var enforcementFgPkg: String? = null
@@ -184,14 +200,15 @@ class OdysseyFallbackReelService : Service() {
         override fun onReceive(context: Context?, intent: Intent?) {
             when (intent?.action) {
                 Intent.ACTION_SCREEN_OFF -> {
+                    mainHandler.removeCallbacks(tickRunnable)
                     suspended = true
                     Log.d(TAG, "Screen off — suspending")
                 }
-                Intent.ACTION_SCREEN_ON -> {
+                Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
+                    if (!suspended) return
                     suspended = false
                     Log.d(TAG, "Screen on — resuming")
-                    mainHandler.removeCallbacks(tickRunnable)
-                    mainHandler.post(tickRunnable)
+                    scheduleCheck()
                 }
             }
         }
@@ -231,8 +248,9 @@ class OdysseyFallbackReelService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForegroundCompat()
         isRunning = true
-        mainHandler.removeCallbacks(tickRunnable)
-        mainHandler.post(tickRunnable)
+        // Still validate permissions and settings once on a locked restart.
+        suspended = screenOff()
+        scheduleCheck()
         Log.d(TAG, "Focus enforcement active")
         return START_STICKY
     }
@@ -365,6 +383,7 @@ class OdysseyFallbackReelService : Service() {
             val filter = IntentFilter().apply {
                 addAction(Intent.ACTION_SCREEN_ON)
                 addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_USER_PRESENT)
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(screenReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
@@ -403,6 +422,8 @@ class OdysseyFallbackReelService : Service() {
             val inFocus = EnforcementStore.focusPhaseActive(this)
             if (!inFocus) nextDelayMs = OUTSIDE_TICK_MS
             updateNotificationMode(inFocus)
+            // Recover from a missed OFF broadcast before querying UsageStats.
+            suspended = screenOff()
             if (!suspended) {
                 val fg = refreshForegroundPackage()
                 if (fg != null) {
@@ -415,7 +436,9 @@ class OdysseyFallbackReelService : Service() {
         }
         // Screen off: stop the loop entirely (the SCREEN_ON receiver
         // restarts ticking). No pointless 1s wakeups all night.
-        if (!destroyed && !suspended) {
+        // Without a receiver there is no wake signal. Retain the existing
+        // non-waking Handler cadence but skip usage queries until interactive.
+        if (!destroyed && (!suspended || !receiverRegistered)) {
             mainHandler.postDelayed(tickRunnable, nextDelayMs)
         }
     }

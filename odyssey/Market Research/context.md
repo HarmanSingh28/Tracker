@@ -740,6 +740,9 @@ telemetry; any new schema field documented in `db.ts` with a migration note;
 > Hindsight is the recall path once its LLM key works.
 > Never expand this section without shrinking it in the same commit.
 
+> ### 2026-12-25 — BAT-02
+> Debug APK installed in place. AppOps showed usage checks pause during sleep and resume on wake. No battery delta measured.
+>
 > ### 2026-12-25 — BAT-01 baseline preparation
 > USB history verified on API 36. Package-filtered batterystats returned other UIDs. Resolve the exact UID before reading counters. See docs/battery-baseline.md.
 >
@@ -1489,11 +1492,11 @@ HOURS/MINUTES labels and a first option above the lens. `verify` EXIT 0 — 55 s
 - **Survival (2026-12-09):** native timer owns cycling (sticky + catch-up + boot).
 - **Deps security (2026-12-10):** odyssey audit 0 (next 16.5.1, vitest 5.1.2); .mcp-servers rea 7.1.0/shadcn 4.24.1, magicui removed; 3 moderate minimatch left inside rea's bundled frida tree; rea needs Node ≥24.22.1 (machine 24.12.0).
 - **Planner Deep Focus nudge removed (2026-12-10, owner):** Focus Guard card gone from /planner; Deep Focus block category + icon-tap-to-focus remain.
-- **HEAD:** BAT-01 USB diagnostics on 17c6dc5c. Published 1.5.35/51, P8F-18 and P8F-20 local. Owner pushes.
+- **HEAD:** BAT-02 on 0e3e365f. Published 1.5.35/51, P8F-18 and P8F-20 local. Owner pushes.
 - **Shape rule (2026-12-13):** no pill/semicircular ends anywhere (web sweep done, native overlay radii 8dp); rule in both AGENTS.md files. Functional circles only (focus ring/ripples, tiny dots). Large web radii capped at 12px same day after owner screenshots; tiny bars/handles at 3px.
 - **Goals page (2026-12-13, E8 redesign):** Stats third tab (beside Analytics/Reclaim; moved from Journey same day) with Week/Month/Year period cards; weekly goals tick manually, monthly/yearly inherit from connected goals; habits fully separate. Connect picker tabbed (Monthly/Weekly) and period-filtered, straddling weeks in both periods. Periods load Journey-style (1 past, 5 future, plain Earlier/More expanders); Add sits at each card's top-right. Owner phone check pending.
 - **Plan moves (2026-12-13, owner):** P8F-19 + BP-1 moved Phase 8 to Phase 6 §8.3; XL16 widget tally moved Phase 8 to Phase 5 §7.4 beside XL12. INT-2 (multi-category tracking) DECLINED same day (owner: overcomplicates); the unrelated Phase 6 INT-2 (voice transitions) renumbered INT-3 to end the duplicate ID. Phase 8 now has no open items.
 - **Daily limits + borrowing (2026-12-12, P8F-20):** Manage App per-day limit picker restored for Distracting apps; outside focus at limit offers borrow (half of tomorrow), then hard-locks; borrowed minutes deducted tomorrow.
 - **Fleet swarm blocker (2026-12-12):** fleet workers cannot spawn `opencode` on this machine (npm shims only, no .exe); verify pass also fails to launch. Coordinator handover is the working path until a real opencode.exe is on PATH.
 - **Servers:** local :3100 left running for emulator testing; port 3000 untouched. Emulator running (owner testing).
-- **Next feature:** BAT-01 release-phone baseline before runtime changes. D6 parked.
+- **Next feature:** BAT-02 remaining device checks. BAT-01 paired release comparison pending.
